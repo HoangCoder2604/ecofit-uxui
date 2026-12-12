@@ -14,7 +14,11 @@ import {
 import { doc, getDoc, serverTimestamp, setDoc, updateDoc, type Timestamp } from 'firebase/firestore';
 import { auth } from './auth';
 import { db } from './firebase';
-import type { BiologicalSex } from './healthCalculations';
+import {
+  isHealthGoal, 
+  type BiologicalSex,
+  type HealthGoal,
+} from './healthCalculations';
 
 export type EcoFitUserProfile = {
   uid: string;
@@ -22,7 +26,7 @@ export type EcoFitUserProfile = {
   email: string;
   heightCm: number | null;
   weightKg: number | null;
-  goal: string | null;
+  goal: HealthGoal | null;
   sex?: BiologicalSex | null;
   birthDate?: string | null;
   bodyFatMeasuredPercent?: number | null;
@@ -140,7 +144,7 @@ export async function getUserProfile(uid: string): Promise<EcoFitUserProfile | n
     email: typeof data.email === 'string' ? data.email : '',
     heightCm: typeof data.heightCm === 'number' ? data.heightCm : null,
     weightKg: typeof data.weightKg === 'number' ? data.weightKg : null,
-    goal: typeof data.goal === 'string' ? data.goal : null,
+    goal: isHealthGoal(data.goal) ? data.goal : null,
     sex: data.sex === 'male' || data.sex === 'female' ? data.sex : null,
     birthDate: typeof data.birthDate === 'string' ? data.birthDate : null,
     bodyFatMeasuredPercent: typeof data.bodyFatMeasuredPercent === 'number' ? data.bodyFatMeasuredPercent : null,
@@ -170,6 +174,7 @@ export async function refreshVerification(): Promise<boolean> {
 
 export async function saveHealthProfile(uid: string, values: {
   sex?: BiologicalSex;
+  goal?: HealthGoal;
   birthDate?: string;
   heightCm?: number;
   weightKg?: number;
@@ -179,6 +184,7 @@ export async function saveHealthProfile(uid: string, values: {
 }): Promise<void> {
   const user = auth.currentUser;
   if (!user || user.uid !== uid || !user.emailVerified) throw new Error('Cần xác minh email để lưu hồ sơ.');
+  if (values.goal !== undefined && !isHealthGoal(values.goal)) throw new Error('Mục tiêu sức khỏe không hợp lệ.');
   await updateDoc(doc(db, 'users', uid), { ...values, updatedAt: serverTimestamp() });
 }
 

@@ -35,7 +35,7 @@ import type { User } from "firebase/auth";
 import { addMeal, deleteMeal, subscribeMeals, localDateKey, mealTotals, type MealEntry, type MealType } from "./src/services/nutritionService";
 import { vietnamDateLabel, vietnamKeyLabel, shiftVietnamDateKey } from "./src/services/vietnamDate";
 import { addWater, deleteWater, subscribeWater, totalWater, type WaterEntry } from "./src/services/waterService";
-import { calculateHealth, parseBirthday, formatBirthday, type BiologicalSex } from "./src/services/healthCalculations";
+import { calculateHealth, parseBirthday, formatBirthday, type BiologicalSex, isHealthGoal, GOAL_LABELS, type HealthGoal } from "./src/services/healthCalculations";
 import { NativeScene, SceneActions } from "./src/components/NativeScene";
 import { ScreenDirectory } from "./src/components/ScreenDirectory";
 import { SplashMotion } from "./src/components/SplashMotion";
@@ -81,8 +81,14 @@ function withUnit(value: string, unit: string) {
   return value.trim().endsWith(unit) ? value.trim() : value.trim() + " " + unit;
 }
 function measurement(value: string) {
-  return Number.parseFloat(value.replace(",", "."));
+  const normalized = value.trim().replace(",", ".");
+
+  if(!/^\d+(\.\d+)?$/.test(normalized)) {
+    return Number.NaN;
+  }
+  return Number(normalized);
 }
+
 const fonts = {
   Manrope_400Regular: require("./assets/fonts/Manrope_400Regular.ttf"),
   Manrope_500Medium: require("./assets/fonts/Manrope_500Medium.ttf"),
@@ -110,6 +116,7 @@ function Frontend() {
   const [profileLoading, setProfileLoading] = useState(false);
   const [dateKey, setDateKey] = useState(localDateKey());
   const [meals, setMeals] = useState<MealEntry[]>([]);
+  const [goalPickerOpen, setGoalPickerOpen] = useState(false);
   // Meal chosen from the Firestore-backed daily journal, not the Figma sample.
   const [selectedMeal, setSelectedMeal] = useState<MealEntry | null>(null);
   const [waterEntries, setWaterEntries] = useState<WaterEntry[]>([]);
@@ -161,6 +168,7 @@ function Frontend() {
           if (profile) {
             setDisplayName(profile.name?.trim() || fallback);
             const saved: Record<string,string> = {};
+            saved.goal = profile.goal ?? "";
             if (profile.sex) saved.sex = profile.sex;
             if (profile.birthDate) saved.birthDate = profile.birthDate;
             if (profile.heightCm != null) saved.height = String(profile.heightCm);
@@ -406,21 +414,45 @@ function Frontend() {
     } catch (error) { showToast(firebaseErrorMessage(error)); }
     finally { setAuthBusy(false); }
   };
-  const getMetrics = () => calculateHealth({
-    sex: (data.fields.sex === "female" ? "female" : data.fields.sex === "male" ? "male" : null),
-    birthDate: data.fields.birthDate || "",
-    heightCm: measurement(data.fields.height || ""),
-    weightKg: measurement(data.fields.weight || ""),
-    activityFactor: data.fields.activityFactor ? measurement(data.fields.activityFactor)
-      : (data.choices["148:3610"] ? 1.55 : data.choices["148:3595"] ? 1.375 : 1.2),
-  });
-  const energyTarget = getMetrics()?.targetKcal ?? 2000;
+  const getMetrics = () => {
+    const goal = data.fields.goal;
+
+    if (!isHealthGoal(goal)) return null;
+
+    return calculateHealth({
+      goal,
+      sex:
+        data.fields.sex === "female"
+          ? "female"
+          : data.fields.sex === "male"
+            ? "male"
+            : null,
+      birthDate: data.fields.birthDate || "",
+      heightCm: measurement(data.fields.height || ""),
+      weightKg: measurement(data.fields.weight || ""),
+      activityFactor: data.fields.activityFactor
+        ? measurement(data.fields.activityFactor)
+        : data.choices["148:3610"]
+          ? 1.55
+          : data.choices["148:3595"]
+            ? 1.375
+            : 1.2,
+    });
+  };
+  const energyTarget = getMetrics()?.targetKcal ?? 0;
   // A provisional macro split (25% protein / 50% carbs / 25% fat), not a clinical prescription.
   const macroTargetP = Math.round(energyTarget * .25 / 4);
   const macroTargetC = Math.round(energyTarget * .50 / 4);
   const macroTargetF = Math.round(energyTarget * .25 / 9);
   const saveHealth = async (complete = false) => {
     if (!authUser?.emailVerified) { setVerificationOpen(true); return false; }
+    const goal = data.fields.goal;
+
+    if (!isHealthGoal(goal)) {
+      setGoalPickerOpen(true);
+      showToast("Hãy chọn mục tiêu trước khi lưu");
+      return false;
+    }
     const metrics = getMetrics();
     if (!metrics) {
       showToast("Nhập giới tính, ngày sinh (DD/MM/YYYY), chiều cao và cân nặng hợp lệ.");
@@ -429,6 +461,7 @@ function Frontend() {
     setProfileLoading(true);
     try {
       await saveHealthProfile(authUser.uid, {
+        goal,
         sex: data.fields.sex as BiologicalSex,
         birthDate: data.fields.birthDate,
         heightCm: metrics.heightCm,
@@ -852,6 +885,20 @@ function Frontend() {
       });
       return;
     }
+    if (current === 19 && node.id === "151:3448") {
+      const goal = data.fields.goal;
+
+      const activityLabel =
+        data.fields.activityFactor === "1.55"
+          ? "Hoạt động vừa"
+          : data.fields.activityFactor === "1.375"
+            ? "Hoạt động nhẹ"
+            : "Ít vận động";
+
+      return isHealthGoal(goal)
+        ? `${GOAL_LABELS[goal]} · ${activityLabel}`
+        : "Chưa chọn mục tiêu";
+    }
     if (targets.includes("240:4474")) {
       if (name.includes("Calculated") || name.includes("Macro")) {
         showToast("Chỉ số được tính tự động từ hồ sơ cơ thể.");
@@ -932,6 +979,23 @@ function Frontend() {
     bottomInset: insets.bottom,
     text: (node, text) => {
       const metrics = getMetrics();
+      const targetDependentNodes = [
+        "244:4494", "244:4495", "244:4499",
+        "I152:3487;143:3249",
+        "I207:3953;143:3249",
+        "207:3959", "207:3964", "207:3969",
+        "207:3960", "207:3965", "207:3970",
+        "I157:3535;143:3249", "157:3542", "157:3580",
+        "I493:8416;143:3249",
+        "I493:8419;143:3249",
+        "I493:8422;143:3249",
+        "151:3460", "I151:3463;143:3249",
+        "I151:3466;143:3249", "151:3444",
+      ];
+
+      if (!metrics && targetDependentNodes.includes(node.id || "")) {
+        return "Chưa thể tính";
+      }
       if (selectedMeal && current === 27) {
         const meal = selectedMeal;
         const labels: Record<MealType,string> = {breakfast:"Bữa sáng",lunch:"Bữa trưa",dinner:"Bữa tối",snack:"Bữa phụ"};
@@ -1116,6 +1180,9 @@ function Frontend() {
   const activeOverlay = overlay ? overlayById.get(overlay) : null;
   const frameWidth =
     Platform.OS === "web" ? Math.min(390, dimensions.width) : dimensions.width;
+  useEffect(() => {
+    if (current === 13) setGoalPickerOpen(true);
+  }, [current]);
   return (
     <View style={{ flex: 1, backgroundColor: colors.canvas, alignItems: "center" }}>
       <StatusBar barStyle={isDark || [6, 46, 47].includes(current) ? "light-content" : "dark-content"} />
@@ -1267,6 +1334,71 @@ function Frontend() {
             <Pressable onPress={()=>setJournalListOpen(null)} style={{padding:12,alignItems:"center",borderRadius:12,backgroundColor:colors.input}}>
               <Text style={{color:colors.text}}>Đóng</Text>
             </Pressable>
+          </View>
+        </View>
+      </Modal>
+      <Modal
+        visible={goalPickerOpen}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setGoalPickerOpen(false)}
+      >
+        <View
+          style={{
+            flex: 1,
+            justifyContent: "center",
+            backgroundColor: colors.scrim,
+            padding: 24,
+          }}
+        >
+          <View
+            style={{
+              backgroundColor: colors.surface,
+              borderRadius: 20,
+              padding: 20,
+              gap: 12,
+            }}
+          >
+            <Text
+              style={{
+                fontFamily: titleFont,
+                fontSize: 20,
+                color: colors.text,
+              }}
+            >
+              Chọn mục tiêu cân nặng
+            </Text>
+
+            {(
+              ["maintain", "lose_weight", "gain_weight"] as HealthGoal[]
+            ).map((goal) => (
+              <Pressable
+                key={goal}
+                onPress={() => {
+                  setField("goal", goal);
+                  setGoalPickerOpen(false);
+                }}
+                style={{
+                  padding: 14,
+                  borderRadius: 12,
+                  backgroundColor:
+                    data.fields.goal === goal
+                      ? colors.primary
+                      : colors.input,
+                }}
+              >
+                <Text
+                  style={{
+                    color:
+                      data.fields.goal === goal
+                        ? colors.onAccent
+                        : colors.text,
+                  }}
+                >
+                  {GOAL_LABELS[goal]}
+                </Text>
+              </Pressable>
+            ))}
           </View>
         </View>
       </Modal>

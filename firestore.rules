@@ -20,7 +20,7 @@ service cloud.firestore {
         && (request.resource.data.get('weightKg', null) == null || (request.resource.data.get('weightKg', null) is number && request.resource.data.get('weightKg', null) >= 20 && request.resource.data.get('weightKg', null) <= 350))
         && (request.resource.data.get('sex', null) == null || request.resource.data.get('sex', null) in ['male','female'])
         && (request.resource.data.get('birthDate', null) == null || request.resource.data.get('birthDate', null) is string)
-        && (request.resource.data.get('goal', null) == null || request.resource.data.get('goal', null) is string)
+        && (request.resource.data.get('goal', null) == null || request.resource.data.get('goal', null) in ['maintain', 'lose_weight', 'gain_weight'])        
         && (request.resource.data.get('bodyFatMeasuredPercent', null) == null || (request.resource.data.get('bodyFatMeasuredPercent', null) is number && request.resource.data.get('bodyFatMeasuredPercent', null) >= 2 && request.resource.data.get('bodyFatMeasuredPercent', null) <= 75))
         && request.resource.data.get('setupComplete', false) is bool
         && (request.resource.data.get('activityFactor', null) == null || (request.resource.data.get('activityFactor', null) is number && request.resource.data.get('activityFactor', null) >= 1.2 && request.resource.data.get('activityFactor', null) <= 2.0));
