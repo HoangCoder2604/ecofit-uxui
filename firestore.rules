@@ -1,6 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /food_catalog/da-nang {
+      allow get: if request.auth != null && request.auth.token.email_verified == true;
+      allow list, write: if false;
+    }
     match /users/{userId} {
       function owner() {
         return request.auth != null && request.auth.uid == userId

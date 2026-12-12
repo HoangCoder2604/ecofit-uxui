@@ -24,9 +24,14 @@ export function FoodPicker({onPick,onCancel,emulator}:{emulator?:Firestore;onPic
   const [item,select]=useState<Food|null>(null);
   const [amount,setAmount]=useState('');
   const [catalog,setCatalog]=useState(offlineCatalog);
+  const [status,setStatus]=useState('Đang kiểm tra cập nhật…');
   useEffect(()=>{
     let active=true;
-    void loadCatalog(next=>{if (active) setCatalog(next);},emulator);
+    void loadCatalog(next=>{if (active) setCatalog(next);},emulator).then(result=>{
+      if (!active) return;
+      setStatus(result==='updated' || result==='unchanged' ? 'Đã đồng bộ' :
+        result==='invalid' ? 'Bỏ qua bản cập nhật lỗi' : 'Dùng dữ liệu trên máy');
+    });
     return ()=>{active=false;};
   },[emulator]);
   const results=useMemo(()=>searchFoods(catalog,query,budget),[catalog,query,budget]);
@@ -43,6 +48,7 @@ export function FoodPicker({onPick,onCancel,emulator}:{emulator?:Firestore;onPic
       contentContainerStyle={{padding:18,gap:12}}>
     <Text style={{fontSize:20,fontWeight:'700',color:c.text}}>{item?.name ?? 'Tra cứu thực phẩm'}</Text>
     {!item ? <>
+      <Text style={{color:c.muted}}>Đà Nẵng · v{catalog.version} · {status}</Text>
       <TextInput accessibilityLabel="Tìm thực phẩm" placeholder="Thử “mi quang”, “ức gà”, “cơm”…"
         placeholderTextColor={c.muted} value={query} onChangeText={v=>{setQuery(v);setLimit(20);}} style={input}/>
       <Text style={{color:c.text}}>Giá một suất món chính</Text>

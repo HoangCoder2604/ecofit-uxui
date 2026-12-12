@@ -51,11 +51,12 @@ test('corrupt cache, offline, invalid snapshot and rollback keep last valid vers
 
 test('Firestore emulator: verified get only, update cache and never write from client',
   {skip:process.env.ECOFIT_CATALOG_TEST!=='1',timeout:30000},async t=>{
+  const port=process.env.ECOFIT_CATALOG_PORT==='18191'?18191:18190;
   const projectId='demo-ecofit-catalog';
   function client(name,verified){
     const app=initializeApp({projectId},name);
     const db=sdk.getFirestore(app);
-    sdk.connectFirestoreEmulator(db,'127.0.0.1',18190,verified===undefined?{}:
+    sdk.connectFirestoreEmulator(db,'127.0.0.1',port,verified===undefined?{}:
       {mockUserToken:{sub:name,email_verified:verified}});
     t.after(()=>deleteApp(app));
     return db;
@@ -69,13 +70,15 @@ test('Firestore emulator: verified get only, update cache and never write from c
     if(Array.isArray(v))return {arrayValue:{values:v.map(encode)}};
     return {mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,encode(x)]))}};
   }
-  const result=await fetch('http://127.0.0.1:18190/v1/projects/demo-ecofit-catalog/databases/(default)/documents/food_catalog/da-nang',
+  const result=await fetch('http://127.0.0.1:'+port+'/v1/projects/demo-ecofit-catalog/databases/(default)/documents/food_catalog/da-nang',
     {method:'PATCH',headers:{Authorization:'Bearer owner','Content-Type':'application/json'},
     body:JSON.stringify(encode({...seed,version:3}).mapValue)});
   assert.equal(result.status,200);
   const db=client('verified',true);
   const ref=db=>sdk.doc(db,'food_catalog','da-nang');
-  const modules={'firebase/firestore':sdk,'@react-native-async-storage/async-storage':cache(),
+  const auth={currentUser:{emailVerified:false}};
+  const prod={app:{options:{projectId:'ecofit-4abc2'}}};
+  const modules={'./firebase':{db:prod},'./auth':{auth},'firebase/firestore':{...sdk,doc:(client,...args)=>sdk.doc(client===prod?db:client,...args)},'@react-native-async-storage/async-storage':cache(),
     '../data/foods.json':seed,'./foodCatalog':api};
   const js=ts.transpile(fs.readFileSync('src/services/catalogStore.ts','utf8'),
     {module:ts.ModuleKind.CommonJS,esModuleInterop:true,target:ts.ScriptTarget.ES2022});
@@ -87,6 +90,13 @@ test('Firestore emulator: verified get only, update cache and never write from c
   assert.throws(()=>store.loadCatalog(()=>{},{app:{options:{projectId:'real'}}}));
   await store.loadCatalog(c=>versions.push(c.version));
   assert.equal(versions.at(-1),2);
+  auth.currentUser.emailVerified=true;
+  assert.equal(await store.loadCatalog(c=>versions.push(c.version)),'updated');
+  assert.equal(versions.at(-1),3);
+  await sdk.disableNetwork(db);
+  assert.equal(await store.loadCatalog(c=>versions.push(c.version)),'offline');
+  assert.equal(versions.at(-1),3);
+  await sdk.enableNetwork(db);
   for(const other of [client('guest'),client('pending',false)])
     await assert.rejects(sdk.getDocFromServer(ref(other)),{code:'permission-denied'});
   await assert.rejects(sdk.getDocs(sdk.collection(db,'food_catalog')),{code:'permission-denied'});
