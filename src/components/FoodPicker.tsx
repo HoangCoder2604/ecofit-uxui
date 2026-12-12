@@ -39,7 +39,7 @@ export function FoodPicker({onPick,onCancel,emulator}:{emulator?:Firestore;onPic
       <Text style={{textAlign:'center',color:primary?c.onAccent:c.onSecondary,fontWeight:'700'}}>{title}</Text>
     </Pressable>
   );
-  return <ScrollView key={item?.id??'list'} keyboardShouldPersistTaps="handled" style={{flexGrow:0,backgroundColor:c.surface,borderRadius:22}}
+  return <ScrollView key={item?.id??'list'} keyboardShouldPersistTaps="handled" style={{height:item?undefined:"100%",flexGrow:0,backgroundColor:c.surface,borderRadius:22}}
       contentContainerStyle={{padding:18,gap:12}}>
     <Text style={{fontSize:20,fontWeight:'700',color:c.text}}>{item?.name ?? 'Tra cứu thực phẩm'}</Text>
     {!item ? <>
