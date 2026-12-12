@@ -32,7 +32,7 @@ import {
   saveHealthProfile, changeDisplayName,
 } from "./src/services/authService";
 import type { User } from "firebase/auth";
-import { addMeal, deleteMeal, subscribeMeals, localDateKey, mealTotals, type MealEntry, type MealType } from "./src/services/nutritionService";
+import { addMeal, updateMeal, deleteMeal, subscribeMeals, localDateKey, mealTotals, type MealEntry, type MealType } from "./src/services/nutritionService";
 import { vietnamDateLabel, vietnamKeyLabel, shiftVietnamDateKey } from "./src/services/vietnamDate";
 import { addWater, deleteWater, subscribeWater, totalWater, type WaterEntry } from "./src/services/waterService";
 import { calculateHealth, parseBirthday, formatBirthday, type BiologicalSex, isHealthGoal, GOAL_LABELS, type HealthGoal } from "./src/services/healthCalculations";
@@ -122,6 +122,7 @@ function Frontend() {
   const [waterEntries, setWaterEntries] = useState<WaterEntry[]>([]);
   const [journalLoaded, setJournalLoaded] = useState(false);
   const [journalBusy, setJournalBusy] = useState(false);
+  const [editingMeal, setEditingMeal] = useState<{uid:string; entry:MealEntry} | null>(null);
   const [mealEditor, setMealEditor] = useState(false);
   const [waterEditor, setWaterEditor] = useState(false);
   const [journalListOpen, setJournalListOpen] = useState<"meal"|"water"|null>(null);
@@ -262,22 +263,52 @@ function Frontend() {
   const historyQuickDays = useMemo(() =>
     Array.from({length:7}, (_,idx) => shiftVietnamDateKey(dateKey, idx-6)), [dateKey]);
 
+  useEffect(() => {
+    setMealEditor(false);
+    setEditingMeal(null);
+    setSelectedMeal(null);
+    setJournalListOpen(null);
+  }, [authUser?.uid]);
+
+  const openMealEditor = (entry?: MealEntry) => {
+    if (journalBusy || (entry && !authUser?.emailVerified)) return;
+    setEditingMeal(entry && authUser ? {uid:authUser.uid, entry} : null);
+    setMealDraft({
+      name: entry?.name ?? "", mealType: entry?.mealType ?? "breakfast",
+      calories: String(entry?.calories ?? ""), proteinGrams: String(entry?.proteinGrams ?? ""),
+      carbsGrams: String(entry?.carbsGrams ?? ""), fatGrams: String(entry?.fatGrams ?? ""),
+    });
+    setJournalError("");
+    setMealEditor(true);
+  };
   const recordMeal = async () => {
     if (journalBusy) return;
     setJournalError("");
     if (!authUser?.emailVerified) { showToast("Hãy đăng nhập và xác minh email trước."); return; }
     const draft = mealDraft;
-    const number = (s: string) => Number(s.replace(",", "."));
+    const number = (s: string) => /^\d+(?:[.,]\d+)?$/.test(s.trim()) ? Number(s.replace(",", ".")) : NaN;
     if (!draft.name.trim() || [draft.calories,draft.proteinGrams,draft.carbsGrams,draft.fatGrams].some(s => !s.trim() || !Number.isFinite(number(s)))) {
       setJournalError("Hãy nhập tên món và đầy đủ các chỉ số dinh dưỡng."); return;
     }
     setJournalBusy(true);
     try {
-      await addMeal({name:draft.name,mealType:draft.mealType,calories:number(draft.calories),proteinGrams:number(draft.proteinGrams),carbsGrams:number(draft.carbsGrams),fatGrams:number(draft.fatGrams)});
+      const input = {name:draft.name,mealType:draft.mealType,calories:number(draft.calories),proteinGrams:number(draft.proteinGrams),carbsGrams:number(draft.carbsGrams),fatGrams:number(draft.fatGrams)};
+      if (editingMeal) {
+        const {uid, entry} = editingMeal;
+        await updateMeal(uid, entry.id, input);
+        setSelectedMeal(old => old?.id === entry.id ? {...old,...input,name:input.name.trim()} : old);
+      } else {
+        await addMeal(input);
+      }
       setMealEditor(false);
       setMealDraft({name:"",mealType:"breakfast",calories:"",proteinGrams:"",carbsGrams:"",fatGrams:""});
-      showToast("Đã thêm bữa ăn vào nhật ký!");
-    } catch (_err) { setJournalError("Không lưu được bữa ăn. Kiểm tra thông tin và thử lại."); }
+      showToast(editingMeal ? "Đã cập nhật món ăn." : "Đã thêm bữa ăn vào nhật ký!");
+      setEditingMeal(null);
+    } catch (err) {
+      setJournalError((err as {code?:string}).code === "permission-denied"
+        ? "Bạn chưa có quyền lưu thay đổi này. Hãy kiểm tra tài khoản và quyền Firestore."
+        : "Không lưu được bữa ăn. Kiểm tra thông tin và thử lại.");
+    }
     finally { setJournalBusy(false); }
   };
   const recordWater = async (ml: number) => {
@@ -842,9 +873,7 @@ function Frontend() {
       return;
     }
     if ((current === 21 && /Thêm món ăn/.test(text)) || /Thêm vào nhật ký/.test(text)) {
-      setJournalError("");
-      setMealDraft({name:"",mealType:"breakfast",calories:"",proteinGrams:"",carbsGrams:"",fatGrams:""});
-      setMealEditor(true);
+      openMealEditor();
       return;
     }
     if (current === 49 && /Giảm/.test(text)) {
@@ -1254,7 +1283,7 @@ function Frontend() {
           </View>
         )}
       </KeyboardAvoidingView>
-      <Modal visible={journalListOpen !== null} transparent animationType="slide" onRequestClose={()=>setJournalListOpen(null)}>
+      <Modal visible={journalListOpen !== null && !mealEditor} transparent animationType="slide" onRequestClose={()=>setJournalListOpen(null)}>
         <View style={{flex:1,backgroundColor:colors.scrim,justifyContent:"center",padding:16}}>
           <View style={{backgroundColor:colors.surface,borderRadius:22,padding:18,maxHeight:"82%",gap:12}}>
             <Text style={{fontFamily:titleFont,fontSize:20,color:colors.text}}>{journalListOpen==="meal"?"Nhật ký ăn uống":"Lịch sử uống nước"}</Text>
@@ -1306,6 +1335,10 @@ function Frontend() {
                     <Text style={{color:colors.text,fontFamily:bodyFont}}>{m.name}</Text>
                     <Text style={{color:colors.muted,fontSize:12}}>{({breakfast:"Bữa sáng",lunch:"Bữa trưa",dinner:"Bữa tối",snack:"Bữa phụ"} as Record<MealType,string>)[m.mealType]} · {m.calories} kcal</Text>
                     <Text style={{color:colors.muted,fontSize:11}}>P {m.proteinGrams} g · C {m.carbsGrams} g · F {m.fatGrams} g</Text>
+                  </Pressable>
+                  <Pressable accessibilityRole="button" accessibilityLabel={`Sửa món ${m.name}`} disabled={journalBusy}
+                    onPress={()=>openMealEditor(m)} style={{padding:8}}>
+                    <Text style={{color:colors.text}}>Sửa</Text>
                   </Pressable>
                   <Pressable accessibilityLabel={`Xóa món ${m.name}`} disabled={journalBusy}
                     onPress={()=>{setJournalBusy(true);void deleteMeal(m.id).catch(()=>showToast("Không xóa được món ăn.")).finally(()=>setJournalBusy(false));}}
@@ -1396,10 +1429,10 @@ function Frontend() {
           </View>
         </View>
       </Modal>
-      <Modal visible={mealEditor} transparent animationType="slide" onRequestClose={() => setMealEditor(false)}>
+      <Modal visible={mealEditor} transparent animationType="slide" onRequestClose={() => {if (!journalBusy) setMealEditor(false);}}>
         <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{flex:1,justifyContent:"center",backgroundColor:colors.scrim,padding:20}}>
-          <View style={{backgroundColor:colors.surface,padding:20,borderRadius:22,gap:10}}>
-            <Text style={{fontSize:20,fontFamily:titleFont,color:colors.text}}>Thêm bữa ăn hôm nay</Text>
+          <ScrollView keyboardShouldPersistTaps="handled" style={{flexGrow:0,backgroundColor:colors.surface,borderRadius:22}} contentContainerStyle={{padding:20,gap:10}}>
+            <Text style={{fontSize:20,fontFamily:titleFont,color:colors.text}}>{editingMeal ? "Sửa món · " + vietnamKeyLabel(editingMeal.entry.dateKey) : "Thêm bữa ăn hôm nay"}</Text>
             <TextInput placeholder="Tên món ăn" placeholderTextColor={colors.muted} value={mealDraft.name}
               onChangeText={name => setMealDraft(v=>({...v,name}))}
               style={{padding:12,borderRadius:10,backgroundColor:colors.input,color:colors.text}} />
@@ -1421,17 +1454,17 @@ function Frontend() {
                   <Text style={{color:colors.text,fontFamily:bodyFont,fontSize:12}}>{unit}</Text>
                 </View>
                 <TextInput keyboardType="decimal-pad" placeholder={label} placeholderTextColor={colors.muted}
-                  value={mealDraft[key]} onChangeText={val => setMealDraft(v=>({...v,[key]:val.replace(/[^0-9.,]/g,"")}))}
+                  value={mealDraft[key]} onChangeText={val => setMealDraft(v=>({...v,[key]:val}))}
                   style={{flex:1,color:colors.text,paddingVertical:2}} />
               </View>
             ))}
             <Text style={{color:colors.muted,fontSize:12}}>Nhập thông tin dinh dưỡng theo nhãn thực phẩm hoặc khẩu phần đã biết. EcoFit chưa nhận diện món bằng AI.</Text>
             {journalError ? <Text style={{color:"#ff8d88",fontSize:13}}>{journalError}</Text> : null}
             <Pressable disabled={journalBusy} onPress={()=>void recordMeal()} style={{padding:14,borderRadius:12,backgroundColor:colors.primary,alignItems:"center"}}>
-              <Text style={{color:colors.onAccent,fontFamily:bodyFont}}>{journalBusy?"Đang lưu...":"Lưu bữa ăn"}</Text>
+              <Text style={{color:colors.onAccent,fontFamily:bodyFont}}>{journalBusy?"Đang lưu...":editingMeal?"Lưu thay đổi":"Lưu bữa ăn"}</Text>
             </Pressable>
-            <Pressable onPress={()=>setMealEditor(false)} style={{padding:8,alignItems:"center"}}><Text style={{color:colors.text}}>Hủy</Text></Pressable>
-          </View>
+            <Pressable disabled={journalBusy} onPress={()=>setMealEditor(false)} style={{padding:8,alignItems:"center"}}><Text style={{color:colors.text}}>Hủy</Text></Pressable>
+          </ScrollView>
         </KeyboardAvoidingView>
       </Modal>
       <Modal visible={waterEditor} transparent animationType="fade" onRequestClose={()=>setWaterEditor(false)}>

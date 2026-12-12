@@ -205,7 +205,7 @@ Các hướng dẫn `FIREBASE_SETUP.md`, `FIREBASE_AUTH_INTEGRATION.md`, `EMAIL_
 
 ### Giao diện đã kết nối
 
-- Màn hình **21 — Nhật ký bữa ăn**: nút **+ Thêm món ăn** mở form nhập tên món, loại bữa ăn, kcal, protein, carb, fat. Có nút **Xem tất cả bản ghi** và xóa từng món.
+- Màn hình **21 — Nhật ký bữa ăn**: nút **+ Thêm món ăn** mở form nhập tên món, loại bữa ăn, kcal, protein, carb, fat. Có nút **Xem tất cả bản ghi** để sửa hoặc xóa từng món. **Sửa** cần Rules cho phép cập nhật, xem [bàn giao P1-04](docs/P1-04.md).
 - Màn hình **22 và 24** mở form trống khi chọn **Thêm vào nhật ký**. Chỉ lưu sau khi người dùng nhập món và dinh dưỡng cho khẩu phần đã ăn rồi bấm **Lưu bữa ăn**. Kết quả nhận diện vẫn là minh họa.
 - Màn hình **36 — Nước uống**: **+ Ghi 250 ml nước**, **+ Lượng khác**, danh sách và xóa từng lần.
 - Màn hình **1 (Trang chủ)**, **21**, **34 (Macro)**, **35 (Năng lượng)** và **36**: hiển thị tổng theo Firestore của ngày hôm nay; không còn dùng 1.480 kcal hoặc 1,6 L làm mặc định. Mục tiêu calorie lấy từ hồ sơ/BMR/TDEE nếu đủ dữ liệu, nếu chưa thì dùng 2.000 kcal mặc định; chia mục tiêu macro tạm theo 25% protein / 50% carb / 25% fat.

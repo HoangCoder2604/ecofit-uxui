@@ -29,9 +29,37 @@ for (const current of [21,22,24]) {
     await vm.runInNewContext('recordMeal()',ctx);
     assert.equal(writes.length,0);
     Object.assign(ctx.mealDraft,{name:'Bún',calories:'320',proteinGrams:'20',carbsGrams:'45',fatGrams:'6,5'});
+    ctx.mealDraft.calories = '-320';
+    await vm.runInNewContext('recordMeal()',ctx);
+    assert.equal(writes.length,0);
+    ctx.mealDraft.calories = '320';
     await vm.runInNewContext('recordMeal()',ctx);
     assert.equal(writes.length,1);
     assert.equal(writes[0].name,'Bún');
     assert.equal(writes[0].fatGrams,6.5);
   });
 }
+
+test('editing history preserves the record and keeps the form open on denial', async () => {
+  const entry = {id:'old', name:'Bún', mealType:'lunch', calories:320, proteinGrams:15, carbsGrams:45, fatGrams:9};
+  const ctx = {
+    authUser:{uid:'owner',emailVerified:true}, journalBusy:false,
+    setJournalError:v=>ctx.error=v, setMealEditor:v=>ctx.open=v, setMealDraft:v=>ctx.mealDraft=v,
+    setJournalBusy:v=>ctx.journalBusy=v, showToast(){}, setSelectedMeal(){},
+    setEditingMeal:v=>ctx.editingMeal=v,
+    updateMeal:async ()=>{throw {code:'permission-denied'};},
+  };
+  vm.runInNewContext(js,ctx);
+  ctx.entry = entry;
+  vm.runInNewContext('openMealEditor(entry)',ctx);
+  assert.equal(ctx.mealDraft.calories,'320');
+  ctx.mealDraft.calories='400';
+  await vm.runInNewContext('recordMeal()',ctx);
+  assert.match(ctx.error,/quyền/);
+  assert.ok(ctx.open);
+  assert.equal(ctx.mealDraft.calories,'400');
+  ctx.updateMeal=async (uid,id,input)=>{ctx.saved={uid,id,calories:input.calories};};
+  await vm.runInNewContext('recordMeal()',ctx);
+  assert.deepEqual(ctx.saved,{uid:'owner',id:'old',calories:400});
+  assert.equal(ctx.open,false);
+});

@@ -1,5 +1,5 @@
 /** Daily meal journal stored per verified Firebase user. */
-import { addDoc, collection, deleteDoc, doc, onSnapshot, query, where, serverTimestamp, type Unsubscribe } from "firebase/firestore";
+import { addDoc, updateDoc, collection, deleteDoc, doc, onSnapshot, query, where, serverTimestamp, type Unsubscribe } from "firebase/firestore";
 import { auth } from "./auth";
 import { db } from "./firebase";
 
@@ -20,8 +20,7 @@ function verifiedUid(): string {
 function checkNumber(value: number, max: number, name: string) {
   if (!Number.isFinite(value) || value < 0 || value > max) throw new Error(`${name} không hợp lệ.`);
 }
-export async function addMeal(input: MealInput): Promise<string> {
-  const uid = verifiedUid();
+function mealFields(input: MealInput): MealInput {
   const name = input.name.trim();
   if (!name || name.length > 120) throw new Error("Tên món ăn cần từ 1 đến 120 ký tự.");
   if (!["breakfast", "lunch", "dinner", "snack"].includes(input.mealType)) throw new Error("Loại bữa ăn không hợp lệ.");
@@ -30,10 +29,23 @@ export async function addMeal(input: MealInput): Promise<string> {
   checkNumber(input.carbsGrams, 1500, "Carb");
   checkNumber(input.fatGrams, 1000, "Chất béo");
   if (input.quantityGrams !== undefined) checkNumber(input.quantityGrams, 10000, "Khẩu phần");
-  const created = await addDoc(collection(db, "users", uid, "meal_logs"), {
+  return {
     name, mealType: input.mealType, calories: input.calories,
     proteinGrams: input.proteinGrams, carbsGrams: input.carbsGrams, fatGrams: input.fatGrams,
     ...(input.quantityGrams !== undefined ? { quantityGrams: input.quantityGrams } : {}),
+  };
+}
+export async function updateMeal(ownerUid: string, id: string, input: MealInput): Promise<void> {
+  if (verifiedUid() !== ownerUid) throw new Error("Phiên đăng nhập đã thay đổi.");
+  if (!id.trim() || id.includes("/") || id === "." || id === "..") throw new Error("Mã món không hợp lệ.");
+  // Partial update preserves dateKey, createdAt and any existing portion.
+  const fields = mealFields(input);
+  await updateDoc(doc(db, "users", ownerUid, "meal_logs", id), { ...fields });
+}
+export async function addMeal(input: MealInput): Promise<string> {
+  const uid = verifiedUid();
+  const created = await addDoc(collection(db, "users", uid, "meal_logs"), {
+    ...mealFields(input),
     dateKey: localDateKey(), createdAt: serverTimestamp(),
   });
   return created.id;
