@@ -28,7 +28,7 @@ import {
 import { DemoProvider, useDemo } from "./src/state/DemoStore";
 import {
   registerUser, loginUser, logoutUser, resetPassword,
-  observeAuth, getUserProfile, resendVerificationWithCredentials,
+  observeAuth, getUserProfile, getCurrentUser, ensureUserProfile, resendVerificationWithCredentials,
   saveHealthProfile, changeDisplayName,
 } from "./src/services/authService";
 import type { User } from "firebase/auth";
@@ -157,31 +157,83 @@ function Frontend() {
     setToast(message);
     toastTimer.current = setTimeout(() => setToast(""), 2600);
   }, []);
-  useEffect(() => {
-    return observeAuth((user) => {
+  const [session, setSession] = useState<"loading"|"ready"|"error">("loading");
+  const sessionVersion = useRef(0);
+  const activeUid = useRef<string | null>(null);
+
+  async function enterAccount(user: User) {
+    activeUid.current = user.uid;
+    const version = ++sessionVersion.current;
+    const isCurrent = () => version === sessionVersion.current && getCurrentUser()?.uid === user.uid;
+    setSession("loading");
+    try {
+      let profile = await getUserProfile(user.uid);
+      if (!isCurrent()) return;
+      if (!profile) {
+        await ensureUserProfile(user);
+        profile = await getUserProfile(user.uid);
+      }
+      if (!isCurrent()) return;
+      if (!profile) throw new Error("Missing profile");
+      const complete = profile.setupComplete;
+      patch({
+        setupComplete: complete,
+        fields: {
+          email: user.email ?? "", goal: profile.goal ?? "", sex: profile.sex ?? "",
+          birthDate: profile.birthDate ?? "", height: String(profile.heightCm ?? ""),
+          weight: String(profile.weightKg ?? ""), bodyFat: String(profile.bodyFatMeasuredPercent ?? ""),
+          activityFactor: String(profile.activityFactor ?? ""),
+        },
+      });
       setAuthUser(user);
-      setVerified(Boolean(user?.emailVerified));
-      const fallback = user?.email?.split("@")[0] || "Bạn";
-      setDisplayName(fallback);
+      setDisplayName(profile.name?.trim() || user.email?.split("@")[0] || "Bạn");
+      setVerified(true);
+      setVerificationOpen(false);
+      setHistory([complete ? 1 : 13]);
+      setSession("ready");
+    } catch {
+      if (isCurrent()) setSession("error");
+    }
+  }
+
+  useEffect(() => {
+    if (!loaded) return;
+    // Only the initial auth event restores a session. Registration and resend
+    // temporarily sign in, while manual login verifies the token first.
+    let first = true;
+    const stop = observeAuth(user => {
+      const initial = first;
+      first = false;
+      if (activeUid.current && activeUid.current !== user?.uid) {
+        activeUid.current = null;
+        sessionVersion.current++;
+        setAuthUser(null);
+        setVerified(false);
+        setDisplayName("");
+        setOverlay(null);
+        setSelectedMeal(null);
+        setJournalListOpen(null);
+        setMealEditor(false);
+        setWaterEditor(false);
+        setHistory([9]);
+        setSession("ready");
+        patch({fields:{}, choices:{}, setupComplete:false});
+      }
+      if (!initial) return;
       if (user?.emailVerified) {
-        void getUserProfile(user.uid).then((profile) => {
-          if (profile) {
-            setDisplayName(profile.name?.trim() || fallback);
-            const saved: Record<string,string> = {};
-            saved.goal = profile.goal ?? "";
-            if (profile.sex) saved.sex = profile.sex;
-            if (profile.birthDate) saved.birthDate = profile.birthDate;
-            if (profile.heightCm != null) saved.height = String(profile.heightCm);
-            if (profile.weightKg != null) saved.weight = String(profile.weightKg);
-            if (profile.bodyFatMeasuredPercent != null) saved.bodyFat = String(profile.bodyFatMeasuredPercent);
-            if (profile.activityFactor != null) saved.activityFactor = String(profile.activityFactor);
-            for (const [key,val] of Object.entries(saved)) setField(key,val);
-            patch({setupComplete: Boolean(profile.setupComplete)});
-          }
-        }).catch(() => {});
+        void enterAccount(user);
+      } else {
+        patch({fields: {}, choices: {}, setupComplete:false});
+        if (user) {
+          setAuthUser(user);
+          setVerificationOpen(true);
+          setHistory([9]);
+        }
+        setSession("ready");
       }
     });
-  }, []);
+    return () => { sessionVersion.current++; stop(); };
+  }, [loaded]);
 
   // Keep both journals per authenticated user, never from global demo storage.
   useEffect(() => {
@@ -318,10 +370,7 @@ function Frontend() {
     try {
       const user = await loginUser(email, password);
       setField("password", "");
-      setVerificationOpen(false);
-      setVerified(true);
-      const profile = await getUserProfile(user.uid);
-      go(profile?.setupComplete ? 1 : 13);
+      await enterAccount(user);
     } catch (error) {
       if ((error as { code?: string })?.code === "auth/email-not-verified") {
         setVerificationOpen(true);
@@ -377,6 +426,9 @@ function Frontend() {
     setAuthBusy(true);
     try {
       await logoutUser();
+      sessionVersion.current++;
+      setAuthUser(null);
+      setSession("ready");
       setVerified(false);
       setVerificationOpen(false);
       setDisplayName("");
@@ -516,15 +568,16 @@ function Frontend() {
       setOverlay(null);
       return;
     }
-    setHistory((h) => (h.length > 1 ? h.slice(0, -1) : [1]));
+    setHistory((h) => (h.length > 1 ? h.slice(0, -1) : h));
   }, [overlay, editor, directory, cancelPending]);
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (!directory && !editor && !overlay && history.length === 1) return false;
       back();
       return true;
     });
     return () => sub.remove();
-  }, [back]);
+  }, [back, directory, editor, overlay, history.length]);
   useEffect(() => {
     const apply = (url: string | null | undefined) => {
       if (!url) return;
@@ -1163,7 +1216,7 @@ function Frontend() {
   useEffect(() => {
     if (current === 13) setGoalPickerOpen(true);
   }, [current]);
-  if (!loaded || !fontsLoaded) {
+  if (!loaded || !fontsLoaded || session !== "ready") {
     return (
       <View
         style={{
@@ -1176,8 +1229,19 @@ function Frontend() {
         <Text style={{ fontSize: 24, color: colors.accent }}>
           {fontError
             ? "Không tải được font. Mở lại ứng dụng để thử lại."
-            : "EcoFit."}
+            : session === "error" ? "Chưa tải được hồ sơ" : "EcoFit."}
         </Text>
+        {session === "error" && <>
+          <Text style={{color:colors.text,margin:16}}>Kiểm tra kết nối mạng rồi thử lại.</Text>
+          <Pressable accessibilityRole="button" style={{padding:16}} onPress={() => {
+            const user = getCurrentUser();
+            if (user?.emailVerified) void enterAccount(user);
+            else { setHistory([9]); setSession("ready"); }
+          }}><Text style={{color:colors.accent}}>Thử lại</Text></Pressable>
+          <Pressable accessibilityRole="button" disabled={authBusy} style={{padding:16}} onPress={()=>void doLogout()}>
+            <Text style={{color:colors.text}}>Đăng xuất</Text>
+          </Pressable>
+        </>}
       </View>
     );
   }
