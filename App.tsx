@@ -37,6 +37,7 @@ import { vietnamDateLabel, vietnamKeyLabel, shiftVietnamDateKey } from "./src/se
 import { addWater, deleteWater, subscribeWater, totalWater, type WaterEntry } from "./src/services/waterService";
 import { calculateHealth, parseBirthday, formatBirthday, type BiologicalSex, isHealthGoal, GOAL_LABELS, type HealthGoal } from "./src/services/healthCalculations";
 import { NativeScene, SceneActions } from "./src/components/NativeScene";
+import { FoodPicker } from "./src/components/FoodPicker";
 import { ScreenDirectory } from "./src/components/ScreenDirectory";
 import { SplashMotion } from "./src/components/SplashMotion";
 import type { DesignNode, DesignScreen } from "./src/design/types";
@@ -134,8 +135,9 @@ function Frontend() {
   const [historyError, setHistoryError] = useState("");
   const [journalError, setJournalError] = useState("");
   const [waterAmount, setWaterAmount] = useState("250");
+  const [pickingFood, setPickingFood] = useState(false);
   const [mealDraft, setMealDraft] = useState({
-    name: "", mealType: "breakfast" as MealType, calories: "", proteinGrams: "", carbsGrams: "", fatGrams: "",
+    quantity: "", name: "", mealType: "breakfast" as MealType, calories: "", proteinGrams: "", carbsGrams: "", fatGrams: "",
   });
   const totals = useMemo(() => mealTotals(meals), [meals]);
   const drankMl = useMemo(() => totalWater(waterEntries), [waterEntries]);
@@ -325,7 +327,9 @@ function Frontend() {
   const openMealEditor = (entry?: MealEntry) => {
     if (journalBusy || (entry && !authUser?.emailVerified)) return;
     setEditingMeal(entry && authUser ? {uid:authUser.uid, entry} : null);
+    setPickingFood(false);
     setMealDraft({
+      quantity: String(entry?.quantityGrams ?? ""),
       name: entry?.name ?? "", mealType: entry?.mealType ?? "breakfast",
       calories: String(entry?.calories ?? ""), proteinGrams: String(entry?.proteinGrams ?? ""),
       carbsGrams: String(entry?.carbsGrams ?? ""), fatGrams: String(entry?.fatGrams ?? ""),
@@ -344,7 +348,7 @@ function Frontend() {
     }
     setJournalBusy(true);
     try {
-      const input = {name:draft.name,mealType:draft.mealType,calories:number(draft.calories),proteinGrams:number(draft.proteinGrams),carbsGrams:number(draft.carbsGrams),fatGrams:number(draft.fatGrams)};
+      const input = {...(draft.quantity ? {quantityGrams:number(draft.quantity)} : {}),name:draft.name,mealType:draft.mealType,calories:number(draft.calories),proteinGrams:number(draft.proteinGrams),carbsGrams:number(draft.carbsGrams),fatGrams:number(draft.fatGrams)};
       if (editingMeal) {
         const {uid, entry} = editingMeal;
         await updateMeal(uid, entry.id, input);
@@ -353,7 +357,7 @@ function Frontend() {
         await addMeal(input);
       }
       setMealEditor(false);
-      setMealDraft({name:"",mealType:"breakfast",calories:"",proteinGrams:"",carbsGrams:"",fatGrams:""});
+      setMealDraft({quantity:"",name:"",mealType:"breakfast",calories:"",proteinGrams:"",carbsGrams:"",fatGrams:""});
       showToast(editingMeal ? "Đã cập nhật món ăn." : "Đã thêm bữa ăn vào nhật ký!");
       setEditingMeal(null);
     } catch (err) {
@@ -1493,10 +1497,22 @@ function Frontend() {
           </View>
         </View>
       </Modal>
-      <Modal visible={mealEditor} transparent animationType="slide" onRequestClose={() => {if (!journalBusy) setMealEditor(false);}}>
+      <Modal visible={mealEditor} transparent animationType="slide" onRequestClose={() => {if (pickingFood) setPickingFood(false); else if (!journalBusy) setMealEditor(false);}}>
         <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{flex:1,justifyContent:"center",backgroundColor:colors.scrim,padding:20}}>
-          <ScrollView keyboardShouldPersistTaps="handled" style={{flexGrow:0,backgroundColor:colors.surface,borderRadius:22}} contentContainerStyle={{padding:20,gap:10}}>
+          {pickingFood ? <FoodPicker onCancel={()=>setPickingFood(false)} onPick={food=>{
+            setMealDraft(prev=>({...prev,name:food.name,quantity:String(food.quantityGrams),
+              calories:String(food.calories),proteinGrams:String(food.proteinGrams),
+              carbsGrams:String(food.carbsGrams),fatGrams:String(food.fatGrams)}));
+            setJournalError("");
+            setPickingFood(false);
+          }}/> : <ScrollView keyboardShouldPersistTaps="handled" style={{flexGrow:0,backgroundColor:colors.surface,borderRadius:22}} contentContainerStyle={{padding:20,gap:10}}>
             <Text style={{fontSize:20,fontFamily:titleFont,color:colors.text}}>{editingMeal ? "Sửa món · " + vietnamKeyLabel(editingMeal.entry.dateKey) : "Thêm bữa ăn hôm nay"}</Text>
+            <Pressable accessibilityRole="button" disabled={journalBusy} onPress={()=>setPickingFood(true)}
+              style={{padding:14,backgroundColor:colors.secondary,borderRadius:12}}>
+              <Text style={{color:colors.onSecondary,fontFamily:bodyFont}}>
+                {mealDraft.quantity ? mealDraft.quantity+" g · Chọn lại món hoặc khẩu phần" : "Tra cứu thực phẩm"}
+              </Text>
+            </Pressable>
             <TextInput placeholder="Tên món ăn" placeholderTextColor={colors.muted} value={mealDraft.name}
               onChangeText={name => setMealDraft(v=>({...v,name}))}
               style={{padding:12,borderRadius:10,backgroundColor:colors.input,color:colors.text}} />
@@ -1528,7 +1544,7 @@ function Frontend() {
               <Text style={{color:colors.onAccent,fontFamily:bodyFont}}>{journalBusy?"Đang lưu...":editingMeal?"Lưu thay đổi":"Lưu bữa ăn"}</Text>
             </Pressable>
             <Pressable disabled={journalBusy} onPress={()=>setMealEditor(false)} style={{padding:8,alignItems:"center"}}><Text style={{color:colors.text}}>Hủy</Text></Pressable>
-          </ScrollView>
+          </ScrollView>}
         </KeyboardAvoidingView>
       </Modal>
       <Modal visible={waterEditor} transparent animationType="fade" onRequestClose={()=>setWaterEditor(false)}>
