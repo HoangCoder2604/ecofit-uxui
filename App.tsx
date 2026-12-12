@@ -885,20 +885,6 @@ function Frontend() {
       });
       return;
     }
-    if (current === 19 && node.id === "151:3448") {
-      const goal = data.fields.goal;
-
-      const activityLabel =
-        data.fields.activityFactor === "1.55"
-          ? "Hoạt động vừa"
-          : data.fields.activityFactor === "1.375"
-            ? "Hoạt động nhẹ"
-            : "Ít vận động";
-
-      return isHealthGoal(goal)
-        ? `${GOAL_LABELS[goal]} · ${activityLabel}`
-        : "Chưa chọn mục tiêu";
-    }
     if (targets.includes("240:4474")) {
       if (name.includes("Calculated") || name.includes("Macro")) {
         showToast("Chỉ số được tính tự động từ hồ sơ cơ thể.");
@@ -979,6 +965,21 @@ function Frontend() {
     bottomInset: insets.bottom,
     text: (node, text) => {
       const metrics = getMetrics();
+
+      if (current === 19 && node.id === "151:3448") {
+        const goal = data.fields.goal;
+
+        const activityLabel =
+          data.fields.activityFactor === "1.55"
+            ? "Hoạt động vừa"
+            : data.fields.activityFactor === "1.375"
+              ? "Hoạt động nhẹ"
+              : "Ít vận động";
+
+        return isHealthGoal(goal)
+          ? `${GOAL_LABELS[goal]} · ${activityLabel}`
+          : "Chưa chọn mục tiêu";
+      }
       const targetDependentNodes = [
         "244:4494", "244:4495", "244:4499",
         "I152:3487;143:3249",
@@ -1159,6 +1160,9 @@ function Frontend() {
       return text;
     },
   };
+  useEffect(() => {
+    if (current === 13) setGoalPickerOpen(true);
+  }, [current]);
   if (!loaded || !fontsLoaded) {
     return (
       <View
@@ -1180,9 +1184,6 @@ function Frontend() {
   const activeOverlay = overlay ? overlayById.get(overlay) : null;
   const frameWidth =
     Platform.OS === "web" ? Math.min(390, dimensions.width) : dimensions.width;
-  useEffect(() => {
-    if (current === 13) setGoalPickerOpen(true);
-  }, [current]);
   return (
     <View style={{ flex: 1, backgroundColor: colors.canvas, alignItems: "center" }}>
       <StatusBar barStyle={isDark || [6, 46, 47].includes(current) ? "light-content" : "dark-content"} />
