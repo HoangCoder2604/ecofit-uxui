@@ -35,7 +35,7 @@ import type { User } from "firebase/auth";
 import { addMeal, deleteMeal, subscribeMeals, localDateKey, mealTotals, type MealEntry, type MealType } from "./src/services/nutritionService";
 import { vietnamDateLabel, vietnamKeyLabel, shiftVietnamDateKey } from "./src/services/vietnamDate";
 import { addWater, deleteWater, subscribeWater, totalWater, type WaterEntry } from "./src/services/waterService";
-import { calculateHealth, parseBirthday, formatBirthday, type BiologicalSex, isHealthGoal, GOAL_LABELS, type HealthGoal } from "./src/services/healthCalculations";
+import { calculateBmi, calculateHealth, parseBirthday, formatBirthday, type BiologicalSex, isHealthGoal, GOAL_LABELS, type HealthGoal } from "./src/services/healthCalculations";
 import { NativeScene, SceneActions } from "./src/components/NativeScene";
 import { ScreenDirectory } from "./src/components/ScreenDirectory";
 import { SplashMotion } from "./src/components/SplashMotion";
@@ -87,6 +87,10 @@ function measurement(value: string) {
     return Number.NaN;
   }
   return Number(normalized);
+}
+
+function formatGrams(value: number) {
+  return value.toLocaleString("vi-VN", { maximumFractionDigits: 1 });
 }
 
 const fonts = {
@@ -439,11 +443,11 @@ function Frontend() {
             : 1.2,
     });
   };
-  const energyTarget = getMetrics()?.targetKcal ?? 0;
-  // A provisional macro split (25% protein / 50% carbs / 25% fat), not a clinical prescription.
-  const macroTargetP = Math.round(energyTarget * .25 / 4);
-  const macroTargetC = Math.round(energyTarget * .50 / 4);
-  const macroTargetF = Math.round(energyTarget * .25 / 9);
+  const health = getMetrics();
+  const energyTarget = health?.targetKcal ?? 0;
+  const macroTargetP = health?.macroTargets.proteinGrams ?? 0;
+  const macroTargetC = health?.macroTargets.carbsGrams ?? 0;
+  const macroTargetF = health?.macroTargets.fatGrams ?? 0;
   const saveHealth = async (complete = false) => {
     if (!authUser?.emailVerified) { setVerificationOpen(true); return false; }
     const goal = data.fields.goal;
@@ -582,13 +586,6 @@ function Frontend() {
         const label = n.name || "";
         const texts = textNodes(n);
         if (!texts.length) return;
-        if (
-          /^Metric \/ (Calculated|Macro)/.test(label) &&
-          n.id &&
-          texts[1]?.id
-        ) {
-          values[texts[1].id] = n.id;
-        }
         if (
           sc.number === 62 &&
           n.id &&
@@ -965,6 +962,29 @@ function Frontend() {
     bottomInset: insets.bottom,
     text: (node, text) => {
       const metrics = getMetrics();
+      if (current === 62) {
+        const height = measurement(data.fields.height || "");
+        const weight = measurement(data.fields.weight || "");
+        const bmi = calculateBmi(height, weight);
+        if (node.id === "244:5057") {
+          return bmi === null
+            ? "Chưa đủ số đo"
+            : bmi.toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        }
+        if (node.id === "244:5058") {
+          return bmi === null
+            ? "Nhập chiều cao và cân nặng hợp lệ"
+            : `${formatGrams(weight)} kg · ${formatGrams(height)} cm`;
+        }
+        if (node.id === "244:5062") return data.fields.height?.trim() ? withUnit(data.fields.height, "cm") : "Chưa nhập";
+        if (node.id === "244:5067") return data.fields.weight?.trim() ? withUnit(data.fields.weight, "kg") : "Chưa nhập";
+      }
+      if (current === 63) {
+        if (node.id === "207:4640") return metrics ? `${metrics.targetKcal.toLocaleString("vi-VN")} kcal` : "Chưa thể tính";
+        if (node.id === "207:4641") return isHealthGoal(data.fields.goal) ? GOAL_LABELS[data.fields.goal] : "Chưa chọn mục tiêu";
+        if (node.id === "207:4644") return metrics ? `BMR ước tính: ${metrics.bmrKcal.toLocaleString("vi-VN")} kcal/ngày.` : "Cần hồ sơ và mục tiêu hợp lệ để tính chỉ số.";
+        if (node.id === "207:4647") return metrics ? `TDEE ước tính: ${metrics.tdeeKcal.toLocaleString("vi-VN")} kcal/ngày, đã gồm hệ số vận động.` : "Cần hồ sơ và mục tiêu hợp lệ để tính chỉ số.";
+      }
 
       if (current === 19 && node.id === "151:3448") {
         const goal = data.fields.goal;
@@ -981,6 +1001,7 @@ function Frontend() {
           : "Chưa chọn mục tiêu";
       }
       const targetDependentNodes = [
+        "I493:8425;143:3249", "I501:8442;143:3249", "I501:8445;143:3249",
         "244:4494", "244:4495", "244:4499",
         "I152:3487;143:3249",
         "I207:3953;143:3249",
@@ -1029,10 +1050,6 @@ function Frontend() {
         if (node.id === "244:4499") return journalLoaded ? `${Math.round(energyTarget > 0 ? 100 * totals.calories/energyTarget : 0)}%` : "—";
         if (node.id === "244:4551") return journalLoaded ? `${(drankMl/1000).toLocaleString("vi-VN",{maximumFractionDigits:2})} L` : "—";
         if (node.id === "244:4466") return `Chào ${displayName || authUser?.email?.split("@")[0] || "bạn"}`;
-        if (metrics) {
-          if (node.id === "244:4494") return `/ ${metrics.targetKcal.toLocaleString("vi-VN")} kcal`;
-          if (node.id === "244:4495") return "Lượng đã ăn: dữ liệu minh họa";
-        }
 
       }
       if (current === 21) {
@@ -1049,14 +1066,23 @@ function Frontend() {
         if (idx2 >= 0) return sorted[idx2] ? `${sorted[idx2].name} · ${sorted[idx2].calories} kcal · P${sorted[idx2].proteinGrams}` : "Nhấn + Thêm món ăn để ghi nhật ký";
       }
       if (current === 34) {
-        if (node.id === "I207:3950;143:3249") return `${Math.round(totals.calories).toLocaleString("vi-VN")} kcal`;
-        if (node.id === "I207:3953;143:3249") return `${Math.round(energyTarget).toLocaleString("vi-VN")} kcal`;
-        if (node.id === "207:3959") return `${Math.round(totals.proteinGrams)} / ${macroTargetP} g`;
-        if (node.id === "207:3964") return `${Math.round(totals.carbsGrams)} / ${macroTargetC} g`;
-        if (node.id === "207:3969") return `${Math.round(totals.fatGrams)} / ${macroTargetF} g`;
-        if (node.id === "207:3960") return `4 kcal / g · còn khoảng ${Math.max(0,macroTargetP-Math.round(totals.proteinGrams))} g`;
-        if (node.id === "207:3965") return `4 kcal / g · còn khoảng ${Math.max(0,macroTargetC-Math.round(totals.carbsGrams))} g`;
-        if (node.id === "207:3970") return `9 kcal / g · còn khoảng ${Math.max(0,macroTargetF-Math.round(totals.fatGrams))} g`;
+        if (node.id === "I207:3950;143:3249") {
+          return journalLoaded
+            ? `${Math.round(totals.calories).toLocaleString("vi-VN")} kcal`
+            : "Đang tải...";
+        }
+        if (node.id === "I207:3953;143:3249") {
+          return `${energyTarget.toLocaleString("vi-VN")} kcal`;
+        }
+        const values: Record<string, string> = {
+          "207:3959": `${formatGrams(totals.proteinGrams)} / ${formatGrams(macroTargetP)} g`,
+          "207:3964": `${formatGrams(totals.carbsGrams)} / ${formatGrams(macroTargetC)} g`,
+          "207:3969": `${formatGrams(totals.fatGrams)} / ${formatGrams(macroTargetF)} g`,
+          "207:3960": `4 kcal / g · còn khoảng ${formatGrams(Math.max(0, macroTargetP - totals.proteinGrams))} g`,
+          "207:3965": `4 kcal / g · còn khoảng ${formatGrams(Math.max(0, macroTargetC - totals.carbsGrams))} g`,
+          "207:3970": `9 kcal / g · còn khoảng ${formatGrams(Math.max(0, macroTargetF - totals.fatGrams))} g`,
+        };
+        if (node.id && values[node.id]) return journalLoaded ? values[node.id] : "Đang tải...";
       }
       if (current === 35) {
         if (node.id === "I157:3532;143:3249") return `${Math.round(totals.calories).toLocaleString("vi-VN")} kcal`;
@@ -1075,10 +1101,13 @@ function Frontend() {
         if (node.id === "I501:8427;143:3249") return data.fields.bodyFat ? `${data.fields.bodyFat}% (đã đo)` : metrics?.bodyFatEstimatePercent != null ? `~${metrics.bodyFatEstimatePercent}%` : "Chưa có";
       }
       if (current === 18 && metrics) {
-        const values: Record<string,string> = {
+        const values: Record<string, string> = {
           "I493:8416;143:3249": `${metrics.bmrKcal.toLocaleString("vi-VN")} kcal`,
           "I493:8419;143:3249": `${metrics.tdeeKcal.toLocaleString("vi-VN")} kcal`,
           "I493:8422;143:3249": `${metrics.targetKcal.toLocaleString("vi-VN")} kcal`,
+          "I493:8425;143:3249": `${formatGrams(metrics.macroTargets.proteinGrams)} g`,
+          "I501:8442;143:3249": `${formatGrams(metrics.macroTargets.carbsGrams)} g`,
+          "I501:8445;143:3249": `${formatGrams(metrics.macroTargets.fatGrams)} g`,
         };
         if (node.id && values[node.id]) return values[node.id];
       }
@@ -1108,40 +1137,6 @@ function Frontend() {
             : unit
               ? withUnit(data.fields[field], unit)
               : data.fields[field];
-      }
-      if (current === 19) {
-        if (node.id === "151:3444") {
-          let summary = text;
-          if (data.fields.height?.trim())
-            summary = summary.replace(
-              /\d+(?:[.,]\d+)? cm/,
-              withUnit(data.fields.height, "cm"),
-            );
-          if (data.fields.weight?.trim())
-            summary = summary.replace(
-              /\d+(?:[.,]\d+)? kg/,
-              withUnit(data.fields.weight, "kg"),
-            );
-          return summary;
-        }
-        if (node.id === "151:3460" && data.fields["493:8422"]?.trim())
-          return withUnit(data.fields["493:8422"], "kcal") + " / ngày";
-        if (node.id === "I151:3463;143:3249" && data.fields["493:8419"]?.trim())
-          return withUnit(data.fields["493:8419"], "kcal");
-      }
-      if (current === 62 && (data.fields.height || data.fields.weight)) {
-        const height = data.fields.height || "168";
-        const weight = data.fields.weight || "62";
-        if (node.id === "244:5058")
-          return withUnit(weight, "kg") + " · " + withUnit(height, "cm");
-        if (node.id === "244:5057") {
-          const bmi = measurement(weight) / (measurement(height) / 100) ** 2;
-          if (Number.isFinite(bmi) && bmi > 0)
-            return bmi.toLocaleString("vi-VN", {
-              minimumFractionDigits: 1,
-              maximumFractionDigits: 1,
-            });
-        }
       }
       if (current === 47 && text === "30") return String(timer);
       if (current === 47 && /Tạm dừng đồng hồ/.test(text))
