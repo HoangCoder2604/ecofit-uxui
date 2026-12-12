@@ -262,13 +262,11 @@ function Frontend() {
   const historyQuickDays = useMemo(() =>
     Array.from({length:7}, (_,idx) => shiftVietnamDateKey(dateKey, idx-6)), [dateKey]);
 
-  const recordMeal = async (quick = false) => {
+  const recordMeal = async () => {
     if (journalBusy) return;
     setJournalError("");
     if (!authUser?.emailVerified) { showToast("Hãy đăng nhập và xác minh email trước."); return; }
-    const draft = quick
-      ? {name:"Cơm gà rau củ",mealType:"lunch" as MealType,calories:"480",proteinGrams:"38",carbsGrams:"57",fatGrams:"10"}
-      : mealDraft;
+    const draft = mealDraft;
     const number = (s: string) => Number(s.replace(",", "."));
     if (!draft.name.trim() || [draft.calories,draft.proteinGrams,draft.carbsGrams,draft.fatGrams].some(s => !s.trim() || !Number.isFinite(number(s)))) {
       setJournalError("Hãy nhập tên món và đầy đủ các chỉ số dinh dưỡng."); return;
@@ -279,7 +277,6 @@ function Frontend() {
       setMealEditor(false);
       setMealDraft({name:"",mealType:"breakfast",calories:"",proteinGrams:"",carbsGrams:"",fatGrams:""});
       showToast("Đã thêm bữa ăn vào nhật ký!");
-      if (quick) go(21);
     } catch (_err) { setJournalError("Không lưu được bữa ăn. Kiểm tra thông tin và thử lại."); }
     finally { setJournalBusy(false); }
   };
@@ -844,7 +841,9 @@ function Frontend() {
       void recordWater(250);
       return;
     }
-    if (current === 21 && /Thêm món ăn/.test(text)) {
+    if ((current === 21 && /Thêm món ăn/.test(text)) || /Thêm vào nhật ký/.test(text)) {
+      setJournalError("");
+      setMealDraft({name:"",mealType:"breakfast",calories:"",proteinGrams:"",carbsGrams:"",fatGrams:""});
       setMealEditor(true);
       return;
     }
@@ -863,12 +862,6 @@ function Frontend() {
     if (/Lưu món/.test(text)) {
       patch({ savedMeal: !data.savedMeal });
       setOverlay("146:3278");
-      return;
-    }
-    if (/Thêm vào nhật ký/.test(text)) {
-      // The Figma recognition screen is a mock, NOT a real AI scan.
-      // Only log its explicitly shown sample nutrition values after a tap.
-      void recordMeal(true);
       return;
     }
     if (current === 88 && /Đánh dấu hoàn thành/.test(text)) {
