@@ -108,4 +108,3 @@ const catalog={version:1,region:'VN-DN',updatedAt:date,sources,foods};
 fs.mkdirSync('src/data',{recursive:true});
 fs.writeFileSync('src/data/foods.json',JSON.stringify(catalog,null,2)+'\n');
 console.log({count:foods.length, priced:foods.filter(f=>f.price).length});
-
