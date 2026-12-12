@@ -1,8 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "region": "VN-DN",
   "updatedAt": "2026-12-13",
   "sources": {
+    "hanh": "https://gapmon.com/quan/quan-chay-hanh-vegan-hai-ho/menu/",
+    "cuon203": "https://gapmon.com/quan/banh-cuon-nong-203-thanh-khe/menu/",
+    "sen": "https://gapmon.com/quan/bep-me-sen-2-thang-9/menu/",
     "sr28": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/dnload/sr28asc.zip",
     "tuyloan": "https://htxrautuyloan.com/san-pham",
     "daHuong": "https://gapmon.com/quan/com-da-huong-hoang-hoa-tham/menu/",
@@ -23,7 +26,9 @@
       "calories": 365,
       "source": "Rice, white, long-grain, regular, raw, unenriched",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "20036",
@@ -37,7 +42,9 @@
       "calories": 367,
       "source": "Rice, brown, long-grain, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "20054",
@@ -51,7 +58,9 @@
       "calories": 370,
       "source": "Rice, white, glutinous, unenriched, uncooked",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "20133",
@@ -65,7 +74,9 @@
       "calories": 364,
       "source": "Rice noodles, dry",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16082",
@@ -79,7 +90,9 @@
       "calories": 351,
       "source": "Noodles, chinese, cellophane or long rice (mung beans), dehydrated",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "20409",
@@ -96,7 +109,9 @@
         "lúa mì",
         "trứng"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "20061",
@@ -110,7 +125,9 @@
       "calories": 366,
       "source": "Rice flour, white, unenriched",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "20038",
@@ -126,7 +143,9 @@
       "allergens": [
         "yến mạch"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "20445",
@@ -140,7 +159,9 @@
       "calories": 130,
       "source": "Rice, white, long-grain, regular, unenriched, cooked without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "20037",
@@ -154,7 +175,9 @@
       "calories": 123,
       "source": "Rice, brown, long-grain, cooked",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "20055",
@@ -168,7 +191,9 @@
       "calories": 97,
       "source": "Rice, white, glutinous, unenriched, cooked",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "20134",
@@ -182,7 +207,9 @@
       "calories": 108,
       "source": "Rice noodles, cooked",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "20510",
@@ -199,7 +226,9 @@
         "lúa mì",
         "trứng"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "18029",
@@ -215,7 +244,9 @@
       "allergens": [
         "lúa mì"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "18069",
@@ -231,7 +262,9 @@
       "allergens": [
         "lúa mì"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "18075",
@@ -247,7 +280,9 @@
       "allergens": [
         "lúa mì"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11168",
@@ -261,7 +296,9 @@
       "calories": 96,
       "source": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11367",
@@ -275,7 +312,9 @@
       "calories": 86,
       "source": "Potatoes, boiled, cooked without skin, flesh, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11510",
@@ -289,7 +328,9 @@
       "calories": 76,
       "source": "Sweet potato, cooked, boiled, without skin",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11519",
@@ -303,7 +344,9 @@
       "calories": 142,
       "source": "Taro, cooked, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11134",
@@ -317,7 +360,9 @@
       "calories": 160,
       "source": "Cassava, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11167",
@@ -331,7 +376,9 @@
       "calories": 86,
       "source": "Corn, sweet, yellow, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11352",
@@ -345,7 +392,9 @@
       "calories": 77,
       "source": "Potatoes, flesh and skin, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11507",
@@ -359,7 +408,9 @@
       "calories": 86,
       "source": "Sweet potato, raw, unprepared",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11518",
@@ -373,7 +424,9 @@
       "calories": 112,
       "source": "Taro, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "05062",
@@ -387,7 +440,9 @@
       "calories": 120,
       "source": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "05057",
@@ -401,7 +456,9 @@
       "calories": 172,
       "source": "Chicken, broilers or fryers, breast, meat and skin, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "05096",
@@ -415,7 +472,9 @@
       "calories": 121,
       "source": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "05091",
@@ -429,7 +488,9 @@
       "calories": 221,
       "source": "Chicken, broilers or fryers, thigh, meat and skin, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "10005",
@@ -443,7 +504,9 @@
       "calories": 518,
       "source": "Pork, fresh, belly, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "10060",
@@ -457,7 +520,9 @@
       "calories": 109,
       "source": "Pork, fresh, loin, tenderloin, separable lean only, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "23562",
@@ -471,7 +536,9 @@
       "calories": 176,
       "source": "Beef, ground, 90% lean meat / 10% fat, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "05064",
@@ -485,7 +552,9 @@
       "calories": 165,
       "source": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "05065",
@@ -499,7 +568,9 @@
       "calories": 151,
       "source": "Chicken, broilers or fryers, breast, meat only, cooked, stewed",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "05098",
@@ -513,7 +584,9 @@
       "calories": 179,
       "source": "Chicken, broilers or fryers, thigh, meat only, cooked, roasted",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "05099",
@@ -527,7 +600,9 @@
       "calories": 195,
       "source": "Chicken, broilers or fryers, thigh, meat only, cooked, stewed",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "10061",
@@ -541,7 +616,9 @@
       "calories": 143,
       "source": "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "10223",
@@ -555,7 +632,9 @@
       "calories": 187,
       "source": "Pork, fresh, loin, tenderloin, separable lean only, cooked, broiled",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "23565",
@@ -569,7 +648,9 @@
       "calories": 230,
       "source": "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "15008",
@@ -585,7 +666,9 @@
       "allergens": [
         "cá"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "15236",
@@ -601,7 +684,9 @@
       "allergens": [
         "cá"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "15261",
@@ -617,7 +702,9 @@
       "allergens": [
         "cá"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "15149",
@@ -633,7 +720,9 @@
       "allergens": [
         "giáp xác"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "15175",
@@ -649,7 +738,9 @@
       "allergens": [
         "nhuyễn thể"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "15009",
@@ -665,7 +756,9 @@
       "allergens": [
         "cá"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "15237",
@@ -681,7 +774,9 @@
       "allergens": [
         "cá"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "15262",
@@ -697,7 +792,9 @@
       "allergens": [
         "cá"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "15121",
@@ -713,7 +810,9 @@
       "allergens": [
         "cá"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "15151",
@@ -729,7 +828,9 @@
       "allergens": [
         "giáp xác"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "15176",
@@ -745,7 +846,9 @@
       "allergens": [
         "nhuyễn thể"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01123",
@@ -761,7 +864,9 @@
       "allergens": [
         "trứng"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01124",
@@ -777,7 +882,9 @@
       "allergens": [
         "trứng"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01138",
@@ -793,7 +900,9 @@
       "allergens": [
         "trứng"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01140",
@@ -809,7 +918,9 @@
       "allergens": [
         "trứng"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01128",
@@ -825,7 +936,9 @@
       "allergens": [
         "trứng"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01129",
@@ -841,7 +954,9 @@
       "allergens": [
         "trứng"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01132",
@@ -857,7 +972,9 @@
       "allergens": [
         "trứng"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01211",
@@ -873,7 +990,9 @@
       "allergens": [
         "sữa"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01116",
@@ -889,7 +1008,9 @@
       "allergens": [
         "sữa"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01117",
@@ -905,7 +1026,9 @@
       "allergens": [
         "sữa"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01095",
@@ -921,7 +1044,9 @@
       "allergens": [
         "sữa"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01009",
@@ -937,7 +1062,9 @@
       "allergens": [
         "sữa"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "01001",
@@ -953,7 +1080,9 @@
       "allergens": [
         "sữa"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16080",
@@ -967,7 +1096,9 @@
       "calories": 347,
       "source": "Mung beans, mature seeds, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16108",
@@ -983,7 +1114,9 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "12006",
@@ -997,7 +1130,9 @@
       "calories": 486,
       "source": "Seeds, chia seeds, dried",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "12023",
@@ -1013,7 +1148,9 @@
       "allergens": [
         "mè"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "12087",
@@ -1029,7 +1166,9 @@
       "allergens": [
         "hạt cây"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16087",
@@ -1045,7 +1184,9 @@
       "allergens": [
         "đậu phộng"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16081",
@@ -1059,7 +1200,9 @@
       "calories": 105,
       "source": "Mung beans, mature seeds, cooked, boiled, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16015",
@@ -1073,7 +1216,9 @@
       "calories": 132,
       "source": "Beans, black, mature seeds, cooked, boiled, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16033",
@@ -1087,7 +1232,9 @@
       "calories": 127,
       "source": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16057",
@@ -1101,7 +1248,9 @@
       "calories": 164,
       "source": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16070",
@@ -1115,7 +1264,9 @@
       "calories": 116,
       "source": "Lentils, mature seeds, cooked, boiled, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16390",
@@ -1131,7 +1282,9 @@
       "allergens": [
         "đậu phộng"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16129",
@@ -1147,7 +1300,9 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16426",
@@ -1163,7 +1318,9 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16427",
@@ -1179,7 +1336,9 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16120",
@@ -1195,7 +1354,9 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11003",
@@ -1216,7 +1377,9 @@
         "packageGrams": 1000,
         "observed": null,
         "checked": "2026-12-13"
-      }
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11024",
@@ -1237,7 +1400,9 @@
         "packageGrams": 1000,
         "observed": null,
         "checked": "2026-12-13"
-      }
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11043",
@@ -1251,7 +1416,9 @@
       "calories": 30,
       "source": "Mung beans, mature seeds, sprouted, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11052",
@@ -1265,7 +1432,16 @@
       "calories": 31,
       "source": "Beans, snap, green, raw",
       "allergens": [],
-      "price": null
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 125000,
+        "unit": "package",
+        "packageGrams": 500,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11090",
@@ -1279,7 +1455,9 @@
       "calories": 34,
       "source": "Broccoli, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11109",
@@ -1293,7 +1471,9 @@
       "calories": 25,
       "source": "Cabbage, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11116",
@@ -1314,7 +1494,9 @@
         "packageGrams": 1000,
         "observed": null,
         "checked": "2026-12-13"
-      }
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11119",
@@ -1328,7 +1510,9 @@
       "calories": 16,
       "source": "Cabbage, chinese (pe-tsai), raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11124",
@@ -1342,7 +1526,16 @@
       "calories": 41,
       "source": "Carrots, raw",
       "allergens": [],
-      "price": null
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 125000,
+        "unit": "package",
+        "packageGrams": 500,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11135",
@@ -1356,7 +1549,9 @@
       "calories": 25,
       "source": "Cauliflower, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11143",
@@ -1372,7 +1567,16 @@
       "allergens": [
         "cần tây"
       ],
-      "price": null
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 175000,
+        "unit": "package",
+        "packageGrams": 500,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11149",
@@ -1386,7 +1590,9 @@
       "calories": 19,
       "source": "Chayote, fruit, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11165",
@@ -1400,7 +1606,9 @@
       "calories": 23,
       "source": "Coriander (cilantro) leaves, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11205",
@@ -1421,7 +1629,9 @@
         "packageGrams": 1000,
         "observed": null,
         "checked": "2026-12-13"
-      }
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11209",
@@ -1435,7 +1645,16 @@
       "calories": 25,
       "source": "Eggplant, raw",
       "allergens": [],
-      "price": null
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 95000,
+        "unit": "package",
+        "packageGrams": 500,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11215",
@@ -1449,7 +1668,9 @@
       "calories": 149,
       "source": "Garlic, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11216",
@@ -1463,7 +1684,9 @@
       "calories": 80,
       "source": "Ginger root, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11218",
@@ -1477,7 +1700,9 @@
       "calories": 14,
       "source": "Gourd, white-flowered (calabash), raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11220",
@@ -1498,7 +1723,9 @@
         "packageGrams": 1000,
         "observed": null,
         "checked": "2026-12-13"
-      }
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11238",
@@ -1512,7 +1739,9 @@
       "calories": 34,
       "source": "Mushrooms, shiitake, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11250",
@@ -1533,7 +1762,9 @@
         "packageGrams": 1000,
         "observed": null,
         "checked": "2026-12-13"
-      }
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11260",
@@ -1547,7 +1778,9 @@
       "calories": 22,
       "source": "Mushrooms, white, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11278",
@@ -1561,7 +1794,16 @@
       "calories": 33,
       "source": "Okra, raw",
       "allergens": [],
-      "price": null
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 40000,
+        "unit": "package",
+        "packageGrams": 500,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11282",
@@ -1575,7 +1817,9 @@
       "calories": 40,
       "source": "Onions, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11291",
@@ -1589,7 +1833,9 @@
       "calories": 32,
       "source": "Onions, spring or scallions (includes tops and bulb), raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11304",
@@ -1603,7 +1849,9 @@
       "calories": 81,
       "source": "Peas, green, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11333",
@@ -1617,7 +1865,9 @@
       "calories": 20,
       "source": "Peppers, sweet, green, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11422",
@@ -1631,7 +1881,9 @@
       "calories": 26,
       "source": "Pumpkin, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11430",
@@ -1645,7 +1897,9 @@
       "calories": 18,
       "source": "Radishes, oriental, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11457",
@@ -1659,7 +1913,16 @@
       "calories": 23,
       "source": "Spinach, raw",
       "allergens": [],
-      "price": null
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 155000,
+        "unit": "package",
+        "packageGrams": 300,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11477",
@@ -1673,7 +1936,9 @@
       "calories": 17,
       "source": "Squash, summer, zucchini, includes skin, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11503",
@@ -1694,7 +1959,9 @@
         "packageGrams": 1000,
         "observed": null,
         "checked": "2026-12-13"
-      }
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11529",
@@ -1708,7 +1975,9 @@
       "calories": 18,
       "source": "Tomatoes, red, ripe, raw, year round average",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11593",
@@ -1729,7 +1998,9 @@
         "packageGrams": 1000,
         "observed": null,
         "checked": "2026-12-13"
-      }
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11677",
@@ -1743,7 +2014,16 @@
       "calories": 72,
       "source": "Shallots, raw",
       "allergens": [],
-      "price": null
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 290000,
+        "unit": "package",
+        "packageGrams": 500,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11821",
@@ -1757,7 +2037,9 @@
       "calories": 31,
       "source": "Peppers, sweet, red, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11950",
@@ -1771,7 +2053,9 @@
       "calories": 37,
       "source": "Mushrooms, enoki, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11972",
@@ -1785,7 +2069,16 @@
       "calories": 99,
       "source": "Lemon grass (citronella), raw",
       "allergens": [],
-      "price": null
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 125000,
+        "unit": "package",
+        "packageGrams": 500,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11987",
@@ -1799,7 +2092,9 @@
       "calories": 33,
       "source": "Mushrooms, oyster, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "02044",
@@ -1813,7 +2108,9 @@
       "calories": 23,
       "source": "Basil, fresh",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11004",
@@ -1827,7 +2124,9 @@
       "calories": 21,
       "source": "Amaranth leaves, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11025",
@@ -1841,7 +2140,9 @@
       "calories": 19,
       "source": "Balsam-pear (bitter gourd), pods, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11091",
@@ -1855,7 +2156,9 @@
       "calories": 35,
       "source": "Broccoli, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11110",
@@ -1869,7 +2172,9 @@
       "calories": 23,
       "source": "Cabbage, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11117",
@@ -1883,7 +2188,9 @@
       "calories": 12,
       "source": "Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11120",
@@ -1897,7 +2204,9 @@
       "calories": 14,
       "source": "Cabbage, chinese (pe-tsai), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11125",
@@ -1911,7 +2220,9 @@
       "calories": 35,
       "source": "Carrots, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11219",
@@ -1925,7 +2236,9 @@
       "calories": 15,
       "source": "Gourd, white-flowered (calabash), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11221",
@@ -1939,7 +2252,9 @@
       "calories": 56,
       "source": "Gourd, dishcloth (towelgourd), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11423",
@@ -1953,7 +2268,9 @@
       "calories": 20,
       "source": "Pumpkin, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11458",
@@ -1967,7 +2284,9 @@
       "calories": 23,
       "source": "Spinach, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11504",
@@ -1981,7 +2300,9 @@
       "calories": 20,
       "source": "Swamp cabbage (skunk  cabbage), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11594",
@@ -1995,7 +2316,9 @@
       "calories": 14,
       "source": "Waxgourd, (chinese preserving melon), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11986",
@@ -2009,7 +2332,9 @@
       "calories": 23,
       "source": "Malabar spinach, cooked",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09003",
@@ -2023,7 +2348,9 @@
       "calories": 52,
       "source": "Apples, raw, with skin",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09037",
@@ -2037,7 +2364,9 @@
       "calories": 160,
       "source": "Avocados, raw, all commercial varieties",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09040",
@@ -2051,7 +2380,9 @@
       "calories": 89,
       "source": "Bananas, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09148",
@@ -2065,7 +2396,9 @@
       "calories": 61,
       "source": "Kiwifruit, green, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09132",
@@ -2079,7 +2412,9 @@
       "calories": 69,
       "source": "Grapes, red or green (European type, such as Thompson seedless), raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09139",
@@ -2093,7 +2428,9 @@
       "calories": 68,
       "source": "Guavas, common, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09144",
@@ -2107,7 +2444,9 @@
       "calories": 95,
       "source": "Jackfruit, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09159",
@@ -2121,7 +2460,9 @@
       "calories": 30,
       "source": "Limes, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09164",
@@ -2135,7 +2476,9 @@
       "calories": 66,
       "source": "Litchis, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09172",
@@ -2149,7 +2492,9 @@
       "calories": 60,
       "source": "Longans, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09176",
@@ -2163,7 +2508,9 @@
       "calories": 60,
       "source": "Mangos, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09200",
@@ -2177,7 +2524,9 @@
       "calories": 47,
       "source": "Oranges, raw, all commercial varieties",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09218",
@@ -2191,7 +2540,9 @@
       "calories": 53,
       "source": "Tangerines, (mandarin oranges), raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09226",
@@ -2205,7 +2556,9 @@
       "calories": 43,
       "source": "Papayas, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09231",
@@ -2219,7 +2572,9 @@
       "calories": 97,
       "source": "Passion-fruit, (granadilla), purple, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09252",
@@ -2233,7 +2588,9 @@
       "calories": 57,
       "source": "Pears, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09266",
@@ -2247,7 +2604,9 @@
       "calories": 50,
       "source": "Pineapple, raw, all varieties",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09279",
@@ -2261,7 +2620,9 @@
       "calories": 46,
       "source": "Plums, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09295",
@@ -2275,7 +2636,9 @@
       "calories": 38,
       "source": "Pummelo, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09326",
@@ -2289,7 +2652,9 @@
       "calories": 30,
       "source": "Watermelon, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "12104",
@@ -2303,7 +2668,9 @@
       "calories": 354,
       "source": "Nuts, coconut meat, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "02047",
@@ -2317,7 +2684,9 @@
       "calories": 0,
       "source": "Salt, table",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "02030",
@@ -2331,7 +2700,9 @@
       "calories": 251,
       "source": "Spices, pepper, black",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "19335",
@@ -2345,7 +2716,9 @@
       "calories": 387,
       "source": "Sugars, granulated",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "19296",
@@ -2359,7 +2732,9 @@
       "calories": 304,
       "source": "Honey",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "06179",
@@ -2375,7 +2750,9 @@
       "allergens": [
         "cá"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "16123",
@@ -2392,7 +2769,9 @@
         "đậu nành",
         "lúa mì"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "04044",
@@ -2408,7 +2787,9 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "04053",
@@ -2422,7 +2803,9 @@
       "calories": 884,
       "source": "Oil, olive, salad or cooking",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "04582",
@@ -2436,7 +2819,9 @@
       "calories": 884,
       "source": "Oil, canola",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "14209",
@@ -2450,7 +2835,9 @@
       "calories": 1,
       "source": "Beverages, coffee, brewed, prepared with tap water",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "14278",
@@ -2464,7 +2851,9 @@
       "calories": 1,
       "source": "Beverages, tea, green, brewed, regular",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "12119",
@@ -2478,7 +2867,9 @@
       "calories": 19,
       "source": "Nuts, coconut water (liquid from coconuts)",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "14411",
@@ -2492,7 +2883,9 @@
       "calories": 0,
       "source": "Beverages, water, tap, drinking",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "09206",
@@ -2506,7 +2899,9 @@
       "calories": 45,
       "source": "Orange juice, raw",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "07029",
@@ -2520,7 +2915,9 @@
       "calories": 163,
       "source": "Ham, sliced, regular (approximately 11% fat)",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "11305",
@@ -2534,7 +2931,247 @@
       "calories": 84,
       "source": "Peas, green, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "11080",
+      "name": "Củ dền",
+      "category": "Rau củ",
+      "state": "raw",
+      "grams": 100,
+      "proteinGrams": 1.61,
+      "fatGrams": 0.17,
+      "carbsGrams": 9.56,
+      "calories": 43,
+      "source": "Beets, raw",
+      "allergens": [],
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 125000,
+        "unit": "package",
+        "packageGrams": 500,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "11233",
+      "name": "Cải xoăn kale",
+      "category": "Rau củ",
+      "state": "raw",
+      "grams": 100,
+      "proteinGrams": 4.28,
+      "fatGrams": 0.93,
+      "carbsGrams": 8.75,
+      "calories": 49,
+      "source": "Kale, raw",
+      "allergens": [],
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 195000,
+        "unit": "package",
+        "packageGrams": 500,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "11251",
+      "name": "Xà lách romaine",
+      "category": "Rau củ",
+      "state": "raw",
+      "grams": 100,
+      "proteinGrams": 1.23,
+      "fatGrams": 0.3,
+      "carbsGrams": 3.29,
+      "calories": 17,
+      "source": "Lettuce, cos or romaine, raw",
+      "allergens": [],
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 155000,
+        "unit": "package",
+        "packageGrams": 500,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "11270",
+      "name": "Cải bẹ xanh",
+      "category": "Rau củ",
+      "state": "raw",
+      "grams": 100,
+      "proteinGrams": 2.86,
+      "fatGrams": 0.42,
+      "carbsGrams": 4.67,
+      "calories": 27,
+      "source": "Mustard greens, raw",
+      "allergens": [],
+      "price": {
+        "seller": "tuyloan",
+        "vnd": 95000,
+        "unit": "package",
+        "packageGrams": 500,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "11819",
+      "name": "Ớt đỏ",
+      "category": "Rau củ",
+      "state": "raw",
+      "grams": 100,
+      "proteinGrams": 1.87,
+      "fatGrams": 0.44,
+      "carbsGrams": 8.81,
+      "calories": 40,
+      "source": "Peppers, hot chili, red, raw",
+      "allergens": [],
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "11446",
+      "name": "Rong biển tươi",
+      "category": "Rau củ",
+      "state": "raw",
+      "grams": 100,
+      "proteinGrams": 5.81,
+      "fatGrams": 0.28,
+      "carbsGrams": 5.11,
+      "calories": 35,
+      "source": "Seaweed, laver, raw",
+      "allergens": [],
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "11261",
+      "name": "Nấm mỡ luộc",
+      "category": "Rau củ",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 2.17,
+      "fatGrams": 0.47,
+      "carbsGrams": 5.29,
+      "calories": 28,
+      "source": "Mushrooms, white, cooked, boiled, drained, without salt",
+      "allergens": [],
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "11269",
+      "name": "Nấm hương nấu chín",
+      "category": "Rau củ",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 1.56,
+      "fatGrams": 0.22,
+      "carbsGrams": 14.39,
+      "calories": 56,
+      "source": "Mushrooms, shiitake, cooked, without salt",
+      "allergens": [],
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "11989",
+      "name": "Nấm rơm đóng hộp để ráo",
+      "category": "Rau củ",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 3.83,
+      "fatGrams": 0.68,
+      "carbsGrams": 4.64,
+      "calories": 32,
+      "source": "Mushrooms, straw, canned, drained solids",
+      "allergens": [],
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "10220",
+      "name": "Thịt heo xay chín",
+      "category": "Thịt",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 25.69,
+      "fatGrams": 20.77,
+      "carbsGrams": 0,
+      "calories": 297,
+      "source": "Pork, fresh, ground, cooked",
+      "allergens": [],
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "04058",
+      "name": "Dầu mè",
+      "category": "Gia vị",
+      "state": "ready",
+      "grams": 100,
+      "proteinGrams": 0,
+      "fatGrams": 100,
+      "carbsGrams": 0,
+      "calories": 884,
+      "source": "Oil, sesame, salad or cooking",
+      "allergens": [
+        "mè"
+      ],
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "02043",
+      "name": "Bột nghệ",
+      "category": "Gia vị",
+      "state": "ready",
+      "grams": 100,
+      "proteinGrams": 9.68,
+      "fatGrams": 3.25,
+      "carbsGrams": 67.14,
+      "calories": 312,
+      "source": "Spices, turmeric, ground",
+      "allergens": [],
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "02009",
+      "name": "Bột ớt",
+      "category": "Gia vị",
+      "state": "ready",
+      "grams": 100,
+      "proteinGrams": 13.46,
+      "fatGrams": 14.28,
+      "carbsGrams": 49.7,
+      "calories": 282,
+      "source": "Spices, chili powder",
+      "allergens": [],
+      "price": null,
+      "role": "ingredient",
+      "allergenStatus": "unverified"
     },
     {
       "id": "com-trung",
@@ -2581,7 +3218,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "com-ga",
@@ -2622,7 +3261,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "com-duong-chau",
@@ -2682,7 +3323,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "com-bo-cai",
@@ -2728,7 +3371,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "com-ga-quay",
@@ -2770,7 +3415,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "op-la",
@@ -2799,7 +3446,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "side",
+      "allergenStatus": "unverified"
     },
     {
       "id": "com-them",
@@ -2826,7 +3475,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "side",
+      "allergenStatus": "unverified"
     },
     {
       "id": "ga-xe",
@@ -2879,7 +3530,9 @@
         "packageGrams": null,
         "observed": "2026-09-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "mq-bo",
@@ -2934,7 +3587,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "mq-ga",
@@ -2989,7 +3644,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "mq-bo-trung",
@@ -3049,7 +3706,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "mq-ga-trung",
@@ -3109,7 +3768,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "mq-ga-bo",
@@ -3168,7 +3829,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "com-hoi-an",
@@ -3218,7 +3881,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "xoi-me",
@@ -3264,7 +3929,9 @@
         "packageGrams": null,
         "observed": "2026-10-03",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "xoi-ga",
@@ -3310,7 +3977,9 @@
         "packageGrams": null,
         "observed": "2026-10-03",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "xoi-thit",
@@ -3352,7 +4021,9 @@
         "packageGrams": null,
         "observed": "2026-10-03",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "bm-ga",
@@ -3398,7 +4069,9 @@
         "packageGrams": null,
         "observed": "2026-10-03",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "bm-thit",
@@ -3444,7 +4117,9 @@
         "packageGrams": null,
         "observed": "2026-10-03",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "sua-dau",
@@ -3473,7 +4148,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "drink",
+      "allergenStatus": "unverified"
     },
     {
       "id": "cam",
@@ -3500,7 +4177,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "drink",
+      "allergenStatus": "unverified"
     },
     {
       "id": "chanh",
@@ -3535,7 +4214,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "drink",
+      "allergenStatus": "unverified"
     },
     {
       "id": "chanh-day",
@@ -3570,7 +4251,9 @@
         "packageGrams": null,
         "observed": "2026-10-27",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "drink",
+      "allergenStatus": "unverified"
     },
     {
       "id": "ca-phe-sua",
@@ -3607,7 +4290,9 @@
         "packageGrams": null,
         "observed": "2026-10-03",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "drink",
+      "allergenStatus": "unverified"
     },
     {
       "id": "bac-xiu",
@@ -3648,7 +4333,9 @@
         "packageGrams": null,
         "observed": "2026-10-03",
         "checked": "2026-12-13"
-      }
+      },
+      "role": "drink",
+      "allergenStatus": "unverified"
     },
     {
       "id": "com-dau",
@@ -3687,7 +4374,9 @@
         "đậu nành",
         "lúa mì"
       ],
-      "price": null
+      "price": null,
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "com-ca",
@@ -3721,7 +4410,9 @@
       "allergens": [
         "cá"
       ],
-      "price": null
+      "price": null,
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "bm-trung",
@@ -3757,7 +4448,9 @@
         "trứng",
         "đậu nành"
       ],
-      "price": null
+      "price": null,
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "bun-dau",
@@ -3796,7 +4489,9 @@
         "đậu nành",
         "lúa mì"
       ],
-      "price": null
+      "price": null,
+      "role": "main",
+      "allergenStatus": "unverified"
     },
     {
       "id": "yen-mach",
@@ -3827,7 +4522,1014 @@
         "yến mạch",
         "sữa"
       ],
-      "price": null
+      "price": null,
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "cuon-nho",
+      "name": "Bánh cuốn nhỏ",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 178,
+      "proteinGrams": 9.36,
+      "fatGrams": 8.79,
+      "carbsGrams": 34.38,
+      "calories": 257.75,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20061",
+          "grams": 40
+        },
+        {
+          "id": "14411",
+          "grams": 90
+        },
+        {
+          "id": "10220",
+          "grams": 25
+        },
+        {
+          "id": "11269",
+          "grams": 10
+        },
+        {
+          "id": "11677",
+          "grams": 4
+        },
+        {
+          "id": "04044",
+          "grams": 3
+        },
+        {
+          "id": "06179",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "cá"
+      ],
+      "price": {
+        "seller": "cuon203",
+        "vnd": 15000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "cuon-lon",
+      "name": "Bánh cuốn lớn",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 270,
+      "proteinGrams": 14.69,
+      "fatGrams": 14.2,
+      "carbsGrams": 51.57,
+      "calories": 398.47,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20061",
+          "grams": 60
+        },
+        {
+          "id": "14411",
+          "grams": 135
+        },
+        {
+          "id": "10220",
+          "grams": 40
+        },
+        {
+          "id": "11269",
+          "grams": 15
+        },
+        {
+          "id": "11677",
+          "grams": 6
+        },
+        {
+          "id": "04044",
+          "grams": 5
+        },
+        {
+          "id": "06179",
+          "grams": 9
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "cá"
+      ],
+      "price": {
+        "seller": "cuon203",
+        "vnd": 20000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "cuon-xiu",
+      "name": "Bánh cuốn thịt xíu",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 259,
+      "proteinGrams": 18.87,
+      "fatGrams": 2.72,
+      "carbsGrams": 45.03,
+      "calories": 285.69,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20061",
+          "grams": 50
+        },
+        {
+          "id": "14411",
+          "grams": 115
+        },
+        {
+          "id": "10061",
+          "grams": 55
+        },
+        {
+          "id": "16123",
+          "grams": 6
+        },
+        {
+          "id": "19335",
+          "grams": 3
+        },
+        {
+          "id": "11043",
+          "grams": 25
+        },
+        {
+          "id": "06179",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì",
+        "cá"
+      ],
+      "price": {
+        "seller": "cuon203",
+        "vnd": 20000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "banh-beo",
+      "name": "Bánh bèo (một chén nhỏ)",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 33,
+      "proteinGrams": 1.28,
+      "fatGrams": 1.17,
+      "carbsGrams": 6.6,
+      "calories": 42.71,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20061",
+          "grams": 8
+        },
+        {
+          "id": "14411",
+          "grams": 18
+        },
+        {
+          "id": "15151",
+          "grams": 3
+        },
+        {
+          "id": "11291",
+          "grams": 1
+        },
+        {
+          "id": "04044",
+          "grams": 1
+        },
+        {
+          "id": "06179",
+          "grams": 2
+        }
+      ],
+      "allergens": [
+        "giáp xác",
+        "đậu nành",
+        "cá"
+      ],
+      "price": {
+        "seller": "cuon203",
+        "vnd": 2000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "side",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "dau-xanh",
+      "name": "Nước đậu xanh",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 220,
+      "proteinGrams": 3.86,
+      "fatGrams": 0.21,
+      "carbsGrams": 20.53,
+      "calories": 96.45,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "16081",
+          "grams": 55
+        },
+        {
+          "id": "19335",
+          "grams": 10
+        },
+        {
+          "id": "14411",
+          "grams": 155
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "cuon203",
+        "vnd": 7000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "drink",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "dau-nanh-203",
+      "name": "Nước đậu nành",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 200,
+      "proteinGrams": 6.54,
+      "fatGrams": 3.5,
+      "carbsGrams": 12.56,
+      "calories": 108,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "16120",
+          "grams": 200
+        }
+      ],
+      "allergens": [
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "cuon203",
+        "vnd": 7000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "drink",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "com-cuon",
+      "name": "Cơm cuộn rau củ chay",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 256,
+      "proteinGrams": 12.16,
+      "fatGrams": 7.03,
+      "carbsGrams": 46.76,
+      "calories": 296.07,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 150
+        },
+        {
+          "id": "11446",
+          "grams": 8
+        },
+        {
+          "id": "11125",
+          "grams": 20
+        },
+        {
+          "id": "11205",
+          "grams": 30
+        },
+        {
+          "id": "16426",
+          "grams": 40
+        },
+        {
+          "id": "04058",
+          "grams": 3
+        },
+        {
+          "id": "16123",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "mè",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 15000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "com-chay",
+      "name": "Cơm chiên Dương Châu chay",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 326,
+      "proteinGrams": 17.08,
+      "fatGrams": 15.81,
+      "carbsGrams": 67.56,
+      "calories": 473.48,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 190
+        },
+        {
+          "id": "11305",
+          "grams": 30
+        },
+        {
+          "id": "11125",
+          "grams": 30
+        },
+        {
+          "id": "16129",
+          "grams": 50
+        },
+        {
+          "id": "11269",
+          "grams": 15
+        },
+        {
+          "id": "04044",
+          "grams": 5
+        },
+        {
+          "id": "16123",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 26000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "mq-chay",
+      "name": "Mì Quảng chay",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 375,
+      "proteinGrams": 15.35,
+      "fatGrams": 13.7,
+      "carbsGrams": 47.02,
+      "calories": 360.41,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20134",
+          "grams": 160
+        },
+        {
+          "id": "16129",
+          "grams": 45
+        },
+        {
+          "id": "11989",
+          "grams": 30
+        },
+        {
+          "id": "16390",
+          "grams": 8
+        },
+        {
+          "id": "11250",
+          "grams": 25
+        },
+        {
+          "id": "02043",
+          "grams": 1
+        },
+        {
+          "id": "16123",
+          "grams": 6
+        },
+        {
+          "id": "14411",
+          "grams": 100
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "đậu phộng",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 22000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "cao-lau",
+      "name": "Cao lầu chay",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 314,
+      "proteinGrams": 15.92,
+      "fatGrams": 15.65,
+      "carbsGrams": 50.68,
+      "calories": 393.16,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20134",
+          "grams": 165
+        },
+        {
+          "id": "16129",
+          "grams": 55
+        },
+        {
+          "id": "11043",
+          "grams": 40
+        },
+        {
+          "id": "11250",
+          "grams": 20
+        },
+        {
+          "id": "11269",
+          "grams": 20
+        },
+        {
+          "id": "16123",
+          "grams": 10
+        },
+        {
+          "id": "04044",
+          "grams": 4
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 22000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "banh-canh-chay",
+      "name": "Bánh canh chay",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 486,
+      "proteinGrams": 13.12,
+      "fatGrams": 4.94,
+      "carbsGrams": 46.41,
+      "calories": 277.33,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20134",
+          "grams": 170
+        },
+        {
+          "id": "16426",
+          "grams": 50
+        },
+        {
+          "id": "11261",
+          "grams": 35
+        },
+        {
+          "id": "11125",
+          "grams": 25
+        },
+        {
+          "id": "16123",
+          "grams": 6
+        },
+        {
+          "id": "14411",
+          "grams": 200
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 22000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "bun-hue",
+      "name": "Bún Huế chay",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 474,
+      "proteinGrams": 14.79,
+      "fatGrams": 10.72,
+      "carbsGrams": 47.01,
+      "calories": 332.4,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20134",
+          "grams": 160
+        },
+        {
+          "id": "16129",
+          "grams": 50
+        },
+        {
+          "id": "11989",
+          "grams": 30
+        },
+        {
+          "id": "11043",
+          "grams": 20
+        },
+        {
+          "id": "11972",
+          "grams": 4
+        },
+        {
+          "id": "11819",
+          "grams": 2
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "14411",
+          "grams": 200
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 22000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "mien-chay",
+      "name": "Miến chay",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 458,
+      "proteinGrams": 12.27,
+      "fatGrams": 5.47,
+      "carbsGrams": 56,
+      "calories": 311.69,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "16082",
+          "grams": 55
+        },
+        {
+          "id": "16426",
+          "grams": 60
+        },
+        {
+          "id": "11269",
+          "grams": 30
+        },
+        {
+          "id": "11125",
+          "grams": 20
+        },
+        {
+          "id": "11117",
+          "grams": 35
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "14411",
+          "grams": 250
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 22000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "banh-cuon-chay",
+      "name": "Bánh cuốn chay",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 287,
+      "proteinGrams": 13.63,
+      "fatGrams": 9.28,
+      "carbsGrams": 50.22,
+      "calories": 331.6,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20061",
+          "grams": 55
+        },
+        {
+          "id": "14411",
+          "grams": 125
+        },
+        {
+          "id": "16426",
+          "grams": 50
+        },
+        {
+          "id": "11269",
+          "grams": 20
+        },
+        {
+          "id": "04044",
+          "grams": 4
+        },
+        {
+          "id": "11043",
+          "grams": 25
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 22000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "bm-muoi-ot",
+      "name": "Bánh mì muối ớt chay",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 138,
+      "proteinGrams": 13.74,
+      "fatGrams": 12.29,
+      "carbsGrams": 45.62,
+      "calories": 338.69,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "18029",
+          "grams": 80
+        },
+        {
+          "id": "02047",
+          "grams": 1
+        },
+        {
+          "id": "02009",
+          "grams": 2
+        },
+        {
+          "id": "04044",
+          "grams": 5
+        },
+        {
+          "id": "16129",
+          "grams": 25
+        },
+        {
+          "id": "11205",
+          "grams": 25
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 22000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "com-bo-trung",
+      "name": "Cơm bò trứng",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 362,
+      "proteinGrams": 33.69,
+      "fatGrams": 16.49,
+      "carbsGrams": 58.29,
+      "calories": 531.09,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 200
+        },
+        {
+          "id": "23565",
+          "grams": 75
+        },
+        {
+          "id": "01128",
+          "grams": 46
+        },
+        {
+          "id": "11205",
+          "grams": 35
+        },
+        {
+          "id": "16123",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "sen",
+        "vnd": 55000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-04",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "com-ga-sa",
+      "name": "Cơm gà xào sả ớt",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 345,
+      "proteinGrams": 29.79,
+      "fatGrams": 14.94,
+      "carbsGrams": 59.43,
+      "calories": 503.19,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 200
+        },
+        {
+          "id": "05099",
+          "grams": 95
+        },
+        {
+          "id": "11972",
+          "grams": 6
+        },
+        {
+          "id": "11819",
+          "grams": 3
+        },
+        {
+          "id": "04044",
+          "grams": 5
+        },
+        {
+          "id": "06179",
+          "grams": 6
+        },
+        {
+          "id": "11205",
+          "grams": 30
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "cá"
+      ],
+      "price": {
+        "seller": "sen",
+        "vnd": 50000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-04",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "com-ga-mam",
+      "name": "Cơm đùi gà sốt mắm nhĩ",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 358,
+      "proteinGrams": 31.06,
+      "fatGrams": 8.77,
+      "carbsGrams": 65.4,
+      "calories": 476.98,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 200
+        },
+        {
+          "id": "05098",
+          "grams": 100
+        },
+        {
+          "id": "06179",
+          "grams": 8
+        },
+        {
+          "id": "19335",
+          "grams": 6
+        },
+        {
+          "id": "11215",
+          "grams": 4
+        },
+        {
+          "id": "11205",
+          "grams": 40
+        }
+      ],
+      "allergens": [
+        "cá"
+      ],
+      "price": {
+        "seller": "sen",
+        "vnd": 50000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-04",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
+    },
+    {
+      "id": "com-xiu",
+      "name": "Cơm thịt xíu ốp la",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 361,
+      "proteinGrams": 31.95,
+      "fatGrams": 10.09,
+      "carbsGrams": 62.11,
+      "calories": 480.57,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 200
+        },
+        {
+          "id": "10061",
+          "grams": 75
+        },
+        {
+          "id": "01128",
+          "grams": 46
+        },
+        {
+          "id": "16123",
+          "grams": 6
+        },
+        {
+          "id": "19335",
+          "grams": 4
+        },
+        {
+          "id": "11205",
+          "grams": 30
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "sen",
+        "vnd": 55000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-04",
+        "checked": "2026-12-13"
+      },
+      "role": "main",
+      "allergenStatus": "unverified"
     }
   ]
 }

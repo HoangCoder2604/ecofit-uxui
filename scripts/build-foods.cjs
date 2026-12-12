@@ -44,7 +44,14 @@ group('Đồ uống','ready','14209:Cà phê đen pha nước|14278:Trà xanh ph
 group('Đồ uống','ready','09206:Nước cam ép');
 group('Thịt','ready','07029:Giăm bông lát');
 group('Rau củ','cooked','11305:Đậu Hà Lan luộc');
+group('Rau củ','raw','11080:Củ dền|11233:Cải xoăn kale|11251:Xà lách romaine|11270:Cải bẹ xanh|11819:Ớt đỏ|11446:Rong biển tươi');
+group('Rau củ','cooked','11261:Nấm mỡ luộc|11269:Nấm hương nấu chín|11989:Nấm rơm đóng hộp để ráo');
+group('Thịt','cooked','10220:Thịt heo xay chín');
+group('Gia vị','ready','04058:Dầu mè:mè|02043:Bột nghệ|02009:Bột ớt');
 const sources = {
+  hanh:'https://gapmon.com/quan/quan-chay-hanh-vegan-hai-ho/menu/',
+  cuon203:'https://gapmon.com/quan/banh-cuon-nong-203-thanh-khe/menu/',
+  sen:'https://gapmon.com/quan/bep-me-sen-2-thang-9/menu/',
   sr28: 'https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/dnload/sr28asc.zip',
   tuyloan: 'https://htxrautuyloan.com/san-pham',
   daHuong:'https://gapmon.com/quan/com-da-huong-hoang-hoa-tham/menu/',
@@ -53,13 +60,20 @@ const sources = {
   ly:'https://gapmon.com/quan/com-ga-9-ly-ngo-van-so/'
 };
 function quote(seller,vnd,unit='portion',packageGrams=null) {
-  const observed={daHuong:'2026-10-27',bich:'2026-10-27',choux:'2026-10-03',ly:'2026-09-27'};
+  const observed={hanh:"2026-10-27",cuon203:"2026-10-27",sen:"2026-10-04",daHuong:'2026-10-27',bich:'2026-10-27',choux:'2026-10-03',ly:'2026-09-27'};
   return {seller,vnd,unit,packageGrams,observed:observed[seller]??null,checked:date};
 }
 const find=id=>foods.find(f=>f.id===id);
 for(const [id,amount] of Object.entries({'11205':28,'11003':22,'11250':35,'11220':30,'11503':20,'11116':25,'11593':28,'11024':35})) {
   find(id).price=quote('tuyloan',amount*1000,'package',1000);
 }
+// Separate retail packs. These listings lack an observation date and need price checks.
+for (const [id,grams,amount] of [
+  ['11278',500,40],['11972',500,125],['11677',500,290],['11457',300,155],
+  ['11209',500,95],['11251',500,155],['11233',500,195],['11270',500,95],
+  ['11080',500,125],['11052',500,125],['11143',500,175],['11124',500,125],
+]) find(id).price=quote('tuyloan',amount*1000,'package',grams);
+
 // Recipe quantities are EcoFit estimates for edible ingredients, not vendor measurements.
 function dish(id,name,recipe,seller,price) {
   const parts=recipe.split(' ').map(pair=>{
@@ -104,7 +118,34 @@ dish('com-ca','Cơm cá rô phi rau muống','20445:180 15262:90 11504:100 06179
 dish('bm-trung','Bánh mì trứng','18029:80 01128:46 11205:25 16123:5');
 dish('bun-dau','Bún đậu hũ rau sống','20134:180 16129:80 11250:50 11205:50 16123:8');
 dish('yen-mach','Yến mạch sữa chua chuối','20038:40 01116:100 09040:90');
-const catalog={version:1,region:'VN-DN',updatedAt:date,sources,foods};
+// Ingredient weights model a serving, never the seller's official recipe.
+dish('cuon-nho','Bánh cuốn nhỏ','20061:40 14411:90 10220:25 11269:10 11677:4 04044:3 06179:6','cuon203',15);
+dish('cuon-lon','Bánh cuốn lớn','20061:60 14411:135 10220:40 11269:15 11677:6 04044:5 06179:9','cuon203',20);
+dish('cuon-xiu','Bánh cuốn thịt xíu','20061:50 14411:115 10061:55 16123:6 19335:3 11043:25 06179:5','cuon203',20);
+dish('banh-beo','Bánh bèo (một chén nhỏ)','20061:8 14411:18 15151:3 11291:1 04044:1 06179:2','cuon203',2);
+dish('dau-xanh','Nước đậu xanh','16081:55 19335:10 14411:155','cuon203',7);
+dish('dau-nanh-203','Nước đậu nành','16120:200','cuon203',7);
+dish('com-cuon','Cơm cuộn rau củ chay','20445:150 11446:8 11125:20 11205:30 16426:40 04058:3 16123:5','hanh',15);
+dish('com-chay','Cơm chiên Dương Châu chay','20445:190 11305:30 11125:30 16129:50 11269:15 04044:5 16123:6','hanh',26);
+dish('mq-chay','Mì Quảng chay','20134:160 16129:45 11989:30 16390:8 11250:25 02043:1 16123:6 14411:100','hanh',22);
+dish('cao-lau','Cao lầu chay','20134:165 16129:55 11043:40 11250:20 11269:20 16123:10 04044:4','hanh',22);
+dish('banh-canh-chay','Bánh canh chay','20134:170 16426:50 11261:35 11125:25 16123:6 14411:200','hanh',22);
+dish('bun-hue','Bún Huế chay','20134:160 16129:50 11989:30 11043:20 11972:4 11819:2 16123:8 14411:200','hanh',22);
+dish('mien-chay','Miến chay','16082:55 16426:60 11269:30 11125:20 11117:35 16123:8 14411:250','hanh',22);
+dish('banh-cuon-chay','Bánh cuốn chay','20061:55 14411:125 16426:50 11269:20 04044:4 11043:25 16123:8','hanh',22);
+dish('bm-muoi-ot','Bánh mì muối ớt chay','18029:80 02047:1 02009:2 04044:5 16129:25 11205:25','hanh',22);
+dish('com-bo-trung','Cơm bò trứng','20445:200 23565:75 01128:46 11205:35 16123:6','sen',55);
+dish('com-ga-sa','Cơm gà xào sả ớt','20445:200 05099:95 11972:6 11819:3 04044:5 06179:6 11205:30','sen',50);
+dish('com-ga-mam','Cơm đùi gà sốt mắm nhĩ','20445:200 05098:100 06179:8 19335:6 11215:4 11205:40','sen',50);
+dish('com-xiu','Cơm thịt xíu ốp la','20445:200 10061:75 01128:46 16123:6 19335:4 11205:30','sen',55);
+
+const drinks = new Set(['sua-dau','cam','chanh','chanh-day','ca-phe-sua','bac-xiu','dau-xanh','dau-nanh-203']);
+const sides = new Set(['op-la','com-them','banh-beo']);
+for (const food of foods) {
+  food.role = !food.parts ? 'ingredient' : drinks.has(food.id) ? 'drink' : sides.has(food.id) ? 'side' : 'main';
+  food.allergenStatus = 'unverified';
+}
+const catalog={version:2,region:'VN-DN',updatedAt:date,sources,foods};
 fs.mkdirSync('src/data',{recursive:true});
 fs.writeFileSync('src/data/foods.json',JSON.stringify(catalog,null,2)+'\n');
 console.log({count:foods.length, priced:foods.filter(f=>f.price).length});

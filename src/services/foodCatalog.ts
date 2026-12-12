@@ -6,7 +6,11 @@ type Quote = {
   seller: string; vnd: number; observed: string|null; checked: string;
   unit: 'portion'|'package'; packageGrams: number|null;
 };
+export const roles = { main:'Món chính', side:'Món thêm', drink:'Đồ uống', ingredient:'Nguyên liệu' };
+export const allergenLabels = ['trứng','sữa','đậu phộng','đậu nành','mè','lúa mì','cá','giáp xác',
+  'nhuyễn thể','hạt cây','yến mạch','cần tây'] as const;
 export type Food = Macros & {
+  role:keyof typeof roles; allergenStatus:'unverified';
   id: string; name: string; category: string; state: keyof typeof states;
   grams: number; source: string; allergens: string[]; price: Quote|null;
   parts?: {id:string; grams:number}[];
@@ -22,7 +26,7 @@ const metrics = ['calories','proteinGrams','carbsGrams','fatGrams'] as const;
 
 export function isCatalog(value:unknown): value is Catalog {
   const c=value as Catalog;
-  if (!c || c.region!=='VN-DN' || !Number.isSafeInteger(c.version) || c.version<1 ||
+  if (!c || c.region!=='VN-DN' || !Number.isSafeInteger(c.version) || c.version<2 ||
       !date(c.updatedAt) || !c.sources || !Object.hasOwn(c.sources,'sr28') ||
       !Object.values(c.sources).every(url=>text(url)&&url.startsWith('https://')) ||
       !Array.isArray(c.foods) || !c.foods.length) return false;
@@ -32,6 +36,8 @@ export function isCatalog(value:unknown): value is Catalog {
         !text(f.source) || !text(f.state) || !Object.hasOwn(states,f.state) ||
         !positive(f.grams) || !Array.isArray(f.allergens) || !f.allergens.every(text) ||
         !metrics.every(k=>Number.isFinite(f[k]) && f[k]>=0 && f[k]<=f.grams*(k==='calories'?10:1))) return false;
+    if (!text(f.role) || !Object.hasOwn(roles,f.role) || (f.role==='ingredient')!==!f.parts ||
+        f.allergenStatus!=='unverified' || f.allergens.some(a=>!allergenLabels.some(label=>label===a))) return false;
     if (f.state==='portion' ? !Array.isArray(f.parts)||!f.parts.length : f.grams!==100 || f.parts!==undefined) return false;
     const p=f.price;
     if (p!==null && (!p || !text(p.seller) || !Object.hasOwn(c.sources,p.seller) ||
@@ -64,12 +70,27 @@ export function portion(food:Food, grams:number):Macros {
 function normalize(s:string) {
   return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
 }
-export function searchFoods(c:Catalog,query:string) {
+// Only compare whole servings. Missing prices, bulk products and extras never count as meals.
+export function isBudgetMeal(food:Food,limit:number) {
+  return Number.isFinite(limit) && food.role==='main' && food.price?.unit==='portion' &&
+    food.price.observed!==null && food.price.vnd>0 && food.price.vnd<=limit;
+}
+
+// No restaurant in v2 has supplied a complete allergen declaration.
+export function restrictionStatus(food:Food,avoid:string[],avoidIngredientIds:string[]=[]) {
+  if (avoid.some(a=>food.allergens.includes(a)) ||
+      avoidIngredientIds.some(id=>food.id===id || food.parts?.some(p=>p.id===id))) return 'excluded';
+  if (avoid.length || avoidIngredientIds.length) return 'unverified';
+  return 'unrestricted';
+}
+
+export function searchFoods(c:Catalog,query:string,limit?:number) {
   const tokens=normalize(query).split(/\s+/);
   return c.foods.filter(f=>{
+    if (limit!==undefined && !isBudgetMeal(f,limit)) return false;
     const name=normalize(f.name+' '+f.category+' '+states[f.state]);
     return tokens.every(t=>name.includes(t));
-  }).sort((a,b)=>Number(!!b.parts)-Number(!!a.parts));
+  }).sort((a,b)=>limit===undefined ? Number(!!b.parts)-Number(!!a.parts) : a.price!.vnd-b.price!.vnd);
 }
 
 type Storage = {getItem:(key:string)=>Promise<string|null>; setItem:(key:string,data:string)=>Promise<void>};
