@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "export:web": "expo export --platform web",
     "validate:design": "node scripts/validate-design.cjs",
-    "test:macro": "node --test scripts/test-p0-01.cjs scripts/test-p0-02.cjs scripts/test-p0-02-ui.cjs scripts/test-p0-03.cjs"
+    "test:macro": "node --test scripts/test-p0-01.cjs scripts/test-p0-02.cjs scripts/test-p0-02-ui.cjs scripts/test-p0-03.cjs",
+    "test:core": "node --test scripts/test-p0-01.cjs scripts/test-p0-02.cjs scripts/test-p0-02-ui.cjs scripts/test-p0-03.cjs scripts/test-nutrition.cjs scripts/test-profile-session.cjs scripts/test-session-ui.cjs",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-ecofit --config firebase.json \"node --test scripts/test-firestore-rules.cjs\""
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -29,6 +31,7 @@
     "react-native-web": "~0.21.4"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
     "@types/react": "~19.2.0",
     "typescript": "~5.9.2"
   }

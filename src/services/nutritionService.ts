@@ -1,10 +1,10 @@
 /** Daily meal journal stored per verified Firebase user. */
-import { addDoc, collection, deleteDoc, doc, onSnapshot, query, where, serverTimestamp, type Unsubscribe } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, onSnapshot, query, where, serverTimestamp, runTransaction, type Unsubscribe } from "firebase/firestore";
 import { auth } from "./auth";
 import { db } from "./firebase";
 
-export type MealType = "breakfast" | "lunch" | "dinner" | "snack";
-export type MealInput = { name: string; mealType: MealType; calories: number; proteinGrams: number; carbsGrams: number; fatGrams: number; quantityGrams?: number };
+import { validateMealInput, type MealInput } from './foodCalculations';
+export type { MealInput, MealType } from './foodCalculations';
 export type MealEntry = MealInput & { id: string; dateKey: string; createdAt?: unknown };
 export type MealTotals = { calories: number; proteinGrams: number; carbsGrams: number; fatGrams: number; count: number };
 
@@ -17,26 +17,26 @@ function verifiedUid(): string {
   if (!user || !user.emailVerified) throw new Error("Bạn cần đăng nhập bằng email đã xác minh.");
   return user.uid;
 }
-function checkNumber(value: number, max: number, name: string) {
-  if (!Number.isFinite(value) || value < 0 || value > max) throw new Error(`${name} không hợp lệ.`);
-}
 export async function addMeal(input: MealInput): Promise<string> {
   const uid = verifiedUid();
-  const name = input.name.trim();
-  if (!name || name.length > 120) throw new Error("Tên món ăn cần từ 1 đến 120 ký tự.");
-  if (!["breakfast", "lunch", "dinner", "snack"].includes(input.mealType)) throw new Error("Loại bữa ăn không hợp lệ.");
-  checkNumber(input.calories, 10000, "Năng lượng");
-  checkNumber(input.proteinGrams, 1000, "Protein");
-  checkNumber(input.carbsGrams, 1500, "Carb");
-  checkNumber(input.fatGrams, 1000, "Chất béo");
-  if (input.quantityGrams !== undefined) checkNumber(input.quantityGrams, 10000, "Khẩu phần");
+  const values = validateMealInput(input);
   const created = await addDoc(collection(db, "users", uid, "meal_logs"), {
-    name, mealType: input.mealType, calories: input.calories,
-    proteinGrams: input.proteinGrams, carbsGrams: input.carbsGrams, fatGrams: input.fatGrams,
-    ...(input.quantityGrams !== undefined ? { quantityGrams: input.quantityGrams } : {}),
+    ...values,
     dateKey: localDateKey(), createdAt: serverTimestamp(),
   });
   return created.id;
+}
+export async function updateMeal(id: string, input: MealInput): Promise<void> {
+  const uid = verifiedUid();
+  if (!id || id.includes('/')) throw new Error('Mã bản ghi không hợp lệ.');
+  const values = validateMealInput(input);
+  const ref = doc(db, 'users', uid, 'meal_logs', id);
+  await runTransaction(db, async transaction => {
+    const snapshot = await transaction.get(ref);
+    if (!snapshot.exists()) throw new Error('Món ăn đã bị xóa. Hãy tải lại nhật ký.');
+    const old = snapshot.data();
+    transaction.set(ref, {...values,dateKey:old.dateKey,createdAt:old.createdAt,updatedAt:serverTimestamp()});
+  });
 }
 export async function deleteMeal(id: string): Promise<void> {
   await deleteDoc(doc(db, "users", verifiedUid(), "meal_logs", id));
