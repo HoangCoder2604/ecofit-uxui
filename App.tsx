@@ -374,8 +374,7 @@ function Frontend() {
       setVerified(true);
       if (sessionUid.current !== user.uid) return;
       setAuthUser(user);
-      setHistory([1]);
-      setProfileRetry(n=>n+1);
+      // The auth observer loads the profile and routes once, including new accounts.
     } catch (error) {
       if ((error as { code?: string })?.code === "auth/email-not-verified") {
         setVerificationOpen(true);
@@ -689,7 +688,7 @@ function Frontend() {
       text = content(node).trim(),
       targets = nav[node.id || ""] || [];
     const known = targets.map((id) => byId.get(id)).find(Boolean);
-    if (!overlay && ((current === 2 && /Theo ngân sách|Tạo thực đơn bằng AI/i.test(text)) ||
+    if (!overlay && ((current === 20 && /Khám phá thực đơn/i.test(text)) || (current === 2 && /Theo ngân sách|Tạo thực đơn bằng AI/i.test(text)) ||
         (current === 16 && /Xem gợi ý theo ngân sách/i.test(text)))) {
       go(32);
       return;
@@ -793,7 +792,7 @@ function Frontend() {
         [15, 17, 26, 37, 40, 51, 52, 58, 74, 84, 93, 99].includes(current);
       setChoice(
         node.id!,
-        !(data.choices[node.id!] ?? initialChoice(node)),
+        multi ? !(data.choices[node.id!] ?? initialChoice(node)) : true,
         multi ? [] : choiceIds,
       );
       if (current === 16) {
@@ -1016,6 +1015,7 @@ function Frontend() {
       cancelPending();
       setDirectory(true);
     },
+    waterProgress: journalLoaded ? Math.min(1,drankMl / waterGoalMl) : 0,
     onField: setField,
     onSubmit: submit,
     fields: data.fields,
@@ -1059,6 +1059,31 @@ function Frontend() {
 
       if (current === 2 && node.id === "244:4654") return "Ghép 3 bữa theo giá Đà Nẵng và mục tiêu năng lượng.";
       if (current === 2 && node.id === "I244:4655;143:3230") return "Gợi ý thực đơn hôm nay";
+      if (current === 20 && node.id === "151:3487") {
+        const goal = data.fields.goal;
+        return metrics && isHealthGoal(goal)
+          ? GOAL_LABELS[goal] + " · " + energyTarget.toLocaleString("vi-VN") + " kcal/ngày"
+          : "Chưa có mục tiêu";
+      }
+      if (current === 2 && node.id === "I244:4658;121:2603") {
+        return journalLoaded ? Math.round(totals.calories).toLocaleString("vi-VN") + " / " +
+          (energyTarget ? energyTarget.toLocaleString("vi-VN") : "—") + " kcal" : "Đang tải...";
+      }
+      if (current === 19 && node.id === "151:3452") {
+        let days = 0;
+        visit(screens[14].tree, n => {
+          if (n.name?.startsWith("Choose day") && n.id && (data.choices[n.id] ?? initialChoice(n))) days++;
+        });
+        return days + " buổi / tuần";
+      }
+      if (current === 19 && node.id === "151:3456") {
+        const {dailyBudgetVnd, allergyStatus, avoidedFoods} = data.fields;
+        const budget = dailyBudgetVnd ? Number(dailyBudgetVnd).toLocaleString("vi-VN") + "đ/ngày" : "Chưa chọn ngân sách";
+        const allergy = allergyStatus === "none" ? "Không dị ứng" : allergyStatus === "avoid"
+          ? "Tránh " + avoidedFoods.split(",").map(food => food === "milk" ? "sữa" : "đậu phộng").join(", ")
+          : "Chưa rõ dị ứng";
+        return budget + " · " + allergy;
+      }
       if (current === 19 && node.id === "151:3448") {
         const goal = data.fields.goal;
 
@@ -1136,7 +1161,7 @@ function Frontend() {
         const idx2 = ["152:3492", "152:3496", "152:3500"].indexOf(node.id || "");
         const sorted = meals.slice().sort((a,b) => ((b.createdAt as any)?.seconds || 0)-((a.createdAt as any)?.seconds || 0));
         if (idx >= 0) return sorted[idx] ? labels[sorted[idx].mealType] : "Chưa có bữa ăn";
-        if (idx2 >= 0) return sorted[idx2] ? `${sorted[idx2].name} · ${sorted[idx2].calories} kcal · P${sorted[idx2].proteinGrams}` : "Nhấn + Thêm món ăn để ghi nhật ký";
+        if (idx2 >= 0) return sorted[idx2] ? `${sorted[idx2].name} · ${formatGrams(sorted[idx2].calories)} kcal · P${formatGrams(sorted[idx2].proteinGrams)}` : "Nhấn + Thêm món ăn để ghi nhật ký";
       }
       if (current === 34) {
         if (node.id === "I207:3950;143:3249") {
@@ -1394,7 +1419,7 @@ function Frontend() {
                 <Text style={{fontFamily:bodyFont,color:colors.text}}>{journalListOpen==="meal"
                   ? `${historyDayMealsTotal.count} món · ${Math.round(historyDayMealsTotal.calories).toLocaleString("vi-VN")} kcal`
                   : `${historyWater.length} lần uống · ${historyDayWaterTotal.toLocaleString("vi-VN")} ml`}</Text>
-                {journalListOpen==="meal" && <Text style={{color:colors.muted,fontSize:12,marginTop:4}}>{`Protein ${historyDayMealsTotal.proteinGrams} g · Carb ${historyDayMealsTotal.carbsGrams} g · Fat ${historyDayMealsTotal.fatGrams} g`}</Text>}
+                {journalListOpen==="meal" && <Text style={{color:colors.muted,fontSize:12,marginTop:4}}>{`Protein ${formatGrams(historyDayMealsTotal.proteinGrams)} g · Carb ${formatGrams(historyDayMealsTotal.carbsGrams)} g · Fat ${formatGrams(historyDayMealsTotal.fatGrams)} g`}</Text>}
               </View>
             }
             <ScrollView style={{maxHeight:280}} nestedScrollEnabled>
@@ -1403,8 +1428,8 @@ function Frontend() {
                   <Pressable accessibilityRole="button" accessibilityLabel={`Xem chi tiết ${m.name}`}
                     onPress={()=>{setJournalListOpen(null);setSelectedMeal(m);go(27);}} style={{flex:1}}>
                     <Text style={{color:colors.text,fontFamily:bodyFont}}>{m.name}</Text>
-                    <Text style={{color:colors.muted,fontSize:12}}>{({breakfast:"Bữa sáng",lunch:"Bữa trưa",dinner:"Bữa tối",snack:"Bữa phụ"} as Record<MealType,string>)[m.mealType]} · {m.calories} kcal</Text>
-                    <Text style={{color:colors.muted,fontSize:11}}>P {m.proteinGrams} g · C {m.carbsGrams} g · F {m.fatGrams} g</Text>
+                    <Text style={{color:colors.muted,fontSize:12}}>{({breakfast:"Bữa sáng",lunch:"Bữa trưa",dinner:"Bữa tối",snack:"Bữa phụ"} as Record<MealType,string>)[m.mealType]} · {formatGrams(m.calories)} kcal</Text>
+                    <Text style={{color:colors.muted,fontSize:11}}>P {formatGrams(m.proteinGrams)} g · C {formatGrams(m.carbsGrams)} g · F {formatGrams(m.fatGrams)} g</Text>
                   </Pressable>
                   <Pressable accessibilityLabel={`Sửa món ${m.name}`} disabled={journalBusy} onPress={()=>openMealEditor(m)} style={{padding:8}}><Text style={{color:colors.accent}}>Sửa</Text></Pressable>
                   <Pressable accessibilityLabel={`Xóa món ${m.name}`} disabled={journalBusy}

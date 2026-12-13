@@ -119,3 +119,20 @@ it('budget meals and ingredients pass the merged Rules for every catalog state',
     await service.deleteMeal(id);
   }
 });
+
+it('preserves the live six-ingredient format and protects it from single-food edits',async()=>{
+  const uid='alice',ref=doc(alice,'users/alice/meal_logs/multi');
+  const f=catalog[1];
+  const part={name:f.name,quantityGrams:50,basis:{foodId:f.id,state:f.state,source:f.source,per100g:f.per100g}};
+  const items=Array(6).fill(part);
+  await assertSucceeds(setDoc(ref,{name:'Mixed',mealType:'lunch',items,createdAt:serverTimestamp(),dateKey:'2026-12-14'}));
+  await assertFails(updateDoc(ref,{items:[...items,part],updatedAt:serverTimestamp()}));
+  await assertFails(getDoc(doc(bob,ref.path)));
+  const journal=load('src/services/nutritionService.ts',{'./auth':{auth:{currentUser:{uid,emailVerified:true}}},'./firebase':{db:alice}});
+  const row=await new Promise((resolve,reject)=>{
+    const stop=journal.subscribeMeals(uid,'2026-12-14',rows=>{stop();resolve(rows.find(m=>m.id==='multi'));},reject);
+  });
+  assert.equal(row.calories,390);
+  await assert.rejects(journal.updateMeal('multi',meal(),uid),/nhiều nguyên liệu/);
+  assert.equal((await getDoc(ref)).data().items.length,6);
+});

@@ -3,7 +3,7 @@ import { addDoc, collection, deleteDoc, doc, onSnapshot, query, where, serverTim
 import { auth } from "./auth";
 import { db } from "./firebase";
 
-import { validateMealInput, type MealInput } from './foodCalculations';
+import { calculatePortion, validateMealInput, type MealBasis, type MealInput } from './foodCalculations';
 export type { MealInput, MealType } from './foodCalculations';
 export type MealEntry = MealInput & { id: string; dateKey: string; createdAt?: unknown };
 export type MealTotals = { calories: number; proteinGrams: number; carbsGrams: number; fatGrams: number; count: number };
@@ -37,6 +37,7 @@ export async function updateMeal(id: string, input: MealInput, expectedUid?:stri
     if (!snapshot.exists()) throw new Error('Món ăn đã bị xóa. Hãy tải lại nhật ký.');
     verifiedUid(uid);
     const old = snapshot.data();
+    if (Array.isArray(old.items)) throw new Error('Bữa nhiều nguyên liệu cần được sửa trong phiên bản hỗ trợ từng nguyên liệu.');
     transaction.set(ref, {...values,dateKey:old.dateKey,createdAt:old.createdAt,updatedAt:serverTimestamp()});
   });
 }
@@ -47,13 +48,28 @@ export function subscribeMeals(uid: string, dateKey: string, onData: (items: Mea
   if (verifiedUid() !== uid) throw new Error("Không được đọc nhật ký người khác.");
   const q = query(collection(db, "users", uid, "meal_logs"), where("dateKey", "==", dateKey));
   return onSnapshot(q, snapshot => {
-    const rows = snapshot.docs.map(d => ({ ...(d.data() as Omit<MealEntry, "id">), id: d.id }));
+    const rows: MealEntry[] = [];
+    try {
+      for(const doc of snapshot.docs) {
+        const data=doc.data();
+        if(Array.isArray(data.items)){
+          const parts=data.items.map((item:{basis:MealBasis;quantityGrams:number})=>
+            calculatePortion(item.basis.per100g,item.quantityGrams));
+          const {count,...totals}=mealTotals(parts);
+          Object.assign(data,totals);
+        }
+        rows.push({...data,id:doc.id} as MealEntry);
+      }
+    } catch {
+      onError(new Error('Dữ liệu thành phần bữa ăn không hợp lệ.'));
+      return;
+    }
     rows.sort((a,b) => (a.createdAt as any)?.seconds - (b.createdAt as any)?.seconds || 0);
     onData(rows);
   }, onError);
 }
-export function mealTotals(items: MealEntry[]): MealTotals {
-  return items.reduce((total, meal) => ({
+export function mealTotals(items: Pick<MealEntry, "calories"|"proteinGrams"|"carbsGrams"|"fatGrams">[]): MealTotals {
+  return items.reduce<MealTotals>((total, meal) => ({
     calories: total.calories + meal.calories,
     proteinGrams: total.proteinGrams + meal.proteinGrams,
     carbsGrams: total.carbsGrams + meal.carbsGrams,
