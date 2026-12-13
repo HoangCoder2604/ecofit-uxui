@@ -86,13 +86,32 @@ export function restrictionStatus(food:Food,avoid:string[],avoidIngredientIds:st
   return 'unrestricted';
 }
 
-export function searchFoods(c:Catalog,query:string,limit?:number) {
+export type PriceRange={min:number;max:number};
+export function formatPriceInput(value:string) {
+  const digits=value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+}
+
+export function readPriceRange(low:string,high:string):{range?:PriceRange;warning?:string} {
+  if(!low&&!high) return {};
+  if(!low||!high) return {warning:low?'Nhập thêm giá tối đa.':'Nhập thêm giá tối thiểu.'};
+  const min=Number(low.replace(/\./g,''));
+  const max=Number(high.replace(/\./g,''));
+  if(![min,max].every(v=>Number.isSafeInteger(v)&&v>=0)) return {warning:'Hãy nhập số tiền hợp lệ.'};
+  if(min>max) return {warning:'Giá tối thiểu không được lớn hơn giá tối đa.'};
+  return {range:{min,max}};
+}
+
+export function searchFoods(c:Catalog,query:string,filter?:number|PriceRange) {
   const tokens=normalize(query).split(/\s+/);
   return c.foods.filter(f=>{
-    if (limit!==undefined && !isBudgetMeal(f,limit)) return false;
+    // Numeric callers still request a main-course cap. The picker compares displayed prices.
+    if (typeof filter==='number') {
+      if(!isBudgetMeal(f,filter)) return false;
+    } else if(filter && (!f.price || f.price.vnd<filter.min || f.price.vnd>filter.max)) return false;
     const name=normalize(f.name+' '+f.category+' '+states[f.state]);
     return tokens.every(t=>name.includes(t));
-  }).sort((a,b)=>limit===undefined ? Number(!!b.parts)-Number(!!a.parts) : a.price!.vnd-b.price!.vnd);
+  }).sort((a,b)=>filter===undefined ? Number(!!b.parts)-Number(!!a.parts) : a.price!.vnd-b.price!.vnd);
 }
 
 type Storage = {getItem:(key:string)=>Promise<string|null>; setItem:(key:string,data:string)=>Promise<void>};

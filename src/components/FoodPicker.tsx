@@ -1,11 +1,11 @@
 import React, {useMemo, useState} from 'react';
-import {Pressable, ScrollView, Text, TextInput, View} from 'react-native';
+import {Keyboard, Pressable, ScrollView, Text, TextInput, View} from 'react-native';
 import {useTheme} from '../design/theme';
 import type {Firestore} from 'firebase/firestore';
 import {useFoodPrices} from '../services/useFoodPrices';
 import {sourceLabel} from '../services/budget';
 import {PriceEditor} from './PriceEditor';
-import {portion, searchFoods, roles, states, type Food, type Macros} from '../services/foodCatalog';
+import {formatPriceInput, readPriceRange, portion, searchFoods, roles, states, type Food, type Macros} from '../services/foodCatalog';
 
 function price(f:Food) {
   const p=f.price;
@@ -16,13 +16,16 @@ type Pick = Macros & {name:string;quantityGrams:number};
 export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?:Firestore;onPick:(meal:Pick)=>void;onCancel:()=>void}) {
   const {colors:c}=useTheme();
   const [query,setQuery]=useState('');
-  const [budget,setBudget]=useState<number>();
+  const [expanded,setExpanded]=useState(false);
+  const [low,setLow]=useState('');
+  const [high,setHigh]=useState('');
+  const {range,warning}=useMemo(()=>readPriceRange(low,high),[low,high]);
   const [limit,setLimit]=useState(20);
   const [id,select]=useState<string|null>(null);
   const [amount,setAmount]=useState('');
   const {catalog,status,save,ready,error}=useFoodPrices(uid,emulator);
   const item=catalog.foods.find(f=>f.id===id);
-  const results=useMemo(()=>searchFoods(catalog,query,budget),[catalog,query,budget]);
+  const results=useMemo(()=>warning?[]:searchFoods(catalog,query,range),[catalog,query,range,warning]);
   const grams=/^\d+([.,]\d+)?$/.test(amount)?Number(amount.replace(',','.')):0;
   const totals=item && grams>0 && grams<=10000 ? portion(item,grams) : null;
   const input={padding:12,borderRadius:10,backgroundColor:c.input,color:c.text,borderWidth:1,borderColor:c.border};
@@ -39,20 +42,43 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
       <Text style={{color:c.muted}}>Đà Nẵng · v{catalog.version} · {status}</Text>
       <TextInput accessibilityLabel="Tìm thực phẩm" placeholder="Thử “mi quang”, “ức gà”, “cơm”…"
         placeholderTextColor={c.muted} value={query} onChangeText={v=>{setQuery(v);setLimit(20);}} style={input}/>
-      <Text style={{color:c.text}}>Giá một suất món chính</Text>
-      <View style={{flexDirection:'row',gap:6}}>
-        {[0,20000,25000,30000].map(v=>{
-          const active=(budget??0)===v;
-          return <Pressable key={v} accessibilityRole="button" accessibilityState={{selected:active}}
-            onPress={()=>{setBudget(v||undefined);setLimit(20);}}
-            style={{flex:1,minHeight:44,alignItems:'center',justifyContent:'center',borderRadius:12,
-              backgroundColor:active?c.primary:c.secondary}}>
-            <Text style={{fontWeight:'600',color:active?c.onAccent:c.onSecondary}}>{v?'≤ '+v/1000+'k':'Tất cả'}</Text>
-          </Pressable>;
-        })}
+      <View style={{borderWidth:1,borderColor:range?c.accent:c.border,borderRadius:14,paddingHorizontal:12}}>
+        <Pressable accessibilityRole="button" accessibilityState={{expanded:expanded}}
+          onPress={()=>{Keyboard.dismiss();setExpanded(!expanded);}}
+          style={{minHeight:48,flexDirection:'row',alignItems:'center',gap:8}}>
+          <Text style={{fontWeight:'600',color:c.text}}>Bộ lọc giá</Text>
+          <Text style={{flex:1,textAlign:'right',color:range?c.accent:c.muted}}>
+            {warning?'Kiểm tra giá':range?low+' – '+high+' đ':'Tất cả'}
+          </Text>
+          <Text style={{color:c.muted}}>{expanded?'▲':'▼'}</Text>
+        </Pressable>
+        {expanded&&<>
+          <View style={{flexDirection:'row',gap:10}}>
+            {(['Giá tối thiểu','Giá tối đa'] as const).map((label,i)=>
+              <View key={label} style={{flex:1,gap:6}}>
+                <Text style={{color:c.text,fontSize:13}}>{label} (đ)</Text>
+                <TextInput accessibilityLabel={label} keyboardType="number-pad" selectTextOnFocus
+                  placeholder={i?'50.000':'0'} placeholderTextColor={c.muted} style={input}
+                  value={i?high:low} onChangeText={v=>{
+                    const next=formatPriceInput(v);
+                    (i?setHigh:setLow)(next);
+                    setLimit(20);
+                  }}/>
+              </View>)}
+          </View>
+          <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
+            <Text style={{flex:1,color:c.muted,fontSize:12}}>Theo giá mỗi suất, gói hoặc khối lượng hiển thị.</Text>
+            <Pressable accessibilityRole="button" disabled={!low&&!high}
+              onPress={()=>{Keyboard.dismiss();setLow('');setHigh('');setLimit(20);}}
+              style={{minHeight:48,justifyContent:'center',paddingHorizontal:4}}>
+              <Text style={{color:low||high?c.accent:c.muted,fontWeight:'600'}}>Xóa bộ lọc</Text>
+            </Pressable>
+          </View>
+        </>}
       </View>
+      {warning&&<Text accessibilityLiveRegion="polite" style={{color:c.text}}>{warning}</Text>}
       {button('Trở lại nhập tay',onCancel)}
-      <Text style={{color:c.muted}}>{results.length} kết quả · Giá tham khảo tại Đà Nẵng</Text>
+      {!warning&&<Text accessibilityLiveRegion="polite" style={{color:c.muted}}>{results.length} kết quả · Giá tham khảo tại Đà Nẵng</Text>}
       {results.slice(0,limit).map(f=><Pressable key={f.id} accessibilityRole="button"
         onPress={()=>{select(f.id);setAmount(String(f.grams));}}
         style={({pressed})=>({borderBottomWidth:1,borderColor:c.border,paddingVertical:10,gap:4,opacity:pressed?0.6:1})}>
@@ -60,7 +86,7 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
         <Text style={{color:c.muted}}>{f.parts?roles[f.role]:states[f.state]} · {Math.round(f.calories)} kcal / {f.grams} g</Text>
         <Text style={{color:f.price?c.accent:c.muted}}>{price(f)}</Text>
       </Pressable>)}
-      {!results.length && <Text style={{color:c.text}}>Thử từ khóa khác hoặc nhập món thủ công.</Text>}
+      {!warning && !results.length && <Text style={{color:c.text}}>Thử từ khóa khác hoặc điều chỉnh khoảng giá.</Text>}
       {results.length>limit && button('Xem thêm',()=>setLimit(limit+20))}
     </> : <>
       {button('Chọn món khác',()=>select(null))}
