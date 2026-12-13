@@ -3,7 +3,7 @@ export const states = {
 };
 export type Macros = Record<'calories'|'proteinGrams'|'carbsGrams'|'fatGrams', number>;
 type Quote = {
-  seller: string; vnd: number; observed: string|null; checked: string;
+  kind?: 'estimate'|'personal'; seller: string; vnd: number; observed: string|null; checked: string;
   unit: 'portion'|'package'; packageGrams: number|null;
 };
 export const roles = { main:'Món chính', side:'Món thêm', drink:'Đồ uống', ingredient:'Nguyên liệu' };
@@ -40,7 +40,9 @@ export function isCatalog(value:unknown): value is Catalog {
         f.allergenStatus!=='unverified' || f.allergens.some(a=>!allergenLabels.some(label=>label===a))) return false;
     if (f.state==='portion' ? !Array.isArray(f.parts)||!f.parts.length : f.grams!==100 || f.parts!==undefined) return false;
     const p=f.price;
-    if (p!==null && (!p || !text(p.seller) || !Object.hasOwn(c.sources,p.seller) ||
+    if (p!==null && (!p || !text(p.seller) || (p.kind==='estimate'
+          ? p.seller!=='ecofit'||p.observed!==null
+          : p.kind!==undefined||p.seller==='ecofit'||!Object.hasOwn(c.sources,p.seller)) ||
         !Number.isSafeInteger(p.vnd) || p.vnd<=0 || !date(p.checked) || p.checked>c.updatedAt ||
         (p.observed!==null && (!date(p.observed)||p.observed>p.checked)) ||
         (f.parts ? p.unit!=='portion'||p.packageGrams!==null :
@@ -73,7 +75,7 @@ function normalize(s:string) {
 // Only compare whole servings. Missing prices, bulk products and extras never count as meals.
 export function isBudgetMeal(food:Food,limit:number) {
   return Number.isFinite(limit) && food.role==='main' && food.price?.unit==='portion' &&
-    food.price.observed!==null && food.price.vnd>0 && food.price.vnd<=limit;
+    (food.price.observed!==null || !!food.price.kind) && food.price.vnd>0 && food.price.vnd<=limit;
 }
 
 // No restaurant in v2 has supplied a complete allergen declaration.
@@ -106,7 +108,8 @@ export async function refreshCatalog(seed:Catalog,storage:Storage,key:string,
   try {
     const next=await fetchRemote();
     if (!isCatalog(next)) return 'invalid';
-    if (next.version<=current.version) return 'unchanged';
+    if (next.version<current.version) return 'older';
+    if (next.version===current.version) return 'unchanged';
     await storage.setItem(key,JSON.stringify(next));
     show(next);
     return 'updated';

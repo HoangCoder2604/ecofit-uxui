@@ -145,7 +145,8 @@ for (const food of foods) {
   food.role = !food.parts ? 'ingredient' : drinks.has(food.id) ? 'drink' : sides.has(food.id) ? 'side' : 'main';
   food.allergenStatus = 'unverified';
 }
-const catalog={version:2,region:'VN-DN',updatedAt:date,sources,foods};
+require('./prices-danang.cjs')(foods,sources,date);
+const catalog={version:4,region:'VN-DN',updatedAt:date,sources,foods};
 fs.mkdirSync('src/data',{recursive:true});
 fs.writeFileSync('src/data/foods.json',JSON.stringify(catalog,null,2)+'\n');
 console.log({count:foods.length, priced:foods.filter(f=>f.price).length});

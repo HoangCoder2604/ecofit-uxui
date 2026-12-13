@@ -11,11 +11,12 @@ function cache(){
   const data=new Map();
   return {getItem:async k=>data.get(k),setItem:async(k,v)=>data.set(k,v)};
 }
-test('232 unique foods, 49 derived portions, 64 local references',()=>{
+test('232 unique foods, 49 derived portions, 90 listings and 142 estimates',()=>{
   assert.ok(isCatalog(seed));
   assert.equal(seed.foods.length,232);
   assert.equal(seed.foods.filter(f=>f.parts).length,49);
-  assert.equal(seed.foods.filter(f=>f.price).length,64);
+  assert.equal(seed.foods.filter(f=>f.price && !f.price.kind).length,90);
+  assert.equal(seed.foods.filter(f=>f.price?.kind==='estimate').length,142);
   assert.equal(searchFoods(seed,'uc ga nuong')[0].id,'05064');
   assert.equal(searchFoods(seed,'mi quang').length,6);
   assert.ok(searchFoods(seed,'dau hu').length);
@@ -41,12 +42,12 @@ test('corrupt cache, offline, invalid snapshot and rollback keep last valid vers
   const load=cb=>refreshCatalog(seed,store,k,c=>active=c,cb);
   await store.setItem(k,'bad json');
   await load();assert.equal(active,seed);
-  assert.equal(await load(async()=>({...seed,version:3})),'updated');
+  assert.equal(await load(async()=>({...seed,version:5})),'updated');
   assert.equal(await load(async()=>{throw Error()}),'offline');
-  assert.equal(active.version,3);
+  assert.equal(active.version,5);
   assert.equal(await load(async()=>null),'invalid');
-  assert.equal(await load(async()=>seed),'unchanged');
-  assert.equal(active.version,3);
+  assert.equal(await load(async()=>seed),'older');
+  assert.equal(active.version,5);
 });
 
 test('Firestore emulator: verified get only, update cache and never write from client',
@@ -72,7 +73,7 @@ test('Firestore emulator: verified get only, update cache and never write from c
   }
   const result=await fetch('http://127.0.0.1:'+port+'/v1/projects/demo-ecofit-catalog/databases/(default)/documents/food_catalog/da-nang',
     {method:'PATCH',headers:{Authorization:'Bearer owner','Content-Type':'application/json'},
-    body:JSON.stringify(encode({...seed,version:3}).mapValue)});
+    body:JSON.stringify(encode({...seed,version:5}).mapValue)});
   assert.equal(result.status,200);
   const db=client('verified',true);
   const ref=db=>sdk.doc(db,'food_catalog','da-nang');
@@ -86,16 +87,16 @@ test('Firestore emulator: verified get only, update cache and never write from c
   require('node:vm').compileFunction(js,['exports','require'])(store,key=>modules[key]);
   const versions=[];
   assert.equal(await store.loadCatalog(c=>versions.push(c.version),db),'updated');
-  assert.deepEqual(versions,[2,3]);
+  assert.deepEqual(versions,[4,5]);
   assert.throws(()=>store.loadCatalog(()=>{},{app:{options:{projectId:'real'}}}));
   await store.loadCatalog(c=>versions.push(c.version));
-  assert.equal(versions.at(-1),2);
+  assert.equal(versions.at(-1),4);
   auth.currentUser.emailVerified=true;
   assert.equal(await store.loadCatalog(c=>versions.push(c.version)),'updated');
-  assert.equal(versions.at(-1),3);
+  assert.equal(versions.at(-1),5);
   await sdk.disableNetwork(db);
   assert.equal(await store.loadCatalog(c=>versions.push(c.version)),'offline');
-  assert.equal(versions.at(-1),3);
+  assert.equal(versions.at(-1),5);
   await sdk.enableNetwork(db);
   for(const other of [client('guest'),client('pending',false)])
     await assert.rejects(sdk.getDocFromServer(ref(other)),{code:'permission-denied'});
@@ -103,16 +104,16 @@ test('Firestore emulator: verified get only, update cache and never write from c
   await assert.rejects(sdk.updateDoc(ref(db),{version:4}),{code:'permission-denied'});
 });
 
-test('only whole main courses with dated prices pass a per-meal budget',()=>{
-  for(const [cap,count] of [[20000,4],[25000,12],[30000,15]]){
+test('only whole main courses with dated or labelled prices pass a per-meal budget',()=>{
+  for(const [cap,count] of [[20000,9],[25000,17],[30000,20]]){
     const matches=searchFoods(seed,'',cap);
     assert.equal(matches.length,count);
     assert.ok(matches.every((f,i)=>f.role==='main' && f.price.unit==='portion' &&
       f.price.vnd<=cap && (!i || matches[i-1].price.vnd<=f.price.vnd)));
   }
-  assert.equal(searchFoods(seed,'',14999).length,0);
+  assert.equal(searchFoods(seed,'',8499).length,0);
   assert.equal(searchFoods(seed,'mi quang',22000)[0].id,'mq-chay');
-  for(const id of ['com-them','banh-beo','dau-xanh','11205','com-dau']){
+  for(const id of ['com-them','banh-beo','dau-xanh','11205']){
     assert.equal(api.isBudgetMeal(seed.foods.find(f=>f.id===id),30000),false);
   }
 });

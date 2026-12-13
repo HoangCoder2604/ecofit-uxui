@@ -37,6 +37,7 @@ import { vietnamDateLabel, vietnamKeyLabel, shiftVietnamDateKey } from "./src/se
 import { addWater, deleteWater, subscribeWater, totalWater, type WaterEntry } from "./src/services/waterService";
 import { calculateHealth, parseBirthday, formatBirthday, type BiologicalSex, isHealthGoal, GOAL_LABELS, type HealthGoal } from "./src/services/healthCalculations";
 import { NativeScene, SceneActions } from "./src/components/NativeScene";
+import { BudgetPlanner } from "./src/components/BudgetPlanner";
 import { FoodPicker } from "./src/components/FoodPicker";
 import { ScreenDirectory } from "./src/components/ScreenDirectory";
 import { SplashMotion } from "./src/components/SplashMotion";
@@ -720,6 +721,11 @@ function Frontend() {
       text = content(node).trim(),
       targets = nav[node.id || ""] || [];
     const known = targets.map((id) => byId.get(id)).find(Boolean);
+    if (!overlay && ((current === 2 && /Theo ngân sách|Tạo thực đơn bằng AI/i.test(text)) ||
+        (current === 16 && /Xem gợi ý theo ngân sách/i.test(text)))) {
+      go(32);
+      return;
+    }
     const mealTypeLabels: Record<MealType,string> = {breakfast:"Bữa sáng", lunch:"Bữa trưa", dinner:"Bữa tối", snack:"Bữa phụ"};
     // The three visual meal cards keep old Figma links. Select the actual logged
     // meal instead, so no card can open sample oatmeal/recipe information.
@@ -814,7 +820,7 @@ function Frontend() {
       setChoice(
         node.id!,
         !(data.choices[node.id!] ?? initialChoice(node)),
-        multi ? [] : choiceIds,
+        current === 17 && !overlay ? (node.id === "148:3772" ? choiceIds : ["148:3772"]) : multi ? [] : choiceIds,
       );
       if (current === 14) {
         setField("activityFactor", node.id === "148:3610" ? "1.55" : node.id === "148:3595" ? "1.375" : "1.2");
@@ -1045,6 +1051,8 @@ function Frontend() {
     text: (node, text) => {
       const metrics = getMetrics();
 
+      if (current === 2 && node.id === "244:4654") return "Ghép 3 bữa theo giá Đà Nẵng và mục tiêu năng lượng.";
+      if (current === 2 && node.id === "I244:4655;143:3230") return "Gợi ý thực đơn hôm nay";
       if (current === 19 && node.id === "151:3448") {
         const goal = data.fields.goal;
 
@@ -1287,7 +1295,18 @@ function Frontend() {
         }}
       >
         <SplashMotion active={current === 6}>
-          <NativeScene screen={screen} actions={actions} />
+          {current === 32 ? (
+            <BudgetPlanner key={authUser?.uid ?? "guest"} uid={authUser?.uid} choices={data.choices}
+              back={back} target={energyTarget} paused={mealEditor}
+              onPick={authUser?.emailVerified && !journalBusy ? ({food,count},i)=>{
+                openMealEditor();
+                const amount=(n:number)=>String(Math.round(n*count*100)/100);
+                setMealDraft({name:food.name,quantity:String(food.grams*count),
+                  mealType:(["breakfast","lunch","dinner"] as const)[i],
+                  calories:amount(food.calories),proteinGrams:amount(food.proteinGrams),
+                  carbsGrams:amount(food.carbsGrams),fatGrams:amount(food.fatGrams)});
+              } : undefined}/>
+          ) : <NativeScene screen={screen} actions={actions} />}
         </SplashMotion>
         {current === 96 && authUser && (
           <Pressable
@@ -1499,7 +1518,7 @@ function Frontend() {
       </Modal>
       <Modal visible={mealEditor} transparent animationType="slide" onRequestClose={() => {if (pickingFood) setPickingFood(false); else if (!journalBusy) setMealEditor(false);}}>
         <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{flex:1,justifyContent:"center",backgroundColor:colors.scrim,padding:20}}>
-          {pickingFood ? <FoodPicker onCancel={()=>setPickingFood(false)} onPick={food=>{
+          {pickingFood ? <FoodPicker uid={authUser?.uid} onCancel={()=>setPickingFood(false)} onPick={food=>{
             setMealDraft(prev=>({...prev,name:food.name,quantity:String(food.quantityGrams),
               calories:String(food.calories),proteinGrams:String(food.proteinGrams),
               carbsGrams:String(food.carbsGrams),fatGrams:String(food.fatGrams)}));

@@ -1,39 +1,27 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useMemo, useState} from 'react';
 import {Pressable, ScrollView, Text, TextInput, View} from 'react-native';
 import {useTheme} from '../design/theme';
 import type {Firestore} from 'firebase/firestore';
-import {loadCatalog, offlineCatalog} from '../services/catalogStore';
+import {useFoodPrices} from '../services/useFoodPrices';
+import {sourceLabel} from '../services/budget';
+import {PriceEditor} from './PriceEditor';
 import {portion, searchFoods, roles, states, type Food, type Macros} from '../services/foodCatalog';
 
-const vendors:Record<string,string> = {
-  hanh:'Hạnh Vegan', cuon203:'Bánh Cuốn Nóng 203', sen:'Bếp Mẹ Sen',
-  daHuong:'Cơm Dạ Hương', bich:'Mì Quảng Bích', ly:'Cơm Gà 9 Ly',
-  choux:'Xôi Mẹ Choux', tuyloan:'HTX Túy Loan',
-};
 function price(f:Food) {
   const p=f.price;
   if (!p) return 'Chưa có giá Đà Nẵng';
-  return p.vnd.toLocaleString('vi-VN')+' đ / '+(p.unit==='portion'?'suất':p.packageGrams+' g');
+  return sourceLabel(f)+' · '+p.vnd.toLocaleString('vi-VN')+' đ / '+(p.unit==='portion'?'suất':p.packageGrams+' g');
 }
 type Pick = Macros & {name:string;quantityGrams:number};
-export function FoodPicker({onPick,onCancel,emulator}:{emulator?:Firestore;onPick:(meal:Pick)=>void;onCancel:()=>void}) {
+export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?:Firestore;onPick:(meal:Pick)=>void;onCancel:()=>void}) {
   const {colors:c}=useTheme();
   const [query,setQuery]=useState('');
   const [budget,setBudget]=useState<number>();
   const [limit,setLimit]=useState(20);
-  const [item,select]=useState<Food|null>(null);
+  const [id,select]=useState<string|null>(null);
   const [amount,setAmount]=useState('');
-  const [catalog,setCatalog]=useState(offlineCatalog);
-  const [status,setStatus]=useState('Đang kiểm tra cập nhật…');
-  useEffect(()=>{
-    let active=true;
-    void loadCatalog(next=>{if (active) setCatalog(next);},emulator).then(result=>{
-      if (!active) return;
-      setStatus(result==='updated' || result==='unchanged' ? 'Đã đồng bộ' :
-        result==='invalid' ? 'Bỏ qua bản cập nhật lỗi' : 'Dùng dữ liệu trên máy');
-    });
-    return ()=>{active=false;};
-  },[emulator]);
+  const {catalog,status,save,ready,error}=useFoodPrices(uid,emulator);
+  const item=catalog.foods.find(f=>f.id===id);
   const results=useMemo(()=>searchFoods(catalog,query,budget),[catalog,query,budget]);
   const grams=/^\d+([.,]\d+)?$/.test(amount)?Number(amount.replace(',','.')):0;
   const totals=item && grams>0 && grams<=10000 ? portion(item,grams) : null;
@@ -66,7 +54,7 @@ export function FoodPicker({onPick,onCancel,emulator}:{emulator?:Firestore;onPic
       {button('Trở lại nhập tay',onCancel)}
       <Text style={{color:c.muted}}>{results.length} kết quả · Giá tham khảo tại Đà Nẵng</Text>
       {results.slice(0,limit).map(f=><Pressable key={f.id} accessibilityRole="button"
-        onPress={()=>{select(f);setAmount(String(f.grams));}}
+        onPress={()=>{select(f.id);setAmount(String(f.grams));}}
         style={({pressed})=>({borderBottomWidth:1,borderColor:c.border,paddingVertical:10,gap:4,opacity:pressed?0.6:1})}>
         <Text style={{color:c.text,fontSize:16,fontWeight:'600'}}>{f.name}</Text>
         <Text style={{color:c.muted}}>{f.parts?roles[f.role]:states[f.state]} · {Math.round(f.calories)} kcal / {f.grams} g</Text>
@@ -80,8 +68,10 @@ export function FoodPicker({onPick,onCancel,emulator}:{emulator?:Firestore;onPic
       <Text style={{color:c.muted}}>{item.parts
         ? 'Công thức EcoFit ước tính, không phải số đo của quán. '+item.parts.map(p=>catalog.foods.find(f=>f.id===p.id)?.name+' '+p.grams+' g').join(', ')
         : 'USDA SR28 · '+item.id+' · '+item.source}</Text>
-      <Text style={{color:c.muted}}>{price(item)}{item.price && (' · '+(vendors[item.price.seller] ?? item.price.seller)+' · '+
-        (item.price.observed ?? 'chưa rõ ngày báo giá, cần kiểm tra lại'))}</Text>
+      <Text style={{color:c.muted}}>{price(item)}{item.price && !item.price.kind && (' · '+(item.price.observed ?? 'chưa rõ ngày báo giá'))}</Text>
+      {item.price?.kind==='estimate'&&<Text style={{color:c.muted}}>{item.parts?'Chi phí nguyên liệu dùng cho một suất, chưa tính điện, gas và hao hụt.':'Mức dự trù cho 100 g, chưa có báo giá trực tiếp.'}</Text>}
+      {ready&&<PriceEditor food={item} save={save}/>}
+      {!!error&&<Text style={{color:c.text}}>{error}</Text>}
       <Text style={{color:c.muted}}>Chưa xác minh dị ứng với nơi bán. Thành phần cần lưu ý{item.allergens.length ? ' · '+item.allergens.join(', ') : ' chưa rõ'}</Text>
       <Text style={{color:c.text}}>Khối lượng ăn được (g)</Text>
       <TextInput accessibilityLabel="Khối lượng ăn được theo gam" value={amount} onChangeText={setAmount}

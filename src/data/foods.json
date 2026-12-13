@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 4,
   "region": "VN-DN",
   "updatedAt": "2026-12-13",
   "sources": {
@@ -11,7 +11,12 @@
     "daHuong": "https://gapmon.com/quan/com-da-huong-hoang-hoa-tham/menu/",
     "bich": "https://gapmon.com/quan/mi-quang-bich-dang-dung/menu/",
     "choux": "https://gapmon.com/quan/xoi-me-choux-nguyen-hoang/menu/",
-    "ly": "https://gapmon.com/quan/com-ga-9-ly-ngo-van-so/"
+    "ly": "https://gapmon.com/quan/com-ga-9-ly-ngo-van-so/",
+    "danavi-rau-cu-qua": "https://danavimart.vn/collections/rau-cu-qua",
+    "danavi-rau-cu-qua?page=2": "https://danavimart.vn/collections/rau-cu-qua?page=2",
+    "danavi-rau-cu-qua?page=3": "https://danavimart.vn/collections/rau-cu-qua?page=3",
+    "danavi-gao": "https://danavimart.vn/collections/gao",
+    "danavi-thit-thuy-hai-san-cac-loai": "https://danavimart.vn/collections/thit-thuy-hai-san-cac-loai"
   },
   "foods": [
     {
@@ -26,7 +31,14 @@
       "calories": 365,
       "source": "Rice, white, long-grain, regular, raw, unenriched",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-gao",
+        "vnd": 160000,
+        "unit": "package",
+        "packageGrams": 5000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -42,7 +54,14 @@
       "calories": 367,
       "source": "Rice, brown, long-grain, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-gao",
+        "vnd": 30200,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -58,7 +77,14 @@
       "calories": 370,
       "source": "Rice, white, glutinous, unenriched, uncooked",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-gao",
+        "vnd": 37200,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -74,7 +100,15 @@
       "calories": 364,
       "source": "Rice noodles, dry",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 6000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -90,7 +124,15 @@
       "calories": 351,
       "source": "Noodles, chinese, cellophane or long rice (mung beans), dehydrated",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 16000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -109,7 +151,15 @@
         "lúa mì",
         "trứng"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 9000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -125,7 +175,15 @@
       "calories": 366,
       "source": "Rice flour, white, unenriched",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -143,7 +201,15 @@
       "allergens": [
         "yến mạch"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 10000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -159,7 +225,15 @@
       "calories": 130,
       "source": "Rice, white, long-grain, regular, unenriched, cooked without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 1500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -175,7 +249,15 @@
       "calories": 123,
       "source": "Rice, brown, long-grain, cooked",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 1700,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -191,7 +273,15 @@
       "calories": 97,
       "source": "Rice, white, glutinous, unenriched, cooked",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2200,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -207,7 +297,15 @@
       "calories": 108,
       "source": "Rice noodles, cooked",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -226,7 +324,15 @@
         "lúa mì",
         "trứng"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 4500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -244,7 +350,15 @@
       "allergens": [
         "lúa mì"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 6000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -262,7 +376,15 @@
       "allergens": [
         "lúa mì"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -280,7 +402,15 @@
       "allergens": [
         "lúa mì"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 12000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -296,7 +426,15 @@
       "calories": 96,
       "source": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -312,7 +450,15 @@
       "calories": 86,
       "source": "Potatoes, boiled, cooked without skin, flesh, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -328,7 +474,15 @@
       "calories": 76,
       "source": "Sweet potato, cooked, boiled, without skin",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -344,7 +498,15 @@
       "calories": 142,
       "source": "Taro, cooked, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -360,7 +522,15 @@
       "calories": 160,
       "source": "Cassava, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 1500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -376,7 +546,15 @@
       "calories": 86,
       "source": "Corn, sweet, yellow, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -392,7 +570,14 @@
       "calories": 77,
       "source": "Potatoes, flesh and skin, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua?page=2",
+        "vnd": 40000,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -408,7 +593,14 @@
       "calories": 86,
       "source": "Sweet potato, raw, unprepared",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua?page=2",
+        "vnd": 25000,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -424,7 +616,14 @@
       "calories": 112,
       "source": "Taro, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua?page=2",
+        "vnd": 15800,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -440,7 +639,15 @@
       "calories": 120,
       "source": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 9500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -456,7 +663,15 @@
       "calories": 172,
       "source": "Chicken, broilers or fryers, breast, meat and skin, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -472,7 +687,15 @@
       "calories": 121,
       "source": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 11000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -488,7 +711,15 @@
       "calories": 221,
       "source": "Chicken, broilers or fryers, thigh, meat and skin, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -504,7 +735,15 @@
       "calories": 518,
       "source": "Pork, fresh, belly, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 16500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -520,7 +759,15 @@
       "calories": 109,
       "source": "Pork, fresh, loin, tenderloin, separable lean only, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 15000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -536,7 +783,15 @@
       "calories": 176,
       "source": "Beef, ground, 90% lean meat / 10% fat, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 25000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -552,7 +807,15 @@
       "calories": 165,
       "source": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 14000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -568,7 +831,15 @@
       "calories": 151,
       "source": "Chicken, broilers or fryers, breast, meat only, cooked, stewed",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 13000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -584,7 +855,15 @@
       "calories": 179,
       "source": "Chicken, broilers or fryers, thigh, meat only, cooked, roasted",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 15500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -600,7 +879,15 @@
       "calories": 195,
       "source": "Chicken, broilers or fryers, thigh, meat only, cooked, stewed",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 14500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -616,7 +903,15 @@
       "calories": 143,
       "source": "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 23000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -632,7 +927,15 @@
       "calories": 187,
       "source": "Pork, fresh, loin, tenderloin, separable lean only, cooked, broiled",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 22000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -648,7 +951,15 @@
       "calories": 230,
       "source": "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 32000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -666,7 +977,15 @@
       "allergens": [
         "cá"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -684,7 +1003,15 @@
       "allergens": [
         "cá"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 40000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -702,7 +1029,15 @@
       "allergens": [
         "cá"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 6500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -720,7 +1055,14 @@
       "allergens": [
         "giáp xác"
       ],
-      "price": null,
+      "price": {
+        "seller": "danavi-thit-thuy-hai-san-cac-loai",
+        "vnd": 52300,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -738,7 +1080,14 @@
       "allergens": [
         "nhuyễn thể"
       ],
-      "price": null,
+      "price": {
+        "seller": "danavi-thit-thuy-hai-san-cac-loai",
+        "vnd": 119700,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -756,7 +1105,15 @@
       "allergens": [
         "cá"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 14500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -774,7 +1131,15 @@
       "allergens": [
         "cá"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 50000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -792,7 +1157,15 @@
       "allergens": [
         "cá"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 14000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -810,7 +1183,15 @@
       "allergens": [
         "cá"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 35000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -828,7 +1209,15 @@
       "allergens": [
         "giáp xác"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 19000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -846,7 +1235,15 @@
       "allergens": [
         "nhuyễn thể"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 21000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -864,7 +1261,15 @@
       "allergens": [
         "trứng"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7600,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -882,7 +1287,15 @@
       "allergens": [
         "trứng"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 11500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -900,7 +1313,15 @@
       "allergens": [
         "trứng"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -918,7 +1339,15 @@
       "allergens": [
         "trứng"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 10000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -936,7 +1365,15 @@
       "allergens": [
         "trứng"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 9500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -954,7 +1391,15 @@
       "allergens": [
         "trứng"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -972,7 +1417,15 @@
       "allergens": [
         "trứng"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 9500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -990,7 +1443,15 @@
       "allergens": [
         "sữa"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 4000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1008,7 +1469,15 @@
       "allergens": [
         "sữa"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1026,7 +1495,15 @@
       "allergens": [
         "sữa"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1044,7 +1521,15 @@
       "allergens": [
         "sữa"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1062,7 +1547,15 @@
       "allergens": [
         "sữa"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 45000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1080,7 +1573,15 @@
       "allergens": [
         "sữa"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 60000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1096,7 +1597,14 @@
       "calories": 347,
       "source": "Mung beans, mature seeds, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-gao",
+        "vnd": 45200,
+        "unit": "package",
+        "packageGrams": 300,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1114,7 +1622,15 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1130,7 +1646,15 @@
       "calories": 486,
       "source": "Seeds, chia seeds, dried",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 25000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1148,7 +1672,14 @@
       "allergens": [
         "mè"
       ],
-      "price": null,
+      "price": {
+        "seller": "danavi-gao",
+        "vnd": 14900,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1166,7 +1697,15 @@
       "allergens": [
         "hạt cây"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 42000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1184,7 +1723,14 @@
       "allergens": [
         "đậu phộng"
       ],
-      "price": null,
+      "price": {
+        "seller": "danavi-gao",
+        "vnd": 40700,
+        "unit": "package",
+        "packageGrams": 450,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1200,7 +1746,15 @@
       "calories": 105,
       "source": "Mung beans, mature seeds, cooked, boiled, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 6500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1216,7 +1770,15 @@
       "calories": 132,
       "source": "Beans, black, mature seeds, cooked, boiled, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1232,7 +1794,15 @@
       "calories": 127,
       "source": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1248,7 +1818,15 @@
       "calories": 164,
       "source": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 12000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1264,7 +1842,15 @@
       "calories": 116,
       "source": "Lentils, mature seeds, cooked, boiled, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1282,7 +1868,15 @@
       "allergens": [
         "đậu phộng"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 11500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1300,7 +1894,15 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1318,7 +1920,15 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 4500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1336,7 +1946,15 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1354,7 +1972,15 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1416,7 +2042,15 @@
       "calories": 30,
       "source": "Mung beans, mature seeds, sprouted, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1455,7 +2089,14 @@
       "calories": 34,
       "source": "Broccoli, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua?page=3",
+        "vnd": 62000,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1471,7 +2112,14 @@
       "calories": 25,
       "source": "Cabbage, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua",
+        "vnd": 12000,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1510,7 +2158,14 @@
       "calories": 16,
       "source": "Cabbage, chinese (pe-tsai), raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua",
+        "vnd": 12500,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1549,7 +2204,14 @@
       "calories": 25,
       "source": "Cauliflower, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua?page=3",
+        "vnd": 32500,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1590,7 +2252,15 @@
       "calories": 19,
       "source": "Chayote, fruit, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1606,7 +2276,14 @@
       "calories": 23,
       "source": "Coriander (cilantro) leaves, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua?page=2",
+        "vnd": 5200,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1668,7 +2345,15 @@
       "calories": 149,
       "source": "Garlic, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1684,7 +2369,15 @@
       "calories": 80,
       "source": "Ginger root, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1700,7 +2393,14 @@
       "calories": 14,
       "source": "Gourd, white-flowered (calabash), raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua",
+        "vnd": 14500,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1739,7 +2439,15 @@
       "calories": 34,
       "source": "Mushrooms, shiitake, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 18000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1778,7 +2486,15 @@
       "calories": 22,
       "source": "Mushrooms, white, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 20000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1817,7 +2533,14 @@
       "calories": 40,
       "source": "Onions, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua?page=2",
+        "vnd": 8400,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1833,7 +2556,14 @@
       "calories": 32,
       "source": "Onions, spring or scallions (includes tops and bulb), raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua?page=2",
+        "vnd": 9000,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1849,7 +2579,15 @@
       "calories": 81,
       "source": "Peas, green, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1865,7 +2603,14 @@
       "calories": 20,
       "source": "Peppers, sweet, green, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua?page=2",
+        "vnd": 12400,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1881,7 +2626,14 @@
       "calories": 26,
       "source": "Pumpkin, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua",
+        "vnd": 22000,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1897,7 +2649,15 @@
       "calories": 18,
       "source": "Radishes, oriental, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1936,7 +2696,14 @@
       "calories": 17,
       "source": "Squash, summer, zucchini, includes skin, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua",
+        "vnd": 13500,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -1975,7 +2742,14 @@
       "calories": 18,
       "source": "Tomatoes, red, ripe, raw, year round average",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua",
+        "vnd": 15000,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2037,7 +2811,15 @@
       "calories": 31,
       "source": "Peppers, sweet, red, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2053,7 +2835,15 @@
       "calories": 37,
       "source": "Mushrooms, enoki, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 10000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2092,7 +2882,15 @@
       "calories": 33,
       "source": "Mushrooms, oyster, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2108,7 +2906,15 @@
       "calories": 23,
       "source": "Basil, fresh",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2124,7 +2930,15 @@
       "calories": 21,
       "source": "Amaranth leaves, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2140,7 +2954,15 @@
       "calories": 19,
       "source": "Balsam-pear (bitter gourd), pods, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2156,7 +2978,15 @@
       "calories": 35,
       "source": "Broccoli, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2172,7 +3002,15 @@
       "calories": 23,
       "source": "Cabbage, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2188,7 +3026,15 @@
       "calories": 12,
       "source": "Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2204,7 +3050,15 @@
       "calories": 14,
       "source": "Cabbage, chinese (pe-tsai), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2220,7 +3074,15 @@
       "calories": 35,
       "source": "Carrots, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2236,7 +3098,15 @@
       "calories": 15,
       "source": "Gourd, white-flowered (calabash), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2252,7 +3122,15 @@
       "calories": 56,
       "source": "Gourd, dishcloth (towelgourd), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2200,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2268,7 +3146,15 @@
       "calories": 20,
       "source": "Pumpkin, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2284,7 +3170,15 @@
       "calories": 23,
       "source": "Spinach, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 6500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2300,7 +3194,15 @@
       "calories": 20,
       "source": "Swamp cabbage (skunk  cabbage), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2316,7 +3218,15 @@
       "calories": 14,
       "source": "Waxgourd, (chinese preserving melon), cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2332,7 +3242,15 @@
       "calories": 23,
       "source": "Malabar spinach, cooked",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 4500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2348,7 +3266,15 @@
       "calories": 52,
       "source": "Apples, raw, with skin",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 6500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2364,7 +3290,15 @@
       "calories": 160,
       "source": "Avocados, raw, all commercial varieties",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 6000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2380,7 +3314,15 @@
       "calories": 89,
       "source": "Bananas, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2396,7 +3338,15 @@
       "calories": 61,
       "source": "Kiwifruit, green, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 12500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2412,7 +3362,15 @@
       "calories": 69,
       "source": "Grapes, red or green (European type, such as Thompson seedless), raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 11000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2428,7 +3386,15 @@
       "calories": 68,
       "source": "Guavas, common, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2600,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2444,7 +3410,15 @@
       "calories": 95,
       "source": "Jackfruit, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2460,7 +3434,14 @@
       "calories": 30,
       "source": "Limes, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua",
+        "vnd": 12600,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2476,7 +3457,15 @@
       "calories": 66,
       "source": "Litchis, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 6000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2492,7 +3481,15 @@
       "calories": 60,
       "source": "Longans, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2508,7 +3505,15 @@
       "calories": 60,
       "source": "Mangos, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 4000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2524,7 +3529,15 @@
       "calories": 47,
       "source": "Oranges, raw, all commercial varieties",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 4000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2540,7 +3553,15 @@
       "calories": 53,
       "source": "Tangerines, (mandarin oranges), raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2556,7 +3577,15 @@
       "calories": 43,
       "source": "Papayas, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2572,7 +3601,15 @@
       "calories": 97,
       "source": "Passion-fruit, (granadilla), purple, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2588,7 +3625,15 @@
       "calories": 57,
       "source": "Pears, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 6000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2604,7 +3649,14 @@
       "calories": 50,
       "source": "Pineapple, raw, all varieties",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua?page=3",
+        "vnd": 14500,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2620,7 +3672,15 @@
       "calories": 46,
       "source": "Plums, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2636,7 +3696,15 @@
       "calories": 38,
       "source": "Pummelo, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2652,7 +3720,15 @@
       "calories": 30,
       "source": "Watermelon, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2200,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2668,7 +3744,15 @@
       "calories": 354,
       "source": "Nuts, coconut meat, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2684,7 +3768,15 @@
       "calories": 0,
       "source": "Salt, table",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 1200,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2700,7 +3792,15 @@
       "calories": 251,
       "source": "Spices, pepper, black",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 30000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2716,7 +3816,15 @@
       "calories": 387,
       "source": "Sugars, granulated",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2732,7 +3840,15 @@
       "calories": 304,
       "source": "Honey",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 30000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2750,7 +3866,15 @@
       "allergens": [
         "cá"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2769,7 +3893,15 @@
         "đậu nành",
         "lúa mì"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 4500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2787,7 +3919,15 @@
       "allergens": [
         "đậu nành"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 6500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2803,7 +3943,15 @@
       "calories": 884,
       "source": "Oil, olive, salad or cooking",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 40000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2819,7 +3967,15 @@
       "calories": 884,
       "source": "Oil, canola",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 9000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2835,7 +3991,15 @@
       "calories": 1,
       "source": "Beverages, coffee, brewed, prepared with tap water",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2851,7 +4015,15 @@
       "calories": 1,
       "source": "Beverages, tea, green, brewed, regular",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 1000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2867,7 +4039,15 @@
       "calories": 19,
       "source": "Nuts, coconut water (liquid from coconuts)",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2883,7 +4063,15 @@
       "calories": 0,
       "source": "Beverages, water, tap, drinking",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 200,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2899,7 +4087,15 @@
       "calories": 45,
       "source": "Orange juice, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 10000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2915,7 +4111,15 @@
       "calories": 163,
       "source": "Ham, sliced, regular (approximately 11% fat)",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 25000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -2931,7 +4135,15 @@
       "calories": 84,
       "source": "Peas, green, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 9500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -3039,7 +4251,14 @@
       "calories": 40,
       "source": "Peppers, hot chili, red, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "danavi-rau-cu-qua?page=2",
+        "vnd": 6900,
+        "unit": "package",
+        "packageGrams": 1000,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -3055,7 +4274,15 @@
       "calories": 35,
       "source": "Seaweed, laver, raw",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 16000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -3071,7 +4298,15 @@
       "calories": 28,
       "source": "Mushrooms, white, cooked, boiled, drained, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 24000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -3087,7 +4322,15 @@
       "calories": 56,
       "source": "Mushrooms, shiitake, cooked, without salt",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 22000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -3103,7 +4346,15 @@
       "calories": 32,
       "source": "Mushrooms, straw, canned, drained solids",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 16000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -3119,7 +4370,15 @@
       "calories": 297,
       "source": "Pork, fresh, ground, cooked",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 17500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -3137,7 +4396,15 @@
       "allergens": [
         "mè"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 28000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -3153,7 +4420,15 @@
       "calories": 312,
       "source": "Spices, turmeric, ground",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 20000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -3169,7 +4444,15 @@
       "calories": 282,
       "source": "Spices, chili powder",
       "allergens": [],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 22000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "ingredient",
       "allergenStatus": "unverified"
     },
@@ -4374,7 +5657,15 @@
         "đậu nành",
         "lúa mì"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "main",
       "allergenStatus": "unverified"
     },
@@ -4410,7 +5701,15 @@
       "allergens": [
         "cá"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 19500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "main",
       "allergenStatus": "unverified"
     },
@@ -4448,7 +5747,15 @@
         "trứng",
         "đậu nành"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 10500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "main",
       "allergenStatus": "unverified"
     },
@@ -4489,7 +5796,15 @@
         "đậu nành",
         "lúa mì"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 12000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "main",
       "allergenStatus": "unverified"
     },
@@ -4522,7 +5837,15 @@
         "yến mạch",
         "sữa"
       ],
-      "price": null,
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 14500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-13"
+      },
       "role": "main",
       "allergenStatus": "unverified"
     },
