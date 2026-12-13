@@ -90,3 +90,32 @@ it('measured body fat can be cleared without leaving a stale history value',asyn
   assert.equal(rows.size,1);assert.equal(rows.docs[0].data().bodyFatMeasuredPercent,null);
   assert.equal((await service.getUserProfile('alice')).bodyFatMeasuredPercent,null);
 });
+
+it('verified users can only read the shared Da Nang record',async()=>{
+  const ref=db=>doc(db,'food_catalog/da-nang');
+  await assertSucceeds(getDoc(ref(alice)));
+  await assertFails(getDoc(ref(unverified)));
+  await assertFails(getDoc(doc(alice,'food_catalog/other')));
+  await assertFails(getDocs(collection(alice,'food_catalog')));
+  await assertFails(setDoc(ref(alice),{version:999}));
+  await assertFails(deleteDoc(ref(alice)));
+});
+it('budget meals and ingredients pass the merged Rules for every catalog state',async()=>{
+  const local=require('../src/data/foods.json');
+  const {journalFood}=load('src/services/foodCatalog.ts');
+  const service=load('src/services/nutritionService.ts',{'./auth':{auth:{currentUser:{uid:'alice',emailVerified:true}}},'./firebase':{db:alice}});
+  for(const state of new Set(local.foods.map(f=>f.state))){
+    const f=journalFood(local,local.foods.find(f=>f.state===state));
+    const quantityGrams=(f.servingGrams??100)*1.5;
+    const basis={foodId:f.id,state,source:f.source,per100g:f.per100g,...(f.servingGrams?{servingGrams:f.servingGrams}:{})};
+    const input={name:f.name,mealType:'dinner',quantityGrams,basis,...food.calculatePortion(f.per100g,quantityGrams)};
+    const id=await service.addMeal(input,'alice');
+    const ref=doc(alice,'users/alice/meal_logs/'+id);
+    await service.updateMeal(id,{...input,quantityGrams:125,...food.calculatePortion(f.per100g,125)},'alice');
+    const saved=(await getDoc(ref)).data();
+    assert.deepEqual(saved.basis,basis);
+    assert.equal(saved.quantityGrams,125);
+    await assertFails(updateDoc(ref,{'basis.servingGrams':0,updatedAt:serverTimestamp()}));
+    await service.deleteMeal(id);
+  }
+});

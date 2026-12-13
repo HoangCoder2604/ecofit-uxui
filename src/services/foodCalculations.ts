@@ -1,16 +1,16 @@
 /** Shared contract: nutrients per 100 g of the edible part, in the stated preparation. */
 export type Nutrients = { calories: number; proteinGrams: number; carbsGrams: number; fatGrams: number };
-export type FoodState = 'raw' | 'cooked' | 'packaged';
+export type FoodState = 'raw' | 'cooked' | 'packaged' | 'dry' | 'ready' | 'portion';
 export type FoodSource = { title: string; url: string; accessedAt: string };
 export type Food = {
   id: string; name: string; state: FoodState; per100g: Nutrients;
   source: FoodSource; servingGrams?: number; servingLabel?: string;
 };
 export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
-export type MealBasis = { foodId: string; state: FoodState; source: FoodSource; per100g: Nutrients };
+export type MealBasis = { foodId: string; servingGrams?:number; state: FoodState; source: FoodSource; per100g: Nutrients };
 export type MealInput = Nutrients & { name: string; mealType: MealType; quantityGrams?: number; basis?: MealBasis };
 export const NUTRIENT_LIMITS: Nutrients = { calories: 10000, proteinGrams: 1000, carbsGrams: 1500, fatGrams: 1000 };
-export const FOOD_STATE_LABELS: Record<FoodState,string> = {raw:'Sống / khô',cooked:'Đã nấu chín',packaged:'Đóng gói'};
+export const FOOD_STATE_LABELS: Record<FoodState,string> = {raw:'Sống / khô',cooked:'Đã nấu chín',packaged:'Đóng gói',dry:'Khô',ready:'Dùng ngay',portion:'Suất ước tính'};
 
 export function parseNutritionNumber(value: string): number {
   const normalized = value.trim().replace(',', '.');
@@ -55,9 +55,10 @@ export function validateMealInput(input: MealInput): MealInput {
   validateNutrients(input);
   if (input.quantityGrams !== undefined) quantityInGrams(input.quantityGrams, 'g');
   if (input.basis) {
-    if (!input.basis.foodId || input.basis.foodId.length > 120 || !['raw','cooked','packaged'].includes(input.basis.state)) {
+    if (!input.basis.foodId || input.basis.foodId.length > 120 || !Object.hasOwn(FOOD_STATE_LABELS,input.basis.state)) {
       throw new Error('Trạng thái thực phẩm không hợp lệ.');
     }
+    if(input.basis.servingGrams!==undefined)quantityInGrams(input.basis.servingGrams,'g');
     validateFoodSource(input.basis.source);
     const expected = calculatePortion(input.basis.per100g, input.quantityGrams ?? NaN);
     for (const key of Object.keys(NUTRIENT_LIMITS) as (keyof Nutrients)[]) {

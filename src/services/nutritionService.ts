@@ -12,13 +12,14 @@ import { vietnamDateKey } from "./vietnamDate";
 
 /** Legacy name kept for App.tsx; always returns a Vietnam calendar date. */
 export const localDateKey = vietnamDateKey;
-function verifiedUid(): string {
+function verifiedUid(expectedUid?:string): string {
   const user = auth.currentUser;
   if (!user || !user.emailVerified) throw new Error("Bạn cần đăng nhập bằng email đã xác minh.");
+  if(expectedUid!==undefined && user.uid!==expectedUid) throw new Error('Phiên đăng nhập đã thay đổi.');
   return user.uid;
 }
-export async function addMeal(input: MealInput): Promise<string> {
-  const uid = verifiedUid();
+export async function addMeal(input: MealInput, expectedUid?:string): Promise<string> {
+  const uid = verifiedUid(expectedUid);
   const values = validateMealInput(input);
   const created = await addDoc(collection(db, "users", uid, "meal_logs"), {
     ...values,
@@ -26,14 +27,15 @@ export async function addMeal(input: MealInput): Promise<string> {
   });
   return created.id;
 }
-export async function updateMeal(id: string, input: MealInput): Promise<void> {
-  const uid = verifiedUid();
+export async function updateMeal(id: string, input: MealInput, expectedUid?:string): Promise<void> {
+  const uid = verifiedUid(expectedUid);
   if (!id || id.includes('/')) throw new Error('Mã bản ghi không hợp lệ.');
   const values = validateMealInput(input);
   const ref = doc(db, 'users', uid, 'meal_logs', id);
   await runTransaction(db, async transaction => {
     const snapshot = await transaction.get(ref);
     if (!snapshot.exists()) throw new Error('Món ăn đã bị xóa. Hãy tải lại nhật ký.');
+    verifiedUid(uid);
     const old = snapshot.data();
     transaction.set(ref, {...values,dateKey:old.dateKey,createdAt:old.createdAt,updatedAt:serverTimestamp()});
   });

@@ -1,0 +1,131 @@
+﻿const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const ts = require('typescript');
+const vm = require('node:vm');
+const src = ts.createSourceFile('App.tsx', require('fs').readFileSync('App.tsx','utf8'), ts.ScriptTarget.Latest, true);
+const body = src.statements.find(n => n.name?.text === 'Frontend').body;
+const functions = body.statements.filter(ts.isVariableStatement)
+  .flatMap(n => [...n.declarationList.declarations])
+  .filter(d => ['press','recordMeal','openMealEditor'].includes(d.name.text))
+  .map(d => 'const ' + d.getText(src) + ';').join('\n');
+const js = ts.transpile(functions, {target:ts.ScriptTarget.ES2022});
+
+const load=require('./load-typescript.cjs');
+const calc=load('src/services/foodCalculations.ts');
+const catalog=load('src/services/foodCatalog.ts');
+const seed=require('../src/data/foods.json');
+const editorCode=ts.transpileModule(require('fs').readFileSync('src/components/MealEditor.tsx','utf8'),{
+  compilerOptions:{jsx:ts.JsxEmit.React,module:ts.ModuleKind.CommonJS,esModuleInterop:true,target:ts.ScriptTarget.ES2022}
+}).outputText;
+
+// Run the actual editor and its handlers with lightweight React Native controls.
+function mountEditor(props){
+  const hooks=[];
+  let pos=0;
+  const react={
+    useState(initial){
+      const i=pos++;
+      if(i>=hooks.length)hooks.push(initial);
+      return [hooks[i],v=>{hooks[i]=typeof v==='function'?v(hooks[i]):v;}];
+    },
+    createElement:(type,props,...children)=>({type,...props,children}),
+  };
+  const modules={'react':react,'react-native':new Proxy({Platform:{OS:'android'}},{get:(o,k)=>o[k]??k}),
+    '../design/theme':{useTheme:()=>({colors:{}})},'./FoodPicker':{FoodPicker:'FoodPicker'},
+    '../services/foodCalculations':calc,'../services/foodCatalog':catalog};
+  const exports={};
+  vm.compileFunction(editorCode,['exports','require'])(exports,k=>modules[k]);
+  function nodes(){
+    pos=0;
+    const result=[];
+    function visit(n){
+      if(Array.isArray(n))return n.forEach(visit);
+      if(!n||typeof n!=='object')return;
+      result.push(n);visit(n.children);
+    }
+    visit(exports.MealEditor(props));
+    return result;
+  }
+  return {
+    find:type=>nodes().find(n=>n.type===type),
+    inputs:()=>nodes().filter(n=>n.type==='TextInput'),
+    press:label=>nodes().find(n=>n.type==='Pressable'&&n.children[0]?.children?.includes(label)).onPress(),
+  };
+}
+function frontend(current){
+  const writes=[];
+  const ctx={current,nav:{},byId:new Map(),overlay:null,verified:true,
+    authUser:{emailVerified:true,uid:'owner'},sessionUid:{current:'owner'},journalBusy:false,
+    cancelPending(){},content:()=>current===21?'Thêm món ăn':'Thêm vào nhật ký',
+    setJournalError:v=>ctx.error=v,setSuggestedMeal:v=>ctx.suggestion=v,setJournalListOpen(){},
+    setMealEditor:v=>ctx.open=v,setEditingMeal:v=>ctx.editingMeal=v,setJournalBusy:v=>ctx.journalBusy=v,
+    showToast(){},selectedMeal:null,addMeal:async m=>writes.push(m),writes};
+  vm.runInNewContext(js,ctx);
+  ctx.run=code=>vm.runInNewContext(code,ctx);
+  ctx.mount=()=>mountEditor({initial:ctx.editingMeal,suggestion:ctx.suggestion,
+    onSave:input=>{ctx.input=input;ctx.done=ctx.run('recordMeal(input)');}});
+  return ctx;
+}
+for(const screen of [21,22,24])test('Screen '+screen+' requires explicit entry and save',async()=>{
+  const ctx=frontend(screen);
+  ctx.suggestion={food:{name:'stale'}};
+  ctx.run('press({})');
+  assert.ok(ctx.open);
+  assert.equal(ctx.suggestion,null);
+  const editor=ctx.mount();
+  assert.ok(editor.inputs().every(n=>n.value===''));
+  editor.press('Lưu bữa ăn');
+  assert.equal(ctx.writes.length,0);
+  ['Bún','150','-320','20','45','6,5'].forEach((value,i)=>editor.inputs()[i].onChangeText(value));
+  editor.press('Lưu bữa ăn');
+  assert.equal(ctx.writes.length,0);
+  editor.inputs()[2].onChangeText('320');
+  editor.press('Lưu bữa ăn');
+  await ctx.done;
+  assert.equal(ctx.writes.length,1);
+  assert.equal(ctx.writes[0].name,'Bún');
+  assert.equal(ctx.writes[0].quantityGrams,150);
+  assert.equal(ctx.writes[0].fatGrams,6.5);
+});
+test('editing history preserves the record and keeps the form open on denial',async()=>{
+  const ctx=frontend(21);
+  ctx.entry={id:'old',name:'Bún',mealType:'lunch',calories:320,proteinGrams:15,carbsGrams:45,fatGrams:9};
+  ctx.updateMeal=async()=>{throw {code:'permission-denied'};};
+  ctx.run('openMealEditor(entry)');
+  const editor=ctx.mount();
+  assert.equal(editor.inputs()[2].value,'320');
+  editor.inputs()[2].onChangeText('400');
+  editor.press('Lưu bữa ăn');await ctx.done;
+  assert.match(ctx.error,/quyền/);
+  assert.ok(ctx.open);
+  assert.equal(editor.inputs()[2].value,'400');
+  ctx.updateMeal=async(id,input,uid)=>{ctx.saved={uid,id,calories:input.calories};};
+  editor.press('Lưu bữa ăn');await ctx.done;
+  assert.deepEqual(ctx.saved,{uid:'owner',id:'old',calories:400});
+  assert.equal(ctx.open,false);
+});
+test('budget dish, picker, gram and serving edits use the same source snapshot',()=>{
+  const dish=seed.foods.find(f=>f.id==='com-trung');
+  const food=catalog.journalFood(seed,dish);
+  let saved;
+  const editor=mountEditor({suggestion:{food,quantityGrams:food.servingGrams*2,mealType:'lunch'},onSave:v=>saved=v});
+  editor.press(food.servingLabel);
+  assert.equal(editor.inputs()[1].value,'2');
+  editor.inputs()[1].onChangeText('0,5');
+  editor.press('Lưu bữa ăn');
+  assert.equal(saved.mealType,'lunch');
+  assert.equal(saved.quantityGrams,dish.grams/2);
+  assert.ok(Math.abs(saved.calories-dish.calories/2)<0.0001);
+  const edit=mountEditor({initial:saved,onSave:v=>saved=v});
+  edit.press(food.servingLabel);
+  assert.equal(edit.inputs()[1].value,'0.5');
+  edit.press('Tra cứu thực phẩm');
+  edit.find('FoodPicker').onPick({food:catalog.journalFood(seed,seed.foods.find(f=>f.id==='20445')),quantityGrams:150});
+  edit.press('Lưu bữa ăn');
+  assert.equal(saved.calories,195);
+  assert.equal(saved.basis.foodId,'20445');
+  edit.press('Nhập từ nhãn');
+  edit.press('Lưu bữa ăn');
+  assert.equal(saved.basis,undefined);
+  assert.equal(saved.calories,195);
+});

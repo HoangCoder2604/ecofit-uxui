@@ -62,3 +62,18 @@ it('a scan mock opens an empty form without writing a fake meal',()=>{
   assert.equal(opened,1);assert.equal(written,0);
   assert.ok(!fs.readFileSync(path.join(__dirname,'../App.tsx'),'utf8').includes('recordMeal(true)'));
 });
+
+it('all 232 local catalog entries map to journal snapshots without premature rounding',()=>{
+  const seed=require('../src/data/foods.json');
+  const {journalFood}=load('src/services/foodCatalog.ts');
+  assert.equal(seed.foods.length,232);
+  for(const source of seed.foods){
+    const f=journalFood(seed,source);
+    const basis={foodId:f.id,state:f.state,source:f.source,per100g:f.per100g};
+    for(const scale of [0.5,1,1.5]){
+      const quantityGrams=source.grams*scale;
+      const input=food.validateMealInput({name:f.name,mealType:'dinner',basis,quantityGrams,...food.calculatePortion(f.per100g,quantityGrams)});
+      for(const key of Object.keys(base))assert.ok(Math.abs(input[key]-source[key]*scale)<0.0001,source.name);
+    }
+  }
+});

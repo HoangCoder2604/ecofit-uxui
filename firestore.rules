@@ -1,6 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /food_catalog/da-nang {
+      allow get: if request.auth != null && request.auth.token.email_verified == true;
+      allow list, write: if false;
+    }
     function owner(uid) {return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true;}
     function nullableRange(d,key,lo,hi) {return d.get(key,null)==null || (d[key] is number && d[key]>=lo && d[key]<=hi);}
     function validAvoid(d) {
@@ -38,8 +42,9 @@ service cloud.firestore {
     function closeTo(a,b) {return a>=b-0.0001 && a<=b+0.0001;}
     function validBasis(d) {
       let b=d.basis;
-      return b is map && b.keys().hasOnly(['foodId','state','source','per100g'])
-        && b.foodId is string && b.foodId.size()>0 && b.foodId.size()<=120 && b.state in ['raw','cooked','packaged']
+      return b is map && b.keys().hasOnly(['foodId','state','source','per100g','servingGrams'])
+        && (!('servingGrams' in b) || (b.servingGrams is number && b.servingGrams>0 && b.servingGrams<=10000))
+        && b.foodId is string && b.foodId.size()>0 && b.foodId.size()<=120 && b.state in ['raw','cooked','packaged','dry','ready','portion']
         && b.source is map && b.source.keys().hasOnly(['title','url','accessedAt'])
         && b.source.title is string && b.source.title.size()>0 && b.source.title.size()<=200
         && b.source.url is string && b.source.url.size()<=1000 && b.source.url.matches('^https://[^\\s]+$')
