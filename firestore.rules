@@ -1,80 +1,100 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{userId} {
-      function owner() {
-        return request.auth != null && request.auth.uid == userId
-          && request.auth.token.email_verified == true;
-      }
-      function validProfile() {
-        return request.resource.data.keys().hasOnly([
-          'uid','name','email','heightCm','weightKg','goal',
-          'sex','birthDate','bodyFatMeasuredPercent','setupComplete',
-          'activityFactor','createdAt','updatedAt'
-        ])
-        && request.resource.data.uid == userId
-        && request.resource.data.name is string
-        && request.resource.data.name.size() <= 60
-        && request.resource.data.email == request.auth.token.email
-        && (request.resource.data.get('heightCm', null) == null || (request.resource.data.get('heightCm', null) is number && request.resource.data.get('heightCm', null) >= 80 && request.resource.data.get('heightCm', null) <= 250))
-        && (request.resource.data.get('weightKg', null) == null || (request.resource.data.get('weightKg', null) is number && request.resource.data.get('weightKg', null) >= 20 && request.resource.data.get('weightKg', null) <= 350))
-        && (request.resource.data.get('sex', null) == null || request.resource.data.get('sex', null) in ['male','female'])
-        && (request.resource.data.get('birthDate', null) == null || request.resource.data.get('birthDate', null) is string)
-        && (request.resource.data.get('goal', null) == null || request.resource.data.get('goal', null) in ['maintain', 'lose_weight', 'gain_weight'])        
-        && (request.resource.data.get('bodyFatMeasuredPercent', null) == null || (request.resource.data.get('bodyFatMeasuredPercent', null) is number && request.resource.data.get('bodyFatMeasuredPercent', null) >= 2 && request.resource.data.get('bodyFatMeasuredPercent', null) <= 75))
-        && request.resource.data.get('setupComplete', false) is bool
-        && (request.resource.data.get('activityFactor', null) == null || (request.resource.data.get('activityFactor', null) is number && request.resource.data.get('activityFactor', null) >= 1.2 && request.resource.data.get('activityFactor', null) <= 2.0));
-      }
-      // Create profile only AFTER verification, on first verified login.
-      allow create: if owner() && validProfile()
-        && request.resource.data.get('setupComplete', false) == false;
-      allow read: if owner();
-      allow update: if owner() && validProfile()
-        && request.resource.data.uid == resource.data.uid
-        && request.resource.data.email == resource.data.email
-        && request.resource.data.createdAt == resource.data.createdAt;
-      allow delete: if owner();
+    function owner(uid) {return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true;}
+    function nullableRange(d,key,lo,hi) {return d.get(key,null)==null || (d[key] is number && d[key]>=lo && d[key]<=hi);}
+    function validAvoid(d) {
+      let status=d.get('allergyStatus','unspecified');
+      let foods=d.get('avoidedFoods',[]);
+      return status in ['unspecified','none','avoid'] && foods is list && foods.size()<=2
+        && foods.toSet().size()==foods.size() && foods.hasOnly(['peanut','milk'])
+        && ((status=='avoid' && foods.size()>0) || (status!='avoid' && foods.size()==0));
     }
-    // Daily journals. Every read/write belongs to a verified user.
-    match /users/{userId}/meal_logs/{mealId} {
-      function verifiedOwner() {
-        return request.auth != null && request.auth.uid == userId
-          && request.auth.token.email_verified == true;
-      }
-      function validMeal() {
-        let d = request.resource.data;
-        return d.keys().hasOnly(['name','mealType','calories','proteinGrams','carbsGrams','fatGrams','quantityGrams','dateKey','createdAt'])
-          && d.keys().hasAll(['name','mealType','calories','proteinGrams','carbsGrams','fatGrams','dateKey','createdAt'])
-          && d.name is string && d.name.size() > 0 && d.name.size() <= 120
-          && d.mealType in ['breakfast','lunch','dinner','snack']
-          && d.dateKey is string && d.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-          && d.calories is number && d.calories >= 0 && d.calories <= 10000
-          && d.proteinGrams is number && d.proteinGrams >= 0 && d.proteinGrams <= 1000
-          && d.carbsGrams is number && d.carbsGrams >= 0 && d.carbsGrams <= 1500
-          && d.fatGrams is number && d.fatGrams >= 0 && d.fatGrams <= 1000
-          && (!('quantityGrams' in d) || (d.quantityGrams is number && d.quantityGrams >= 0 && d.quantityGrams <= 10000))
-          && d.createdAt == request.time;
-      }
-      allow read, delete: if verifiedOwner();
-      allow create: if verifiedOwner() && validMeal();
-      allow update: if false;
+    function completeProfile(d) {
+      return d.get('goal',null) in ['maintain','lose_weight','gain_weight'] && d.get('sex',null) in ['male','female']
+        && d.get('birthDate',null) is string && d.get('heightCm',null) is number && d.get('weightKg',null) is number
+        && d.get('activityFactor',null) is number && d.get('dailyBudgetVnd',null) is number
+        && d.get('allergyStatus','unspecified')!='unspecified';
     }
-    match /users/{userId}/water_logs/{waterId} {
-      function verifiedOwner() {
-        return request.auth != null && request.auth.uid == userId
-          && request.auth.token.email_verified == true;
-      }
-      allow read, delete: if verifiedOwner();
-      allow create: if verifiedOwner()
-        && request.resource.data.keys().hasOnly(['amountMl','dateKey','createdAt'])
-        && request.resource.data.keys().hasAll(['amountMl','dateKey','createdAt'])
-        && request.resource.data.amountMl is int
-        && request.resource.data.amountMl >= 1 && request.resource.data.amountMl <= 5000
-        && request.resource.data.dateKey is string
-        && request.resource.data.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-        && request.resource.data.createdAt == request.time;
-      allow update: if false;
+    function validProfile(uid) {
+      let d=request.resource.data;
+      return d.keys().hasOnly(['uid','name','email','heightCm','weightKg','goal','sex','birthDate','bodyFatMeasuredPercent','setupComplete','activityFactor','dailyBudgetVnd','allergyStatus','avoidedFoods','createdAt','updatedAt'])
+        && d.uid==uid && d.name is string && d.name.size()<=60 && d.email==request.auth.token.email
+        && nullableRange(d,'heightCm',80,250) && nullableRange(d,'weightKg',20,350)
+        && nullableRange(d,'activityFactor',1.2,2) && nullableRange(d,'bodyFatMeasuredPercent',2,75)
+        && nullableRange(d,'dailyBudgetVnd',1000,10000000)
+        && (d.get('sex',null)==null || d.sex in ['male','female'])
+        && (d.get('birthDate',null)==null || (d.birthDate is string && d.birthDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
+        && (d.get('goal',null)==null || d.goal in ['maintain','lose_weight','gain_weight'])
+        && validAvoid(d) && d.get('setupComplete',false) is bool
+        && (!d.get('setupComplete',false) || completeProfile(d)) && d.updatedAt==request.time;
     }
-
+    function validNutrients(d) {
+      return d.calories is number && d.calories>=0 && d.calories<=10000
+        && d.proteinGrams is number && d.proteinGrams>=0 && d.proteinGrams<=1000
+        && d.carbsGrams is number && d.carbsGrams>=0 && d.carbsGrams<=1500
+        && d.fatGrams is number && d.fatGrams>=0 && d.fatGrams<=1000;
+    }
+    function closeTo(a,b) {return a>=b-0.0001 && a<=b+0.0001;}
+    function validBasis(d) {
+      let b=d.basis;
+      return b is map && b.keys().hasOnly(['foodId','state','source','per100g'])
+        && b.foodId is string && b.foodId.size()>0 && b.foodId.size()<=120 && b.state in ['raw','cooked','packaged']
+        && b.source is map && b.source.keys().hasOnly(['title','url','accessedAt'])
+        && b.source.title is string && b.source.title.size()>0 && b.source.title.size()<=200
+        && b.source.url is string && b.source.url.size()<=1000 && b.source.url.matches('^https://[^\\s]+$')
+        && b.source.accessedAt is string && b.source.accessedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && b.per100g is map && b.per100g.keys().hasOnly(['calories','proteinGrams','carbsGrams','fatGrams']) && validNutrients(b.per100g)
+        && d.quantityGrams is number && d.quantityGrams>0
+        && closeTo(d.calories,b.per100g.calories * d.quantityGrams / 100.0)
+        && closeTo(d.proteinGrams,b.per100g.proteinGrams * d.quantityGrams / 100.0)
+        && closeTo(d.carbsGrams,b.per100g.carbsGrams * d.quantityGrams / 100.0)
+        && closeTo(d.fatGrams,b.per100g.fatGrams * d.quantityGrams / 100.0);
+    }
+    function validMeal() {
+      let d=request.resource.data;
+      return d.keys().hasOnly(['name','mealType','calories','proteinGrams','carbsGrams','fatGrams','quantityGrams','basis','dateKey','createdAt','updatedAt'])
+        && d.name is string && d.name.size()>0 && d.name.size()<=120 && d.name.matches('.*[^\\s].*')
+        && d.mealType in ['breakfast','lunch','dinner','snack'] && validNutrients(d)
+        && d.dateKey is string && d.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && (!('quantityGrams' in d) || (d.quantityGrams is number && d.quantityGrams>0 && d.quantityGrams<=10000))
+        && (!('basis' in d) || validBasis(d));
+    }
+    match /users/{uid} {
+      allow read,delete:if owner(uid);
+      allow create:if owner(uid) && validProfile(uid) && request.resource.data.createdAt==request.time && !request.resource.data.get('setupComplete',false);
+      allow update:if owner(uid) && validProfile(uid) && request.resource.data.uid==resource.data.uid
+        && request.resource.data.email==resource.data.email && request.resource.data.createdAt==resource.data.createdAt;
+    }
+    match /users/{uid}/meal_logs/{id} {
+      allow read,delete:if owner(uid);
+      allow create:if owner(uid) && validMeal() && request.resource.data.createdAt==request.time
+        && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt==request.time);
+      allow update:if owner(uid) && validMeal() && request.resource.data.updatedAt==request.time
+        && request.resource.data.createdAt==resource.data.createdAt && request.resource.data.dateKey==resource.data.dateKey;
+    }
+    match /users/{uid}/measurements/{day} {
+      function validMeasurement() {
+        let d=request.resource.data;
+        let p=getAfter(/databases/$(database)/documents/users/$(uid)).data;
+        return d.keys().hasOnly(['dateKey','weightKg','heightCm','bodyFatMeasuredPercent','createdAt','updatedAt'])
+          && d.dateKey==day && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && d.weightKg is number && d.weightKg>=20 && d.weightKg<=350
+          && nullableRange(d,'heightCm',80,250) && nullableRange(d,'bodyFatMeasuredPercent',2,75)
+          && d.weightKg==p.weightKg && d.get('heightCm',null)==p.get('heightCm',null)
+          && d.get('bodyFatMeasuredPercent',null)==p.get('bodyFatMeasuredPercent',null) && d.updatedAt==request.time;
+      }
+      allow read:if owner(uid);
+      allow create:if owner(uid) && validMeasurement() && request.resource.data.createdAt==request.time;
+      allow update:if owner(uid) && validMeasurement() && request.resource.data.createdAt==resource.data.createdAt;
+      allow delete:if owner(uid);
+    }
+    match /users/{uid}/water_logs/{id} {
+      allow read,delete:if owner(uid);
+      allow create:if owner(uid) && request.resource.data.keys().hasOnly(['amountMl','dateKey','createdAt'])
+        && request.resource.data.amountMl is int && request.resource.data.amountMl>=1 && request.resource.data.amountMl<=5000
+        && request.resource.data.dateKey is string && request.resource.data.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') && request.resource.data.createdAt==request.time;
+      allow update:if false;
+    }
   }
 }

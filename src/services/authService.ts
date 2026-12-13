@@ -11,29 +11,14 @@ import {
   getIdToken,
   type User,
 } from 'firebase/auth';
-import { doc, getDoc, serverTimestamp, setDoc, updateDoc, type Timestamp } from 'firebase/firestore';
+import { doc, getDoc, getDocFromServer, runTransaction, serverTimestamp, setDoc, updateDoc, type Timestamp } from 'firebase/firestore';
 import { auth } from './auth';
 import { db } from './firebase';
-import {
-  isHealthGoal, 
-  type BiologicalSex,
-  type HealthGoal,
-} from './healthCalculations';
+import { EMPTY_PROFILE, normalizeProfile, missingProfileFields, validateProfilePatch, type ProfileValues } from './profileModel';
+import { measurementForProfile } from './progressModel';
 
-export type EcoFitUserProfile = {
-  uid: string;
-  name: string;
-  email: string;
-  heightCm: number | null;
-  weightKg: number | null;
-  goal: HealthGoal | null;
-  sex?: BiologicalSex | null;
-  birthDate?: string | null;
-  bodyFatMeasuredPercent?: number | null;
-  setupComplete?: boolean;
-  activityFactor?: number | null;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
+export type EcoFitUserProfile = ProfileValues & {
+  uid:string;name:string;email:string;createdAt?:Timestamp;updatedAt?:Timestamp;
 };
 
 export async function registerUser(email: string, password: string, name: string): Promise<User> {
@@ -62,6 +47,7 @@ export async function registerUser(email: string, password: string, name: string
 }
 
 export async function ensureUserProfile(user: User, name?: string): Promise<void> {
+  if (!user.emailVerified || auth.currentUser?.uid !== user.uid) throw new Error('Cần xác minh email.');
   const ref = doc(db, 'users', user.uid);
   const existing = await getDoc(ref);
   if (existing.exists()) return;
@@ -69,14 +55,7 @@ export async function ensureUserProfile(user: User, name?: string): Promise<void
     uid: user.uid,
     name: (name ?? user.displayName ?? '').trim(),
     email: user.email ?? '',
-    heightCm: null,
-    weightKg: null,
-    goal: null,
-    sex: null,
-    birthDate: null,
-    bodyFatMeasuredPercent: null,
-    setupComplete: false,
-    activityFactor: null,
+    ...EMPTY_PROFILE,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
@@ -94,7 +73,7 @@ export async function loginUser(email: string, password: string): Promise<User> 
       throw error;
     }
     await getIdToken(user, true);
-    await ensureUserProfile(user);
+    // Profile creation/loading is coordinated once by the authenticated UI session.
     return user;
   } catch (error) {
     // On a failed verification check, never leave an unverified session open.
@@ -135,24 +114,17 @@ export function observeAuth(callback: (user: User | null) => void): () => void {
 export async function getUserProfile(uid: string): Promise<EcoFitUserProfile | null> {
   const current = auth.currentUser;
   if (!current || current.uid !== uid) throw new Error('Không có quyền đọc hồ sơ này.');
-  const snapshot = await getDoc(doc(db, 'users', uid));
+  // A failed server read must show an actionable error, never silently apply an old profile.
+  let timer:ReturnType<typeof setTimeout>|undefined;
+  const snapshot = await Promise.race([
+    getDocFromServer(doc(db,'users',uid)),
+    new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error('Profile load timeout'),{code:'deadline-exceeded'})),12000);}),
+  ]).finally(()=>clearTimeout(timer));
   if (!snapshot.exists()) return null;
-  const data = snapshot.data();
-  return {
-    uid: snapshot.id,
-    name: typeof data.name === 'string' ? data.name : '',
-    email: typeof data.email === 'string' ? data.email : '',
-    heightCm: typeof data.heightCm === 'number' ? data.heightCm : null,
-    weightKg: typeof data.weightKg === 'number' ? data.weightKg : null,
-    goal: isHealthGoal(data.goal) ? data.goal : null,
-    sex: data.sex === 'male' || data.sex === 'female' ? data.sex : null,
-    birthDate: typeof data.birthDate === 'string' ? data.birthDate : null,
-    bodyFatMeasuredPercent: typeof data.bodyFatMeasuredPercent === 'number' ? data.bodyFatMeasuredPercent : null,
-    setupComplete: data.setupComplete === true,
-    activityFactor: typeof data.activityFactor === 'number' ? data.activityFactor : null,
-    createdAt: data.createdAt,
-    updatedAt: data.updatedAt,
-  };
+  const data=snapshot.data();
+  const profile=normalizeProfile(data);
+  return {...profile,uid:snapshot.id,name:typeof data.name==='string'?data.name:'',email:typeof data.email==='string'?data.email:'',
+    setupComplete:profile.setupComplete && missingProfileFields(profile).length===0,createdAt:data.createdAt,updatedAt:data.updatedAt};
 }
 
 export async function sendVerificationEmail(): Promise<void> {
@@ -172,20 +144,31 @@ export async function refreshVerification(): Promise<boolean> {
   return user.emailVerified;
 }
 
-export async function saveHealthProfile(uid: string, values: {
-  sex?: BiologicalSex;
-  goal?: HealthGoal;
-  birthDate?: string;
-  heightCm?: number;
-  weightKg?: number;
-  bodyFatMeasuredPercent?: number;
-  setupComplete?: boolean;
-  activityFactor?: number | null;
-}): Promise<void> {
-  const user = auth.currentUser;
-  if (!user || user.uid !== uid || !user.emailVerified) throw new Error('Cần xác minh email để lưu hồ sơ.');
-  if (values.goal !== undefined && !isHealthGoal(values.goal)) throw new Error('Mục tiêu sức khỏe không hợp lệ.');
-  await updateDoc(doc(db, 'users', uid), { ...values, updatedAt: serverTimestamp() });
+export async function saveHealthProfile(uid:string,values:Partial<ProfileValues>):Promise<void> {
+  const user=auth.currentUser;
+  if(!user || user.uid!==uid || !user.emailVerified)throw new Error('Cần xác minh email để lưu hồ sơ.');
+  const profileRef=doc(db,'users',uid);
+  await runTransaction(db,async tx=>{
+    const snapshot=await tx.get(profileRef);
+    if(!snapshot.exists())throw new Error('Chưa tải được hồ sơ. Hãy thử tải lại.');
+    const existing=normalizeProfile(snapshot.data());
+    const needsMigration=existing.setupComplete && missingProfileFields(existing).length>0;
+    if(needsMigration)existing.setupComplete=false;
+    // Record valid measurements even when they make the old goal unsuitable.
+    // Reopen setup instead of keeping a completed profile with an unsafe target.
+    const candidate=normalizeProfile({...existing,...values});
+    const reopenSetup=existing.setupComplete && values.setupComplete===undefined && missingProfileFields(candidate).length>0;
+    const valid=validateProfilePatch({...values,...(reopenSetup?{setupComplete:false}:{})},existing);
+    const merged={...existing,...valid};
+    const measurement=measurementForProfile(merged);
+    const changed=['weightKg','heightCm','bodyFatMeasuredPercent'].some(key=>key in valid && valid[key as keyof ProfileValues]!==existing[key as keyof ProfileValues]);
+    const record=measurement?doc(db,'users',uid,'measurements',measurement.dateKey):null;
+    // Read before all writes. Save the profile and its daily measurement atomically.
+    const touchesMeasurement=['weightKg','heightCm','bodyFatMeasuredPercent'].some(key=>key in valid);
+    const oldMeasurement=record && touchesMeasurement ? await tx.get(record) : null;
+    tx.update(profileRef,{...valid,...(needsMigration && values.setupComplete===undefined?{setupComplete:false}:{}),updatedAt:serverTimestamp()});
+    if(record && measurement && touchesMeasurement && (changed || !oldMeasurement?.exists()))tx.set(record,{...measurement,createdAt:oldMeasurement?.exists()?oldMeasurement.data().createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  });
 }
 
 export async function changeDisplayName(uid: string, name: string): Promise<void> {

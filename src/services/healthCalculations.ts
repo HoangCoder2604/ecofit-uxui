@@ -30,6 +30,44 @@ export function calculateEnergyTarget(
   const lowerLimit = sex === 'female' ? 1200 : 1500;
   return target >= lowerLimit ? target : null;
 }
+export type MacroTargets = {
+  proteinGrams: number;
+  carbsGrams: number;
+  fatGrams: number;
+};
+
+// Preserve the current MVP split. This is not an individualized prescription.
+export const MACRO_SPLIT = {
+  protein: 0.25,
+  carbs: 0.50,
+  fat: 0.25,
+} as const;
+
+export const MACRO_KCAL_PER_GRAM = {
+  protein: 4,
+  carbs: 4,
+  fat: 9,
+} as const;
+
+export function calculateMacroTargets(targetKcal: number): MacroTargets | null {
+  if (!Number.isFinite(targetKcal) || targetKcal <= 0) return null;
+
+  return {
+    proteinGrams: targetKcal * MACRO_SPLIT.protein / MACRO_KCAL_PER_GRAM.protein,
+    carbsGrams: targetKcal * MACRO_SPLIT.carbs / MACRO_KCAL_PER_GRAM.carbs,
+    fatGrams: targetKcal * MACRO_SPLIT.fat / MACRO_KCAL_PER_GRAM.fat,
+  };
+}
+
+/** Returns raw BMI. Round only when displaying it. */
+export function calculateBmi(heightCm: number, weightKg: number): number | null {
+  if (!Number.isFinite(heightCm) || !Number.isFinite(weightKg) ||
+      heightCm < 80 || heightCm > 250 || weightKg < 20 || weightKg > 350) {
+    return null;
+  }
+  return weightKg / (heightCm / 100) ** 2;
+}
+
 export type HealthInput = {
   goal?: HealthGoal;
   sex: BiologicalSex | null;
@@ -66,8 +104,9 @@ export function getAge(iso: string, today = new Date()): number | null {
 export function calculateHealth(input: HealthInput) {
   const {sex, birthDate, heightCm, weightKg} = input;
   const age = getAge(birthDate);
-  if ((sex!== 'male' && sex !== 'female') || age == null || age < 18 || age > 110 || !Number.isFinite(heightCm) || !Number.isFinite(weightKg) || heightCm < 80 || heightCm > 250 || weightKg < 20 || weightKg > 350) return null;
-  const bmiRaw = weightKg / (heightCm/100)**2;
+  if ((sex !== 'male' && sex !== 'female') || age == null || age < 18 || age > 110) return null;
+  const bmiRaw = calculateBmi(heightCm, weightKg);
+  if (bmiRaw === null) return null;
   // Mifflin-St Jeor resting metabolic rate for adults; estimate only.
   const bmrKcal = Math.round(10 * weightKg + 6.25 * heightCm - 5 * age + (sex === 'male' ? 5 : -161));
   // Default sedentary factor until user activity choice is explicitly mapped.
@@ -93,6 +132,8 @@ export function calculateHealth(input: HealthInput) {
   );
 
   if (targetKcal === null) return null;
+  const macroTargets = calculateMacroTargets(targetKcal);
+  if (macroTargets === null) return null;
   // Deurenberg et al. population BMI/age/sex estimate; NOT measured fat percentage.
   const estimated = 1.2*bmiRaw + 0.23*age - 10.8*(sex === 'male'?1:0) - 5.4;
   return {
@@ -101,5 +142,6 @@ export function calculateHealth(input: HealthInput) {
     bodyFatEstimatePercent: estimated > 0 && estimated < 75 ? Number(estimated.toFixed(1)) : null,
     activityFactor,
     goal,
+    macroTargets,
   };
 }

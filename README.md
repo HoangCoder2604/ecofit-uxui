@@ -97,7 +97,7 @@ Dành cho **người trưởng thành**, kết quả là ước tính, không th
 - **BMR** theo **Mifflin–St Jeor**: `10×kg + 6.25×cm − 5×tuổi + 5` (nam), hoặc `−161` (nữ).
 - **TDEE** = `BMR × activityFactor`; mức hệ số có trong app gồm 1.2 (ít), 1.375 (nhẹ), 1.55 (vừa).
 - **Tỷ lệ mỡ ước tính** theo **Deurenberg**: `1.2×BMI + 0.23×tuổi − 10.8×(nam=1, nữ=0) − 5.4`. Độ sai lệch ở từng cá nhân có thể lớn; không coi đây là số đo thực.
-- Mức năng lượng mục tiêu hiện mặc định dựa trên TDEE duy trì, chưa cộng/trừ theo mục tiêu tăng/giảm cân. Calorie đã ăn và các thành phần tập luyện/dinh dưỡng khác còn có dữ liệu minh họa.
+- Năng lượng mục tiêu: giữ cân = TDEE; tăng cân = TDEE + 300; giảm cân trừ mức nhỏ hơn giữa 15% TDEE và 300 kcal, chặn khi BMI <18,5 hoặc dưới ngưỡng nữ 1.200/nam 1.500 kcal. Macro dùng chung tỷ lệ P/C/F 25/50/25; không làm tròn trước khi tính lượng còn lại.
 
 ## 5. Firestore Rules & xử lý lỗi phổ biến
 
@@ -130,7 +130,7 @@ Nội dung `firestore.rules` trong project cần được quản lý nhất quá
 - Giao diện tối là mặc định. Vào **Cá nhân → Tùy chỉnh ứng dụng → Giao diện** để chọn **Sáng / Tối**; lựa chọn được lưu trên thiết bị và áp dụng cho toàn bộ màn hình, hộp thoại, biểu mẫu và danh mục màn hình. Lựa chọn cũ được giữ lại nếu bạn đã chọn rõ ràng trước đó.
 - Đăng ký/đăng nhập dùng Firebase Authentication; email cần xác minh thật trước khi vào ứng dụng. Luồng OTP 6 chữ số ban đầu của Figma không được dùng cho Firebase Email/Password.
 - Ghi thêm 250 ml nước; thay đổi số lần tập; chạy/tạm dừng đồng hồ 30 giây; chọn thực phẩm và bật/tắt lời nhắc.
-- Hồ sơ tài khoản và chỉ số cơ thể được lưu trong Cloud Firestore; các module ăn uống/tập luyện/nước và phần tương tác demo còn dùng state cục bộ/AsyncStorage. Không lưu mật khẩu trong Firestore.
+- Hồ sơ, nhật ký ăn/nước và lịch sử số đo dùng Firestore theo UID. AsyncStorage của giao diện chỉ lưu lựa chọn sáng/tối; dữ liệu demo khác tồn tại trong phiên và bị xóa khi đổi tài khoản. Không lưu mật khẩu trong Firestore hoặc AsyncStorage.
 - Nhấn giữ tiêu đề để mở danh mục, sau đó chọn **Đặt lại dữ liệu mẫu** để quay về trạng thái ban đầu.
 
 
@@ -256,3 +256,27 @@ Lưu ý giai đoạn hiện tại: lịch sử 7 ngày, biểu đồ tiến đ�
 - Trong lịch sử, có thể mở đúng món ăn đã lưu và xóa từng bản ghi. Khi xóa bản ghi quá khứ, chỉ ngày đó được cập nhật; khi xóa hôm nay, thống kê Trang chủ tự cập nhật qua listener.
 - Cấu trúc dữ liệu và Firestore Rules không thay đổi. Không cần Publish Rules lại chỉ vì bổ sung nút chọn ngày.
 - Test: chọn ngày hôm qua có dữ liệu, kiểm tra tổng; chọn hôm nay để thấy tổng mới; đăng xuất/đăng nhập lại và xác nhận lịch sử vẫn còn.
+
+
+## Cập nhật ngày 12–13/12: ăn uống, hồ sơ và tiến độ
+
+Xem [hướng dẫn nghiệm thu và schema](docs/Backlog_12_13.md).
+
+- Thêm/sửa món từ nhật ký theo ngày hoặc chi tiết; sửa giữ nguyên ngày và thời điểm tạo. Tổng ăn uống cập nhật qua listener Firestore.
+- Chọn thực phẩm có nguồn theo 100 g, phân biệt sống/chín; nhập gram hoặc số phần có khối lượng xác định. Danh mục khởi đầu có hai mục gạo/cơm USDA SR28; chưa phải kho thực phẩm đầy đủ cho AI. Nhập thủ công dùng giá trị trên nhãn cho cả khẩu phần.
+- Lưu/khôi phục ngân sách `dailyBudgetVnd`, `allergyStatus`, `avoidedFoods`; lựa chọn không dị ứng loại trừ các thực phẩm tránh. Hồ sơ cũ thiếu các trường này cần hoàn thiện lại thiết lập, không tự gán ngân sách/dị ứng.
+- Màn Tiến độ và lịch sử cân nặng đọc `users/{uid}/measurements/{YYYY-MM-DD}`, mỗi ngày Việt Nam một bản ghi mới nhất; không tạo lại lịch sử trước ngày bắt đầu ghi.
+- Lỗi tải hồ sơ có nút thử lại/đăng xuất. Deep link không bỏ qua đăng nhập. Kết quả tải muộn từ phiên cũ bị bỏ qua.
+- `firestore.rules` mới phải được Publish vào đúng project thử nghiệm trước khi nghiệm thu Firebase thật. File `firebase.json` phục vụ emulator; không tự deploy Rules khi chạy app.
+
+Kiểm thử cục bộ (Node 20+, Firebase CLI 15.34.1 và Java 21+ cho Rules):
+
+```bash
+npm run test:core
+npm run typecheck
+npm run validate:design
+npm run test:rules
+npm run export:web
+```
+
+`test:rules` chỉ dùng project `demo-ecofit` trên emulator port 8085. Cài Firebase CLI nếu máy chưa có; không cần đăng nhập tài khoản Firebase để kiểm thử project demo.
