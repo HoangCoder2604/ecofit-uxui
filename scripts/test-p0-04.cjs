@@ -56,7 +56,7 @@ function mountEditor(props){
 }
 function frontend(current){
   const writes=[];
-  const ctx={current,nav:{},byId:new Map(),overlay:null,verified:true,
+  const ctx={current,profileLoading:false,nav:{},byId:new Map(),overlay:null,verified:true,
     authUser:{emailVerified:true,uid:'owner'},sessionUid:{current:'owner'},journalBusy:false,
     cancelPending(){},content:()=>current===21?'Thêm món ăn':'Thêm vào nhật ký',
     setJournalError:v=>ctx.error=v,setSuggestedMeal:v=>ctx.suggestion=v,setJournalListOpen(){},

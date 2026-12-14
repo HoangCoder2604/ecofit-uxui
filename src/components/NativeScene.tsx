@@ -12,6 +12,7 @@ import { initialChoice } from '../design/sceneState';
 import { colorContext, themeStyle, useTheme, type ColorContext } from '../design/theme';
 
 export type SceneActions = {
+  busy?: boolean;
   onPress: (node: DesignNode) => void;
   onDirectory: () => void;
   onField: (key: string, value: string) => void;
@@ -104,7 +105,7 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
         : (typeStyle.color || colors.muted);
       // The unit is a separate label: the numeric keyboard can never remove it.
       const field = <TextInput testID={'input-'+input.key} accessibilityLabel={fieldLabels[input.key]||'Nhập giá trị'}
-        value={numericValue} placeholder={unit ? (unit === 'cm' ? '178' : '76') : input.placeholder}
+        editable={!actions.busy} value={numericValue} placeholder={unit ? (unit === 'cm' ? '178' : '76') : input.placeholder}
         placeholderTextColor={placeholderColor} secureTextEntry={input.password} keyboardAppearance={isDark?'dark':'light'} selectionColor={colors.accent}
         autoCapitalize="none" autoCorrect={false} keyboardType={input.numeric?'decimal-pad':input.key==='email'?'email-address':'default'}
         returnKeyType={input.key==='chat'?'send':'done'}
@@ -166,7 +167,7 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
     <Text style={{color:'white',fontFamily:'Manrope_700Bold',fontSize:14}}>Khám phá EcoFit</Text>
     <Text style={{color:'white',fontFamily:'Manrope_700Bold',fontSize:21}}>→</Text>
   </Pressable>;
-  if(interactive)return <Pressable hitSlop={{left:x,right:x,top:y,bottom:y}} testID={node.id} accessibilityLabel={actionLabel(node,text)}
+  if(interactive)return <Pressable disabled={actions.busy} hitSlop={{left:x,right:x,top:y,bottom:y}} testID={node.id} accessibilityLabel={actionLabel(node,text)}
     accessibilityRole={reminder?'switch':isChoice?'checkbox':node.name?.startsWith('Tab /')?'tab':'button'}
     aria-checked={reminder?(actions.reminders[node.id||'']??true):isChoice?active:undefined}
     accessibilityState={reminder?{checked:actions.reminders[node.id||'']??true}:isChoice?{checked:active}:appearance?{selected:Boolean(changed)}:undefined} onPress={()=>actions.onPress(node)} onLongPress={node.name==='Frame'&&!text?actions.onDirectory:undefined}

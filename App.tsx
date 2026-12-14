@@ -39,6 +39,8 @@ import { calculateBmi, calculateHealth, parseBirthday, formatBirthday, type Biol
 import { allergySelection, profileToFields, profileChoices, type ProfileValues } from "./src/services/profileModel";
 import { isPublicScreen, isCurrentSession, profileLoadMessage } from "./src/services/sessionState";
 import { subscribeMeasurements, type Measurement } from "./src/services/progressService";
+import { watchLoad, loadErrorMessage } from './src/services/loadState';
+import { watchJournalDay } from './src/services/journalLoad';
 import { ProgressDashboard } from "./src/components/ProgressDashboard";
 import { MealEditor } from "./src/components/MealEditor";
 import { NativeScene, SceneActions } from "./src/components/NativeScene";
@@ -126,6 +128,8 @@ function Frontend() {
   const [verified, setVerified] = useState(false);
   const [verificationOpen, setVerificationOpen] = useState(false);
   const [profileLoading, setProfileLoading] = useState(false);
+  const profileSaveRequest=useRef<object|null>(null);
+  const [profileSaveError,setProfileSaveError]=useState('');
   const [authReady,setAuthReady] = useState(false);
   const [profileStatus,setProfileStatus] = useState<'idle'|'loading'|'ready'|'error'>('idle');
   const [profileError,setProfileError] = useState('');
@@ -141,6 +145,9 @@ function Frontend() {
   const [selectedMeal, setSelectedMeal] = useState<MealEntry | null>(null);
   const [waterEntries, setWaterEntries] = useState<WaterEntry[]>([]);
   const [journalLoaded, setJournalLoaded] = useState(false);
+  const [journalReadError,setJournalReadError]=useState('');
+  const [journalRetry,setJournalRetry]=useState(0);
+  const [historyRetry,setHistoryRetry]=useState(0);
   const [journalBusy, setJournalBusy] = useState(false);
   const [suggestedMeal,setSuggestedMeal]=useState<(FoodSelection & {mealType:MealType}) | null>(null);
   const [mealEditor, setMealEditor] = useState(false);
@@ -188,6 +195,7 @@ function Frontend() {
         setMealEditor(false);setWaterEditor(false);setJournalListOpen(null);setGoalPickerOpen(false);
         setOverlay(null);setEditor(null);setDirectory(false);setProfileLoading(false);
         setProfileStatus('idle');setProfileError('');setJournalError('');setHistoryError('');
+        setProfileSaveError('');profileSaveRequest.current=null;setJournalReadError('');
         scrollPositions.current={};
         if(pending.current)clearTimeout(pending.current);
         if(!nextUid)setHistory(h=>isPublicScreen(h[h.length-1])?h:[9]);
@@ -223,12 +231,11 @@ function Frontend() {
   useEffect(()=>{
     setMeasurements([]);setMeasurementsLoaded(false);setMeasurementsError('');
     if(!authUser?.emailVerified || profileStatus!=='ready')return;
-    let active=true;const uid=authUser.uid;
-    const fail=(error:Error)=>{if(isCurrentSession(uid,sessionUid.current,active)){setMeasurementsError(profileLoadMessage(error));setMeasurementsLoaded(true);}};
-    let stop=()=>{};
-    try {stop=subscribeMeasurements(uid,rows=>{if(isCurrentSession(uid,sessionUid.current,active)){setMeasurements(rows);setMeasurementsLoaded(true);}},fail);}
-    catch(error){fail(error as Error);}
-    return()=>{active=false;stop();};
+    const uid=authUser.uid;
+    return watchLoad<Measurement[]>((data,error)=>subscribeMeasurements(uid,data,error),
+      rows=>{setMeasurements(rows);setMeasurementsLoaded(true);},
+      error=>{setMeasurements([]);setMeasurementsError(loadErrorMessage(error,'số đo'));setMeasurementsLoaded(true);},
+      ()=>sessionUid.current===uid);
   },[authUser?.uid,authUser?.emailVerified,profileStatus,measurementsRetry]);
 
   // Keep both journals per authenticated user, never from global demo storage.
@@ -239,34 +246,16 @@ function Frontend() {
     return () => { sub.remove(); clearInterval(interval); };
   }, []);
   useEffect(() => {
-    setMeals([]); setWaterEntries([]); setJournalLoaded(false);
-    if (!authUser?.emailVerified) return;
-    let active = true;
-    let loadedMeals = false, loadedWater = false;
-    const complete = () => { if (active && loadedMeals && loadedWater) setJournalLoaded(true); };
-    const error = (err: Error) => {
-      if (!active) return;
-      const code = (err as Error & { code?: string }).code || "unknown";
-      console.error("[EcoFit] Không tải được nhật ký Firestore:", code, err.message);
-      if (code === "permission-denied") {
-        showToast("Không thể truy cập nhật ký. Vui lòng kiểm tra quyền Firebase.");
-      } else if (code === "unavailable" || code === "deadline-exceeded") {
-        showToast("Chưa kết nối được. Vui lòng kiểm tra mạng và thử lại.");
-      } else {
-        showToast("Không tải được nhật ký. Vui lòng thử lại.");
-      }
-    };
-    let stopMeals = () => {}, stopWater = () => {};
-    try {
-      stopMeals = subscribeMeals(authUser.uid, dateKey, rows => {
-        if (active) { setMeals(rows); loadedMeals = true; complete(); }
-      }, error);
-      stopWater = subscribeWater(authUser.uid, dateKey, rows => {
-        if (active) { setWaterEntries(rows); loadedWater = true; complete(); }
-      }, error);
-    } catch (_err) { /* a previous unverified session must never expose another user's data */ }
-    return () => { active = false; stopMeals(); stopWater(); };
-  }, [authUser?.uid, authUser?.emailVerified, dateKey, showToast]);
+    setMeals([]); setWaterEntries([]); setJournalLoaded(false);setJournalReadError('');
+    if (!authUser?.emailVerified || profileStatus!=='ready') return;
+    const uid=authUser.uid;
+    return watchJournalDay(uid,dateKey,day=>{
+      setMeals(day.meals);setWaterEntries(day.water);setJournalReadError('');setJournalLoaded(true);
+    },error=>{
+      setMeals([]);setWaterEntries([]);setJournalLoaded(false);
+      setJournalReadError(loadErrorMessage(error,'nhật ký hôm nay'));
+    },()=>sessionUid.current===uid);
+  }, [authUser?.uid, authUser?.emailVerified, profileStatus, dateKey, journalRetry]);
 
   // Read only the selected calendar day inside the history dialog.
   // Unsubscribe whenever the dialog closes, the day changes, or the account changes.
@@ -276,30 +265,17 @@ function Frontend() {
     setHistoryLoaded(false);
     setHistoryError("");
     if (!journalListOpen || !authUser?.emailVerified) return;
-    let active = true;
-    const handleError = (err: Error) => {
-      if (!active) return;
-      const code = (err as Error & {code?: string}).code;
-      console.error("[EcoFit] Lỗi đọc lịch sử:", code || "unknown", err.message);
-      setHistoryError(code === "permission-denied"
-        ? "Bạn chưa có quyền xem nhật ký. Hãy kiểm tra Firestore Rules."
-        : "Không tải được nhật ký ngày này. Vui lòng thử lại.");
-      setHistoryLoaded(true);
-    };
-    try {
-      const unsubscribe = journalListOpen === "meal"
-        ? subscribeMeals(authUser.uid, historyDateKey, entries => {
-            if (active) {setHistoryMeals(entries);setHistoryLoaded(true);}
-          }, handleError)
-        : subscribeWater(authUser.uid, historyDateKey, entries => {
-            if (active) {setHistoryWater(entries);setHistoryLoaded(true);}
-          }, handleError);
-      return () => {active = false;unsubscribe();};
-    } catch (error) {
-      handleError(error instanceof Error ? error : new Error("Không tải được lịch sử"));
-      return () => {active = false;};
-    }
-  }, [journalListOpen, historyDateKey, authUser?.uid, authUser?.emailVerified]);
+    const uid=authUser.uid;
+    return watchLoad<MealEntry[]|WaterEntry[]>((data,error)=>journalListOpen==='meal'
+      ? subscribeMeals(uid,historyDateKey,data,error)
+      : subscribeWater(uid,historyDateKey,data,error),entries=>{
+        if(journalListOpen==='meal')setHistoryMeals(entries as MealEntry[]);
+        else setHistoryWater(entries as WaterEntry[]);
+        setHistoryError('');setHistoryLoaded(true);
+      },error=>{setHistoryMeals([]);setHistoryWater([]);setHistoryError(loadErrorMessage(error,'nhật ký ngày này'));setHistoryLoaded(true);},
+      ()=>sessionUid.current===uid);
+  }, [journalListOpen, historyDateKey, authUser?.uid, authUser?.emailVerified, historyRetry]);
+
   const openJournalHistory = (kind: "meal"|"water") => {
     setHistoryDateKey(localDateKey());
     setJournalListOpen(kind);
@@ -499,6 +475,7 @@ function Frontend() {
   const macroTargetF = health?.macroTargets.fatGrams ?? 0;
   const saveHealth = async (complete = false) => {
     if (!authUser?.emailVerified) { setVerificationOpen(true); return false; }
+    if(profileSaveRequest.current)return false;
     const goal = data.fields.goal;
 
     if (!isHealthGoal(goal)) {
@@ -513,7 +490,8 @@ function Frontend() {
     }
     if(profileStatus!=='ready'){showToast("Hãy chờ tải hồ sơ hoặc thử tải lại.");return false;}
     const uid=authUser.uid;
-    setProfileLoading(true);
+    const request={};profileSaveRequest.current=request;
+    setProfileLoading(true);setProfileSaveError('');
     try {
       await saveHealthProfile(uid, {
         goal,
@@ -533,14 +511,21 @@ function Frontend() {
       if (complete) patch({setupComplete:true});
       showToast("Đã lưu thông tin thành công!");
       return true;
-    } catch (error) { showToast(firebaseErrorMessage(error)); return false; }
-    finally { if(sessionUid.current===uid)setProfileLoading(false); }
+    } catch (error) {
+      if(sessionUid.current===uid){const message=firebaseErrorMessage(error);setProfileSaveError(message);showToast(message);}
+      return false;
+    } finally {
+      if(profileSaveRequest.current===request){profileSaveRequest.current=null;if(sessionUid.current===uid)setProfileLoading(false);}
+    }
   };
   const saveName = async (name:string) => {
     if (!authUser?.emailVerified) {setVerificationOpen(true);return false;}
-    const uid=authUser.uid;
+    if(profileSaveRequest.current)return false;
+    const uid=authUser.uid,request={};profileSaveRequest.current=request;
+    setProfileLoading(true);setProfileSaveError('');
     try { await changeDisplayName(uid,name); if(sessionUid.current!==uid)return false; setDisplayName(name.trim()); showToast("Đã lưu tên thành công!"); return true; }
-    catch (error) {showToast(firebaseErrorMessage(error));return false;}
+    catch (error) {if(sessionUid.current===uid){const message=firebaseErrorMessage(error);setProfileSaveError(message);showToast(message);}return false;}
+    finally{if(profileSaveRequest.current===request){profileSaveRequest.current=null;if(sessionUid.current===uid)setProfileLoading(false);}}
   };
   const cancelPending = useCallback(() => {
     if (pending.current) clearTimeout(pending.current);
@@ -566,6 +551,7 @@ function Frontend() {
   },[current,selectedMeal,go]);
   const back = useCallback(() => {
     cancelPending();
+    if(profileLoading)return;
     if (directory) {
       setDirectory(false);
       return;
@@ -579,7 +565,7 @@ function Frontend() {
       return;
     }
     setHistory((h) => (h.length > 1 ? h.slice(0, -1) : [1]));
-  }, [overlay, editor, directory, cancelPending]);
+  }, [overlay, editor, directory, cancelPending, profileLoading]);
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (!directory && !editor && !overlay && history.length === 1) return false;
@@ -686,6 +672,7 @@ function Frontend() {
   }, []);
 
   const press = (node: DesignNode) => {
+    if(profileLoading)return;
     cancelPending();
     const name = node.name || "",
       text = content(node).trim(),
@@ -1007,6 +994,7 @@ function Frontend() {
   };
   const actions: SceneActions = {
     onPress: press,
+    busy: profileLoading,
     onDirectory: () => {},
     waterProgress: journalLoaded ? Math.min(1,drankMl / waterGoalMl) : 0,
     onField: setField,
@@ -1074,7 +1062,7 @@ function Frontend() {
       }
       if (current === 2 && node.id === "I244:4658;121:2603") {
         return journalLoaded ? Math.round(totals.calories).toLocaleString("vi-VN") + " / " +
-          (energyTarget ? energyTarget.toLocaleString("vi-VN") : "—") + " kcal" : "Đang tải...";
+          (energyTarget ? energyTarget.toLocaleString("vi-VN") : "—") + " kcal" : journalReadError ? "Chưa tải được" : "Đang tải...";
       }
       if (current === 19 && node.id === "151:3452") {
         let days = 0;
@@ -1147,6 +1135,13 @@ function Frontend() {
           if (node.id === "I209:4192;143:3230") return "Đã có trong nhật ký";
         }
       }
+      const journalValueIds=[
+        '244:4493','244:4495','244:4499','244:4551','I244:4658;121:2603',
+        'I152:3484;143:3249','I152:3487;143:3249','152:3491','152:3492','152:3495','152:3496','152:3499','152:3500',
+        'I207:3950;143:3249','207:3959','207:3964','207:3969','207:3960','207:3965','207:3970',
+        'I157:3532;143:3249','157:3542','157:3580','192:3390','I192:3395;143:3249','I192:3398;143:3249',
+      ];
+      if(!journalLoaded && journalValueIds.includes(node.id||''))return journalReadError?'Chưa tải được':'Đang tải...';
       if (current === 1) {
         const remaining = Math.max(0, energyTarget - totals.calories);
         if (node.id === "244:4493") return journalLoaded ? Math.round(totals.calories).toLocaleString("vi-VN") : "—";
@@ -1314,9 +1309,18 @@ function Frontend() {
             } : undefined}/>
             : current===5 || current===61 ? <ProgressDashboard entries={measurements} loading={!measurementsLoaded} error={measurementsError}
             onRetry={()=>setMeasurementsRetry(n=>n+1)} onUpdate={()=>setEditor({key:'weight',label:'Cân nặng hôm nay (kg)',value:data.fields.weight || ''})}
-            onNavigate={go} detail={current===61} calories={totals.calories} waterMl={drankMl} journalLoaded={journalLoaded} targetKcal={health?.targetKcal ?? null}/>
+            onNavigate={go} detail={current===61} calories={totals.calories} waterMl={drankMl} journalLoaded={journalLoaded} journalError={journalReadError} targetKcal={health?.targetKcal ?? null}/>
             : <NativeScene screen={screen} actions={actions} />}
         </SplashMotion>
+        {[1,2,5,21,27,34,35,36,61].includes(current) && (!journalLoaded || journalReadError) && authUser?.emailVerified &&
+          <View accessibilityLiveRegion="polite" style={{position:'absolute',top:Math.max(insets.top+45,88),left:16,right:16,zIndex:17,padding:12,gap:8,borderRadius:12,backgroundColor:colors.surface,borderWidth:1,borderColor:colors.border}}>
+            <Text accessibilityRole={journalReadError?'alert':undefined} style={{color:colors.text}}>{journalReadError || 'Đang tải nhật ký hôm nay...'}</Text>
+            {!!journalReadError && <Pressable accessibilityRole="button" accessibilityLabel="Thử tải lại nhật ký hôm nay" onPress={()=>setJournalRetry(n=>n+1)}><Text style={{color:colors.accent}}>Thử tải lại</Text></Pressable>}
+          </View>}
+        {(profileLoading || profileSaveError) && [13,14,15,16,17,18,19,20,62,63].includes(current) &&
+          <View accessibilityLiveRegion="polite" style={{position:'absolute',top:Math.max(insets.top+45,88),left:16,right:16,zIndex:18,padding:12,borderRadius:12,backgroundColor:colors.surface}}>
+            <Text accessibilityRole={profileSaveError?'alert':undefined} style={{color:colors.text}}>{profileLoading?'Đang lưu hồ sơ...':`${profileSaveError} Thông tin đang nhập vẫn được giữ; hãy bấm lưu lại.`}</Text>
+          </View>}
         {[1,18,19,34,63].includes(current) && !health && <Pressable onPress={()=>go(13)}
           style={{position:'absolute',top:Math.max(insets.top+8,48),alignSelf:'center',zIndex:16,backgroundColor:colors.surface,padding:12,borderRadius:12,borderWidth:1,borderColor:colors.border}}>
           <Text style={{color:colors.text}}>Hoàn thiện hồ sơ để tính mục tiêu</Text></Pressable>}
@@ -1421,7 +1425,8 @@ function Frontend() {
               </Pressable>
             )}
             {!historyLoaded ? <Text style={{color:colors.muted}}>Đang tải dữ liệu ngày đã chọn...</Text> :
-              historyError ? <Text style={{color:"#ff8d88"}}>{historyError}</Text> :
+              historyError ? <View style={{gap:8}}><Text accessibilityRole="alert" style={{color:colors.text}}>{historyError}</Text>
+                <Pressable accessibilityRole="button" accessibilityLabel="Thử tải lại nhật ký ngày đã chọn" onPress={()=>setHistoryRetry(n=>n+1)} style={{padding:10,backgroundColor:colors.input,borderRadius:10}}><Text style={{color:colors.accent}}>Thử tải lại</Text></Pressable></View> :
               <View style={{backgroundColor:colors.input,padding:12,borderRadius:12}}>
                 <Text style={{fontFamily:bodyFont,color:colors.text}}>{journalListOpen==="meal"
                   ? `${historyDayMealsTotal.count} bữa · ${Math.round(historyDayMealsTotal.calories).toLocaleString("vi-VN")} kcal`
@@ -1639,7 +1644,7 @@ function Frontend() {
               accessibilityLabel={editor?.label}
               placeholderTextColor={colors.muted}
               selectionColor={colors.accent}
-              value={editor?.value || ""}
+              editable={!profileLoading} value={editor?.value || ""}
               keyboardType={editor?.key === 'height' || editor?.key === 'weight' || editor?.key === 'bodyFat' ? 'decimal-pad' : 'default'}
               onChangeText={(value) =>
                 setEditor((e) => (e ? { ...e, value: ['height','weight','bodyFat'].includes(e.key) ? value.replace(/[^0-9.,]/g,'') : value } : e))
@@ -1655,9 +1660,11 @@ function Frontend() {
                 fontSize: 18,
               }}
             />
+            {!!profileSaveError && <Text accessibilityRole="alert" style={{color:colors.text}}>{profileSaveError}</Text>}
             <Pressable
+              disabled={profileLoading}
               onPress={() => {
-                if (!editor) return;
+                if (!editor || profileSaveRequest.current) return;
                 const { key, value } = editor;
                 if (key === "displayName") {
                   if (!value.trim()) { showToast("Tên không được để trống."); return; }
@@ -1709,7 +1716,8 @@ function Frontend() {
                   showToast("Vui lòng đăng nhập và xác minh email để lưu thay đổi.");
                   return;
                 }
-                const uid=authUser.uid;
+                const uid=authUser.uid,request={};profileSaveRequest.current=request;
+                setProfileLoading(true);setProfileSaveError('');
                 void (async () => {
                   try {
                     await saveHealthProfile(uid, updates);
@@ -1719,7 +1727,10 @@ function Frontend() {
                     showToast("Đã lưu thay đổi thành công!");
                   } catch (_error) {
                     if(sessionUid.current!==uid)return;
-                    showToast("Không thể lưu thay đổi. Vui lòng thử lại.");
+                    const message="Không thể lưu thay đổi. Thông tin nhập vẫn được giữ, hãy thử lại.";
+                    setProfileSaveError(message);showToast(message);
+                  } finally {
+                    if(profileSaveRequest.current===request){profileSaveRequest.current=null;if(sessionUid.current===uid)setProfileLoading(false);}
                   }
                 })();
               }}
@@ -1731,7 +1742,7 @@ function Frontend() {
               }}
             >
               <Text style={{ fontFamily: "Manrope_700Bold", color: colors.onAccent }}>
-                Lưu
+                {profileLoading?'Đang lưu...':'Lưu'}
               </Text>
             </Pressable>
           </View>

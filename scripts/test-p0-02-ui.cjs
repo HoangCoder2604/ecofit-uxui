@@ -39,7 +39,7 @@ function render(screen, nodeId, options = {}) {
     energyTarget:metrics?.targetKcal ?? 0,
     macroTargetP:macros?.proteinGrams ?? 0,macroTargetC:macros?.carbsGrams ?? 0,macroTargetF:macros?.fatGrams ?? 0,
     totals:options.totals ?? {calories:1480,proteinGrams:105,carbsGrams:175,fatGrams:40,count:3},
-    journalLoaded:options.loaded ?? true,selectedMeal:null,overlay:null,
+    journalLoaded:options.loaded ?? true,journalReadError:options.readError ?? '',selectedMeal:null,overlay:null,
     bindings:{values:{}},displayName:'Test',authUser:null,
   };
   vm.runInNewContext(compiled,context,{timeout:1000,filename:'macro-screen-under-test.cjs'});
@@ -77,3 +77,6 @@ it('BMI rejects invalid measurements in the display', () => assert.equal(render(
 it('energy explanation renders live target', () => assert.equal(render(63,'207:4640'),'2.400 kcal'));
 it('energy explanation renders live BMR', () => assert.equal(render(63,'207:4644'),'BMR ước tính: 1.600 kcal/ngày.'));
 it('energy explanation does not claim a target when missing', () => assert.equal(render(63,'207:4640',{missing:true}),'Chưa thể tính'));
+
+for(const [screen,id] of [[1,'244:4493'],[2,'I244:4658;121:2603'],[21,'I152:3484;143:3249'],[34,'207:3959'],[35,'I157:3532;143:3249'],[36,'192:3390']])
+  it('journal failure never displays zero or endless loading on screen '+screen,()=>assert.equal(render(screen,id,{loaded:false,readError:'denied'}),'Chưa tải được'));
