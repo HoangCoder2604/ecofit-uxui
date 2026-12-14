@@ -44,7 +44,7 @@ import { MealEditor } from "./src/components/MealEditor";
 import { NativeScene, SceneActions } from "./src/components/NativeScene";
 import { BudgetPlanner } from "./src/components/BudgetPlanner";
 import type { FoodSelection } from "./src/components/FoodPicker";
-import { ScreenDirectory } from "./src/components/ScreenDirectory";
+import { isMvpScreen, isMvpOverlay, initialMvpScreen } from "./src/design/mvpScope";
 import { SplashMotion } from "./src/components/SplashMotion";
 import type { DesignNode, DesignScreen } from "./src/design/types";
 import { initialChoice } from "./src/design/sceneState";
@@ -80,7 +80,7 @@ function textNodes(node: DesignNode) {
 function readInitialScreen() {
   if (Platform.OS === "web" && typeof window !== "undefined") {
     const n = Number(new URLSearchParams(window.location.search).get("screen"));
-    if (Number.isInteger(n) && n >= 1 && n <= screens.length) return n;
+    if (Number.isInteger(n) && n >= 1 && n <= screens.length) return initialMvpScreen(n);
   }
   return 6;
 }
@@ -551,7 +551,7 @@ function Frontend() {
     setOverlay(null);
   }, [cancelPending]);
   const go = useCallback((n: number) => {
-    if (!Number.isInteger(n) || n < 1 || n > screens.length) return;
+    if (!isMvpScreen(n)) return;
     cancelPending();
     setOverlay(null);
     setEditor(null);
@@ -561,6 +561,9 @@ function Frontend() {
       setTimerPaused(false);
     }
   }, [cancelPending]);
+  useEffect(()=>{
+    if(current===27 && !selectedMeal)go(21);
+  },[current,selectedMeal,go]);
   const back = useCallback(() => {
     cancelPending();
     if (directory) {
@@ -693,6 +696,12 @@ function Frontend() {
       go(32);
       return;
     }
+    if(!overlay && current===2 && node.id==='244:4616'){
+      openMealEditor();return;
+    }
+    if(!overlay && current===62 && node.id==='244:5071'){
+      setOverlay('501:8422');return;
+    }
     const mealTypeLabels: Record<MealType,string> = {breakfast:"Bữa sáng", lunch:"Bữa trưa", dinner:"Bữa tối", snack:"Bữa phụ"};
     // The three visual meal cards keep old Figma links. Select the actual logged
     // meal instead, so no card can open sample oatmeal/recipe information.
@@ -723,24 +732,11 @@ function Frontend() {
         back();
         return true;
       }
-      if (targets.includes("195:3865")) {
-        setOverlay("195:3865");
-        pending.current = setTimeout(
-          () => go(/Lịch tập|Vận động/.test(text) ? 79 : 78),
-          900,
-        );
-        return true;
-      }
-      if (targets.includes("195:4292") || targets.includes("195:4331")) {
-        setOverlay("195:4292");
-        pending.current = setTimeout(() => go(24), 900);
-        return true;
-      }
       if (known) {
         go(known.number);
         return true;
       }
-      const target = targets.find((id) => overlayById.has(id));
+      const target = targets.find((id) => overlayById.has(id) && isMvpOverlay(id));
       if (target) {
         setOverlay(target);
         return true;
@@ -1011,10 +1007,7 @@ function Frontend() {
   };
   const actions: SceneActions = {
     onPress: press,
-    onDirectory: () => {
-      cancelPending();
-      setDirectory(true);
-    },
+    onDirectory: () => {},
     waterProgress: journalLoaded ? Math.min(1,drankMl / waterGoalMl) : 0,
     onField: setField,
     onSubmit: submit,
@@ -1032,6 +1025,20 @@ function Frontend() {
     bottomInset: insets.bottom,
     text: (node, text) => {
       const metrics = getMetrics();
+      const copy:Record<string,string>={
+        '205:4012':'Nhập email để nhận liên kết đặt lại mật khẩu.',
+        '205:4016':'Khôi phục qua email',
+        '205:4017':'Mở liên kết trong email để đặt mật khẩu mới, rồi quay lại đăng nhập.',
+        'I205:4035;143:3230':'Gửi liên kết đặt lại mật khẩu',
+        '151:3482':'Theo dõi dinh dưỡng và cân nặng theo mục tiêu vừa thiết lập.',
+        'I151:3492;143:3232':'Khám phá gợi ý theo ngân sách',
+        'I244:4616;143:3232':'Thêm bữa từ thực phẩm',
+        '244:4653':'Gợi ý theo mục tiêu và ngân sách',
+        '244:4654':'Ghép ba bữa từ kho thực phẩm, giá tham khảo và mục tiêu năng lượng.',
+        'I244:4655;143:3230':'Gợi ý thực đơn hôm nay',
+        'I202:4020;121:2603':'Chọn giao diện sáng hoặc tối',
+      };
+      if(copy[node.id||''])return copy[node.id||''];
       if ([22,23,24,25].includes(current) && /Thêm vào nhật ký/.test(text)) return "Nhập món đã kiểm tra";
       if (current === 62) {
         const height = measurement(data.fields.height || "");
@@ -1283,7 +1290,7 @@ function Frontend() {
       <Pressable onPress={()=>{if(authUser)void doLogout();else setHistory([9]);}} style={{padding:15,borderRadius:12,backgroundColor:colors.input}}><Text style={{color:colors.text}}>{authUser?'Đăng xuất':'Đến đăng nhập'}</Text></Pressable>
     </View>;
   }
-  const activeOverlay = overlay ? overlayById.get(overlay) : null;
+  const activeOverlay = overlay && isMvpOverlay(overlay) ? overlayById.get(overlay) : null;
   const frameWidth =
     Platform.OS === "web" ? Math.min(390, dimensions.width) : dimensions.width;
   return (
@@ -1730,27 +1737,7 @@ function Frontend() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-      <ScreenDirectory
-        visible={directory}
-        screens={screens}
-        current={current}
-        onClose={() => setDirectory(false)}
-        onChoose={(n) => {
-          setDirectory(false);
-          go(n);
-        }}
-        onReset={() => {
-          cancelPending();
-          void reset();
-          setOverlay(null);
-          setEditor(null);
-          scrollPositions.current = {};
-          setDirectory(false);
-          setHistory([6]);
-          setChallengeDays(0);
-          showToast("Đã đặt lại dữ liệu mẫu.");
-        }}
-      />
+
     </View>
   );
 }
