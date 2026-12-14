@@ -42,6 +42,8 @@ import { subscribeMeasurements, type Measurement } from "./src/services/progress
 import { ProgressDashboard } from "./src/components/ProgressDashboard";
 import { MealEditor } from "./src/components/MealEditor";
 import { NativeScene, SceneActions } from "./src/components/NativeScene";
+import { BudgetPlanner } from "./src/components/BudgetPlanner";
+import type { FoodSelection } from "./src/components/FoodPicker";
 import { ScreenDirectory } from "./src/components/ScreenDirectory";
 import { SplashMotion } from "./src/components/SplashMotion";
 import type { DesignNode, DesignScreen } from "./src/design/types";
@@ -140,6 +142,7 @@ function Frontend() {
   const [waterEntries, setWaterEntries] = useState<WaterEntry[]>([]);
   const [journalLoaded, setJournalLoaded] = useState(false);
   const [journalBusy, setJournalBusy] = useState(false);
+  const [suggestedMeal,setSuggestedMeal]=useState<(FoodSelection & {mealType:MealType}) | null>(null);
   const [mealEditor, setMealEditor] = useState(false);
   const [waterEditor, setWaterEditor] = useState(false);
   const [journalListOpen, setJournalListOpen] = useState<"meal"|"water"|null>(null);
@@ -179,7 +182,7 @@ function Frontend() {
       if(sessionUid.current!==nextUid || nextUid===null) {
         sessionUid.current=nextUid;
         clearAccount();
-        setMeals([]);setWaterEntries([]);setSelectedMeal(null);setEditingMeal(null);
+        setMeals([]);setWaterEntries([]);setSelectedMeal(null);setEditingMeal(null);setSuggestedMeal(null);
         setHistoryMeals([]);setHistoryWater([]);setMeasurements([]);
         setJournalLoaded(false);setMeasurementsLoaded(false);setJournalBusy(false);
         setMealEditor(false);setWaterEditor(false);setJournalListOpen(null);setGoalPickerOpen(false);
@@ -189,6 +192,8 @@ function Frontend() {
         if(pending.current)clearTimeout(pending.current);
         if(!nextUid)setHistory(h=>isPublicScreen(h[h.length-1])?h:[9]);
       }
+      if(user && !user.emailVerified){setVerificationOpen(true);setHistory([9]);}
+      if(user?.emailVerified)setVerificationOpen(false);
       setAuthUser(user);setVerified(Boolean(user?.emailVerified));setAuthReady(true);
       setDisplayName(user?.displayName || user?.email?.split('@')[0] || '');
     });
@@ -306,7 +311,7 @@ function Frontend() {
     Array.from({length:7}, (_,idx) => shiftVietnamDateKey(dateKey, idx-6)), [dateKey]);
 
   const openMealEditor = (meal: MealEntry | null = null) => {
-    setEditingMeal(meal); setJournalError(""); setJournalListOpen(null); setMealEditor(true);
+    setSuggestedMeal(null);setEditingMeal(meal); setJournalError(""); setJournalListOpen(null); setMealEditor(true);
   };
   const recordMeal = async (input: MealInput) => {
     if (journalBusy) return;
@@ -314,14 +319,19 @@ function Frontend() {
     setJournalError(""); setJournalBusy(true);
     const uid = authUser.uid;
     try {
-      if (editingMeal) await updateMeal(editingMeal.id,input);
-      else await addMeal(input);
+      if (editingMeal) await updateMeal(editingMeal.id,input,uid);
+      else await addMeal(input,uid);
       if (sessionUid.current !== uid) return;
-      if (editingMeal && selectedMeal?.id === editingMeal.id) setSelectedMeal({...editingMeal,...input});
+      if (editingMeal && selectedMeal?.id === editingMeal.id) {
+        const {basis,quantityGrams,items,...entry}=editingMeal;
+        setSelectedMeal({...entry,...input});
+      }
       setMealEditor(false); setEditingMeal(null);
       showToast(editingMeal ? "Đã cập nhật bữa ăn!" : "Đã thêm bữa ăn vào nhật ký!");
     } catch (err) {
-      if (sessionUid.current === uid) setJournalError(err instanceof Error ? err.message : "Không lưu được bữa ăn. Vui lòng thử lại.");
+      if (sessionUid.current === uid) setJournalError((err as {code?:string}).code==='permission-denied'
+          ? "Không có quyền lưu bữa ăn. Hãy kiểm tra phiên đăng nhập và Firestore Rules."
+          : err instanceof Error ? err.message : "Không lưu được bữa ăn. Vui lòng thử lại.");
     } finally { if (sessionUid.current === uid) setJournalBusy(false); }
   };
   const recordWater = async (ml: number) => {
@@ -364,8 +374,7 @@ function Frontend() {
       setVerified(true);
       if (sessionUid.current !== user.uid) return;
       setAuthUser(user);
-      setHistory([1]);
-      setProfileRetry(n=>n+1);
+      // The auth observer loads the profile and routes once, including new accounts.
     } catch (error) {
       if ((error as { code?: string })?.code === "auth/email-not-verified") {
         setVerificationOpen(true);
@@ -570,11 +579,12 @@ function Frontend() {
   }, [overlay, editor, directory, cancelPending]);
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (!directory && !editor && !overlay && history.length === 1) return false;
       back();
       return true;
     });
     return () => sub.remove();
-  }, [back]);
+  }, [back, directory, editor, overlay, history.length]);
   useEffect(() => {
     const apply = (url: string | null | undefined) => {
       if (!url) return;
@@ -678,6 +688,11 @@ function Frontend() {
       text = content(node).trim(),
       targets = nav[node.id || ""] || [];
     const known = targets.map((id) => byId.get(id)).find(Boolean);
+    if (!overlay && ((current === 20 && /Khám phá thực đơn/i.test(text)) || (current === 2 && /Theo ngân sách|Tạo thực đơn bằng AI/i.test(text)) ||
+        (current === 16 && /Xem gợi ý theo ngân sách/i.test(text)))) {
+      go(32);
+      return;
+    }
     const mealTypeLabels: Record<MealType,string> = {breakfast:"Bữa sáng", lunch:"Bữa trưa", dinner:"Bữa tối", snack:"Bữa phụ"};
     // The three visual meal cards keep old Figma links. Select the actual logged
     // meal instead, so no card can open sample oatmeal/recipe information.
@@ -761,9 +776,15 @@ function Frontend() {
       return;
     }
     if(current===17 && name.startsWith('Choose') && node.id) {
-      const selection=allergySelection(data.choices,node.id);
+      const currentChoices={
+        ...data.choices,
+        '148:3772':data.fields.allergyStatus==='none',
+        '148:3787':(data.fields.avoidedFoods||'').split(',').includes('peanut'),
+        '148:3802':(data.fields.avoidedFoods||'').split(',').includes('milk'),
+      };
+      const selection=allergySelection(currentChoices,node.id);
       patch({fields:{...data.fields,allergyStatus:selection.allergyStatus,avoidedFoods:selection.avoidedFoods.join(',')},
-        choices:{...data.choices,'148:3772':selection.allergyStatus==='none','148:3787':selection.avoidedFoods.includes('peanut'),'148:3802':selection.avoidedFoods.includes('milk')}});
+        choices:{...currentChoices,'148:3772':selection.allergyStatus==='none','148:3787':selection.avoidedFoods.includes('peanut'),'148:3802':selection.avoidedFoods.includes('milk')}});
       return;
     }
     const choiceIds: string[] = [];
@@ -777,7 +798,7 @@ function Frontend() {
         [15, 17, 26, 37, 40, 51, 52, 58, 74, 84, 93, 99].includes(current);
       setChoice(
         node.id!,
-        !(data.choices[node.id!] ?? initialChoice(node)),
+        multi ? !(data.choices[node.id!] ?? initialChoice(node)) : true,
         multi ? [] : choiceIds,
       );
       if (current === 16) {
@@ -1000,11 +1021,21 @@ function Frontend() {
       cancelPending();
       setDirectory(true);
     },
+    waterProgress: journalLoaded ? Math.min(1,drankMl / waterGoalMl) : 0,
     onField: setField,
     onSubmit: submit,
     fields: data.fields,
     choices: {
       ...data.choices,
+      "148:3579": data.fields.activityFactor === "1.2",
+      "148:3595": data.fields.activityFactor === "1.375",
+      "148:3610": data.fields.activityFactor === "1.55",
+      "148:3711": data.fields.dailyBudgetVnd === "50000",
+      "148:3726": data.fields.dailyBudgetVnd === "70000",
+      "148:3741": data.fields.dailyBudgetVnd === "100000",
+      "148:3772": data.fields.allergyStatus === "none",
+      "148:3787": (data.fields.avoidedFoods || "").split(",").includes("peanut"),
+      "148:3802": (data.fields.avoidedFoods || "").split(",").includes("milk"),
       "202:3787": data.appearance === "light",
       "202:3790": data.appearance === "dark",
     },
@@ -1041,6 +1072,33 @@ function Frontend() {
         if (node.id === "207:4647") return metrics ? `TDEE ước tính: ${metrics.tdeeKcal.toLocaleString("vi-VN")} kcal/ngày, đã gồm hệ số vận động.` : "Cần hồ sơ và mục tiêu hợp lệ để tính chỉ số.";
       }
 
+      if (current === 2 && node.id === "244:4654") return "Ghép 3 bữa theo giá Đà Nẵng và mục tiêu năng lượng.";
+      if (current === 2 && node.id === "I244:4655;143:3230") return "Gợi ý thực đơn hôm nay";
+      if (current === 20 && node.id === "151:3487") {
+        const goal = data.fields.goal;
+        return metrics && isHealthGoal(goal)
+          ? GOAL_LABELS[goal] + " · " + energyTarget.toLocaleString("vi-VN") + " kcal/ngày"
+          : "Chưa có mục tiêu";
+      }
+      if (current === 2 && node.id === "I244:4658;121:2603") {
+        return journalLoaded ? Math.round(totals.calories).toLocaleString("vi-VN") + " / " +
+          (energyTarget ? energyTarget.toLocaleString("vi-VN") : "—") + " kcal" : "Đang tải...";
+      }
+      if (current === 19 && node.id === "151:3452") {
+        let days = 0;
+        visit(screens[14].tree, n => {
+          if (n.name?.startsWith("Choose day") && n.id && (data.choices[n.id] ?? initialChoice(n))) days++;
+        });
+        return days + " buổi / tuần";
+      }
+      if (current === 19 && node.id === "151:3456") {
+        const {dailyBudgetVnd, allergyStatus, avoidedFoods} = data.fields;
+        const budget = dailyBudgetVnd ? Number(dailyBudgetVnd).toLocaleString("vi-VN") + "đ/ngày" : "Chưa chọn ngân sách";
+        const allergy = allergyStatus === "none" ? "Không dị ứng" : allergyStatus === "avoid"
+          ? "Tránh " + avoidedFoods.split(",").map(food => food === "milk" ? "sữa" : "đậu phộng").join(", ")
+          : "Chưa rõ dị ứng";
+        return budget + " · " + allergy;
+      }
       if (current === 19 && node.id === "151:3448") {
         const goal = data.fields.goal;
 
@@ -1078,13 +1136,13 @@ function Frontend() {
         const labels: Record<MealType,string> = {breakfast:"Bữa sáng",lunch:"Bữa trưa",dinner:"Bữa tối",snack:"Bữa phụ"};
         const n = (v:number) => v.toLocaleString("vi-VN",{maximumFractionDigits:2});
         // Nutrition popup content uses the saved Firestore entry. Ingredients
-        // are deliberately not invented because the add-meal form has none.
+        // are shown only when the entry contains recorded ingredients.
         if (overlay === "195:4419") {
           if (node.id === "195:4420") return meal.name;
           if (node.id === "195:4421") return `${labels[meal.mealType]} · Các chỉ số bạn đã nhập`;
           if (text === "310 kcal · 18 g đạm") return `${n(meal.calories)} kcal · ${n(meal.proteinGrams)} g protein`;
           if (text === "Yến mạch, trái cây và sữa.") return `Carb: ${n(meal.carbsGrams)} g · Fat: ${n(meal.fatGrams)} g`;
-          if (text === "Thay sữa phù hợp với sở thích của bạn.") return "Bạn chưa nhập danh sách nguyên liệu cho món ăn này.";
+          if (text === "Thay sữa phù hợp với sở thích của bạn.") return meal.items?.length ? meal.items.map(item=>`${item.name}: ${formatGrams(item.quantityGrams)} g`).join(" · ") : "Bản ghi này chưa có danh sách thực phẩm.";
           if (text === "Xem gợi ý bữa sáng") return "Xem món ăn";
           if (text === "Quay lại kết quả") return "Đóng chi tiết";
         } else {
@@ -1118,7 +1176,7 @@ function Frontend() {
         const idx2 = ["152:3492", "152:3496", "152:3500"].indexOf(node.id || "");
         const sorted = meals.slice().sort((a,b) => ((b.createdAt as any)?.seconds || 0)-((a.createdAt as any)?.seconds || 0));
         if (idx >= 0) return sorted[idx] ? labels[sorted[idx].mealType] : "Chưa có bữa ăn";
-        if (idx2 >= 0) return sorted[idx2] ? `${sorted[idx2].name} · ${sorted[idx2].calories} kcal · P${sorted[idx2].proteinGrams}` : "Nhấn + Thêm món ăn để ghi nhật ký";
+        if (idx2 >= 0) return sorted[idx2] ? `${sorted[idx2].name} · ${formatGrams(sorted[idx2].calories)} kcal · P${formatGrams(sorted[idx2].proteinGrams)}` : "Nhấn + Thêm món ăn để ghi nhật ký";
       }
       if (current === 34) {
         if (node.id === "I207:3950;143:3249") {
@@ -1256,7 +1314,13 @@ function Frontend() {
         }}
       >
         <SplashMotion active={current === 6}>
-          {current===5 || current===61 ? <ProgressDashboard entries={measurements} loading={!measurementsLoaded} error={measurementsError}
+          {current===32 ? <BudgetPlanner key={authUser?.uid} uid={authUser?.uid} fields={data.fields}
+            target={energyTarget} paused={mealEditor} back={back}
+            onPick={authUser?.emailVerified && !journalBusy ? (selection,index)=>{
+              openMealEditor();
+              setSuggestedMeal({...selection,mealType:(['breakfast','lunch','dinner'] as const)[index]});
+            } : undefined}/>
+            : current===5 || current===61 ? <ProgressDashboard entries={measurements} loading={!measurementsLoaded} error={measurementsError}
             onRetry={()=>setMeasurementsRetry(n=>n+1)} onUpdate={()=>setEditor({key:'weight',label:'Cân nặng hôm nay (kg)',value:data.fields.weight || ''})}
             onNavigate={go} detail={current===61} calories={totals.calories} waterMl={drankMl} journalLoaded={journalLoaded} targetKcal={health?.targetKcal ?? null}/>
             : <NativeScene screen={screen} actions={actions} />}
@@ -1329,7 +1393,7 @@ function Frontend() {
           </View>
         )}
       </KeyboardAvoidingView>
-      <Modal visible={journalListOpen !== null} transparent animationType="slide" onRequestClose={()=>setJournalListOpen(null)}>
+      <Modal visible={journalListOpen !== null && !mealEditor} transparent animationType="slide" onRequestClose={()=>setJournalListOpen(null)}>
         <View style={{flex:1,backgroundColor:colors.scrim,justifyContent:"center",padding:16}}>
           <View style={{backgroundColor:colors.surface,borderRadius:22,padding:18,maxHeight:"82%",gap:12}}>
             <Text style={{fontFamily:titleFont,fontSize:20,color:colors.text}}>{journalListOpen==="meal"?"Nhật ký ăn uống":"Lịch sử uống nước"}</Text>
@@ -1368,9 +1432,9 @@ function Frontend() {
               historyError ? <Text style={{color:"#ff8d88"}}>{historyError}</Text> :
               <View style={{backgroundColor:colors.input,padding:12,borderRadius:12}}>
                 <Text style={{fontFamily:bodyFont,color:colors.text}}>{journalListOpen==="meal"
-                  ? `${historyDayMealsTotal.count} món · ${Math.round(historyDayMealsTotal.calories).toLocaleString("vi-VN")} kcal`
+                  ? `${historyDayMealsTotal.count} bữa · ${Math.round(historyDayMealsTotal.calories).toLocaleString("vi-VN")} kcal`
                   : `${historyWater.length} lần uống · ${historyDayWaterTotal.toLocaleString("vi-VN")} ml`}</Text>
-                {journalListOpen==="meal" && <Text style={{color:colors.muted,fontSize:12,marginTop:4}}>{`Protein ${historyDayMealsTotal.proteinGrams} g · Carb ${historyDayMealsTotal.carbsGrams} g · Fat ${historyDayMealsTotal.fatGrams} g`}</Text>}
+                {journalListOpen==="meal" && <Text style={{color:colors.muted,fontSize:12,marginTop:4}}>{`Protein ${formatGrams(historyDayMealsTotal.proteinGrams)} g · Carb ${formatGrams(historyDayMealsTotal.carbsGrams)} g · Fat ${formatGrams(historyDayMealsTotal.fatGrams)} g`}</Text>}
               </View>
             }
             <ScrollView style={{maxHeight:280}} nestedScrollEnabled>
@@ -1379,8 +1443,9 @@ function Frontend() {
                   <Pressable accessibilityRole="button" accessibilityLabel={`Xem chi tiết ${m.name}`}
                     onPress={()=>{setJournalListOpen(null);setSelectedMeal(m);go(27);}} style={{flex:1}}>
                     <Text style={{color:colors.text,fontFamily:bodyFont}}>{m.name}</Text>
-                    <Text style={{color:colors.muted,fontSize:12}}>{({breakfast:"Bữa sáng",lunch:"Bữa trưa",dinner:"Bữa tối",snack:"Bữa phụ"} as Record<MealType,string>)[m.mealType]} · {m.calories} kcal</Text>
-                    <Text style={{color:colors.muted,fontSize:11}}>P {m.proteinGrams} g · C {m.carbsGrams} g · F {m.fatGrams} g</Text>
+                    <Text style={{color:colors.muted,fontSize:12}}>{({breakfast:"Bữa sáng",lunch:"Bữa trưa",dinner:"Bữa tối",snack:"Bữa phụ"} as Record<MealType,string>)[m.mealType]} · {formatGrams(m.calories)} kcal</Text>
+                    <Text style={{color:colors.muted,fontSize:11}}>P {formatGrams(m.proteinGrams)} g · C {formatGrams(m.carbsGrams)} g · F {formatGrams(m.fatGrams)} g</Text>
+                    {!!m.items?.length && <Text style={{color:colors.muted,fontSize:11}}>{m.items.map(item=>`${item.name} (${formatGrams(item.quantityGrams)} g)`).join(' · ')}</Text>}
                   </Pressable>
                   <Pressable accessibilityLabel={`Sửa món ${m.name}`} disabled={journalBusy} onPress={()=>openMealEditor(m)} style={{padding:8}}><Text style={{color:colors.accent}}>Sửa</Text></Pressable>
                   <Pressable accessibilityLabel={`Xóa món ${m.name}`} disabled={journalBusy}
@@ -1397,7 +1462,7 @@ function Frontend() {
                 </View>
               ))}
               {historyLoaded && !historyError && journalListOpen==="meal" && historyMeals.length===0 &&
-                <Text style={{color:colors.muted,paddingVertical:12}}>Chưa có món ăn nào trong ngày này.</Text>}
+                <Text style={{color:colors.muted,paddingVertical:12}}>Chưa có bữa ăn nào trong ngày này.</Text>}
               {historyLoaded && !historyError && journalListOpen==="water" && historyWater.length===0 &&
                 <Text style={{color:colors.muted,paddingVertical:12}}>Chưa ghi nước uống trong ngày này.</Text>}
             </ScrollView>
@@ -1472,7 +1537,7 @@ function Frontend() {
           </View>
         </View>
       </Modal>
-      {mealEditor && <MealEditor key={editingMeal?.id ?? "new-meal"} initial={editingMeal ?? undefined}
+      {mealEditor && <MealEditor key={editingMeal?.id ?? "new-meal"} uid={authUser?.uid} initial={editingMeal ?? undefined} suggestion={suggestedMeal ?? undefined}
         busy={journalBusy} error={journalError} onSave={input=>void recordMeal(input)} onClose={()=>setMealEditor(false)}/>}
       <Modal visible={waterEditor} transparent animationType="fade" onRequestClose={()=>setWaterEditor(false)}>
         <KeyboardAvoidingView behavior={Platform.OS === "ios"?"padding":undefined} style={{flex:1,justifyContent:"center",backgroundColor:colors.scrim,padding:24}}>

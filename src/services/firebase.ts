@@ -16,5 +16,7 @@ for (const [key, value] of Object.entries(firebaseConfig)) {
   if (!value) throw new Error(`Firebase config ${key} is missing. Check your root .env file.`);
 }
 
-export const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+// An optional named development instance isolates QA sessions from the normal Expo Go login.
+const appName = __DEV__ ? process.env.EXPO_PUBLIC_FIREBASE_APP_NAME || '[DEFAULT]' : '[DEFAULT]';
+export const app = getApps().some(a=>a.name===appName) ? getApp(appName) : initializeApp(firebaseConfig,appName);
 export const db = getFirestore(app);

@@ -1,65 +1,109 @@
-import React, { useState } from 'react';
-import { KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
-import { useTheme } from '../design/theme';
-import { FOOD_CATALOG } from '../services/foodCatalog';
-import { calculatePortion, FOOD_STATE_LABELS, parseNutritionNumber, quantityInGrams, validateMealInput,
-  type MealInput, type MealType, type Nutrients } from '../services/foodCalculations';
+import React, {useRef,useState} from 'react';
+import {KeyboardAvoidingView,Linking,Modal,Platform,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
+import {useTheme} from '../design/theme';
+import {FoodPicker,type FoodSelection} from './FoodPicker';
+import {FOOD_CATALOG} from '../services/foodCatalog';
+import {calculatePortion,FOOD_STATE_LABELS,MAX_MEAL_ITEMS,MEAL_TYPE_LABELS,parseNutritionNumber,validateMealInput,
+  type Food,type MealInput,type MealType,type Nutrients} from '../services/foodCalculations';
+import {draftFromFood,draftFromSelection,ingredientFromDraft,mealFromDrafts,restoreIngredientDrafts,type IngredientDraft} from '../services/mealDraft';
 
-const labels: Record<keyof Nutrients,string> = {calories:'Năng lượng (kcal)',proteinGrams:'Protein (g)',carbsGrams:'Carb (g)',fatGrams:'Fat (g)'};
-type Props = { initial?: MealInput; busy: boolean; error: string; onSave:(input:MealInput)=>void; onClose:()=>void };
-export function MealEditor({initial,busy,error,onSave,onClose}:Props) {
-  const {colors} = useTheme();
-  const [name,setName] = useState(initial?.name ?? '');
-  const [mealType,setMealType] = useState<MealType>(initial?.mealType ?? 'breakfast');
-  const [foodId,setFoodId] = useState(initial?.basis?.foodId ?? '');
-  const [catalogMode,setCatalogMode] = useState(Boolean(initial?.basis));
-  const [amount,setAmount] = useState(initial?.quantityGrams==null?'':String(initial.quantityGrams));
-  const [unit,setUnit] = useState<'g'|'serving'>('g');
-  const [values,setValues] = useState({calories:String(initial?.calories ?? ''),proteinGrams:String(initial?.proteinGrams ?? ''),carbsGrams:String(initial?.carbsGrams ?? ''),fatGrams:String(initial?.fatGrams ?? '')});
-  const [localError,setLocalError] = useState('');
-  const food = FOOD_CATALOG.find(f=>f.id===foodId);
-  // Edits use the saved basis, so a future catalog revision cannot rewrite history.
-  const basis = initial?.basis?.foodId===foodId ? initial.basis : food ? {foodId:food.id,state:food.state,source:food.source,per100g:food.per100g} : undefined;
-  const grams = (()=>{try{return quantityInGrams(parseNutritionNumber(amount),unit,food?.servingGrams);}catch{return NaN;}})();
-  const nutrients = (()=>{try{return catalogMode && basis ? calculatePortion(basis.per100g,grams) : null;}catch{return null;}})();
-  const fieldStyle = {padding:12,borderRadius:10,backgroundColor:colors.input,color:colors.text};
-  const button = (label:string,action:()=>void,selected=false) => <Pressable accessibilityRole="button" disabled={busy} onPress={action}
-    style={{padding:11,borderRadius:10,backgroundColor:selected?colors.primary:colors.input}}>
-    <Text style={{color:selected?colors.onAccent:colors.text}}>{label}</Text></Pressable>;
-  const save = () => {
-    try {
-      if (catalogMode && (!basis || !nutrients)) throw new Error('Chọn thực phẩm và nhập lượng ăn hợp lệ.');
-      const manual = Object.fromEntries(Object.entries(values).map(([key,value])=>[key,parseNutritionNumber(value)])) as Nutrients;
-      const input = validateMealInput({name,mealType,...(catalogMode?nutrients!:manual),
-        ...(catalogMode?{quantityGrams:grams,basis}:amount.trim()?{quantityGrams:grams}:{})});
-      setLocalError(''); onSave(input);
-    } catch(err) {setLocalError(err instanceof Error?err.message:'Dữ liệu không hợp lệ.');}
+const labels:Record<keyof Nutrients,string>={calories:'Năng lượng (kcal)',proteinGrams:'Protein (g)',carbsGrams:'Carb (g)',fatGrams:'Fat (g)'};
+type Props={uid?:string;suggestion?:FoodSelection & {mealType:MealType};initial?:MealInput;busy:boolean;error:string;onSave:(input:MealInput)=>void;onClose:()=>void};
+const format=(value:number)=>value.toLocaleString('vi-VN',{maximumFractionDigits:1});
+const nutrientText=(n:Nutrients)=>`${format(n.calories)} kcal · P ${format(n.proteinGrams)} · C ${format(n.carbsGrams)} · F ${format(n.fatGrams)} g`;
+export function MealEditor({uid,suggestion,initial,busy,error,onSave,onClose}:Props) {
+  const {colors}=useTheme();const nextKey=useRef(0);
+  const [name,setName]=useState(initial?.name??suggestion?.food.name??'');
+  const [mealType,setMealType]=useState<MealType>(initial?.mealType??suggestion?.mealType??'breakfast');
+  const [mode,setMode]=useState<'foods'|'manual'>(initial && !initial.items && !initial.basis?'manual':'foods');
+  const [drafts,setDrafts]=useState(()=>initial?restoreIngredientDrafts(initial,FOOD_CATALOG):suggestion?[draftFromSelection(suggestion,'suggested')]:[]);
+  const [picking,setPicking]=useState(false);const [localError,setLocalError]=useState('');
+  const [manual,setManual]=useState({calories:String(initial?.calories??''),proteinGrams:String(initial?.proteinGrams??''),carbsGrams:String(initial?.carbsGrams??''),fatGrams:String(initial?.fatGrams??'')});
+  const [manualGrams,setManualGrams]=useState(initial?.quantityGrams==null?'':String(initial.quantityGrams));
+  let preview:MealInput|null=null;let previewError='';
+  if(mode==='foods')try{preview=mealFromDrafts(name,mealType,drafts);}catch(err){previewError=err instanceof Error?err.message:'Khẩu phần chưa hợp lệ.';}
+  const fieldStyle={padding:12,borderRadius:10,backgroundColor:colors.input,color:colors.text};
+  const button=(title:string,fn:()=>void,selected=false,disabled=false,accessibilityLabel=title)=><Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel}
+    disabled={busy||disabled} onPress={fn} style={{padding:11,borderRadius:10,backgroundColor:selected?colors.primary:colors.input,opacity:busy||disabled?0.5:1}}>
+    <Text style={{color:selected?colors.onAccent:colors.text}}>{title}</Text></Pressable>;
+  const update=(key:string,patch:Partial<IngredientDraft>)=>{setLocalError('');setDrafts(rows=>rows.map(row=>row.key===key?{...row,...patch}:row));};
+  const add=(food:Food)=>{
+    if(drafts.length>=MAX_MEAL_ITEMS)return;
+    const row=draftFromFood(food,`new-${nextKey.current++}`); setDrafts(rows=>rows.length>=MAX_MEAL_ITEMS?rows:[...rows,row]);setLocalError('');
   };
-  return <Modal visible transparent animationType="slide" onRequestClose={()=>{if(!busy)onClose();}}>
-    <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined} style={{flex:1,justifyContent:'center',backgroundColor:colors.scrim,padding:20}}>
-      <View style={{backgroundColor:colors.surface,padding:20,borderRadius:22,maxHeight:'90%'}}>
+  const changeUnit=(row:IngredientDraft,unit:'g'|'serving')=>{
+    if(row.unit===unit)return;
+    try{const grams=ingredientFromDraft(row).quantityGrams;update(row.key,{unit,amount:String(unit==='g'?grams:grams/row.servingGrams!)});}
+    catch{update(row.key,{unit});}
+  };
+  const save=()=>{
+    try {
+      const value=mode==='foods'?mealFromDrafts(name,mealType,drafts):validateMealInput({name:name.trim()||MEAL_TYPE_LABELS[mealType],mealType,
+        ...Object.fromEntries(Object.entries(manual).map(([key,value])=>[key,parseNutritionNumber(value)])) as Nutrients,
+        ...(manualGrams.trim()?{quantityGrams:parseNutritionNumber(manualGrams)}:{})});
+      setLocalError('');onSave(value);
+    }catch(err){setLocalError(err instanceof Error?err.message:'Không thể lưu bữa ăn.');}
+  };
+  return <Modal visible transparent animationType="slide" onRequestClose={()=>{if(picking)setPicking(false);else if(!busy)onClose();}}>
+    <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined} style={{flex:1,justifyContent:'center',backgroundColor:colors.scrim,padding:16}}>
+      {picking ? <FoodPicker uid={uid} onCancel={()=>setPicking(false)} onPick={selection=>{
+        const row=draftFromSelection(selection,`picked-${nextKey.current++}`);
+        setDrafts(rows=>rows.length>=MAX_MEAL_ITEMS?rows:[...rows,row]);setMode('foods');setPicking(false);setLocalError('');
+      }}/> : <View style={{backgroundColor:colors.surface,padding:18,borderRadius:22,maxHeight:'92%',gap:12}}>
+        <Text style={{fontSize:21,fontFamily:'Manrope_800ExtraBold',color:colors.text}}>{initial?'Sửa bữa ăn':'Thêm bữa ăn'}</Text>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:12}}>
-          <Text style={{fontSize:21,fontFamily:'Manrope_800ExtraBold',color:colors.text}}>{initial?'Sửa bữa ăn':'Thêm bữa ăn hôm nay'}</Text>
-          <View style={{flexDirection:'row',gap:8}}>{button('Nhập từ nhãn',()=>{setCatalogMode(false);setAmount(initial?.quantityGrams?String(initial.quantityGrams):'');setUnit('g');},!catalogMode)}{button('Chọn thực phẩm',()=>setCatalogMode(true),catalogMode)}</View>
-          {catalogMode && <>
-            {FOOD_CATALOG.map(item=><View key={item.id}>{button(`${item.name} · ${FOOD_STATE_LABELS[item.state]}`,()=>{setFoodId(item.id);setName(item.name);setAmount('100');setUnit('g');},foodId===item.id)}</View>)}
-            {basis && <>
-              <Text style={{color:colors.muted}}>Dữ liệu trên 100 g · {FOOD_STATE_LABELS[basis.state]}</Text>
-              <Pressable onPress={()=>void Linking.openURL(basis.source.url)}><Text style={{color:colors.accent,fontSize:12}}>{basis.source.title} · Đối chiếu {basis.source.accessedAt}</Text></Pressable>
-            </>}
+          <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['breakfast','lunch','dinner','snack'] as MealType[]).map(type=><View key={type}>{button(MEAL_TYPE_LABELS[type],()=>setMealType(type),mealType===type)}</View>)}</View>
+          <TextInput editable={!busy} accessibilityLabel="Tên bữa ăn" placeholder="Tên bữa ăn (tùy chọn)" placeholderTextColor={colors.muted} value={name} onChangeText={setName} style={fieldStyle}/>
+          <View style={{flexDirection:'row',gap:8}}>{button('Chọn thực phẩm',()=>{setMode('foods');setLocalError('');},mode==='foods')}{button('Nhập tổng từ nhãn',()=>{if(mode==='foods'&&preview){
+            setManual({calories:String(preview.calories),proteinGrams:String(preview.proteinGrams),carbsGrams:String(preview.carbsGrams),fatGrams:String(preview.fatGrams)});
+            setManualGrams(String(preview.quantityGrams));
+          }setMode('manual');setLocalError('');},mode==='manual',Boolean(initial?.items))}</View>
+          {initial?.items && <Text style={{color:colors.muted,fontSize:12}}>Bữa đã lưu có danh sách thực phẩm. Hãy sửa từng khẩu phần để giữ đầy đủ thành phần.</Text>}
+          {mode==='foods'?<>
+            <Text style={{fontSize:17,color:colors.text}}>Thực phẩm trong bữa · {drafts.length}/{MAX_MEAL_ITEMS}</Text>
+            {drafts.length===0 && <Text style={{color:colors.muted}}>Chọn thực phẩm ở dưới. App sẽ cộng dinh dưỡng của từng khẩu phần.</Text>}
+            {drafts.map((row,index)=>{
+              let portion:Nutrients|null=null;let grams:number|null=null;
+              try{const item=ingredientFromDraft(row);grams=item.quantityGrams;portion=calculatePortion(item.basis.per100g,item.quantityGrams);}catch{}
+              return <View key={row.key} style={{padding:12,gap:8,borderWidth:1,borderColor:colors.border,borderRadius:12}}>
+                <Text style={{color:colors.text,fontFamily:'Manrope_700Bold'}}>{index+1}. {row.name}</Text>
+                <Text style={{color:colors.muted,fontSize:12}}>{FOOD_STATE_LABELS[row.basis.state]} · nguồn trên 100 g</Text>
+                <View style={{flexDirection:'row',gap:8,alignItems:'center'}}>
+                  <TextInput editable={!busy} accessibilityLabel={`Khẩu phần thực phẩm ${index+1}`} keyboardType="decimal-pad" value={row.amount} onChangeText={amount=>update(row.key,{amount})} style={{...fieldStyle,flex:1}}/>
+                  {button('g',()=>changeUnit(row,'g'),row.unit==='g',false,`Dùng gram thực phẩm ${index+1}`)}
+                  {row.servingGrams!=null && button('phần',()=>changeUnit(row,'serving'),row.unit==='serving',false,`Dùng phần thực phẩm ${index+1}`)}
+                </View>
+                {row.unit==='serving' && <Text style={{color:colors.muted,fontSize:12}}>1 phần = {row.servingGrams} g · {row.servingLabel}</Text>}
+                <Text style={{color:portion?colors.text:'#ff8d88'}}>{portion?`${format(grams!)} g → ${nutrientText(portion)}`:'Nhập khẩu phần hợp lệ, lớn hơn 0.'}</Text>
+                <Pressable disabled={busy} onPress={()=>void Linking.openURL(row.basis.source.url)}><Text style={{color:colors.accent,fontSize:11}}>{row.basis.source.title}</Text></Pressable>
+                {button('Bỏ thực phẩm',()=>setDrafts(rows=>rows.filter(r=>r.key!==row.key)),false,false,`Bỏ thực phẩm ${index+1}`)}
+              </View>;
+            })}
+            {button('Tra cứu thực phẩm',()=>setPicking(true),false,drafts.length>=MAX_MEAL_ITEMS)}
+            <Text style={{fontSize:17,color:colors.text}}>Thêm nhanh thực phẩm cơ bản</Text>
+            {FOOD_CATALOG.map(food=><View key={food.id} style={{padding:10,gap:7,borderRadius:10,backgroundColor:colors.input}}>
+              <Text style={{color:colors.text}}>{food.name} · {FOOD_STATE_LABELS[food.state]}</Text>
+              <Text style={{color:colors.muted,fontSize:12}}>{nutrientText(food.per100g)} / 100 g</Text>
+              {button('Thêm vào bữa',()=>add(food),false,drafts.length>=MAX_MEAL_ITEMS,`Thêm ${food.name}`)}
+            </View>)}
+            <Text style={{color:colors.muted,fontSize:12}}>Chọn đúng trạng thái sống/chín. Có thể thêm tối đa {MAX_MEAL_ITEMS} thực phẩm trong một bữa.</Text>
+          </>:<>
+            <Text style={{color:colors.muted}}>Dùng cho khẩu phần có nhãn đã biết hoặc bản ghi cũ chưa có thành phần. Số nhập là tổng cả bữa.</Text>
+            {(Object.keys(labels) as (keyof Nutrients)[]).map(key=><View key={key} style={{gap:5}}><Text style={{color:colors.text}}>{labels[key]}</Text>
+              <TextInput editable={!busy} accessibilityLabel={labels[key]} keyboardType="decimal-pad" value={manual[key]} onChangeText={value=>setManual(v=>({...v,[key]:value}))} style={fieldStyle}/></View>)}
+            <TextInput editable={!busy} accessibilityLabel="Khối lượng cả bữa" placeholder="Khối lượng cả bữa (g, tùy chọn)" placeholderTextColor={colors.muted} keyboardType="decimal-pad" value={manualGrams} onChangeText={setManualGrams} style={fieldStyle}/>
           </>}
-          <TextInput editable={!busy} accessibilityLabel="Tên món ăn" placeholder="Tên món ăn" placeholderTextColor={colors.muted} value={name} onChangeText={setName} style={fieldStyle}/>
-          <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['breakfast','lunch','dinner','snack'] as MealType[]).map(type=><View key={type}>{button(({breakfast:'Sáng',lunch:'Trưa',dinner:'Tối',snack:'Phụ'})[type],()=>setMealType(type),mealType===type)}</View>)}</View>
-          <Text style={{color:colors.text}}>{catalogMode?'Lượng thực phẩm':'Khối lượng khẩu phần (g, tùy chọn)'}</Text>
-          <TextInput editable={!busy} accessibilityLabel="Lượng ăn" keyboardType="decimal-pad" value={amount} onChangeText={setAmount} style={fieldStyle}/>
-          {catalogMode && <View style={{flexDirection:'row',gap:8}}>{button('Gram',()=>setUnit('g'),unit==='g')}{food?.servingGrams && button(food.servingLabel ?? `Phần ${food.servingGrams} g`,()=>setUnit('serving'),unit==='serving')}</View>}
-          {catalogMode ? <Text style={{color:colors.text}}>{nutrients ? `${grams.toLocaleString('vi-VN')} g → ${nutrients.calories.toLocaleString('vi-VN',{maximumFractionDigits:1})} kcal · P ${nutrients.proteinGrams.toFixed(1)} · C ${nutrients.carbsGrams.toFixed(1)} · F ${nutrients.fatGrams.toFixed(1)} g` : 'Nhập lượng ăn để tính dinh dưỡng.'}</Text>
-            : (Object.keys(labels) as (keyof Nutrients)[]).map(key=><View key={key} style={{gap:5}}><Text style={{color:colors.muted}}>{labels[key]} cho toàn bộ khẩu phần</Text><TextInput editable={!busy} accessibilityLabel={labels[key]} keyboardType="decimal-pad" value={values[key]} onChangeText={value=>setValues(prev=>({...prev,[key]:value}))} style={fieldStyle}/></View>)}
-          {!catalogMode && <Text style={{color:colors.muted,fontSize:12}}>Nhập số trên nhãn hoặc nguồn bạn đã kiểm tra cho lượng ăn này. Màn quét hiện chưa nhận diện được món.</Text>}
-          {!!(localError||error) && <Text accessibilityRole="alert" style={{color:'#ff8d88'}}>{localError||error}</Text>}
-          {button(busy?'Đang lưu...':'Lưu bữa ăn',save,true)}{button('Hủy',onClose)}
         </ScrollView>
-      </View>
+        {mode==='foods' && <View accessibilityLiveRegion="polite" style={{padding:12,backgroundColor:colors.input,borderRadius:12,gap:5}}>
+          <Text style={{fontFamily:'Manrope_700Bold',color:colors.text}}>Tổng cả bữa</Text>
+          <Text style={{color:colors.text}}>{preview?nutrientText(preview):'Chưa tính được tổng'}</Text>
+          <Text style={{color:colors.muted,fontSize:12}}>{preview?`${drafts.length} thực phẩm · ${format(preview.quantityGrams!)} g`:previewError}</Text>
+        </View>}
+        {!!(localError||error) && <Text accessibilityRole="alert" style={{color:'#ff8d88'}}>{localError||error}</Text>}
+        <View style={{flexDirection:'row',justifyContent:'space-between',gap:10}}>
+          {button('Hủy',onClose)}{button(busy?'Đang lưu...':'Lưu bữa ăn',save,true,mode==='foods'&&!preview)}
+        </View>
+      </View>}
     </KeyboardAvoidingView>
   </Modal>;
 }

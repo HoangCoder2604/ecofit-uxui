@@ -1,0 +1,22 @@
+diff --git a/firestore.rules b/firestore.rules
+index be2b1f6..3e35b10 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -53,11 +53,14 @@ service cloud.firestore {
+           && d.carbsGrams is number && d.carbsGrams >= 0 && d.carbsGrams <= 1500
+           && d.fatGrams is number && d.fatGrams >= 0 && d.fatGrams <= 1000
+           && (!('quantityGrams' in d) || (d.quantityGrams is number && d.quantityGrams >= 0 && d.quantityGrams <= 10000))
+-          && d.createdAt == request.time;
++          && d.createdAt is timestamp;
+       }
+       allow read, delete: if verifiedOwner();
+-      allow create: if verifiedOwner() && validMeal();
+-      allow update: if false;
++      allow create: if verifiedOwner() && validMeal() && request.resource.data.createdAt == request.time;
++      allow update: if verifiedOwner() && validMeal()
++        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
++          'name','mealType','calories','proteinGrams','carbsGrams','fatGrams','quantityGrams'
++        ]);
+     }
+     match /users/{userId}/water_logs/{waterId} {
+       function verifiedOwner() {

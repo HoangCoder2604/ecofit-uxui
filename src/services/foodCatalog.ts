@@ -1,9 +1,9 @@
-import type { Food } from './foodCalculations';
+import type { Food as JournalFood } from './foodCalculations';
 
-// Deliberately small, sourced starter catalog. No generated dish estimates.
+// Keep the original two USDA identifiers and serving definitions for existing journal entries.
 // USDA SR28 (2015), NDB 20444 pp.331-333; NDB 20445 pp.334-336.
 const url = 'https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg20.pdf';
-export const FOOD_CATALOG: readonly Food[] = [
+export const FOOD_CATALOG: readonly JournalFood[] = [
   {
     id:'usda-sr28-20444', name:'Gạo trắng hạt dài, khô', state:'raw',
     per100g:{calories:365,proteinGrams:7.13,carbsGrams:79.95,fatGrams:0.66},
@@ -17,3 +17,159 @@ export const FOOD_CATALOG: readonly Food[] = [
     source:{title:'USDA SR28 • NDB 20445 • cơm chín, không muối',url:url+'#page=334',accessedAt:'2026-12-13'},
   },
 ];
+
+export const states = {
+  raw: 'Tươi / sống', cooked: 'Đã nấu', dry: 'Khô', ready: 'Dùng ngay', portion: 'Suất ước tính',
+};
+export type Macros = Record<'calories'|'proteinGrams'|'carbsGrams'|'fatGrams', number>;
+type Quote = {
+  kind?: 'estimate'|'personal'; seller: string; vnd: number; observed: string|null; checked: string;
+  unit: 'portion'|'package'; packageGrams: number|null;
+};
+export const roles = { main:'Món chính', side:'Món thêm', drink:'Đồ uống', ingredient:'Nguyên liệu' };
+export const allergenLabels = ['trứng','sữa','đậu phộng','đậu nành','mè','lúa mì','cá','giáp xác',
+  'nhuyễn thể','hạt cây','yến mạch','cần tây'] as const;
+export type Food = Macros & {
+  role:keyof typeof roles; allergenStatus:'unverified';
+  id: string; name: string; category: string; state: keyof typeof states;
+  grams: number; source: string; allergens: string[]; price: Quote|null;
+  parts?: {id:string; grams:number}[];
+};
+export type Catalog = {
+  version: number; region:'VN-DN'; updatedAt:string; sources:Record<string,string>; foods:Food[];
+};
+const text = (v:unknown): v is string => typeof v === 'string' && !!v.trim();
+const positive = (v:number) => Number.isFinite(v) && v>0 && v<=10000;
+const date = (v:string) => text(v) && /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+  Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0,10)===v;
+const metrics = ['calories','proteinGrams','carbsGrams','fatGrams'] as const;
+
+export function isCatalog(value:unknown): value is Catalog {
+  const c=value as Catalog;
+  if (!c || c.region!=='VN-DN' || !Number.isSafeInteger(c.version) || c.version<2 ||
+      !date(c.updatedAt) || !c.sources || !Object.hasOwn(c.sources,'sr28') ||
+      !Object.values(c.sources).every(url=>text(url)&&url.startsWith('https://')) ||
+      !Array.isArray(c.foods) || !c.foods.length) return false;
+  const index=new Map<string, Food>();
+  for(const f of c.foods) {
+    if (!f || !text(f.id) || index.has(f.id) || !text(f.name) || !text(f.category) ||
+        !text(f.source) || !text(f.state) || !Object.hasOwn(states,f.state) ||
+        !positive(f.grams) || !Array.isArray(f.allergens) || !f.allergens.every(text) ||
+        !metrics.every(k=>Number.isFinite(f[k]) && f[k]>=0 && f[k]<=f.grams*(k==='calories'?10:1))) return false;
+    if (!text(f.role) || !Object.hasOwn(roles,f.role) || (f.role==='ingredient')!==!f.parts ||
+        f.allergenStatus!=='unverified' || f.allergens.some(a=>!allergenLabels.some(label=>label===a))) return false;
+    if (f.state==='portion' ? !Array.isArray(f.parts)||!f.parts.length : f.grams!==100 || f.parts!==undefined) return false;
+    const p=f.price;
+    if (p!==null && (!p || !text(p.seller) || (p.kind==='estimate'
+          ? p.seller!=='ecofit'||p.observed!==null
+          : p.kind!==undefined||p.seller==='ecofit'||!Object.hasOwn(c.sources,p.seller)) ||
+        !Number.isSafeInteger(p.vnd) || p.vnd<=0 || !date(p.checked) || p.checked>c.updatedAt ||
+        (p.observed!==null && (!date(p.observed)||p.observed>p.checked)) ||
+        (f.parts ? p.unit!=='portion'||p.packageGrams!==null :
+          p.unit!=='package'||p.packageGrams===null||!positive(p.packageGrams)))) return false;
+    index.set(f.id,f);
+  }
+  for (const f of c.foods) {
+    if (!f.parts) continue;
+    if (!f.parts.every(p=>p && positive(p.grams) && index.has(p.id) && !index.get(p.id)?.parts) ||
+        f.parts.reduce((sum,p)=>sum+p.grams,0)!==f.grams) return false;
+    for (const key of metrics) {
+      const total=f.parts.reduce((sum,p)=>sum+index.get(p.id)![key]*p.grams/100,0);
+      if (Math.abs(total-f[key])>0.00501) return false;
+    }
+    if (f.parts.some(p=>index.get(p.id)!.allergens.some(a=>!f.allergens.includes(a)))) return false;
+  }
+  return true;
+}
+
+export function portion(food:Food, grams:number):Macros {
+  if (!positive(grams)) throw new RangeError('Khối lượng phải lớn hơn 0 và không quá 10.000 g.');
+  const scale=(v:number)=>Math.round(v*grams/food.grams*100)/100;
+  return {calories:scale(food.calories),proteinGrams:scale(food.proteinGrams),
+    carbsGrams:scale(food.carbsGrams),fatGrams:scale(food.fatGrams)};
+}
+
+function normalize(s:string) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
+}
+// Only compare whole servings. Missing prices, bulk products and extras never count as meals.
+export function isBudgetMeal(food:Food,limit:number) {
+  return Number.isFinite(limit) && food.role==='main' && food.price?.unit==='portion' &&
+    (food.price.observed!==null || !!food.price.kind) && food.price.vnd>0 && food.price.vnd<=limit;
+}
+
+// No restaurant in v2 has supplied a complete allergen declaration.
+export function restrictionStatus(food:Food,avoid:string[],avoidIngredientIds:string[]=[]) {
+  if (avoid.some(a=>food.allergens.includes(a)) ||
+      avoidIngredientIds.some(id=>food.id===id || food.parts?.some(p=>p.id===id))) return 'excluded';
+  if (avoid.length || avoidIngredientIds.length) return 'unverified';
+  return 'unrestricted';
+}
+
+export type PriceRange={min:number;max:number};
+export function formatPriceInput(value:string) {
+  const digits=value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+}
+
+export function readPriceRange(low:string,high:string):{range?:PriceRange;warning?:string} {
+  if(!low&&!high) return {};
+  if(!low||!high) return {warning:low?'Nhập thêm giá tối đa.':'Nhập thêm giá tối thiểu.'};
+  const min=Number(low.replace(/\./g,''));
+  const max=Number(high.replace(/\./g,''));
+  if(![min,max].every(v=>Number.isSafeInteger(v)&&v>=0)) return {warning:'Hãy nhập số tiền hợp lệ.'};
+  if(min>max) return {warning:'Giá tối thiểu không được lớn hơn giá tối đa.'};
+  return {range:{min,max}};
+}
+
+export function searchFoods(c:Catalog,query:string,filter?:number|PriceRange) {
+  const tokens=normalize(query).split(/\s+/);
+  return c.foods.filter(f=>{
+    // Numeric callers still request a main-course cap. The picker compares displayed prices.
+    if (typeof filter==='number') {
+      if(!isBudgetMeal(f,filter)) return false;
+    } else if(filter && (!f.price || f.price.vnd<filter.min || f.price.vnd>filter.max)) return false;
+    const name=normalize(f.name+' '+f.category+' '+states[f.state]);
+    return tokens.every(t=>name.includes(t));
+  }).sort((a,b)=>filter===undefined ? Number(!!b.parts)-Number(!!a.parts) : a.price!.vnd-b.price!.vnd);
+}
+
+type Storage = {getItem:(key:string)=>Promise<string|null>; setItem:(key:string,data:string)=>Promise<void>};
+export async function refreshCatalog(seed:Catalog,storage:Storage,key:string,
+  show:(data:Catalog)=>void,fetchRemote?:()=>Promise<unknown>) {
+  let current=seed;
+  show(seed);
+  try {
+    const saved=JSON.parse(await storage.getItem(key) || 'null');
+    if (isCatalog(saved) && saved.version>current.version) {current=saved;show(current);}
+  } catch { /* Local JSON remains available on first launch and cache corruption. */ }
+  if (!fetchRemote) return 'local';
+  try {
+    const next=await fetchRemote();
+    if (!isCatalog(next)) return 'invalid';
+    if (next.version<current.version) return 'older';
+    if (next.version===current.version) return 'unchanged';
+    await storage.setItem(key,JSON.stringify(next));
+    show(next);
+    return 'updated';
+  } catch {return 'offline';}
+}
+
+/** Convert a whole dish or 100 g ingredient to the journal's unrounded basis. */
+export function journalFood(catalog:Catalog,f:Food):JournalFood {
+  const per100g = {
+    calories:f.calories*100/f.grams, proteinGrams:f.proteinGrams*100/f.grams,
+    carbsGrams:f.carbsGrams*100/f.grams, fatGrams:f.fatGrams*100/f.grams,
+  };
+  const reference=FOOD_CATALOG.find(row=>row.id==='usda-sr28-'+f.id);
+  return {
+    id:f.id,name:f.name,state:f.state,per100g,
+    servingGrams:f.parts?f.grams:reference?.servingGrams,
+    servingLabel:f.parts?'1 suất ('+f.grams+' g)':reference?.servingLabel,
+    source:{
+      title:(f.parts?'EcoFit v'+catalog.version+' · '+f.name+' · công thức ước tính từ USDA SR28':
+        'USDA SR28 · '+f.id+' · '+f.source).slice(0,200),
+      url:catalog.sources.sr28,accessedAt:catalog.updatedAt,
+    },
+  };
+}

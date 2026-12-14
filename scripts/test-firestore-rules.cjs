@@ -90,3 +90,67 @@ it('measured body fat can be cleared without leaving a stale history value',asyn
   assert.equal(rows.size,1);assert.equal(rows.docs[0].data().bodyFatMeasuredPercent,null);
   assert.equal((await service.getUserProfile('alice')).bodyFatMeasuredPercent,null);
 });
+
+it('verified users can only read the shared Da Nang record',async()=>{
+  const ref=db=>doc(db,'food_catalog/da-nang');
+  await assertSucceeds(getDoc(ref(alice)));
+  await assertFails(getDoc(ref(unverified)));
+  await assertFails(getDoc(doc(alice,'food_catalog/other')));
+  await assertFails(getDocs(collection(alice,'food_catalog')));
+  await assertFails(setDoc(ref(alice),{version:999}));
+  await assertFails(deleteDoc(ref(alice)));
+});
+it('budget meals and ingredients pass the merged Rules for every catalog state',async()=>{
+  const local=require('../src/data/foods.json');
+  const {journalFood}=load('src/services/foodCatalog.ts');
+  const service=load('src/services/nutritionService.ts',{'./auth':{auth:{currentUser:{uid:'alice',emailVerified:true}}},'./firebase':{db:alice}});
+  for(const state of new Set(local.foods.map(f=>f.state))){
+    const f=journalFood(local,local.foods.find(f=>f.state===state));
+    const quantityGrams=(f.servingGrams??100)*1.5;
+    const basis={foodId:f.id,state,source:f.source,per100g:f.per100g,...(f.servingGrams?{servingGrams:f.servingGrams}:{})};
+    const input={name:f.name,mealType:'dinner',quantityGrams,basis,...food.calculatePortion(f.per100g,quantityGrams)};
+    const id=await service.addMeal(input,'alice');
+    const ref=doc(alice,'users/alice/meal_logs/'+id);
+    await service.updateMeal(id,{...input,quantityGrams:125,...food.calculatePortion(f.per100g,125)},'alice');
+    const saved=(await getDoc(ref)).data();
+    assert.deepEqual(saved.basis,basis);
+    assert.equal(saved.quantityGrams,125);
+    await assertFails(updateDoc(ref,{'basis.servingGrams':0,updatedAt:serverTimestamp()}));
+    await service.deleteMeal(id);
+  }
+});
+
+it('preserves the live six-ingredient format and protects it from single-food edits',async()=>{
+  const uid='alice',ref=doc(alice,'users/alice/meal_logs/multi');
+  const f=catalog[1];
+  const part={name:f.name,quantityGrams:50,basis:{foodId:f.id,state:f.state,source:f.source,per100g:f.per100g}};
+  const items=Array(6).fill(part);
+  await assertSucceeds(setDoc(ref,{name:'Mixed',mealType:'lunch',items,createdAt:serverTimestamp(),dateKey:'2026-12-14'}));
+  await assertFails(updateDoc(ref,{items:[...items,part],updatedAt:serverTimestamp()}));
+  await assertFails(getDoc(doc(bob,ref.path)));
+  const journal=load('src/services/nutritionService.ts',{'./auth':{auth:{currentUser:{uid,emailVerified:true}}},'./firebase':{db:alice}});
+  const row=await new Promise((resolve,reject)=>{
+    const stop=journal.subscribeMeals(uid,'2026-12-14',rows=>{stop();resolve(rows.find(m=>m.id==='multi'));},reject);
+  });
+  assert.equal(row.calories,390);
+  await assert.rejects(journal.updateMeal('multi',meal(),uid),/nhiều nguyên liệu/);
+  assert.equal((await getDoc(ref)).data().items.length,6);
+});
+
+it('six prepared dishes with saved serving definitions can be created and edited as one meal',async()=>{
+  const source=require('../src/data/foods.json');const {journalFood}=load('src/services/foodCatalog.ts');
+  const f=journalFood(source,source.foods.find(f=>f.id==='com-trung'));
+  const basis={foodId:f.id,state:f.state,source:f.source,per100g:f.per100g,servingGrams:f.servingGrams};
+  const items=Array.from({length:6},()=>({name:f.name,quantityGrams:50,basis}));
+  const service=load('src/services/nutritionService.ts',{'./auth':{auth:{currentUser:{uid:'alice',emailVerified:true}}},'./firebase':{db:alice}});
+  const id=await service.addMeal(food.buildMeal('Six dishes','lunch',items),'alice');
+  const ref=doc(alice,'users/alice/meal_logs',id);const original=(await getDoc(ref)).data();
+  assert.equal(original.calories,undefined);assert.equal(original.items.length,6);
+  const restored=service.mealEntryFromData(id,original);assert.ok(Math.abs(restored.calories-f.per100g.calories*3)<0.0001);
+  await service.updateMeal(id,food.buildMeal('Edited dishes','lunch',items.slice(0,2)),'alice');
+  const edited=(await getDoc(ref)).data();assert.equal(edited.items.length,2);assert.equal(edited.dateKey,original.dateKey);
+  await assertFails(updateDoc(ref,{'calories':1,updatedAt:serverTimestamp()}));
+  await assertFails(updateDoc(ref,{items:Array(7).fill(items[0]),updatedAt:serverTimestamp()}));
+  await assertFails(updateDoc(ref,{items:[{...items[0],basis:{...basis,servingGrams:0}}],updatedAt:serverTimestamp()}));
+  await service.deleteMeal(id);
+});
