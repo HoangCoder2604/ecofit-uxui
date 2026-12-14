@@ -13,6 +13,8 @@ export function sourceLabel(f:Food){
   const p=f.price;
   if(!p) return 'Chưa có giá';
   if(p.kind==='personal') return 'Giá của bạn';
+  if(p.conversion) return 'Quy đổi · ước tính';
+  if(p.benchmark) return 'Tham chiếu · ước tính';
   if(p.kind==='estimate') return f.parts?'Tự nấu · ước tính':'EcoFit ước tính';
   if(p.seller.startsWith('nongpro-')) return 'NongPro';
   if(p.seller.startsWith('beanmart-')) return 'BeanMart';
@@ -24,6 +26,21 @@ export function priceUnit(f:Food) {
   if(!p) return '';
   if(p.unit==='portion') return 'suất';
   return p.packLabel ? p.packLabel+' (≈ '+p.packageGrams+' g)' : p.packageGrams+' g';
+}
+
+export function conversionNote(f:Food,c:Catalog){
+  const b=f.price?.benchmark;
+  if(b && f.price?.kind==='estimate') return 'Tham chiếu '+b.name+' · '+money(b.vnd)+
+    ' cho khoảng '+b.grams+' g dùng được. '+b.note+'. Giá tại Đà Nẵng có thể khác.';
+  const x=f.price?.conversion;
+  if(!x || f.price?.kind!=='estimate') return '';
+  const input=c.foods.find(item=>item.id===x.inputId);
+  const name=input?.name??x.base?.name;
+  const grams=1000000/(x.ediblePct*x.yieldPct);
+  const label=input?sourceLabel(input):x.base?.url?'giá tham khảo':'giá giả định';
+  return '100 g thành phẩm cần khoảng '+grams.toLocaleString('vi-VN',{maximumFractionDigits:1})+
+    ' g '+name+' ('+label+'). Phần dùng được '+x.ediblePct+'%, khối lượng sau chế biến bằng '+
+    x.yieldPct+'% so với phần này. '+x.reference+'. Chưa tính phụ liệu và nhiên liệu.';
 }
 
 export const priceWindowDays=90;
@@ -52,6 +69,19 @@ export function reviewPrices(c:Catalog,today:string) {
     return {status:olderSource?'review':'current',stamp};
   }
   for(const f of c.foods) result.set(f.id,inspect(f));
+  // Catalog validation restricts conversions to one level, before recipes.
+  for(const f of c.foods){
+    const id=f.price?.conversion?.inputId;
+    if(!id || f.price?.kind!=='estimate') continue;
+    const own=result.get(f.id)!;
+    if(!usablePrice(own)) continue;
+    const input=result.get(id);
+    if(!input || !usablePrice(input)) result.set(f.id,input??{status:'missing'});
+    else if(input.status!=='personal') result.set(f.id,{
+      status:input.status==='review'?'review':own.status,
+      stamp:input.stamp && input.stamp < own.stamp! ? input.stamp : own.stamp,
+    });
+  }
   for(const f of c.foods){
     if(!f.parts || f.price?.kind!=='estimate') continue;
     let review=result.get(f.id)!;
@@ -83,6 +113,15 @@ export function applyPrices(c:Catalog,prices:Prices):Catalog {
     return f.price && validPrice(vnd) ? {...f,price:{...f.price,vnd,kind:'personal' as const}} : f;
   });
   const ingredients=new Map(foods.map(f=>[f.id,f]));
+  for(const [i,f] of foods.entries()){
+    const x=f.price?.conversion;
+    if(!x?.inputId || f.price?.kind!=='estimate') continue;
+    const p=ingredients.get(x.inputId)?.price;
+    const cost=p?.packageGrams?p.vnd*100/p.packageGrams:NaN;
+    const vnd=Math.round(cost*10000/(x.ediblePct*x.yieldPct));
+    foods[i]={...f,price:validPrice(vnd)?{...f.price,vnd}:null};
+    ingredients.set(f.id,foods[i]);
+  }
   for(const [i,f] of foods.entries()){
     if(f.price?.kind!=='estimate'||!f.parts) continue;
     let total=0;

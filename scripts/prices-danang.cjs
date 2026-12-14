@@ -23,43 +23,7 @@ const listings = {
   'gao': {'16087':[40700,450],'16080':[45200,300],'20036':30200,'20054':37200,'20444':[160000,5000],'12023':[14900,100]},
   'thit-thuy-hai-san-cac-loai': {'15175':119700,'15149':52300},
 };
-// Editable assumptions, VND per 100 g of the specified food as prepared.
-const assumptions = {
-  // Student recipes, 14 Dec. Planning estimates per 100 g, not retail quotes.
-  '07024':15000,'10089':25000,'05103':18000,'05028':10000,'11053':4500,
-  '11210':4000,'11283':2500,'11478':3500,'11530':2500,'15047':26000,
-  '15089':20000,'20121':3000,
-  '12037':16000,'12117':8000,'19165':40000,
-  '16082':16000,'20409':9000,
-  '20445':1500,'20037':1700,'20055':2200,'20510':4500,
-  '18029':6000,'18069':8000,'18075':12000,'11168':5000,'11367':5000,
-  '11510':3500,'11519':2500,'11134':1500,
-  '05062':9500,'05057':8500,'05096':11000,'05091':8500,
-  '23562':25000,'05064':14000,'05065':13000,'05098':15500,
-  '05099':14500,'10061':23000,'10223':22000,'23565':32000,
-  '15008':8500,'15261':6500,'15009':14500,'15237':50000,
-  '15262':14000,'15121':35000,'15151':19000,'15176':21000,
-  '01123':7600,'01124':11500,'01138':7500,'01128':9500,
-  '01129':8500,'01132':9500,'01117':8500,
-  '01009':45000,
-  '16108':5500,'16081':6500,'16015':3500,
-  '16033':5500,'16057':12000,'16070':8500,'16390':11500,'16129':5500,
-  '16426':4500,'16120':3500,
-  '11238':18000,
-  '11260':20000,'11304':8500,
-  '11987':8000,'02044':7000,'11004':3500,'11025':3000,'11091':8500,
-  '11110':2000,'11117':3000,'11120':2000,'11125':3500,'11219':2500,
-  '11221':2200,'11423':3000,'11458':6500,'11504':3500,'11594':3500,'11986':4500,
-  '09148':12500,
-  '09164':6000,
-  '09231':5000,
-  '12104':5500,
-  '04044':6500,'14209':5000,
-  '14278':1000,'12119':5000,'14411':200,'09206':10000,'07029':25000,
-  '11305':9500,'11446':16000,'11261':24000,'11269':22000,
-  '11989':16000,'10220':17500,
-};
-module.exports = (foods,sources,date)=>{
+module.exports = (foods,sources,date,refuse)=>{
   const find=id=>foods.find(f=>f.id===id);
   for(const [page,items] of Object.entries(listings)){
     const seller='danavi-'+page;
@@ -76,12 +40,15 @@ module.exports = (foods,sources,date)=>{
     Object.assign(p,{product,observed:'2026-12-14',checked:'2026-12-14'});
   }
   require('./quotes-danang.cjs')(foods,sources);
+  require('./price-benchmarks.cjs')(find);
+  require('./price-conversions.cjs')(find,refuse);
   for(const food of foods){
     if(food.price) continue;
-    const vnd=food.parts ? Math.ceil(food.parts.reduce((sum,p)=>{
+    if(!food.parts) throw Error('Missing ingredient price '+food.id);
+    const vnd=Math.ceil(food.parts.reduce((sum,p)=>{
       const price=find(p.id).price;
       return sum+price.vnd*p.grams/price.packageGrams;
-    },0)/500)*500 : assumptions[food.id];
+    },0)/500)*500;
     if(!Number.isSafeInteger(vnd)||vnd<=0) throw Error('Missing price '+food.id);
     food.price={seller:'ecofit',kind:'estimate',vnd,unit:food.parts?'portion':'package',
       packageGrams:food.parts?null:100,observed:null,checked:date};

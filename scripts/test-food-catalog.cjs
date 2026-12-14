@@ -12,12 +12,12 @@ function cache(){
   const data=new Map();
   return {getItem:async k=>data.get(k),setItem:async(k,v)=>data.set(k,v)};
 }
-test('351 unique foods, 148 derived portions, 171 listings and 180 estimates',()=>{
+test('351 unique foods, 148 derived portions, 181 listings and 170 estimates',()=>{
   assert.ok(isCatalog(seed));
   assert.equal(seed.foods.length,351);
   assert.equal(seed.foods.filter(f=>f.parts).length,148);
-  assert.equal(seed.foods.filter(f=>f.price && !f.price.kind).length,171);
-  assert.equal(seed.foods.filter(f=>f.price?.kind==='estimate').length,180);
+  assert.equal(seed.foods.filter(f=>f.price && !f.price.kind).length,181);
+  assert.equal(seed.foods.filter(f=>f.price?.kind==='estimate').length,170);
   assert.equal(searchFoods(seed,'uc ga nuong')[0].id,'05064');
   assert.equal(searchFoods(seed,'mi quang').length,6);
   assert.ok(searchFoods(seed,'dau hu').length);
@@ -31,7 +31,7 @@ test('student catalog covers 351 distinct foods with traceable additions and no 
   assert.equal(new Set(recipes.map(signature)).size,recipes.length);
   const added=all.filter(f=>f.evidence.nutritionCheckedAt==='2026-12-14');
   assert.equal(added.length,119);
-  assert.equal(added.filter(f=>f.evidence.price==='listing').length,32);
+  assert.equal(added.filter(f=>f.evidence.price==='listing').length,34);
   for(const f of added){
     assert.equal(f.allergenStatus,'unverified');
     if(!f.parts){
@@ -143,7 +143,7 @@ test('Firestore emulator: verified get only, update cache and never write from c
 });
 
 test('only whole main courses with dated or labelled prices pass a per-meal budget',()=>{
-  for(const [cap,count] of [[20000,23],[25000,46],[30000,56]]){
+  for(const [cap,count] of [[20000,24],[25000,39],[30000,46]]){
     const matches=searchFoods(seed,'',cap);
     assert.equal(matches.length,count);
     assert.ok(matches.every((f,i)=>f.role==='main' && f.price.unit==='portion' &&

@@ -3,7 +3,7 @@ import {Keyboard, Pressable, ScrollView, Text, TextInput, View} from 'react-nati
 import {useTheme} from '../design/theme';
 import type {Firestore} from 'firebase/firestore';
 import {useFoodPrices} from '../services/useFoodPrices';
-import {priceNotice,priceUnit,reviewPrices,sourceLabel} from '../services/budget';
+import {conversionNote,priceNotice,priceUnit,reviewPrices,sourceLabel} from '../services/budget';
 import {vietnamDateKey} from '../services/vietnamDate';
 import {PriceEditor} from './PriceEditor';
 import {formatPriceInput, readPriceRange, journalFood, portion, priceDates, searchFoods, roles, states, type Food} from '../services/foodCatalog';
@@ -103,7 +103,7 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
       {item.id==='bm-cha-bong' && <Text style={{color:c.muted}}>Dùng thịt heo quay và đường để ước tính phần chà bông.</Text>}
       {!!notice && <Text style={{color:c.text}}>{notice}</Text>}
       {item.price && !item.price.kind && <Text style={{color:c.muted,fontSize:13}}>{priceDates(item)}</Text>}
-      {item.price?.kind==='estimate'&&<Text style={{color:c.muted}}>{item.parts?'Chi phí nguyên liệu dùng cho một suất, chưa tính điện, gas và hao hụt.':'Mức dự trù cho 100 g, chưa có báo giá trực tiếp.'}</Text>}
+      {item.price?.kind==='estimate'&&<Text style={{color:c.muted}}>{item.parts?'Chi phí nguyên liệu dùng cho một suất, chưa tính điện, gas và hao hụt.':conversionNote(item,catalog)||'Mức dự trù cho 100 g, chưa có báo giá trực tiếp.'}</Text>}
       {ready&&<PriceEditor food={item} save={save}/>}
       {!!error&&<Text style={{color:c.text}}>{error}</Text>}
       <Text style={{color:c.muted}}>Chưa xác minh dị ứng với nơi bán. Thành phần cần lưu ý{item.allergens.length ? ' · '+item.allergens.join(', ') : ' chưa rõ'}</Text>

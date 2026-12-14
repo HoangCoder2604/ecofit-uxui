@@ -1,6 +1,20 @@
 // Prices observed online on 14 December. Unit is the displayed pack or
 // pricing basis, not necessarily the smallest amount the store sells.
 const pages = [
+  ['nongpro-mushroom','https://www.nongpro.com/san-pham/do-chay-9',[
+    ['11260',65000,200,'Nấm mỡ Yoshi trắng loại nhỏ'],
+    ['11238',40000,200,'Nấm hương tươi'],
+    ['11987',85000,500,'Nấm sò tím'],
+  ]],
+  ['beanmart-chicken','https://beanmart.vn/xuc-xich-uc-ga-ha-thanh-250g/',[
+    ['07024',75000,250,'Xúc xích ức gà Hà Thành'],
+  ]],
+  ...[
+    ['water','nước tinh khiết','14411',4200,500,'Nước tinh khiết Dasani','500 ml'],
+    ['coconut','nước dừa','12119',18000,330,'Nước dừa tươi Cocofresh','330 ml'],
+    ['coconut-milk','nước cốt dừa','12117',36200,400,'Nước cốt dừa Organic','400 ml'],
+    ['soy-milk','đậu nành','16120',27500,1013,'Sữa đậu nành VNM','1.000 ml'],
+  ].map(([key,query,...quote])=>['danavi-'+key,'https://danavimart.vn/search?type=product&q='+encodeURIComponent(query),[quote]]),
   ['nongpro-dry','https://www.nongpro.com/san-pham/do-kho-37/',[
     ['20133',25000,250,'Bún gạo Jimmy'],
   ]],
@@ -14,6 +28,8 @@ const pages = [
     ['01211',80000,1017,'Sữa nguyên kem Daioni Organic','1.000 ml'],
   ]],
   ['nongpro-eggs','https://www.nongpro.com/san-pham/trung-28/',[
+    ['01123',5000,50,'Trứng gà ta','1 quả'],
+    ['01138',5000,70,'Trứng vịt ta','1 quả'],
     ['01140',40000,270,'Trứng cút an toàn','30 quả'],
   ]],
   ['nongpro-seasoning','https://www.nongpro.com/san-pham/gia-vi-36/',[

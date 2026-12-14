@@ -22,7 +22,14 @@ export const states = {
   raw: 'Tươi / sống', cooked: 'Đã nấu', dry: 'Khô', ready: 'Dùng ngay', portion: 'Suất ước tính',
 };
 export type Macros = Record<'calories'|'proteinGrams'|'carbsGrams'|'fatGrams', number>;
+export type Conversion = {
+  inputId?:string;
+  base?:{name:string; vnd100:number; url?:string};
+  ediblePct:number; yieldPct:number; reference:string;
+};
 type Quote = {
+  benchmark?:{name:string; vnd:number; grams:number; url:string; note:string};
+  conversion?:Conversion;
   packLabel?: string;
   product?: string;
   kind?: 'estimate'|'personal'; seller: string; vnd: number; observed: string|null; checked: string;
@@ -34,7 +41,7 @@ export type FoodEvidence = {
   nutrition: 'sr28'|'recipe';
   nutritionCheckedAt: string;
   allergens: 'manual'|'ingredients';
-  price: 'listing'|'assumption'|'recipeCost';
+  price: 'listing'|'assumption'|'recipeCost'|'conversion'|'benchmark';
 };
 export const roles = { main:'Món chính', side:'Món thêm', drink:'Đồ uống', ingredient:'Nguyên liệu' };
 export const allergenLabels = ['trứng','sữa','đậu phộng','đậu nành','mè','lúa mì','cá','giáp xác',
@@ -64,7 +71,8 @@ function validEvidence(f:Food,updatedAt:string) {
   } else if (e.nutrition!=='sr28' || e.allergens!=='manual' || !/^\d{5}$/.test(f.id)) return false;
   const {sourceCheckedAt, collectedAt}=p;
   if (p.kind==='estimate') {
-    return e.price===(f.parts?'recipeCost':'assumption') && (f.parts || p.packageGrams===100)
+    const basis=f.parts?'recipeCost':p.conversion?'conversion':p.benchmark?'benchmark':'assumption';
+    return e.price===basis && (f.parts || p.packageGrams===100)
       && sourceCheckedAt===null && collectedAt===null;
   }
   if (e.price!=='listing' || p.seller==='sr28') return false;
@@ -101,6 +109,13 @@ export function isCatalog(value:unknown): value is Catalog {
         f.allergenStatus!=='unverified' || f.allergens.some(a=>!allergenLabels.some(label=>label===a))) return false;
     if (f.state==='portion' ? !Array.isArray(f.parts)||!f.parts.length : f.grams!==100 || f.parts!==undefined) return false;
     const p=f.price;
+    if(p?.benchmark!==undefined){
+      const b=p.benchmark;
+      if(!b || p.kind!=='estimate'||p.conversion!==undefined||f.parts||p.packageGrams!==100||
+        !text(b.url)||!b.url.startsWith('https://')||!text(b.name)||!text(b.note)||
+        !Number.isSafeInteger(b.vnd)||b.vnd<=0||!positive(b.grams)||
+        Math.round(b.vnd*100/b.grams)!==p.vnd) return false;
+    }
     if (p!==null && (!p || !text(p.seller) ||
         (p.packLabel!==undefined && (p.unit!=='package'||!p.product||!text(p.packLabel)||p.packLabel.length>25)) ||
         (p.product!==undefined && (!text(p.product) || p.product.length>120 || p.kind!==undefined || !p.observed)) ||
@@ -116,6 +131,24 @@ export function isCatalog(value:unknown): value is Catalog {
     index.set(f.id,f);
   }
   for (const f of c.foods) {
+    const conversion=f.price?.conversion;
+    if(conversion!==undefined){
+      if(!conversion || f.parts || f.price?.kind!=='estimate' || f.price.packageGrams!==100) return false;
+      const {inputId,base,ediblePct,yieldPct,reference}=conversion;
+      if(!text(reference)||reference.length>140||!positive(ediblePct)||ediblePct>100||
+        !positive(yieldPct)||yieldPct>500) return false;
+      let cost:number;
+      if(inputId!==undefined){
+        const input=index.get(inputId);
+        if(base!==undefined || !input || input.parts || !input.price?.packageGrams || input.price.conversion) return false;
+        cost=input.price.vnd*100/input.price.packageGrams;
+      }else{
+        if(!base || !text(base.name) || !Number.isSafeInteger(base.vnd100) || base.vnd100<=0 ||
+          (base.url!==undefined && (!text(base.url)||!base.url.startsWith('https://')))) return false;
+        cost=base.vnd100;
+      }
+      if(Math.round(cost*10000/(ediblePct*yieldPct))!==f.price.vnd) return false;
+    }
     if (!f.parts) continue;
     if (!f.parts.every(p=>p && positive(p.grams) && index.has(p.id) && !index.get(p.id)?.parts) ||
         f.parts.reduce((sum,p)=>sum+p.grams,0)!==f.grams) return false;

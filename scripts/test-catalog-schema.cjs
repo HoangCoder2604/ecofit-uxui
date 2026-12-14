@@ -14,6 +14,8 @@ function legacy() {
     delete f.evidence;
     delete f.price.product;
     delete f.price.packLabel;
+    delete f.price.conversion;
+    delete f.price.benchmark;
     delete f.price.sourceCheckedAt;
     delete f.price.collectedAt;
   }
@@ -27,7 +29,7 @@ test('schema 1 distinguishes nutrition, price and allergen evidence across every
     assert.equal(f.evidence.nutrition,f.parts?'recipe':'sr28');
     assert.equal(f.evidence.allergens,f.parts?'ingredients':'manual');
     assert.equal(f.allergenStatus,'unverified');
-    assert.equal(f.evidence.price,f.price.kind==='estimate'?(f.parts?'recipeCost':'assumption'):'listing');
+    assert.equal(f.evidence.price,f.price.kind==='estimate'?(f.parts?'recipeCost':f.price.conversion?'conversion':f.price.benchmark?'benchmark':'assumption'):'listing');
   }
 });
 

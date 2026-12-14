@@ -155,14 +155,15 @@ for (const food of foods) {
   food.role = !food.parts ? 'ingredient' : drinks.has(food.id) ? 'drink' : sides.has(food.id) ? 'side' : 'main';
   food.allergenStatus = 'unverified';
 }
-require('./prices-danang.cjs')(foods,sources,date);
+const refuse=new Map(rows('FOOD_DES').map(row=>[row[0],Number(row[8])]));
+require('./prices-danang.cjs')(foods,sources,date,refuse);
 // Keep the original ingredient, recipe and price review dates for the v5 rows.
 for (const [index,food] of foods.entries()) {
   const p=food.price;
   const reviewed=index<originalCount?date:updatedAt;
   // The team re-read the seven historical menus on 14 Dec. Preserve both
   // the vendor's source check and observation date for the expiry policy.
-  if(!p.product) p.checked=menuCollections[p.seller]?'2026-12-14':reviewed;
+  if(!p.product) p.checked=menuCollections[p.seller]||p.conversion||p.benchmark?'2026-12-14':reviewed;
   if(p.kind==='estimate' && food.parts){
     for(const part of food.parts){
       const checked=find(part.id).price.checked;
@@ -174,14 +175,14 @@ for (const [index,food] of foods.entries()) {
     nutrition:food.parts?'recipe':'sr28',
     nutritionCheckedAt:reviewed,
     allergens:food.parts?'ingredients':'manual',
-    price:listed?'listing':food.parts?'recipeCost':'assumption',
+    price:listed?'listing':food.parts?'recipeCost':p.conversion?'conversion':p.benchmark?'benchmark':'assumption',
   };
   // A menu page reports a source check and a later collection. Neither
   // establishes the day on which the merchant changed the listed price.
   p.sourceCheckedAt=menuCollections[p.seller]?'2026-09-14':null;
   p.collectedAt=menuCollections[p.seller]??null;
 }
-const catalog={schemaVersion:1,version:8,region:'VN-DN',updatedAt,sources,foods};
+const catalog={schemaVersion:1,version:9,region:'VN-DN',updatedAt,sources,foods};
 const {isCatalog}=require('./load-typescript.cjs')('src/services/foodCatalog.ts');
 assert.ok(isCatalog(catalog),'Invalid catalog. Existing foods.json was not overwritten.');
 fs.mkdirSync('src/data',{recursive:true});
