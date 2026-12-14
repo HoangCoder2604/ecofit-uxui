@@ -46,8 +46,34 @@ export type FoodEvidence = {
 export const roles = { main:'Món chính', side:'Món thêm', drink:'Đồ uống', ingredient:'Nguyên liệu' };
 export const allergenLabels = ['trứng','sữa','đậu phộng','đậu nành','mè','lúa mì','cá','giáp xác',
   'nhuyễn thể','hạt cây','yến mạch','cần tây'] as const;
+type AllergenLabel=typeof allergenLabels[number];
+type ReviewScope='ingredient'|'label'|'recipe'|'menu';
+// Independent minimums by USDA ingredient ID. A remote edit must not erase a
+// warning even if the uploader removes it from every dependent dish as well.
+const requiredLabels:Record<AllergenLabel,string>={
+  'trứng':'20409 20510 01123 01124 01138 01140 01128 01129 01132',
+  'sữa':'01211 01116 01117 01095 01009 01001 01026',
+  'đậu phộng':'16087 16390 16098','đậu nành':'16108 16129 16426 16427 16120 16123 04044',
+  'mè':'12023 04058','lúa mì':'20409 20510 18029 18069 18075 16123 20121',
+  'cá':'15008 15236 15261 15009 15237 15262 15121 06179 15047 15089',
+  'giáp xác':'15149 15151','nhuyễn thể':'15175 15176','hạt cây':'12087 12061',
+  'yến mạch':'20038','cần tây':'11143',
+};
+const minimums=new Map<string,AllergenLabel[]>();
+for(const label of allergenLabels) for(const id of requiredLabels[label].split(' ')){
+  minimums.set(id,[...(minimums.get(id)??[]),label]);
+}
+// Products needing a separate package or recipe check, including foods with
+// no currently tagged allergen. Price proxies do not establish ingredients.
+const checkLabel=new Set((
+  '20133 16082 20409 20038 20134 20510 18029 18069 18075 20121 07024 07029 '+
+  '15121 15089 15176 01128 01132 01211 01116 01117 01095 01009 01001 01026 '+
+  '16390 16129 16426 16427 16120 06179 16123 04044 04053 04582 04058 16098 '+
+  '12037 12061 12087 12117 11989 09298 19165'
+).split(' '));
 export type Food = Macros & {
   evidence?: FoodEvidence;
+  allergenReview?:{scope:ReviewScope;checkedAt:string};
   role:keyof typeof roles; allergenStatus:'unverified';
   id: string; name: string; category: string; state: keyof typeof states;
   grams: number; source: string; allergens: string[]; price: Quote|null;
@@ -62,6 +88,22 @@ const positive = (v:number) => Number.isFinite(v) && v>0 && v<=10000;
 const date = (v:string) => text(v) && /^\d{4}-\d{2}-\d{2}$/.test(v) &&
   Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0,10)===v;
 const metrics = ['calories','proteinGrams','carbsGrams','fatGrams'] as const;
+
+export function reviewScope(f:Food):ReviewScope {
+  if(f.parts) return f.evidence?.price==='listing'?'menu':'recipe';
+  return checkLabel.has(f.id)?'label':'ingredient';
+}
+
+export function allergenDetails(food:Food,catalog:Catalog){
+  const ingredients=food.parts
+    ? catalog.foods.filter(f=>food.parts!.some(p=>p.id===f.id))
+    : [food];
+  const warnings=food.allergens.map(label=>({
+    label,ingredients:ingredients.filter(f=>f.allergens.includes(label)).map(f=>f.name),
+  }));
+  const check=ingredients.filter(f=>reviewScope(f)==='label').map(f=>f.name);
+  return {warnings,check,scope:reviewScope(food),checkedAt:food.allergenReview?.checkedAt};
+}
 
 function validEvidence(f:Food,updatedAt:string) {
   const e=f.evidence, p=f.price;
@@ -128,6 +170,12 @@ export function isCatalog(value:unknown): value is Catalog {
           p.unit!=='package'||p.packageGrams===null||!positive(p.packageGrams)))) return false;
     if (c.schemaVersion===1 && (!validEvidence(f,c.updatedAt) ||
         new Set(f.allergens).size!==f.allergens.length || f.id!==f.id.trim())) return false;
+    if(c.version>=10){
+      const review=f.allergenReview;
+      if(!review || review.scope!==reviewScope(f) || !date(review.checkedAt) ||
+        review.checkedAt>c.updatedAt || review.checkedAt<f.evidence!.nutritionCheckedAt ||
+        minimums.get(f.id)?.some(label=>!f.allergens.includes(label))) return false;
+    }
     index.set(f.id,f);
   }
   for (const f of c.foods) {

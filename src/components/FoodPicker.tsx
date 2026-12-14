@@ -6,7 +6,7 @@ import {useFoodPrices} from '../services/useFoodPrices';
 import {conversionNote,priceNotice,priceUnit,reviewPrices,sourceLabel} from '../services/budget';
 import {vietnamDateKey} from '../services/vietnamDate';
 import {PriceEditor} from './PriceEditor';
-import {formatPriceInput, readPriceRange, journalFood, portion, priceDates, searchFoods, roles, states, type Food} from '../services/foodCatalog';
+import {allergenDetails, formatPriceInput, readPriceRange, journalFood, portion, priceDates, searchFoods, roles, states, type Food} from '../services/foodCatalog';
 
 function price(f:Food) {
   const p=f.price;
@@ -26,6 +26,7 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
   const [amount,setAmount]=useState('');
   const {catalog,status,save,ready,error}=useFoodPrices(uid,emulator);
   const item=catalog.foods.find(f=>f.id===id);
+  const allergy=useMemo(()=>item?allergenDetails(item,catalog):null,[item,catalog]);
   const today=vietnamDateKey();
   const reviews=useMemo(()=>reviewPrices(catalog,today),[catalog,today]);
   const notice=item?priceNotice(reviews.get(item.id)!):'';
@@ -106,7 +107,17 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
       {item.price?.kind==='estimate'&&<Text style={{color:c.muted}}>{item.parts?'Chi phí nguyên liệu dùng cho một suất, chưa tính điện, gas và hao hụt.':conversionNote(item,catalog)||'Mức dự trù cho 100 g, chưa có báo giá trực tiếp.'}</Text>}
       {ready&&<PriceEditor food={item} save={save}/>}
       {!!error&&<Text style={{color:c.text}}>{error}</Text>}
-      <Text style={{color:c.muted}}>Chưa xác minh dị ứng với nơi bán. Thành phần cần lưu ý{item.allergens.length ? ' · '+item.allergens.join(', ') : ' chưa rõ'}</Text>
+      {allergy&&<View style={{borderWidth:1,borderColor:c.border,borderRadius:14,padding:12,gap:6}}>
+        <Text style={{color:c.text,fontWeight:'700'}}>Lưu ý dị ứng · Chưa xác minh</Text>
+        {allergy.warnings.length ? allergy.warnings.map(w=>
+          <Text key={w.label} style={{color:c.text}}>• {w.label}{item.parts?' — '+w.ingredients.join(', '):''}</Text>
+        ) : <Text style={{color:c.text}}>Chưa ghi nhận nhóm gây dị ứng trong dữ liệu hiện có. Vẫn có thể có thành phần chưa rõ.</Text>}
+        {!!allergy.check.length&&<Text style={{color:c.muted}}>Cần kiểm tra nhãn hoặc cách làm của {allergy.check.join(', ')}.</Text>}
+        <Text style={{color:c.muted}}>{allergy.scope==='menu'
+          ? 'Thành phần theo công thức ước tính. Hãy hỏi quán về nguyên liệu, gia vị và nguy cơ tiếp xúc chéo.'
+          : 'Kiểm tra thành phần thực tế và nguy cơ tiếp xúc chéo trước khi dùng.'}</Text>
+        {allergy.checkedAt&&<Text style={{color:c.muted,fontSize:13}}>EcoFit rà soát dữ liệu ngày {allergy.checkedAt}</Text>}
+      </View>}
       <Text style={{color:c.text}}>Khối lượng ăn được (g)</Text>
       <TextInput accessibilityLabel="Khối lượng ăn được theo gam" value={amount} onChangeText={setAmount}
         keyboardType="decimal-pad" selectTextOnFocus style={input}/>

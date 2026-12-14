@@ -12,6 +12,7 @@ function legacy() {
   delete c.schemaVersion;
   for(const f of c.foods) {
     delete f.evidence;
+    delete f.allergenReview;
     delete f.price.product;
     delete f.price.packLabel;
     delete f.price.conversion;
