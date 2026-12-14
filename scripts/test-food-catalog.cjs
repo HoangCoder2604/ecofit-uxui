@@ -88,6 +88,23 @@ test('corrupt cache, offline, invalid snapshot and rollback keep last valid vers
   assert.equal(active.version,nextVersion);
 });
 
+test('a delayed remote snapshot cannot downgrade another reader and equal versions must agree',async()=>{
+  const storage=cache(),key='shared';
+  let release;
+  const older=new Promise(resolve=>release=resolve);
+  const slow=refreshCatalog(seed,storage,key,()=>{},()=>older);
+  const newData={...seed,version:seed.version+2};
+  assert.equal(await refreshCatalog(seed,storage,key,()=>{},async()=>newData),'updated');
+  release({...seed,version:seed.version+1});
+  assert.equal(await slow,'older');
+  assert.deepEqual(JSON.parse(await storage.getItem(key)),newData);
+  assert.equal(await refreshCatalog(seed,storage,key,()=>{},async()=>({...newData,foods:[...newData.foods].reverse()})),'conflict');
+  const reordered=Object.fromEntries(Object.entries(newData).reverse());
+  assert.equal(await refreshCatalog(seed,storage,key,()=>{},async()=>reordered),'unchanged');
+  const broken={...cache(),setItem:async()=>{throw Error('disk full')}};
+  assert.equal(await refreshCatalog(seed,broken,key,()=>{},async()=>newData),'cache-error');
+});
+
 test('Firestore emulator: verified get only, update cache and never write from client',
   {skip:process.env.ECOFIT_CATALOG_TEST!=='1',timeout:30000},async t=>{
   const port=Number(process.env.FIRESTORE_EMULATOR_HOST?.split(':')[1]||process.env.ECOFIT_CATALOG_PORT||18190);

@@ -14,7 +14,7 @@ function price(f:Food) {
   return sourceLabel(f)+' · '+p.vnd.toLocaleString('vi-VN')+' đ / '+priceUnit(f);
 }
 export type FoodSelection = {food:ReturnType<typeof journalFood>;quantityGrams:number};
-export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?:Firestore;onPick:(meal:FoodSelection)=>void;onCancel:()=>void}) {
+export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?:Firestore;onPick?:(meal:FoodSelection)=>void;onCancel:()=>void}) {
   const {colors:c}=useTheme();
   const [query,setQuery]=useState('');
   const [expanded,setExpanded]=useState(false);
@@ -82,7 +82,7 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
         </>}
       </View>
       {warning&&<Text accessibilityLiveRegion="polite" style={{color:c.text}}>{warning}</Text>}
-      {button('Trở lại bữa ăn',onCancel)}
+      {button(onPick?'Trở lại bữa ăn':'Đóng tra cứu',onCancel)}
       {!warning&&<Text accessibilityLiveRegion="polite" style={{color:c.muted}}>{results.length} kết quả · Giá tham khảo tại Đà Nẵng</Text>}
       {results.slice(0,limit).map(f=><Pressable key={f.id} accessibilityRole="button"
         onPress={()=>{select(f.id);setAmount(String(f.grams));}}
@@ -126,7 +126,7 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
           <Text style={{color:c.onSecondary,fontSize:21,fontWeight:'700'}}>{totals.calories} kcal</Text>
           <Text style={{color:c.onSecondary}}>Đạm {totals.proteinGrams} g · Carb {totals.carbsGrams} g · Béo {totals.fatGrams} g</Text>
         </View>
-        {button('Điền vào nhật ký',()=>onPick({food:journalFood(catalog,item),quantityGrams:grams}),true)}
+        {onPick&&button('Điền vào nhật ký',()=>onPick({food:journalFood(catalog,item),quantityGrams:grams}),true)}
       </> : <Text style={{color:c.text}}>Nhập lượng lớn hơn 0 và không quá 10.000 g.</Text>}
     </>}
   </ScrollView>;

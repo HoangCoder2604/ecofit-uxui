@@ -304,23 +304,43 @@ export function searchFoods(c:Catalog,query:string,filter?:number|PriceRange) {
 }
 
 type Storage = {getItem:(key:string)=>Promise<string|null>; setItem:(key:string,data:string)=>Promise<void>};
+// Firestore may reorder map keys. Lists (including food order) are significant.
+function sameContent(a:unknown,b:unknown):boolean {
+  if(a===b)return true;
+  if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+  const left=a as Record<string,unknown>,right=b as Record<string,unknown>;
+  const keys=Object.keys(left);
+  return keys.length===Object.keys(right).length &&
+    keys.every(k=>Object.hasOwn(right,k)&&sameContent(left[k],right[k]));
+}
+const commits=new Map<string,Promise<void>>();
 export async function refreshCatalog(seed:Catalog,storage:Storage,key:string,
   show:(data:Catalog)=>void,fetchRemote?:()=>Promise<unknown>) {
   let current=seed;
   show(seed);
-  try {
-    const saved=JSON.parse(await storage.getItem(key) || 'null');
-    if (isCatalog(saved) && saved.version>current.version) {current=saved;show(current);}
-  } catch { /* Local JSON remains available on first launch and cache corruption. */ }
+  async function readSaved(){
+    try{
+      const saved=JSON.parse(await storage.getItem(key) || 'null');
+      if (isCatalog(saved) && saved.version>current.version) {current=saved;show(current);}
+    }catch { /* Local JSON remains available on first launch and cache corruption. */ }
+  }
+  await readSaved();
   if (!fetchRemote) return 'local';
   try {
     const next=await fetchRemote();
     if (!isCatalog(next)) return 'invalid';
-    if (next.version<current.version) return 'older';
-    if (next.version===current.version) return 'unchanged';
-    await storage.setItem(key,JSON.stringify(next));
-    show(next);
-    return 'updated';
+    // Serialize only the commit so a slower request cannot overwrite a newer download.
+    const commit=(commits.get(key)??Promise.resolve()).then(async()=>{
+      await readSaved();
+      if(next.version<current.version)return 'older' as const;
+      if(next.version===current.version)return sameContent(current,next)?'unchanged' as const:'conflict' as const;
+      try{await storage.setItem(key,JSON.stringify(next));}catch{return 'cache-error' as const;}
+      show(next);
+      return 'updated' as const;
+    });
+    const done=commit.then(()=>{},()=>{});
+    commits.set(key,done);
+    try{return await commit;}finally{if(commits.get(key)===done)commits.delete(key);}
   } catch {return 'offline';}
 }
 

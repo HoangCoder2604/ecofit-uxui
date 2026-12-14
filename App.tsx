@@ -38,12 +38,15 @@ import { addWater, deleteWater, subscribeWater, totalWater, type WaterEntry } fr
 import { calculateBmi, calculateHealth, parseBirthday, formatBirthday, type BiologicalSex, isHealthGoal, GOAL_LABELS, type HealthGoal } from "./src/services/healthCalculations";
 import { allergySelection, profileToFields, profileChoices, type ProfileValues } from "./src/services/profileModel";
 import { isPublicScreen, isCurrentSession, profileLoadMessage } from "./src/services/sessionState";
+import NetInfo from '@react-native-community/netinfo';
+import {restoreProfile} from './src/services/profileCache';
+import {deviceProfile} from './src/services/deviceProfile';
 import { subscribeMeasurements, type Measurement } from "./src/services/progressService";
 import { ProgressDashboard } from "./src/components/ProgressDashboard";
 import { MealEditor } from "./src/components/MealEditor";
 import { NativeScene, SceneActions } from "./src/components/NativeScene";
 import { BudgetPlanner } from "./src/components/BudgetPlanner";
-import type { FoodSelection } from "./src/components/FoodPicker";
+import { FoodPicker, type FoodSelection } from "./src/components/FoodPicker";
 import { ScreenDirectory } from "./src/components/ScreenDirectory";
 import { SplashMotion } from "./src/components/SplashMotion";
 import type { DesignNode, DesignScreen } from "./src/design/types";
@@ -130,6 +133,33 @@ function Frontend() {
   const [profileStatus,setProfileStatus] = useState<'idle'|'loading'|'ready'|'error'>('idle');
   const [profileError,setProfileError] = useState('');
   const [profileRetry,setProfileRetry] = useState(0);
+  const [cachedProfile,setCachedProfile]=useState(false);
+  const [offlineLookup,setOfflineLookup]=useState(false);
+  const [disconnected,setDisconnected]=useState(false);
+  const readOnly=disconnected||cachedProfile;
+  const retryDelay=useRef(3000);
+  useEffect(()=>{
+    if(disconnected || !cachedProfile || profileStatus!=='ready'){
+      retryDelay.current=3000;
+      return;
+    }
+    // The first request can still fail while Android is acquiring a route.
+    const timer=setTimeout(()=>{
+      retryDelay.current=Math.min(60000,retryDelay.current*2);
+      setProfileRetry(n=>n+1);
+    },retryDelay.current);
+    return ()=>clearTimeout(timer);
+  },[disconnected,cachedProfile,profileStatus,profileRetry]);
+  useEffect(()=>{
+    let lost=false;
+    return NetInfo.addEventListener(state=>{
+      if(state.isConnected===null)return;
+      const offline=!state.isConnected||state.isInternetReachable===false;
+      setDisconnected(offline);
+      if(lost&&!offline)setProfileRetry(n=>n+1);
+      lost=offline;
+    });
+  },[]);
   const [measurements,setMeasurements] = useState<Measurement[]>([]);
   const [measurementsLoaded,setMeasurementsLoaded] = useState(false);
   const [measurementsError,setMeasurementsError] = useState('');
@@ -179,8 +209,11 @@ function Frontend() {
   useEffect(() => {
     return observeAuth((user) => {
       const nextUid=user?.uid ?? null;
+      if(!user?.emailVerified || (sessionUid.current && sessionUid.current!==nextUid))void deviceProfile.clear();
       if(sessionUid.current!==nextUid || nextUid===null) {
         sessionUid.current=nextUid;
+        setCachedProfile(false);
+        setOfflineLookup(false);
         clearAccount();
         setMeals([]);setWaterEntries([]);setSelectedMeal(null);setEditingMeal(null);setSuggestedMeal(null);
         setHistoryMeals([]);setHistoryWater([]);setMeasurements([]);
@@ -201,35 +234,45 @@ function Frontend() {
   useEffect(()=>{
     if(!loaded || !authUser || !verified)return;
     const uid=authUser.uid;let active=true;
-    setProfileStatus('loading');setProfileError('');
-    // Bound the entire operation, including first-profile creation.
-    let timer:ReturnType<typeof setTimeout>;
-    const read=async()=>{await ensureUserProfile(authUser);return getUserProfile(uid);};
-    void Promise.race([read(),new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error('timeout'),{code:'deadline-exceeded'})),15000);})])
-      .then(profile=>{
-        if(!isCurrentSession(uid,sessionUid.current,active))return;
-        if(!profile)throw new Error('Profile missing');
+    const refreshing=profileStatus==='ready';
+    if(!refreshing)setProfileStatus('loading');
+    setProfileError('');
+    const currentSession=()=>isCurrentSession(uid,sessionUid.current,active);
+    const read=async()=>{
+      const existing=await getUserProfile(uid);
+      if(existing || !currentSession())return existing;
+      await ensureUserProfile(authUser);
+      return getUserProfile(uid);
+    };
+    void NetInfo.fetch().catch(()=>null).then(state=>
+      restoreProfile(uid,read,deviceProfile,currentSession,state?.isConnected===false||state?.isInternetReachable===false))
+      .then(result=>{
+        if(!result||!currentSession())return;
+        const {profile,cached}=result;
+        setCachedProfile(cached);
+        if(refreshing && cached)return;
         patch({fields:profileToFields(profile),choices:profileChoices(profile),setupComplete:profile.setupComplete});
         setDisplayName(profile.name || authUser.displayName || 'Bạn');setProfileStatus('ready');
         setHistory(h=>{
           const n=h[h.length-1];
+          if(refreshing && !isPublicScreen(n))return h;
           if(!profile.setupComplete && ![13,14,15,16,17,18,19,20,62,63].includes(n))return [13];
           return isPublicScreen(n)||n===12?[profile.setupComplete?1:13]:h;
         });
-      }).catch(err=>{if(isCurrentSession(uid,sessionUid.current,active)){setProfileError(profileLoadMessage(err));setProfileStatus('error');}})
-      .finally(()=>clearTimeout(timer));
-    return()=>{active=false;clearTimeout(timer);};
+      }).catch(err=>{if(currentSession()){setProfileError(profileLoadMessage(err));setProfileStatus('error');}});
+    return()=>{active=false;};
   },[loaded,authUser?.uid,verified,profileRetry]);
   useEffect(()=>{
     setMeasurements([]);setMeasurementsLoaded(false);setMeasurementsError('');
     if(!authUser?.emailVerified || profileStatus!=='ready')return;
+    if(readOnly){setMeasurementsError('Cần kết nối mạng để tải tiến độ.');setMeasurementsLoaded(true);return;}
     let active=true;const uid=authUser.uid;
     const fail=(error:Error)=>{if(isCurrentSession(uid,sessionUid.current,active)){setMeasurementsError(profileLoadMessage(error));setMeasurementsLoaded(true);}};
     let stop=()=>{};
     try {stop=subscribeMeasurements(uid,rows=>{if(isCurrentSession(uid,sessionUid.current,active)){setMeasurements(rows);setMeasurementsLoaded(true);}},fail);}
     catch(error){fail(error as Error);}
     return()=>{active=false;stop();};
-  },[authUser?.uid,authUser?.emailVerified,profileStatus,measurementsRetry]);
+  },[authUser?.uid,authUser?.emailVerified,profileStatus,measurementsRetry,readOnly]);
 
   // Keep both journals per authenticated user, never from global demo storage.
   useEffect(() => {
@@ -240,7 +283,7 @@ function Frontend() {
   }, []);
   useEffect(() => {
     setMeals([]); setWaterEntries([]); setJournalLoaded(false);
-    if (!authUser?.emailVerified) return;
+    if (!authUser?.emailVerified || profileStatus!=='ready' || readOnly) return;
     let active = true;
     let loadedMeals = false, loadedWater = false;
     const complete = () => { if (active && loadedMeals && loadedWater) setJournalLoaded(true); };
@@ -266,7 +309,7 @@ function Frontend() {
       }, error);
     } catch (_err) { /* a previous unverified session must never expose another user's data */ }
     return () => { active = false; stopMeals(); stopWater(); };
-  }, [authUser?.uid, authUser?.emailVerified, dateKey, showToast]);
+  }, [authUser?.uid, authUser?.emailVerified, dateKey, showToast,profileStatus,readOnly]);
 
   // Read only the selected calendar day inside the history dialog.
   // Unsubscribe whenever the dialog closes, the day changes, or the account changes.
@@ -276,6 +319,7 @@ function Frontend() {
     setHistoryLoaded(false);
     setHistoryError("");
     if (!journalListOpen || !authUser?.emailVerified) return;
+    if(readOnly){setHistoryError('Cần kết nối mạng để tải nhật ký.');setHistoryLoaded(true);return;}
     let active = true;
     const handleError = (err: Error) => {
       if (!active) return;
@@ -299,7 +343,7 @@ function Frontend() {
       handleError(error instanceof Error ? error : new Error("Không tải được lịch sử"));
       return () => {active = false;};
     }
-  }, [journalListOpen, historyDateKey, authUser?.uid, authUser?.emailVerified]);
+  }, [journalListOpen, historyDateKey, authUser?.uid, authUser?.emailVerified,readOnly]);
   const openJournalHistory = (kind: "meal"|"water") => {
     setHistoryDateKey(localDateKey());
     setJournalListOpen(kind);
@@ -315,6 +359,7 @@ function Frontend() {
   };
   const recordMeal = async (input: MealInput) => {
     if (journalBusy) return;
+    if(readOnly){setJournalError('Cần kết nối mạng để lưu bữa ăn.');return;}
     if (!authUser?.emailVerified) { showToast("Hãy đăng nhập và xác minh email trước."); return; }
     setJournalError(""); setJournalBusy(true);
     const uid = authUser.uid;
@@ -336,6 +381,7 @@ function Frontend() {
   };
   const recordWater = async (ml: number) => {
     if (journalBusy) return;
+    if(readOnly){setJournalError('Cần kết nối mạng để lưu lượng nước.');return;}
     setJournalError("");
     if (!authUser?.emailVerified) { showToast("Hãy đăng nhập và xác minh email trước."); return; }
     setJournalBusy(true);
@@ -512,10 +558,11 @@ function Frontend() {
       return false;
     }
     if(profileStatus!=='ready'){showToast("Hãy chờ tải hồ sơ hoặc thử tải lại.");return false;}
+    if(readOnly){showToast('Cần kết nối mạng để lưu hồ sơ.');return false;}
     const uid=authUser.uid;
     setProfileLoading(true);
     try {
-      await saveHealthProfile(uid, {
+      const saved=await saveHealthProfile(uid, {
         goal,
         sex: data.fields.sex as BiologicalSex,
         birthDate: data.fields.birthDate,
@@ -530,6 +577,7 @@ function Frontend() {
         ...(complete ? {setupComplete: true} : {}),
       });
       if (sessionUid.current !== uid) return false;
+      void deviceProfile.save(saved);
       if (complete) patch({setupComplete:true});
       showToast("Đã lưu thông tin thành công!");
       return true;
@@ -537,9 +585,17 @@ function Frontend() {
     finally { if(sessionUid.current===uid)setProfileLoading(false); }
   };
   const saveName = async (name:string) => {
+    if(readOnly){showToast('Cần kết nối mạng để lưu tên.');return false;}
     if (!authUser?.emailVerified) {setVerificationOpen(true);return false;}
     const uid=authUser.uid;
-    try { await changeDisplayName(uid,name); if(sessionUid.current!==uid)return false; setDisplayName(name.trim()); showToast("Đã lưu tên thành công!"); return true; }
+    try {
+      await changeDisplayName(uid,name);
+      if(sessionUid.current!==uid)return false;
+      const cached=await deviceProfile.read(uid);
+      if(sessionUid.current!==uid)return false;
+      if(cached)void deviceProfile.save({...cached,name:name.trim()});
+      setDisplayName(name.trim());showToast("Đã lưu tên thành công!");return true;
+    }
     catch (error) {showToast(firebaseErrorMessage(error));return false;}
   };
   const cancelPending = useCallback(() => {
@@ -1144,7 +1200,7 @@ function Frontend() {
         const remaining = Math.max(0, energyTarget - totals.calories);
         if (node.id === "244:4493") return journalLoaded ? Math.round(totals.calories).toLocaleString("vi-VN") : "—";
         if (node.id === "244:4494") return `/ ${Math.round(energyTarget).toLocaleString("vi-VN")} kcal`;
-        if (node.id === "244:4495") return journalLoaded ? `Còn lại ${Math.round(remaining).toLocaleString("vi-VN")} kcal` : "Đang tải nhật ký...";
+        if (node.id === "244:4495") return journalLoaded ? `Còn lại ${Math.round(remaining).toLocaleString("vi-VN")} kcal` : readOnly?"Nhật ký ngoại tuyến":"Đang tải nhật ký...";
         if (node.id === "244:4499") return journalLoaded ? `${Math.round(energyTarget > 0 ? 100 * totals.calories/energyTarget : 0)}%` : "—";
         if (node.id === "244:4551") return journalLoaded ? `${(drankMl/1000).toLocaleString("vi-VN",{maximumFractionDigits:2})} L` : "—";
         if (node.id === "244:4466") return `Chào ${displayName || authUser?.email?.split("@")[0] || "bạn"}`;
@@ -1155,10 +1211,12 @@ function Frontend() {
         const amount = Math.round(totals.calories).toLocaleString("vi-VN");
         const remaining = Math.round(Math.max(0,energyTarget-totals.calories)).toLocaleString("vi-VN");
         if (node.id === "152:3482") return vietnamDateLabel().toUpperCase();
-        if (node.id === "I152:3484;143:3249") return journalLoaded ? `${amount} kcal` : "Đang tải...";
+        if (node.id === "I152:3484;143:3249") return journalLoaded ? `${amount} kcal` : readOnly?"—":"Đang tải...";
         if (node.id === "I152:3487;143:3249") return journalLoaded ? `${remaining} kcal` : "—";
         const idx = ["152:3491", "152:3495", "152:3499"].indexOf(node.id || "");
         const idx2 = ["152:3492", "152:3496", "152:3500"].indexOf(node.id || "");
+        if(readOnly&&idx>=0)return 'Nhật ký ngoại tuyến';
+        if(readOnly&&idx2>=0)return 'Kết nối mạng để xem bữa ăn';
         const sorted = meals.slice().sort((a,b) => ((b.createdAt as any)?.seconds || 0)-((a.createdAt as any)?.seconds || 0));
         if (idx >= 0) return sorted[idx] ? labels[sorted[idx].mealType] : "Chưa có bữa ăn";
         if (idx2 >= 0) return sorted[idx2] ? `${sorted[idx2].name} · ${formatGrams(sorted[idx2].calories)} kcal · P${formatGrams(sorted[idx2].proteinGrams)}` : "Nhấn + Thêm món ăn để ghi nhật ký";
@@ -1298,6 +1356,20 @@ function Frontend() {
           overflow: "hidden",
         }}
       >
+        {readOnly && verified && <View style={{paddingTop:insets.top,flexDirection:'row',alignItems:'center',justifyContent:'space-around',backgroundColor:colors.surface}}>
+          <Pressable onPress={()=>setProfileRetry(n=>n+1)} style={{paddingVertical:12}}>
+            <Text style={{color:colors.text}}>Ngoại tuyến · Thử lại</Text>
+          </Pressable>
+          <Pressable onPress={()=>setOfflineLookup(true)} style={{paddingVertical:12}}>
+            <Text style={{color:colors.accent}}>Tra cứu thực phẩm</Text>
+          </Pressable>
+        </View>}
+        {offlineLookup&&verified&&<Modal visible animationType="slide" onRequestClose={()=>setOfflineLookup(false)}>
+          <View style={{flex:1,paddingTop:insets.top,paddingBottom:insets.bottom,backgroundColor:colors.background}}>
+            <FoodPicker uid={authUser?.uid} onCancel={()=>setOfflineLookup(false)}/>
+          </View>
+        </Modal>}
+        <View style={{flex:1}}>
         <SplashMotion active={current === 6}>
           {current===32 ? <BudgetPlanner key={authUser?.uid} uid={authUser?.uid} fields={data.fields}
             target={energyTarget} paused={mealEditor} back={back}
@@ -1310,6 +1382,7 @@ function Frontend() {
             onNavigate={go} detail={current===61} calories={totals.calories} waterMl={drankMl} journalLoaded={journalLoaded} targetKcal={health?.targetKcal ?? null}/>
             : <NativeScene screen={screen} actions={actions} />}
         </SplashMotion>
+        </View>
         {[1,18,19,34,63].includes(current) && !health && <Pressable onPress={()=>go(13)}
           style={{position:'absolute',top:Math.max(insets.top+8,48),alignSelf:'center',zIndex:16,backgroundColor:colors.surface,padding:12,borderRadius:12,borderWidth:1,borderColor:colors.border}}>
           <Text style={{color:colors.text}}>Hoàn thiện hồ sơ để tính mục tiêu</Text></Pressable>}
@@ -1434,7 +1507,7 @@ function Frontend() {
                   </Pressable>
                   <Pressable accessibilityLabel={`Sửa món ${m.name}`} disabled={journalBusy} onPress={()=>openMealEditor(m)} style={{padding:8}}><Text style={{color:colors.accent}}>Sửa</Text></Pressable>
                   <Pressable accessibilityLabel={`Xóa món ${m.name}`} disabled={journalBusy}
-                    onPress={()=>{setJournalBusy(true);void deleteMeal(m.id).catch(()=>showToast("Không xóa được món ăn.")).finally(()=>setJournalBusy(false));}}
+                    onPress={()=>{if(readOnly)return showToast('Cần kết nối mạng để xóa.');setJournalBusy(true);void deleteMeal(m.id).catch(()=>showToast("Không xóa được món ăn.")).finally(()=>setJournalBusy(false));}}
                     style={{padding:8}}><Text style={{color:"#ff8d88"}}>Xóa</Text></Pressable>
                 </View>
               ))}
@@ -1442,7 +1515,7 @@ function Frontend() {
                 <View key={w.id} style={{paddingVertical:12,borderBottomWidth:1,borderColor:colors.border,flexDirection:"row",alignItems:"center"}}>
                   <Text style={{flex:1,color:colors.text}}>{w.amountMl} ml</Text>
                   <Pressable accessibilityLabel={`Xóa lần uống ${w.amountMl} ml`} disabled={journalBusy}
-                    onPress={()=>{setJournalBusy(true);void deleteWater(w.id).catch(()=>showToast("Không xóa được lần uống.")).finally(()=>setJournalBusy(false));}}
+                    onPress={()=>{if(readOnly)return showToast('Cần kết nối mạng để xóa.');setJournalBusy(true);void deleteWater(w.id).catch(()=>showToast("Không xóa được lần uống.")).finally(()=>setJournalBusy(false));}}
                     style={{padding:8}}><Text style={{color:"#ff8d88"}}>Xóa</Text></Pressable>
                 </View>
               ))}
@@ -1705,8 +1778,10 @@ function Frontend() {
                 const uid=authUser.uid;
                 void (async () => {
                   try {
-                    await saveHealthProfile(uid, updates);
+                    if(readOnly)return showToast('Cần kết nối mạng để lưu hồ sơ.');
+                    const saved=await saveHealthProfile(uid, updates);
                     if(sessionUid.current!==uid)return;
+                    void deviceProfile.save(saved);
                     setField(key, normalizedValue);
                     setEditor(null);
                     showToast("Đã lưu thay đổi thành công!");
