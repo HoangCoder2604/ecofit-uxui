@@ -32,7 +32,7 @@ test('personal overrides follow pack size, recalculate recipes and never mutate 
 test('whole meals respect exact limits, variety and calories including paid extra servings',()=>{
   for(const buyOnly of [true,false]){
     const {minimum}=plan({buyOnly});
-    assert.equal(minimum,buyOnly?52000:31000);
+    assert.equal(minimum,buyOnly?50000:31000);
     assert.equal(plan({buyOnly,budget:minimum-1}).plans.length,0);
     for(const budget of [minimum,55000,70000,100000]){
       const {plans}=plan({budget,buyOnly});
@@ -58,7 +58,10 @@ test('student day options stay ranked, affordable and close to the sample energy
     }
     assert.ok(Math.abs(plans[0].kcal-2500)<=(budget===50000?200:50));
   }
-  assert.equal(plan({budget:50000,buyOnly:true}).plans.length,0);
+  const bought=plan({budget:50000,buyOnly:true}).plans[0];
+  assert.equal(bought.total,50000);
+  assert.equal(bought.meals[0].food.id,'bm-cha-bong');
+  assert.ok(bought.kcal<opts.target);
 });
 test('price overrides propagate from a new ingredient to homemade dishes only',()=>{
   const changed=applyPrices(seed,{'20121:100':6000,'10089:100':50000});

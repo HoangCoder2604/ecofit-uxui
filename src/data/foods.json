@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 6,
+  "version": 7,
   "region": "VN-DN",
   "updatedAt": "2026-12-14",
   "sources": {
@@ -17,7 +17,18 @@
     "danavi-rau-cu-qua?page=2": "https://danavimart.vn/collections/rau-cu-qua?page=2",
     "danavi-rau-cu-qua?page=3": "https://danavimart.vn/collections/rau-cu-qua?page=3",
     "danavi-gao": "https://danavimart.vn/collections/gao",
-    "danavi-thit-thuy-hai-san-cac-loai": "https://danavimart.vn/collections/thit-thuy-hai-san-cac-loai"
+    "danavi-thit-thuy-hai-san-cac-loai": "https://danavimart.vn/collections/thit-thuy-hai-san-cac-loai",
+    "nongpro-fruit": "https://www.nongpro.com/san-pham/trai-cay-22/",
+    "nongpro-veg": "https://www.nongpro.com/san-pham/rau-cu-qua-21/",
+    "nongpro-meat": "https://www.nongpro.com/san-pham/thit-13/",
+    "nongpro-grain": "https://www.nongpro.com/san-pham/gao-ngu-coc-cac-loai-hat-12",
+    "nongpro-spice": "https://www.nongpro.com/",
+    "danavi-sugar": "https://danavimart.vn/collections/gia-vi?page=2",
+    "danavi-tofu": "https://danavimart.vn/products/tau-hu-lang-mo-500g",
+    "danavi-chia": "https://danavimart.vn/products/hat-chia-organic-smile-nuts-500g",
+    "danavi-cheese": "https://danavimart.vn/collections/thuc-pham-che-bien-tu-sua",
+    "danavi-fish": "https://danavimart.vn/collections/thit-thuy-hai-san-cac-loai",
+    "anhquan": "https://anhquanbakery.com/banh-mi-cha-bong-dam-bong"
   },
   "foods": [
     {
@@ -259,13 +270,13 @@
         "yến mạch"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 10000,
+        "seller": "nongpro-grain",
+        "product": "Yến mạch cán mỏng hữu cơ Markal",
+        "vnd": 95000,
+        "packageGrams": 500,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -275,7 +286,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -716,13 +727,13 @@
       "source": "Corn, sweet, yellow, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 3000,
-        "unit": "package",
+        "seller": "nongpro-veg",
+        "product": "Bắp ngọt/nếp hữu cơ",
+        "vnd": 4000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -732,7 +743,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -969,13 +980,13 @@
       "source": "Pork, fresh, belly, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 16500,
-        "unit": "package",
+        "seller": "nongpro-meat",
+        "product": "Ba chỉ heo Thảo Mộc",
+        "vnd": 21500,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -985,7 +996,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -1001,13 +1012,13 @@
       "source": "Pork, fresh, loin, tenderloin, separable lean only, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 15000,
-        "unit": "package",
+        "seller": "nongpro-meat",
+        "product": "Thăn heo Thảo Mộc",
+        "vnd": 19000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1017,7 +1028,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -1325,13 +1336,13 @@
         "cá"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 40000,
+        "seller": "danavi-fish",
+        "product": "Cá hồi phi lê",
+        "vnd": 173800,
+        "packageGrams": 1000,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1341,7 +1352,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -2168,13 +2179,13 @@
       "source": "Seeds, chia seeds, dried",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 25000,
+        "seller": "danavi-chia",
+        "product": "Hạt chia Organic Smile Nuts",
+        "vnd": 115000,
+        "packageGrams": 500,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2184,7 +2195,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -2235,13 +2246,13 @@
         "hạt cây"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
+        "seller": "nongpro-grain",
+        "product": "Hạt điều rang củi Hải Bình",
         "vnd": 42000,
-        "unit": "package",
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2251,7 +2262,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -2564,13 +2575,13 @@
         "đậu nành"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 3500,
+        "seller": "danavi-tofu",
+        "product": "Tàu hũ Làng Mơ",
+        "vnd": 19500,
+        "packageGrams": 500,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2580,7 +2591,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -2974,13 +2985,13 @@
       "source": "Chayote, fruit, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 2000,
-        "unit": "package",
+        "seller": "nongpro-veg",
+        "product": "Su su",
+        "vnd": 4000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2990,7 +3001,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -3099,13 +3110,13 @@
       "source": "Garlic, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 7000,
-        "unit": "package",
+        "seller": "nongpro-veg",
+        "product": "Tỏi Lý Sơn",
+        "vnd": 8000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3115,7 +3126,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -3131,13 +3142,13 @@
       "source": "Ginger root, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 5000,
-        "unit": "package",
+        "seller": "nongpro-veg",
+        "product": "Gừng",
+        "vnd": 6000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3147,7 +3158,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -3507,13 +3518,13 @@
       "source": "Radishes, oriental, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 2500,
-        "unit": "package",
+        "seller": "nongpro-veg",
+        "product": "Củ cải trắng hữu cơ",
+        "vnd": 5000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3523,7 +3534,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4332,13 +4343,13 @@
       "source": "Apples, raw, with skin",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 6500,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Táo Juliet hữu cơ",
+        "vnd": 14000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4348,7 +4359,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4364,13 +4375,13 @@
       "source": "Avocados, raw, all commercial varieties",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 6000,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Bơ sáp loại lớn",
+        "vnd": 9000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4380,7 +4391,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4396,13 +4407,13 @@
       "source": "Bananas, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 3000,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Chuối Ngự",
+        "vnd": 4000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4412,7 +4423,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4460,13 +4471,13 @@
       "source": "Grapes, red or green (European type, such as Thompson seedless), raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 11000,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Nho đen không hạt",
+        "vnd": 17000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4476,7 +4487,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4492,13 +4503,13 @@
       "source": "Guavas, common, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 2600,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Ổi Nữ Hoàng",
+        "vnd": 5500,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4508,7 +4519,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4524,13 +4535,13 @@
       "source": "Jackfruit, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 5000,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Mít Thái cắt sẵn",
+        "vnd": 6500,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4540,7 +4551,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4619,13 +4630,13 @@
       "source": "Longans, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 5500,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Nhãn",
+        "vnd": 7000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4635,7 +4646,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4651,13 +4662,13 @@
       "source": "Mangos, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 4000,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Xoài Chú Chín",
+        "vnd": 8900,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4667,7 +4678,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4683,13 +4694,13 @@
       "source": "Oranges, raw, all commercial varieties",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 4000,
+        "seller": "nongpro-fruit",
+        "product": "Cam sành Nam Phương",
+        "vnd": 47000,
+        "packageGrams": 1000,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4699,7 +4710,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4715,13 +4726,13 @@
       "source": "Tangerines, (mandarin oranges), raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 5500,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Quýt Úc",
+        "vnd": 13500,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4731,7 +4742,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4747,13 +4758,13 @@
       "source": "Papayas, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 2500,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Đu đủ hữu cơ Acon",
+        "vnd": 5500,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4763,7 +4774,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4811,13 +4822,13 @@
       "source": "Pears, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 6000,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Lê Hàn Quốc",
+        "vnd": 12500,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4827,7 +4838,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4906,13 +4917,13 @@
       "source": "Pummelo, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 5000,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Bưởi da xanh Bến Tre",
+        "vnd": 9000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4922,7 +4933,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -4938,13 +4949,13 @@
       "source": "Watermelon, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 2200,
-        "unit": "package",
+        "seller": "nongpro-fruit",
+        "product": "Dưa hấu không hạt",
+        "vnd": 4000,
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "unit": "package",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4954,7 +4965,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5066,13 +5077,13 @@
       "source": "Sugars, granulated",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 3000,
+        "seller": "danavi-sugar",
+        "product": "Đường sạch Cô Ba",
+        "vnd": 30900,
+        "packageGrams": 1000,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5082,7 +5093,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5870,13 +5881,13 @@
       "source": "Spices, turmeric, ground",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 20000,
+        "seller": "nongpro-spice",
+        "product": "Bột nghệ Vinasamex",
+        "vnd": 62000,
+        "packageGrams": 50,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5886,7 +5897,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5902,13 +5913,13 @@
       "source": "Spices, chili powder",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 22000,
+        "seller": "nongpro-spice",
+        "product": "Bột ớt Vinasamex",
+        "vnd": 69000,
+        "packageGrams": 40,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5918,7 +5929,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -7537,11 +7548,11 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 14500,
+        "vnd": 19000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -9116,12 +9127,12 @@
         "sữa"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 35000,
+        "seller": "danavi-cheese",
+        "product": "Mozzarella Italian Emborg",
+        "vnd": 105000,
+        "packageGrams": 200,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
+        "observed": "2026-12-14",
         "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
@@ -9132,7 +9143,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-14",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -9180,12 +9191,12 @@
       "source": "Strawberries, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 25000,
+        "seller": "nongpro-fruit",
+        "product": "Dâu Hàn Quốc",
+        "vnd": 225000,
+        "packageGrams": 250,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
+        "observed": "2026-12-14",
         "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
@@ -9196,7 +9207,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-14",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -9246,12 +9257,12 @@
         "hạt cây"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 35000,
+        "seller": "nongpro-grain",
+        "product": "Hạnh nhân",
+        "vnd": 117000,
+        "packageGrams": 300,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
+        "observed": "2026-12-14",
         "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
@@ -9262,7 +9273,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-14",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -10689,7 +10700,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 19500,
+        "vnd": 21000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -10805,7 +10816,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 29500,
+        "vnd": 43000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -10866,7 +10877,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 19000,
+        "vnd": 25000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -10924,7 +10935,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 23500,
+        "vnd": 30500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -10981,7 +10992,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 25000,
+        "vnd": 36000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -11516,7 +11527,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 19000,
+        "vnd": 19500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -13015,7 +13026,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 30500,
+        "vnd": 36500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -13886,7 +13897,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 16500,
+        "vnd": 25000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -13934,7 +13945,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 12000,
+        "vnd": 13000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -13982,7 +13993,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 28000,
+        "vnd": 73500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14031,7 +14042,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 14500,
+        "vnd": 16000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14131,7 +14142,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 9500,
+        "vnd": 9000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14455,7 +14466,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 10000,
+        "vnd": 11000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14507,7 +14518,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 12000,
+        "vnd": 15000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14555,7 +14566,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 13000,
+        "vnd": 19000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14607,7 +14618,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 33500,
+        "vnd": 98500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14653,7 +14664,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 5500,
+        "vnd": 9500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14808,6 +14819,58 @@
         "nutritionCheckedAt": "2026-12-14",
         "allergens": "ingredients",
         "price": "recipeCost"
+      }
+    },
+    {
+      "id": "bm-cha-bong",
+      "name": "Bánh mì chà bông dăm bông",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 108,
+      "proteinGrams": 15.25,
+      "fatGrams": 3.69,
+      "carbsGrams": 39.89,
+      "calories": 255.06,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "18029",
+          "grams": 70
+        },
+        {
+          "id": "10061",
+          "grams": 20
+        },
+        {
+          "id": "07029",
+          "grams": 15
+        },
+        {
+          "id": "19335",
+          "grams": 3
+        }
+      ],
+      "allergens": [
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "anhquan",
+        "product": "Bánh mì chà bông (dăm bông)",
+        "vnd": 13000,
+        "packageGrams": null,
+        "unit": "portion",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
       }
     }
   ]

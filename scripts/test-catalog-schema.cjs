@@ -8,11 +8,11 @@ const get=(catalog,id)=>catalog.foods.find(f=>f.id===id);
 function legacy() {
   const c=structuredClone(seed);
   c.version=4;
-  c.updatedAt='2026-12-13';
-  c.foods=c.foods.filter(f=>f.evidence.nutritionCheckedAt<=c.updatedAt);
+  c.foods=c.foods.filter(f=>f.evidence.nutritionCheckedAt<='2026-12-13');
   delete c.schemaVersion;
   for(const f of c.foods) {
     delete f.evidence;
+    delete f.price.product;
     delete f.price.sourceCheckedAt;
     delete f.price.collectedAt;
   }

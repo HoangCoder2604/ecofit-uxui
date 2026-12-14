@@ -23,6 +23,7 @@ export const states = {
 };
 export type Macros = Record<'calories'|'proteinGrams'|'carbsGrams'|'fatGrams', number>;
 type Quote = {
+  product?: string;
   kind?: 'estimate'|'personal'; seller: string; vnd: number; observed: string|null; checked: string;
   unit: 'portion'|'package'; packageGrams: number|null;
   sourceCheckedAt?: string|null; collectedAt?: string|null;
@@ -99,7 +100,9 @@ export function isCatalog(value:unknown): value is Catalog {
         f.allergenStatus!=='unverified' || f.allergens.some(a=>!allergenLabels.some(label=>label===a))) return false;
     if (f.state==='portion' ? !Array.isArray(f.parts)||!f.parts.length : f.grams!==100 || f.parts!==undefined) return false;
     const p=f.price;
-    if (p!==null && (!p || !text(p.seller) || (p.kind==='estimate'
+    if (p!==null && (!p || !text(p.seller) ||
+        (p.product!==undefined && (!text(p.product) || p.product.length>120 || p.kind!==undefined || !p.observed)) ||
+        (p.kind==='estimate'
           ? p.seller!=='ecofit'||p.observed!==null
           : p.kind!==undefined||p.seller==='ecofit'||!Object.hasOwn(c.sources,p.seller)) ||
         !Number.isSafeInteger(p.vnd) || p.vnd<=0 || !date(p.checked) || p.checked>c.updatedAt ||

@@ -66,7 +66,7 @@ it('a scan mock opens an empty form without writing a fake meal',()=>{
 it('all local catalog entries map to journal snapshots without premature rounding',()=>{
   const seed=require('../src/data/foods.json');
   const {journalFood}=load('src/services/foodCatalog.ts');
-  assert.equal(seed.foods.length,350);
+  assert.equal(seed.foods.length,351);
   for(const source of seed.foods){
     const f=journalFood(seed,source);
     const basis={foodId:f.id,state:f.state,source:f.source,per100g:f.per100g};

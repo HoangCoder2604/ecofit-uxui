@@ -12,26 +12,26 @@ function cache(){
   const data=new Map();
   return {getItem:async k=>data.get(k),setItem:async(k,v)=>data.set(k,v)};
 }
-test('350 unique foods, 147 derived portions, 116 listings and 234 estimates',()=>{
+test('351 unique foods, 148 derived portions, 149 listings and 202 estimates',()=>{
   assert.ok(isCatalog(seed));
-  assert.equal(seed.foods.length,350);
-  assert.equal(seed.foods.filter(f=>f.parts).length,147);
-  assert.equal(seed.foods.filter(f=>f.price && !f.price.kind).length,116);
-  assert.equal(seed.foods.filter(f=>f.price?.kind==='estimate').length,234);
+  assert.equal(seed.foods.length,351);
+  assert.equal(seed.foods.filter(f=>f.parts).length,148);
+  assert.equal(seed.foods.filter(f=>f.price && !f.price.kind).length,149);
+  assert.equal(seed.foods.filter(f=>f.price?.kind==='estimate').length,202);
   assert.equal(searchFoods(seed,'uc ga nuong')[0].id,'05064');
   assert.equal(searchFoods(seed,'mi quang').length,6);
   assert.ok(searchFoods(seed,'dau hu').length);
 });
-test('student catalog covers 350 distinct foods with traceable additions and no repeated recipes',()=>{
+test('student catalog covers 351 distinct foods with traceable additions and no repeated recipes',()=>{
   const all=seed.foods;
-  assert.deepEqual(['ingredient','main','side','drink'].map(role=>all.filter(f=>f.role===role).length),[203,102,25,20]);
+  assert.deepEqual(['ingredient','main','side','drink'].map(role=>all.filter(f=>f.role===role).length),[203,103,25,20]);
   assert.equal(new Set(all.map(f=>f.name.trim().toLowerCase())).size,all.length);
   const recipes=all.filter(f=>f.parts);
   const signature=f=>f.parts.map(p=>p.id+':'+p.grams).sort().join('|');
   assert.equal(new Set(recipes.map(signature)).size,recipes.length);
   const added=all.filter(f=>f.evidence.nutritionCheckedAt==='2026-12-14');
-  assert.equal(added.length,118);
-  assert.equal(added.filter(f=>f.evidence.price==='listing').length,26);
+  assert.equal(added.length,119);
+  assert.equal(added.filter(f=>f.evidence.price==='listing').length,30);
   for(const f of added){
     assert.equal(f.allergenStatus,'unverified');
     if(!f.parts){
@@ -39,8 +39,13 @@ test('student catalog covers 350 distinct foods with traceable additions and no 
     } else {
       assert.ok(f.parts.length<=6,f.name);
       if(f.evidence.price==='listing'){
-        assert.ok(seed.sources[f.price.seller].startsWith('https://gapmon.com/'));
-        assert.equal(f.price.observed,f.price.collectedAt);
+        if(f.price.seller==='anhquan'){
+          assert.equal(seed.sources.anhquan,'https://anhquanbakery.com/banh-mi-cha-bong-dam-bong');
+          assert.equal(f.price.vnd,13000);
+        }else{
+          assert.ok(seed.sources[f.price.seller].startsWith('https://gapmon.com/'));
+          assert.equal(f.price.observed,f.price.collectedAt);
+        }
       }else assert.equal(f.evidence.price,'recipeCost');
     }
   }
@@ -138,7 +143,7 @@ test('Firestore emulator: verified get only, update cache and never write from c
 });
 
 test('only whole main courses with dated or labelled prices pass a per-meal budget',()=>{
-  for(const [cap,count] of [[20000,29],[25000,49],[30000,60]]){
+  for(const [cap,count] of [[20000,28],[25000,48],[30000,58]]){
     const matches=searchFoods(seed,'',cap);
     assert.equal(matches.length,count);
     assert.ok(matches.every((f,i)=>f.role==='main' && f.price.unit==='portion' &&

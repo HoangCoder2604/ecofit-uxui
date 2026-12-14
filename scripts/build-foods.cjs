@@ -149,6 +149,8 @@ const sides = new Set(['op-la','com-them','banh-beo']);
 const originalCount=foods.length;
 const updatedAt='2026-12-14';
 require('./student-foods.cjs')({group,dish,drinks,sides});
+// Pork and ham are proxies for the topping. Only the price is from the bakery.
+dish('bm-cha-bong','Bánh mì chà bông dăm bông','18029:70 10061:20 07029:15 19335:3');
 for (const food of foods) {
   food.role = !food.parts ? 'ingredient' : drinks.has(food.id) ? 'drink' : sides.has(food.id) ? 'side' : 'main';
   food.allergenStatus = 'unverified';
@@ -158,7 +160,13 @@ require('./prices-danang.cjs')(foods,sources,date);
 for (const [index,food] of foods.entries()) {
   const p=food.price;
   const reviewed=index<originalCount?date:updatedAt;
-  p.checked=reviewed;
+  if(!p.product) p.checked=reviewed;
+  if(p.kind==='estimate' && food.parts){
+    for(const part of food.parts){
+      const checked=find(part.id).price.checked;
+      if(checked>p.checked) p.checked=checked;
+    }
+  }
   const listed=p.kind!=='estimate';
   food.evidence={
     nutrition:food.parts?'recipe':'sr28',
@@ -171,7 +179,7 @@ for (const [index,food] of foods.entries()) {
   p.sourceCheckedAt=menuCollections[p.seller]?'2026-09-14':null;
   p.collectedAt=menuCollections[p.seller]??null;
 }
-const catalog={schemaVersion:1,version:6,region:'VN-DN',updatedAt,sources,foods};
+const catalog={schemaVersion:1,version:7,region:'VN-DN',updatedAt,sources,foods};
 const {isCatalog}=require('./load-typescript.cjs')('src/services/foodCatalog.ts');
 assert.ok(isCatalog(catalog),'Invalid catalog. Existing foods.json was not overwritten.');
 fs.mkdirSync('src/data',{recursive:true});

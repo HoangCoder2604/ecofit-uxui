@@ -7,14 +7,66 @@ export const validPrice=(n:number)=>Number.isSafeInteger(n)&&n>0&&n<=99999999;
 export const vendors:Record<string,string>={
   hanh:'Hạnh Vegan',cuon203:'Bánh Cuốn Nóng 203',sen:'Bếp Mẹ Sen',
   daHuong:'Cơm Dạ Hương',bich:'Mì Quảng Bích',ly:'Cơm Gà 9 Ly',
-  choux:'Xôi Mẹ Choux',tuyloan:'HTX Túy Loan',
+  choux:'Xôi Mẹ Choux',tuyloan:'HTX Túy Loan',anhquan:'Anh Quân Bakery',
 };
 export function sourceLabel(f:Food){
   const p=f.price;
   if(!p) return 'Chưa có giá';
   if(p.kind==='personal') return 'Giá của bạn';
   if(p.kind==='estimate') return f.parts?'Tự nấu · ước tính':'EcoFit ước tính';
+  if(p.seller.startsWith('nongpro-')) return 'NongPro';
   return p.seller.startsWith('danavi-')?'DanaviMart':vendors[p.seller]??p.seller;
+}
+
+export const priceWindowDays=90;
+type Review={status:'personal'|'current'|'review'|'expired'|'missing'|'future';stamp?:string};
+const dayMs=86400000;
+const validDay=(day:string)=>/^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day))
+  && new Date(day).toISOString().slice(0,10)===day;
+export const usablePrice=(r:Review)=>['current','personal','review'].includes(r.status);
+
+// The 90-day window uses the observation for menus and the team's check
+// for estimates or undated retail packs. Never silently refresh a recipe
+// when a single ingredient changes. Its oldest non-personal input governs.
+export function reviewPrices(c:Catalog,today:string) {
+  const result=new Map<string,Review>();
+  const now=validDay(today)?Date.parse(today):NaN;
+  function inspect(f:Food):Review {
+    const p=f.price;
+    if(!p || !validPrice(p.vnd) || !Number.isFinite(now)) return {status:'missing'};
+    if(p.kind==='personal') return {status:'personal'};
+    const stamp=p.kind==='estimate'?p.checked:p.observed??(p.unit==='package'?p.checked:null);
+    if(!stamp || !validDay(stamp)) return {status:'missing'};
+    const age=(now-Date.parse(stamp))/dayMs;
+    if(age<0) return {status:'future',stamp};
+    if(age>priceWindowDays) return {status:'expired',stamp};
+    const olderSource=p.sourceCheckedAt && now-Date.parse(p.sourceCheckedAt)>priceWindowDays*dayMs;
+    return {status:olderSource?'review':'current',stamp};
+  }
+  for(const f of c.foods) result.set(f.id,inspect(f));
+  for(const f of c.foods){
+    if(!f.parts || f.price?.kind!=='estimate') continue;
+    let review=result.get(f.id)!;
+    if(!usablePrice(review)) continue;
+    for(const part of f.parts){
+      const input=result.get(part.id);
+      if(!input || !usablePrice(input)){review=input??{status:'missing'};break;}
+      if(input.status==='review') review={...review,status:'review'};
+      if(input.stamp && input.stamp<review.stamp!) review={...review,stamp:input.stamp};
+    }
+    result.set(f.id,review);
+  }
+  return result;
+}
+
+export function priceNotice(review:Review) {
+  switch(review.status){
+    case 'expired':return 'Giá quá '+priceWindowDays+' ngày ('+review.stamp+'). Hãy cập nhật giá để dùng cho gợi ý.';
+    case 'future':return 'Ngày giá ở tương lai. Đã loại khỏi gợi ý.';
+    case 'missing':return 'Thiếu giá hoặc ngày tham khảo. Đã loại khỏi gợi ý.';
+    case 'review':return 'Nguồn kiểm tra giá hơn '+priceWindowDays+' ngày trước. Hãy hỏi lại nơi bán.';
+    default:return '';
+  }
 }
 
 export function applyPrices(c:Catalog,prices:Prices):Catalog {
@@ -47,15 +99,12 @@ export function suggest(c:Catalog,o:Options) {
   const plans:Plan[]=[];
   let minimum=Infinity;
   if(!o.unrestricted || !validPrice(o.budget)) return {plans,minimum};
-  const day=Date.parse(o.today);
+  const reviews=reviewPrices(c,o.today);
   const eligible=c.foods.filter(f=>{
     const p=f.price;
     if(f.role!=='main'||!f.parts||p?.unit!=='portion'||!validPrice(p.vnd)) return false;
     if(o.buyOnly && p.seller==='ecofit') return false;
-    if(p.kind==='personal') return true;
-    const stamp=p.kind==='estimate'?p.checked:p.observed;
-    const age=stamp?day-Date.parse(stamp):NaN;
-    return age>=0 && age<=90*86400000;
+    return usablePrice(reviews.get(f.id)!);
   });
   const breakfast=eligible.filter(f=>morning.test(f.id));
   const mains=eligible.filter(f=>!morning.test(f.id));
