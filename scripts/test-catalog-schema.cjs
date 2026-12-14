@@ -13,6 +13,7 @@ function legacy() {
   for(const f of c.foods) {
     delete f.evidence;
     delete f.price.product;
+    delete f.price.packLabel;
     delete f.price.sourceCheckedAt;
     delete f.price.collectedAt;
   }
@@ -85,7 +86,7 @@ test('nutrition and price dates remain independent of later releases and persona
   const item=get(c,'ga-xe');
   assert.equal(journalFood(c,item).source.accessedAt,item.evidence.nutritionCheckedAt);
   assert.equal(item.price.observed,'2026-09-27');
-  assert.match(priceDates(item),/2026-09-14.*2026-10-27.*2026-12-13/);
+  assert.match(priceDates(item),/2026-09-14.*2026-10-27.*2026-12-14/);
   assert.match(priceDates(get(c,'20444')),/Chưa rõ/);
   const edited=applyPrices(c,{'ga-xe:portion':30000});
   assert.equal(priceDates(get(edited,'ga-xe')),'');

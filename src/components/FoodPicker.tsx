@@ -3,7 +3,7 @@ import {Keyboard, Pressable, ScrollView, Text, TextInput, View} from 'react-nati
 import {useTheme} from '../design/theme';
 import type {Firestore} from 'firebase/firestore';
 import {useFoodPrices} from '../services/useFoodPrices';
-import {priceNotice,reviewPrices,sourceLabel} from '../services/budget';
+import {priceNotice,priceUnit,reviewPrices,sourceLabel} from '../services/budget';
 import {vietnamDateKey} from '../services/vietnamDate';
 import {PriceEditor} from './PriceEditor';
 import {formatPriceInput, readPriceRange, journalFood, portion, priceDates, searchFoods, roles, states, type Food} from '../services/foodCatalog';
@@ -11,7 +11,7 @@ import {formatPriceInput, readPriceRange, journalFood, portion, priceDates, sear
 function price(f:Food) {
   const p=f.price;
   if (!p) return 'Chưa có giá Đà Nẵng';
-  return sourceLabel(f)+' · '+p.vnd.toLocaleString('vi-VN')+' đ / '+(p.unit==='portion'?'suất':p.packageGrams+' g');
+  return sourceLabel(f)+' · '+p.vnd.toLocaleString('vi-VN')+' đ / '+priceUnit(f);
 }
 export type FoodSelection = {food:ReturnType<typeof journalFood>;quantityGrams:number};
 export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?:Firestore;onPick:(meal:FoodSelection)=>void;onCancel:()=>void}) {

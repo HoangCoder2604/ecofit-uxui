@@ -15,7 +15,15 @@ export function sourceLabel(f:Food){
   if(p.kind==='personal') return 'Giá của bạn';
   if(p.kind==='estimate') return f.parts?'Tự nấu · ước tính':'EcoFit ước tính';
   if(p.seller.startsWith('nongpro-')) return 'NongPro';
+  if(p.seller.startsWith('beanmart-')) return 'BeanMart';
   return p.seller.startsWith('danavi-')?'DanaviMart':vendors[p.seller]??p.seller;
+}
+
+export function priceUnit(f:Food) {
+  const p=f.price;
+  if(!p) return '';
+  if(p.unit==='portion') return 'suất';
+  return p.packLabel ? p.packLabel+' (≈ '+p.packageGrams+' g)' : p.packageGrams+' g';
 }
 
 export const priceWindowDays=90;

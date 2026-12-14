@@ -160,7 +160,9 @@ require('./prices-danang.cjs')(foods,sources,date);
 for (const [index,food] of foods.entries()) {
   const p=food.price;
   const reviewed=index<originalCount?date:updatedAt;
-  if(!p.product) p.checked=reviewed;
+  // The team re-read the seven historical menus on 14 Dec. Preserve both
+  // the vendor's source check and observation date for the expiry policy.
+  if(!p.product) p.checked=menuCollections[p.seller]?'2026-12-14':reviewed;
   if(p.kind==='estimate' && food.parts){
     for(const part of food.parts){
       const checked=find(part.id).price.checked;
@@ -179,7 +181,7 @@ for (const [index,food] of foods.entries()) {
   p.sourceCheckedAt=menuCollections[p.seller]?'2026-09-14':null;
   p.collectedAt=menuCollections[p.seller]??null;
 }
-const catalog={schemaVersion:1,version:7,region:'VN-DN',updatedAt,sources,foods};
+const catalog={schemaVersion:1,version:8,region:'VN-DN',updatedAt,sources,foods};
 const {isCatalog}=require('./load-typescript.cjs')('src/services/foodCatalog.ts');
 assert.ok(isCatalog(catalog),'Invalid catalog. Existing foods.json was not overwritten.');
 fs.mkdirSync('src/data',{recursive:true});

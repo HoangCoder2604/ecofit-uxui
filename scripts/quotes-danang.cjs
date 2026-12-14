@@ -1,6 +1,53 @@
 // Prices observed online on 14 December. Unit is the displayed pack or
 // pricing basis, not necessarily the smallest amount the store sells.
 const pages = [
+  ['nongpro-dry','https://www.nongpro.com/san-pham/do-kho-37/',[
+    ['20133',25000,250,'Bún gạo Jimmy'],
+  ]],
+  ['nongpro-ready','https://www.nongpro.com/san-pham/san-pham-che-bien-5',[
+    ['20134',15000,500,'Bún sạch Vạn Linh'],
+  ]],
+  ['nongpro-yogurt','https://www.nongpro.com/san-pham/sua-chua-32/',[
+    ['01116',37000,500,'Sữa chua không đường Dalat Milk'],
+  ]],
+  ['nongpro-milk','https://www.nongpro.com/san-pham/sua-bo-31/',[
+    ['01211',80000,1017,'Sữa nguyên kem Daioni Organic','1.000 ml'],
+  ]],
+  ['nongpro-eggs','https://www.nongpro.com/san-pham/trung-28/',[
+    ['01140',40000,270,'Trứng cút an toàn','30 quả'],
+  ]],
+  ['nongpro-seasoning','https://www.nongpro.com/san-pham/gia-vi-36/',[
+    ['16098',72000,340,'Bơ đậu phộng mịn Golden Farm'],
+    ['01001',119000,250,'Bơ mặn Anchor'],
+    ['02030',27000,50,'Tiêu đen xay Vipep'],
+    ['02047',25000,750,'Muối xay Sahu'],
+    ['06179',60000,600,'Nước mắm Nam Ô Hương Làng Cổ','500 ml'],
+    ['19296',195000,700,'Mật ong Hoa Cỏ Vihoney','500 ml'],
+    ['04053',130000,225,'Dầu ô liu Borges Extra Virgin','250 ml'],
+    ['04058',160000,453,'Dầu mè nguyên chất','500 ml'],
+    ['04582',99000,908,'Dầu hạt cải Nhật','1.000 ml'],
+  ]],
+  ['beanmart-sprouts','https://beanmart.vn/gia-song-beanmart-200g/',[
+    ['11043',15000,200,'Giá sống BeanMart'],
+  ]],
+  ['beanmart-enoki','https://beanmart.vn/nam-kim-cham-bac-au-200gr/',[
+    ['11950',20000,200,'Nấm kim châm Bắc Âu'],
+  ]],
+  ['beanmart-pepper','https://beanmart.vn/ot-chuong/',[
+    ['11821',125000,1000,'Ớt chuông (giá chung các màu)'],
+  ]],
+  ['beanmart-plum','https://beanmart.vn/man-xanh-my/',[
+    ['09279',395000,1000,'Mận xanh Mỹ'],
+  ]],
+  ['danavi-condensed','https://danavimart.vn/products/sua-dac-ong-tho-trang-380gr',[
+    ['01095',35500,380,'Sữa đặc Ông Thọ trắng'],
+  ]],
+  ['danavi-raisin','https://danavimart.vn/products/nho-kho-mix-chile-smile-nut-250g',[
+    ['09298',79000,250,'Nho khô mix Chile Smile Nut'],
+  ]],
+  ['danavi-soy','https://danavimart.vn/collections/gia-vi?page=3',[
+    ['16123',101000,160,'Nước tương Kikoman','150 ml'],
+  ]],
   ['nongpro-fruit','https://www.nongpro.com/san-pham/trai-cay-22/',[
     ['09003',14000,100,'Táo Juliet hữu cơ'],
     ['09132',17000,100,'Nho đen không hạt'],
@@ -30,6 +77,7 @@ const pages = [
     ['10060',19000,100,'Thăn heo Thảo Mộc'],
   ]],
   ['nongpro-grain','https://www.nongpro.com/san-pham/gao-ngu-coc-cac-loai-hat-12',[
+    ['20061',95000,500,'Bột gạo hữu cơ xay ướt'],
     ['20038',95000,500,'Yến mạch cán mỏng hữu cơ Markal'],
     ['12061',117000,300,'Hạnh nhân'],
     ['12087',42000,100,'Hạt điều rang củi Hải Bình'],
@@ -63,11 +111,12 @@ module.exports = (foods,sources)=>{
   for(const [seller,url,rows] of pages){
     if(Object.hasOwn(sources,seller)) throw Error('Duplicate source '+seller);
     sources[seller]=url;
-    for(const [id,vnd,packageGrams,product] of rows){
+    for(const [id,vnd,packageGrams,product,packLabel] of rows){
       const food=foods.find(f=>f.id===id);
       if(!food || food.price || Boolean(food.parts)!==(packageGrams===null))
         throw Error('Invalid or duplicate quote '+id);
       food.price={seller,product,vnd,packageGrams,unit:food.parts?'portion':'package',observed,checked:observed};
+      if(packLabel) food.price.packLabel=packLabel;
     }
   }
 };

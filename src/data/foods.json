@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 7,
+  "version": 8,
   "region": "VN-DN",
   "updatedAt": "2026-12-14",
   "sources": {
@@ -18,6 +18,19 @@
     "danavi-rau-cu-qua?page=3": "https://danavimart.vn/collections/rau-cu-qua?page=3",
     "danavi-gao": "https://danavimart.vn/collections/gao",
     "danavi-thit-thuy-hai-san-cac-loai": "https://danavimart.vn/collections/thit-thuy-hai-san-cac-loai",
+    "nongpro-dry": "https://www.nongpro.com/san-pham/do-kho-37/",
+    "nongpro-ready": "https://www.nongpro.com/san-pham/san-pham-che-bien-5",
+    "nongpro-yogurt": "https://www.nongpro.com/san-pham/sua-chua-32/",
+    "nongpro-milk": "https://www.nongpro.com/san-pham/sua-bo-31/",
+    "nongpro-eggs": "https://www.nongpro.com/san-pham/trung-28/",
+    "nongpro-seasoning": "https://www.nongpro.com/san-pham/gia-vi-36/",
+    "beanmart-sprouts": "https://beanmart.vn/gia-song-beanmart-200g/",
+    "beanmart-enoki": "https://beanmart.vn/nam-kim-cham-bac-au-200gr/",
+    "beanmart-pepper": "https://beanmart.vn/ot-chuong/",
+    "beanmart-plum": "https://beanmart.vn/man-xanh-my/",
+    "danavi-condensed": "https://danavimart.vn/products/sua-dac-ong-tho-trang-380gr",
+    "danavi-raisin": "https://danavimart.vn/products/nho-kho-mix-chile-smile-nut-250g",
+    "danavi-soy": "https://danavimart.vn/collections/gia-vi?page=3",
     "nongpro-fruit": "https://www.nongpro.com/san-pham/trai-cay-22/",
     "nongpro-veg": "https://www.nongpro.com/san-pham/rau-cu-qua-21/",
     "nongpro-meat": "https://www.nongpro.com/san-pham/thit-13/",
@@ -48,8 +61,9 @@
         "vnd": 160000,
         "unit": "package",
         "packageGrams": 5000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Gạo ST21",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -79,8 +93,9 @@
         "vnd": 30200,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Gạo lức thơm",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -110,8 +125,9 @@
         "vnd": 37200,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Gạo nếp cái hoa vàng",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -137,13 +153,13 @@
       "source": "Rice noodles, dry",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 6000,
+        "seller": "nongpro-dry",
+        "product": "Bún gạo Jimmy",
+        "vnd": 25000,
+        "packageGrams": 250,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -153,7 +169,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -236,13 +252,13 @@
       "source": "Rice flour, white, unenriched",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 3500,
+        "seller": "nongpro-grain",
+        "product": "Bột gạo hữu cơ xay ướt",
+        "vnd": 95000,
+        "packageGrams": 500,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -252,7 +268,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -398,13 +414,13 @@
       "source": "Rice noodles, cooked",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 2000,
+        "seller": "nongpro-ready",
+        "product": "Bún sạch Vạn Linh",
+        "vnd": 15000,
+        "packageGrams": 500,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -414,7 +430,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -763,8 +779,9 @@
         "vnd": 40000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Khoai tây",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -794,8 +811,9 @@
         "vnd": 25000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Khoai lang Nhật",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -825,8 +843,9 @@
         "vnd": 15800,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Khoai môn",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1408,8 +1427,9 @@
         "vnd": 52300,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Tôm thẻ",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1441,8 +1461,9 @@
         "vnd": 119700,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Mực ống tươi",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1776,13 +1797,14 @@
         "trứng"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 10000,
+        "seller": "nongpro-eggs",
+        "product": "Trứng cút an toàn",
+        "vnd": 40000,
+        "packageGrams": 270,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "packLabel": "30 quả",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1792,7 +1814,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -1912,13 +1934,14 @@
         "sữa"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 4000,
+        "seller": "nongpro-milk",
+        "product": "Sữa nguyên kem Daioni Organic",
+        "vnd": 80000,
+        "packageGrams": 1017,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "packLabel": "1.000 ml",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1928,7 +1951,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -1946,13 +1969,13 @@
         "sữa"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 7500,
+        "seller": "nongpro-yogurt",
+        "product": "Sữa chua không đường Dalat Milk",
+        "vnd": 37000,
+        "packageGrams": 500,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1962,7 +1985,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -2014,13 +2037,13 @@
         "sữa"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 7000,
+        "seller": "danavi-condensed",
+        "product": "Sữa đặc Ông Thọ trắng",
+        "vnd": 35500,
+        "packageGrams": 380,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2030,7 +2053,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -2082,13 +2105,13 @@
         "sữa"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 60000,
+        "seller": "nongpro-seasoning",
+        "product": "Bơ mặn Anchor",
+        "vnd": 119000,
+        "packageGrams": 250,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2098,7 +2121,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -2118,8 +2141,9 @@
         "vnd": 45200,
         "unit": "package",
         "packageGrams": 300,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Đậu xanh có vỏ Huế Việt",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2217,8 +2241,9 @@
         "vnd": 14900,
         "unit": "package",
         "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Mè đen PMT",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2284,8 +2309,9 @@
         "vnd": 40700,
         "unit": "package",
         "packageGrams": 450,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Đậu phộng PMT",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2645,8 +2671,9 @@
         "vnd": 22000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Rau dền đỏ Túy Loan",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2676,8 +2703,9 @@
         "vnd": 35000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Khổ qua Túy Loan OCOP",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2703,13 +2731,13 @@
       "source": "Mung beans, mature seeds, sprouted, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 2500,
+        "seller": "beanmart-sprouts",
+        "product": "Giá sống BeanMart",
+        "vnd": 15000,
+        "packageGrams": 200,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2719,7 +2747,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -2739,8 +2767,9 @@
         "vnd": 125000,
         "unit": "package",
         "packageGrams": 500,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Đậu cove",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2770,8 +2799,9 @@
         "vnd": 62000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Su lơ xanh Đà Lạt",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2801,8 +2831,9 @@
         "vnd": 12000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Búp su trắng",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2832,8 +2863,9 @@
         "vnd": 25000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Cải thìa VietGAP Túy Loan",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2863,8 +2895,9 @@
         "vnd": 12500,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Cải thảo",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2894,8 +2927,9 @@
         "vnd": 125000,
         "unit": "package",
         "packageGrams": 500,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Cà rốt",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2925,8 +2959,9 @@
         "vnd": 32500,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Su lơ trắng",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2958,8 +2993,9 @@
         "vnd": 175000,
         "unit": "package",
         "packageGrams": 500,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Cần tây",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3021,8 +3057,9 @@
         "vnd": 5200,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Ngò rí",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3052,8 +3089,9 @@
         "vnd": 28000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Dưa leo VietGAP Túy Loan",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3083,8 +3121,9 @@
         "vnd": 95000,
         "unit": "package",
         "packageGrams": 500,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Cà tím",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3178,8 +3217,9 @@
         "vnd": 14500,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Bầu non",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3209,8 +3249,9 @@
         "vnd": 30000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Mướp hương Túy Loan",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3272,8 +3313,9 @@
         "vnd": 35000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Xà lách mỡ Túy Loan",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3335,8 +3377,9 @@
         "vnd": 40000,
         "unit": "package",
         "packageGrams": 500,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Đậu bắp",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3366,8 +3409,9 @@
         "vnd": 8400,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Hành tây",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3397,8 +3441,9 @@
         "vnd": 9000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Hành lá",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3460,8 +3505,9 @@
         "vnd": 12400,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Ớt chuông xanh",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3491,8 +3537,9 @@
         "vnd": 22000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Bí đỏ",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3554,8 +3601,9 @@
         "vnd": 155000,
         "unit": "package",
         "packageGrams": 300,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Bó xôi",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3585,8 +3633,9 @@
         "vnd": 13500,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Bí ngòi",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3616,8 +3665,9 @@
         "vnd": 20000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Rau muống nước Túy Loan",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3647,8 +3697,9 @@
         "vnd": 15000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Cà chua",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3678,8 +3729,9 @@
         "vnd": 28000,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Bí đao chanh Túy Loan OCOP",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3709,8 +3761,9 @@
         "vnd": 290000,
         "unit": "package",
         "packageGrams": 500,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Hành tím",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3736,13 +3789,13 @@
       "source": "Peppers, sweet, red, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 7000,
+        "seller": "beanmart-pepper",
+        "product": "Ớt chuông (giá chung các màu)",
+        "vnd": 125000,
+        "packageGrams": 1000,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3752,7 +3805,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -3768,13 +3821,13 @@
       "source": "Mushrooms, enoki, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 10000,
+        "seller": "beanmart-enoki",
+        "product": "Nấm kim châm Bắc Âu",
+        "vnd": 20000,
+        "packageGrams": 200,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3784,7 +3837,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -3804,8 +3857,9 @@
         "vnd": 125000,
         "unit": "package",
         "packageGrams": 500,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Sả",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4571,8 +4625,9 @@
         "vnd": 12600,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Chanh tươi không hạt",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4858,8 +4913,9 @@
         "vnd": 14500,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Thơm trái",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4885,13 +4941,13 @@
       "source": "Plums, raw",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 7000,
+        "seller": "beanmart-plum",
+        "product": "Mận xanh Mỹ",
+        "vnd": 395000,
+        "packageGrams": 1000,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4901,7 +4957,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5013,13 +5069,13 @@
       "source": "Salt, table",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 1200,
+        "seller": "nongpro-seasoning",
+        "product": "Muối xay Sahu",
+        "vnd": 25000,
+        "packageGrams": 750,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5029,7 +5085,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5045,13 +5101,13 @@
       "source": "Spices, pepper, black",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 30000,
+        "seller": "nongpro-seasoning",
+        "product": "Tiêu đen xay Vipep",
+        "vnd": 27000,
+        "packageGrams": 50,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5061,7 +5117,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5109,13 +5165,14 @@
       "source": "Honey",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 30000,
+        "seller": "nongpro-seasoning",
+        "product": "Mật ong Hoa Cỏ Vihoney",
+        "vnd": 195000,
+        "packageGrams": 700,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "packLabel": "500 ml",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5125,7 +5182,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5143,13 +5200,14 @@
         "cá"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 5500,
+        "seller": "nongpro-seasoning",
+        "product": "Nước mắm Nam Ô Hương Làng Cổ",
+        "vnd": 60000,
+        "packageGrams": 600,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "packLabel": "500 ml",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5159,7 +5217,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5178,13 +5236,14 @@
         "lúa mì"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 4500,
+        "seller": "danavi-soy",
+        "product": "Nước tương Kikoman",
+        "vnd": 101000,
+        "packageGrams": 160,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "packLabel": "150 ml",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5194,7 +5253,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5244,13 +5303,14 @@
       "source": "Oil, olive, salad or cooking",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 40000,
+        "seller": "nongpro-seasoning",
+        "product": "Dầu ô liu Borges Extra Virgin",
+        "vnd": 130000,
+        "packageGrams": 225,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "packLabel": "250 ml",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5260,7 +5320,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5276,13 +5336,14 @@
       "source": "Oil, canola",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 9000,
+        "seller": "nongpro-seasoning",
+        "product": "Dầu hạt cải Nhật",
+        "vnd": 99000,
+        "packageGrams": 908,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "packLabel": "1.000 ml",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5292,7 +5353,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5536,8 +5597,9 @@
         "vnd": 125000,
         "unit": "package",
         "packageGrams": 500,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Củ dền",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5567,8 +5629,9 @@
         "vnd": 195000,
         "unit": "package",
         "packageGrams": 500,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Cải xoăn kale",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5598,8 +5661,9 @@
         "vnd": 155000,
         "unit": "package",
         "packageGrams": 500,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Xà lách romaine",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5629,8 +5693,9 @@
         "vnd": 95000,
         "unit": "package",
         "packageGrams": 500,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Rau cải bẹ",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5660,8 +5725,9 @@
         "vnd": 6900,
         "unit": "package",
         "packageGrams": 1000,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "product": "Ớt đỏ",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5849,13 +5915,14 @@
         "mè"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 28000,
+        "seller": "nongpro-seasoning",
+        "product": "Dầu mè nguyên chất",
+        "vnd": 160000,
+        "packageGrams": 453,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
-        "checked": "2026-12-13",
+        "observed": "2026-12-14",
+        "checked": "2026-12-14",
+        "packLabel": "500 ml",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5865,7 +5932,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -5976,7 +6043,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6027,7 +6094,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6097,7 +6164,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6153,7 +6220,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6205,7 +6272,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6244,7 +6311,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6281,7 +6348,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6344,7 +6411,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-09-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6409,7 +6476,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6474,7 +6541,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6544,7 +6611,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6614,7 +6681,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6683,7 +6750,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6743,7 +6810,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -6799,7 +6866,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-03",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-03"
       },
@@ -6855,7 +6922,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-03",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-03"
       },
@@ -6907,7 +6974,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-03",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-03"
       },
@@ -6963,7 +7030,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-03",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-03"
       },
@@ -7019,7 +7086,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-03",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-03"
       },
@@ -7058,7 +7125,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -7095,7 +7162,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -7140,7 +7207,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -7185,7 +7252,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -7232,7 +7299,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-03",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-03"
       },
@@ -7283,7 +7350,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-03",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-03"
       },
@@ -7336,11 +7403,11 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 8500,
+        "vnd": 12000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -7392,7 +7459,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -7442,11 +7509,11 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 10500,
+        "vnd": 13500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -7499,11 +7566,11 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 12000,
+        "vnd": 18000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -7616,7 +7683,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -7680,7 +7747,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -7745,7 +7812,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -7806,7 +7873,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -7851,7 +7918,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -7890,7 +7957,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -7955,7 +8022,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -8019,7 +8086,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -8088,7 +8155,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -8152,7 +8219,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -8212,7 +8279,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -8280,7 +8347,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -8344,7 +8411,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -8408,7 +8475,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -8468,7 +8535,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-27",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-27"
       },
@@ -8525,7 +8592,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-04",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-04"
       },
@@ -8589,7 +8656,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-04",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-04"
       },
@@ -8648,7 +8715,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-04",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-04"
       },
@@ -8709,7 +8776,7 @@
         "unit": "portion",
         "packageGrams": null,
         "observed": "2026-10-04",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "sourceCheckedAt": "2026-09-14",
         "collectedAt": "2026-10-04"
       },
@@ -9159,12 +9226,12 @@
       "source": "Raisins, seedless",
       "allergens": [],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 18000,
+        "seller": "danavi-raisin",
+        "product": "Nho khô mix Chile Smile Nut",
+        "vnd": 79000,
+        "packageGrams": 250,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
+        "observed": "2026-12-14",
         "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
@@ -9175,7 +9242,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-14",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -9291,12 +9358,12 @@
         "đậu phộng"
       ],
       "price": {
-        "seller": "ecofit",
-        "kind": "estimate",
-        "vnd": 18000,
+        "seller": "nongpro-seasoning",
+        "product": "Bơ đậu phộng mịn Golden Farm",
+        "vnd": 72000,
+        "packageGrams": 340,
         "unit": "package",
-        "packageGrams": 100,
-        "observed": null,
+        "observed": "2026-12-14",
         "checked": "2026-12-14",
         "sourceCheckedAt": null,
         "collectedAt": null
@@ -9307,7 +9374,7 @@
         "nutrition": "sr28",
         "nutritionCheckedAt": "2026-12-14",
         "allergens": "manual",
-        "price": "assumption"
+        "price": "listing"
       }
     },
     {
@@ -10536,7 +10603,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 20000,
+        "vnd": 23500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -10700,7 +10767,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 21000,
+        "vnd": 22000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -10816,7 +10883,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 43000,
+        "vnd": 53000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -10935,7 +11002,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 30500,
+        "vnd": 37500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -11054,7 +11121,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 16500,
+        "vnd": 17000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -11112,7 +11179,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 15000,
+        "vnd": 20000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -11169,7 +11236,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 16500,
+        "vnd": 17000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -11227,7 +11294,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 20500,
+        "vnd": 25000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -11288,7 +11355,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 29000,
+        "vnd": 29500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -11466,7 +11533,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 21000,
+        "vnd": 25500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -11588,7 +11655,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 25500,
+        "vnd": 31500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -11650,7 +11717,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 15000,
+        "vnd": 19500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -11826,7 +11893,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 39000,
+        "vnd": 44000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -11948,7 +12015,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 19000,
+        "vnd": 19500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12002,7 +12069,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 31500,
+        "vnd": 33000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12059,7 +12126,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 18000,
+        "vnd": 22500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12121,7 +12188,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 21000,
+        "vnd": 24500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12246,7 +12313,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 21000,
+        "vnd": 25000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12307,7 +12374,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 32500,
+        "vnd": 36500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12368,7 +12435,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 27000,
+        "vnd": 30000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12428,7 +12495,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 18000,
+        "vnd": 20500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12488,7 +12555,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 21000,
+        "vnd": 23500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12549,7 +12616,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 13000,
+        "vnd": 20000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12607,7 +12674,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 23000,
+        "vnd": 27500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12732,7 +12799,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 18500,
+        "vnd": 24500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12792,7 +12859,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 28500,
+        "vnd": 29000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12854,7 +12921,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 26000,
+        "vnd": 34500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -12973,7 +13040,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 17500,
+        "vnd": 22000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -13144,7 +13211,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 18500,
+        "vnd": 19000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -13575,7 +13642,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 5500,
+        "vnd": 9000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -13683,7 +13750,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 9500,
+        "vnd": 10000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -13792,7 +13859,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 9500,
+        "vnd": 10000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -13897,7 +13964,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 25000,
+        "vnd": 26500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -13945,7 +14012,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 13000,
+        "vnd": 12500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14042,7 +14109,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 16000,
+        "vnd": 15500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14466,7 +14533,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 11000,
+        "vnd": 17000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14518,7 +14585,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 15000,
+        "vnd": 19000,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14618,7 +14685,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 98500,
+        "vnd": 103500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14714,7 +14781,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 7000,
+        "vnd": 6500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,
@@ -14762,7 +14829,7 @@
       "price": {
         "seller": "ecofit",
         "kind": "estimate",
-        "vnd": 12500,
+        "vnd": 20500,
         "unit": "portion",
         "packageGrams": null,
         "observed": null,

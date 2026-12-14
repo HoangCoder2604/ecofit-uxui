@@ -23,6 +23,7 @@ export const states = {
 };
 export type Macros = Record<'calories'|'proteinGrams'|'carbsGrams'|'fatGrams', number>;
 type Quote = {
+  packLabel?: string;
   product?: string;
   kind?: 'estimate'|'personal'; seller: string; vnd: number; observed: string|null; checked: string;
   unit: 'portion'|'package'; packageGrams: number|null;
@@ -101,6 +102,7 @@ export function isCatalog(value:unknown): value is Catalog {
     if (f.state==='portion' ? !Array.isArray(f.parts)||!f.parts.length : f.grams!==100 || f.parts!==undefined) return false;
     const p=f.price;
     if (p!==null && (!p || !text(p.seller) ||
+        (p.packLabel!==undefined && (p.unit!=='package'||!p.product||!text(p.packLabel)||p.packLabel.length>25)) ||
         (p.product!==undefined && (!text(p.product) || p.product.length>120 || p.kind!==undefined || !p.observed)) ||
         (p.kind==='estimate'
           ? p.seller!=='ecofit'||p.observed!==null

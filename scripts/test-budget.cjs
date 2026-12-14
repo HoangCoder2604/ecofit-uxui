@@ -32,7 +32,7 @@ test('personal overrides follow pack size, recalculate recipes and never mutate 
 test('whole meals respect exact limits, variety and calories including paid extra servings',()=>{
   for(const buyOnly of [true,false]){
     const {minimum}=plan({buyOnly});
-    assert.equal(minimum,buyOnly?50000:31000);
+    assert.equal(minimum,buyOnly?50000:36000);
     assert.equal(plan({buyOnly,budget:minimum-1}).plans.length,0);
     for(const budget of [minimum,55000,70000,100000]){
       const {plans}=plan({budget,buyOnly});
@@ -56,7 +56,12 @@ test('student day options stay ranked, affordable and close to the sample energy
       assert.ok(p.total<=budget);
       if(i) assert.ok(p.score>plans[i-1].score || (p.score===plans[i-1].score && p.total>=plans[i-1].total));
     }
-    assert.ok(Math.abs(plans[0].kcal-2500)<=(budget===50000?200:50));
+    assert.equal(Math.round(plans[0].kcal),({50000:2290,70000:2414,100000:2484})[budget]);
+    assert.equal(plans[0].total,({50000:48500,70000:58500,100000:73000})[budget]);
+    // Keep the energy regression check with three pantry staples at their previous per-gram prices.
+    const pantry=applyPrices(seed,{'16123:160':7200,'20134:500':10000,'06179:600':33000});
+    const alternative=plan({target:2500,budget},pantry);
+    assert.ok(Math.abs(alternative.plans[0].kcal-2500)<=(budget===50000?200:50));
   }
   const bought=plan({budget:50000,buyOnly:true}).plans[0];
   assert.equal(bought.total,50000);

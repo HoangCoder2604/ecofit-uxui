@@ -1,15 +1,34 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const seed=require('../src/data/foods.json');
-const {applyPrices,priceKey,reviewPrices,sourceLabel,suggest,usablePrice}=require('../src/services/budget.ts');
+const {applyPrices,priceUnit,priceKey,reviewPrices,sourceLabel,suggest,usablePrice}=require('../src/services/budget.ts');
 const {isCatalog,searchFoods}=require('../src/services/foodCatalog.ts');
 const get=(c,id)=>c.foods.find(f=>f.id===id);
 const day='2026-12-14';
 const options={today:day,budget:100000,buyOnly:false,target:2000,unrestricted:true};
 
+test('volume and count prices show the original pack and estimated SR28 mass',()=>{
+  const packs=[
+    ['01140','30 quả',30*9],['01211','1.000 ml',1000*244/240],
+    ['19296','500 ml',500*21/15],['06179','500 ml',500*18/15],
+    ['16123','150 ml',150*16/15],['04053','250 ml',250*13.5/15],
+    ['04582','1.000 ml',1000*218/240],['04058','500 ml',500*13.6/15],
+  ];
+  assert.equal(seed.foods.filter(f=>f.price.packLabel).length,packs.length);
+  for(const [id,label,mass] of packs){
+    const food=get(seed,id);
+    assert.equal(priceUnit(food),label+' (≈ '+Math.round(mass)+' g)');
+    assert.equal(priceKey(food),id+':'+Math.round(mass));
+    assert.equal(get(applyPrices(seed,{[id+':100']:1}),id).price.vnd,food.price.vnd);
+  }
+  const invalid=structuredClone(seed);
+  get(invalid,'06179').price.packLabel=' ';
+  assert.equal(isCatalog(invalid),false);
+});
+
 test('direct quotes keep vendor, product, date and package size separate from nutritional mass',()=>{
   const quotes=seed.foods.filter(f=>f.price.product);
-  assert.equal(quotes.length,33);
+  assert.equal(quotes.length,101);
   for(const f of quotes){
     assert.ok(seed.sources[f.price.seller].startsWith('https://'));
     assert.equal(f.price.observed,day);
