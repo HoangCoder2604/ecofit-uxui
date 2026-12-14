@@ -25,7 +25,7 @@ module.exports=(find,refuse)=>{
     ['10220',external('Thịt xay Thảo Mộc',16500,meat),75,'Giả định hao 25% khi nấu'],
     ['10089',external('Sườn heo Thảo Mộc',23500,meat),70,'Giả định bỏ 35% xương, hao 30% khi om',65],
     ['05103',external('Cánh gà Co.op Select 500 g',9900,'https://cooponline.vn/c/thit-hnr'),75,'Giả định bỏ 35% xương, hao 25% khi nướng',65],
-    ['05028',external('Gan gà Ngọc Hà 500 g (hết hàng)',2500,'https://cooponline.vn/san-ha-brand.san-ha'),75,'Giả định hao 25% khi luộc'],
+    ['05028',external('Gan gà Ngọc Hà 500 g (hết hàng)',2500,'https://cooponline.vn/san-ha-brand.san-ha'),75,'Giả định hao 25% khi luộc',100,true],
     ['15009','15008',80,'Gần đúng theo phi lê cá Bognár, giả định mua phần thịt'],
     ['15237','15236',80,'Gần đúng theo phi lê cá Bognár'],
     ['15262','15261',80,'Gần đúng theo phi lê cá Bognár, giả định mua phần thịt'],
@@ -61,7 +61,7 @@ module.exports=(find,refuse)=>{
     ['11478','11477',92,'~bí'],['11530','11529',92,'~bí'],
   ]) rows.push([out,id,y,basis.startsWith('~')?'Gần đúng theo '+basis.slice(1)+' luộc Bognár':'Bognár · '+basis+' luộc','sr28']);
 
-  for(const [id,input,yieldPct,reference,trim=100] of rows){
+  for(const [id,input,yieldPct,reference,trim=100,outOfStock] of rows){
     const food=find(id);
     if(!food || food.parts || food.price) throw Error('Invalid conversion '+id);
     const ediblePct=trim==='sr28'?100-refuse.get(input):trim;
@@ -71,5 +71,6 @@ module.exports=(find,refuse)=>{
     const conversion={...(linked?{inputId:input}:{base:input}),ediblePct,yieldPct,reference};
     food.price={seller:'ecofit',kind:'estimate',vnd:Math.round(cost*10000/(ediblePct*yieldPct)),
       unit:'package',packageGrams:100,observed:null,checked:'2026-12-14',conversion};
+    if(outOfStock) food.price.outOfStock=true;
   }
 };

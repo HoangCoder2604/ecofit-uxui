@@ -28,6 +28,7 @@ export type Conversion = {
   ediblePct:number; yieldPct:number; reference:string;
 };
 type Quote = {
+  outOfStock?:true;
   benchmark?:{name:string; vnd:number; grams:number; url:string; note:string};
   conversion?:Conversion;
   packLabel?: string;
@@ -147,6 +148,8 @@ export function isCatalog(value:unknown): value is Catalog {
         !text(f.source) || !text(f.state) || !Object.hasOwn(states,f.state) ||
         !positive(f.grams) || !Array.isArray(f.allergens) || !f.allergens.every(text) ||
         !metrics.every(k=>Number.isFinite(f[k]) && f[k]>=0 && f[k]<=f.grams*(k==='calories'?10:1))) return false;
+    // Allow independent rounding of all three macronutrients to two decimals.
+    if (f.proteinGrams+f.carbsGrams+f.fatGrams>f.grams+0.02) return false;
     if (!text(f.role) || !Object.hasOwn(roles,f.role) || (f.role==='ingredient')!==!f.parts ||
         f.allergenStatus!=='unverified' || f.allergens.some(a=>!allergenLabels.some(label=>label===a))) return false;
     if (f.state==='portion' ? !Array.isArray(f.parts)||!f.parts.length : f.grams!==100 || f.parts!==undefined) return false;
@@ -159,12 +162,13 @@ export function isCatalog(value:unknown): value is Catalog {
         Math.round(b.vnd*100/b.grams)!==p.vnd) return false;
     }
     if (p!==null && (!p || !text(p.seller) ||
+        (p.outOfStock!==undefined && (p.outOfStock!==true || f.parts || !(p.product||p.benchmark||p.conversion?.base))) ||
         (p.packLabel!==undefined && (p.unit!=='package'||!p.product||!text(p.packLabel)||p.packLabel.length>25)) ||
         (p.product!==undefined && (!text(p.product) || p.product.length>120 || p.kind!==undefined || !p.observed)) ||
         (p.kind==='estimate'
           ? p.seller!=='ecofit'||p.observed!==null
           : p.kind!==undefined||p.seller==='ecofit'||!Object.hasOwn(c.sources,p.seller)) ||
-        !Number.isSafeInteger(p.vnd) || p.vnd<=0 || !date(p.checked) || p.checked>c.updatedAt ||
+        !Number.isSafeInteger(p.vnd) || p.vnd<=0 || p.vnd>99999999 || !date(p.checked) || p.checked>c.updatedAt ||
         (p.observed!==null && (!date(p.observed)||p.observed>p.checked)) ||
         (f.parts ? p.unit!=='portion'||p.packageGrams!==null :
           p.unit!=='package'||p.packageGrams===null||!positive(p.packageGrams)))) return false;
@@ -229,8 +233,11 @@ export function portion(food:Food, grams:number):Macros {
     carbsGrams:scale(food.carbsGrams),fatGrams:scale(food.fatGrams)};
 }
 
-function normalize(s:string) {
-  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
+function words(s:string):string[] {
+  return s.normalize('NFC').toLowerCase().match(/[a-z0-9à-öø-ÿăđĩũơưạ-ỹ]+/g)??[];
+}
+function fold(s:string) {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 }
 // Only compare whole servings. Missing prices, bulk products and extras never count as meals.
 export function isBudgetMeal(food:Food,limit:number) {
@@ -263,15 +270,37 @@ export function readPriceRange(low:string,high:string):{range?:PriceRange;warnin
 }
 
 export function searchFoods(c:Catalog,query:string,filter?:number|PriceRange) {
-  const tokens=normalize(query).split(/\s+/);
-  return c.foods.filter(f=>{
+  const tokens=words(query);
+  const terms=tokens.map(word=>({word,accented:word!==fold(word)}));
+  const hits:{food:Food;rank:number}[]=[];
+  const partial:typeof hits=[];
+  for(const f of c.foods){
     // Numeric callers still request a main-course cap. The picker compares displayed prices.
     if (typeof filter==='number') {
-      if(!isBudgetMeal(f,filter)) return false;
-    } else if(filter && (!f.price || f.price.vnd<filter.min || f.price.vnd>filter.max)) return false;
-    const name=normalize(f.name+' '+f.category+' '+states[f.state]);
-    return tokens.every(t=>name.includes(t));
-  }).sort((a,b)=>filter===undefined ? Number(!!b.parts)-Number(!!a.parts) : a.price!.vnd-b.price!.vnd);
+      if(!isBudgetMeal(f,filter)) continue;
+    } else if(filter && (!f.price || f.price.vnd<filter.min || f.price.vnd>filter.max)) continue;
+    if(!terms.length){hits.push({food:f,rank:0});continue;}
+    const name=words(f.name);
+    const all=name.concat(words(f.category+' '+states[f.state]));
+    const plain=all.map(fold);
+    // Complete words only, except the last word while typing. Keep accents
+    // supplied by the user so that "cá" does not also return "cà".
+    const match=terms.map(({word,accented},i)=>{
+      const list=accented?all:plain;
+      const exact=list.indexOf(word);
+      if(exact>=0 || i!==terms.length-1) return exact;
+      return list.findIndex(w=>w.startsWith(word));
+    });
+    if(match.includes(-1)) continue;
+    const exactName=terms.length===name.length &&
+      terms.every(({word,accented},i)=>word===(accented?name[i]:plain[i]));
+    const last=terms[terms.length-1];
+    const prefix=(last.accented?all:plain)[match[match.length-1]]!==last.word;
+    const rank=exactName?0:match.some(i=>i>=name.length)?2:1;
+    (prefix?partial:hits).push({food:f,rank});
+  }
+  return (hits.length?hits:partial).sort((a,b)=>(filter===undefined?0:a.food.price!.vnd-b.food.price!.vnd) ||
+    a.rank-b.rank || Number(!!b.food.parts)-Number(!!a.food.parts)).map(hit=>hit.food);
 }
 
 type Storage = {getItem:(key:string)=>Promise<string|null>; setItem:(key:string,data:string)=>Promise<void>};

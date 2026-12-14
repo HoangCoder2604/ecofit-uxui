@@ -44,7 +44,7 @@ export function conversionNote(f:Food,c:Catalog){
 }
 
 export const priceWindowDays=90;
-type Review={status:'personal'|'current'|'review'|'expired'|'missing'|'future';stamp?:string};
+type Review={status:'personal'|'current'|'review'|'expired'|'missing'|'future';stamp?:string;stockWarning?:boolean};
 const dayMs=86400000;
 const validDay=(day:string)=>/^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day))
   && new Date(day).toISOString().slice(0,10)===day;
@@ -66,7 +66,7 @@ export function reviewPrices(c:Catalog,today:string) {
     if(age<0) return {status:'future',stamp};
     if(age>priceWindowDays) return {status:'expired',stamp};
     const olderSource=p.sourceCheckedAt && now-Date.parse(p.sourceCheckedAt)>priceWindowDays*dayMs;
-    return {status:olderSource?'review':'current',stamp};
+    return {status:olderSource?'review':'current',stamp,stockWarning:p.outOfStock};
   }
   for(const f of c.foods) result.set(f.id,inspect(f));
   // Catalog validation restricts conversions to one level, before recipes.
@@ -79,6 +79,7 @@ export function reviewPrices(c:Catalog,today:string) {
     if(!input || !usablePrice(input)) result.set(f.id,input??{status:'missing'});
     else if(input.status!=='personal') result.set(f.id,{
       status:input.status==='review'?'review':own.status,
+      stockWarning:input.stockWarning,
       stamp:input.stamp && input.stamp < own.stamp! ? input.stamp : own.stamp,
     });
   }
@@ -90,6 +91,7 @@ export function reviewPrices(c:Catalog,today:string) {
       const input=result.get(part.id);
       if(!input || !usablePrice(input)){review=input??{status:'missing'};break;}
       if(input.status==='review') review={...review,status:'review'};
+      if(input.stockWarning) review={...review,stockWarning:true};
       if(input.stamp && input.stamp<review.stamp!) review={...review,stamp:input.stamp};
     }
     result.set(f.id,review);
@@ -98,6 +100,7 @@ export function reviewPrices(c:Catalog,today:string) {
 }
 
 export function priceNotice(review:Review) {
+  if(review.stockWarning) return 'Nguồn tham khảo báo hết hàng khi tra giá. Hãy kiểm tra lại nơi bán hoặc nhập giá của bạn.';
   switch(review.status){
     case 'expired':return 'Giá quá '+priceWindowDays+' ngày ('+review.stamp+'). Hãy cập nhật giá để dùng cho gợi ý.';
     case 'future':return 'Ngày giá ở tương lai. Đã loại khỏi gợi ý.';

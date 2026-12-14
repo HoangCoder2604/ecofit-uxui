@@ -104,6 +104,7 @@ test('Firestore emulator: verified get only, update cache and never write from c
   // The emulator's owner fixture seeds a test-only document via its loopback REST API.
   function encode(v){
     if(v===null)return {nullValue:null};
+    if(typeof v==='boolean')return {booleanValue:v};
     if(typeof v==='number')return {doubleValue:v};
     if(typeof v==='string')return {stringValue:v};
     if(Array.isArray(v))return {arrayValue:{values:v.map(encode)}};
@@ -125,6 +126,8 @@ test('Firestore emulator: verified get only, update cache and never write from c
   require('node:vm').compileFunction(js,['exports','require'])(store,key=>modules[key]);
   const versions=[];
   assert.equal(await store.loadCatalog(c=>versions.push(c.version),db),'updated');
+  const snapshot=await sdk.getDocFromServer(ref(db));
+  assert.equal(snapshot.data().foods.find(f=>f.id==='09040').price.outOfStock,true);
   assert.deepEqual(versions,[seed.version,nextVersion]);
   assert.throws(()=>store.loadCatalog(()=>{},{app:{options:{projectId:'real'}}}));
   await store.loadCatalog(c=>versions.push(c.version));

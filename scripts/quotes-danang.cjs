@@ -4,7 +4,7 @@ const pages = [
   ['nongpro-mushroom','https://www.nongpro.com/san-pham/do-chay-9',[
     ['11260',65000,200,'Nấm mỡ Yoshi trắng loại nhỏ'],
     ['11238',40000,200,'Nấm hương tươi'],
-    ['11987',85000,500,'Nấm sò tím'],
+    ['11987',85000,500,'Nấm sò tím',null,true],
   ]],
   ['beanmart-chicken','https://beanmart.vn/xuc-xich-uc-ga-ha-thanh-250g/',[
     ['07024',75000,250,'Xúc xích ức gà Hà Thành'],
@@ -74,10 +74,10 @@ const pages = [
     ['09226',5500,100,'Đu đủ hữu cơ Acon'],
     ['09218',13500,100,'Quýt Úc'],
     ['09176',8900,100,'Xoài Chú Chín'],
-    ['09316',225000,250,'Dâu Hàn Quốc'],
+    ['09316',225000,250,'Dâu Hàn Quốc',null,true],
     ['09144',6500,100,'Mít Thái cắt sẵn'],
     ['09172',7000,100,'Nhãn'],
-    ['09040',4000,100,'Chuối Ngự'],
+    ['09040',4000,100,'Chuối Ngự',null,true],
     ['09200',47000,1000,'Cam sành Nam Phương'],
     ['09037',9000,100,'Bơ sáp loại lớn'],
   ]],
@@ -127,12 +127,13 @@ module.exports = (foods,sources)=>{
   for(const [seller,url,rows] of pages){
     if(Object.hasOwn(sources,seller)) throw Error('Duplicate source '+seller);
     sources[seller]=url;
-    for(const [id,vnd,packageGrams,product,packLabel] of rows){
+    for(const [id,vnd,packageGrams,product,packLabel,outOfStock] of rows){
       const food=foods.find(f=>f.id===id);
       if(!food || food.price || Boolean(food.parts)!==(packageGrams===null))
         throw Error('Invalid or duplicate quote '+id);
       food.price={seller,product,vnd,packageGrams,unit:food.parts?'portion':'package',observed,checked:observed};
       if(packLabel) food.price.packLabel=packLabel;
+      if(outOfStock) food.price.outOfStock=true;
     }
   }
 };

@@ -45,5 +45,6 @@ module.exports=find=>{
     const benchmark={name,vnd,grams,url:path.startsWith('https:')?path:coop+path,note};
     f.price={seller:'ecofit',kind:'estimate',vnd:Math.round(vnd*100/grams),unit:'package',
       packageGrams:100,observed:null,checked:'2026-12-14',benchmark};
+    if(note.startsWith(stock)) f.price.outOfStock=true;
   }
 };

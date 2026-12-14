@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 10,
+  "version": 11,
   "region": "VN-DN",
   "updatedAt": "2026-12-14",
   "sources": {
@@ -593,6 +593,7 @@
           "url": "https://cooponline.vn/banh-baguette-dai-230g-ss990-f--s250513614",
           "note": "Co.op Online hiển thị hết hàng"
         },
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -894,6 +895,7 @@
           "url": "https://cooponline.vn/khoai-mi--s250516069",
           "note": "Co.op Online hiển thị hết hàng, trừ 16% vỏ theo SR28"
         },
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1081,6 +1083,7 @@
           "url": "https://cooponline.vn/phi-le-ga-cong-nghiep-coop-select-500g-jf--s250100831",
           "note": "Co.op Online hiển thị hết hàng, giả định phi lê bỏ da"
         },
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1124,6 +1127,7 @@
           "url": "https://cooponline.vn/c/thit-hnr",
           "note": "Co.op Online hiển thị hết hàng, trừ 20% xương theo SR28"
         },
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1664,6 +1668,7 @@
           "url": "https://cooponline.vn/ca-chep-song-kg--s250515653",
           "note": "Co.op Online hiển thị hết hàng, giả định thu 50% thịt"
         },
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -1747,6 +1752,7 @@
           "url": "https://cooponline.vn/pham-nghia-brand.pham-nghia",
           "note": "Co.op Online hiển thị hết hàng"
         },
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -2000,6 +2006,7 @@
           "url": "https://cooponline.vn/c/ca-hop",
           "note": "Co.op Online hiển thị hết hàng, giả định còn 70% sau để ráo"
         },
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -3214,6 +3221,7 @@
           "url": "https://cooponline.vn/dau-hu-trang-300g-bf990-f--s250517255",
           "note": "Co.op Online hiển thị hết hàng, chưa rõ độ cứng"
         },
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4704,6 +4712,7 @@
         "unit": "package",
         "observed": "2026-12-14",
         "checked": "2026-12-14",
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -4747,6 +4756,7 @@
           "url": "https://cooponline.vn/rau-hung-que-goi-100g-f--s250515844",
           "note": "Co.op Online hiển thị hết hàng"
         },
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5447,6 +5457,7 @@
         "unit": "package",
         "observed": "2026-12-14",
         "checked": "2026-12-14",
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -5490,6 +5501,7 @@
           "url": "https://cooponline.vn/kiwi-xanh-loai-1-kg--s250108097",
           "note": "Co.op Online hiển thị hết hàng, trừ 24% vỏ theo SR28"
         },
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -10420,6 +10432,7 @@
           "yieldPct": 75,
           "reference": "Giả định hao 25% khi luộc"
         },
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },
@@ -10881,6 +10894,7 @@
         "unit": "package",
         "observed": "2026-12-14",
         "checked": "2026-12-14",
+        "outOfStock": true,
         "sourceCheckedAt": null,
         "collectedAt": null
       },

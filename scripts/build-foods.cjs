@@ -182,7 +182,7 @@ for (const [index,food] of foods.entries()) {
   p.sourceCheckedAt=menuCollections[p.seller]?'2026-09-14':null;
   p.collectedAt=menuCollections[p.seller]??null;
 }
-const catalog={schemaVersion:1,version:10,region:'VN-DN',updatedAt,sources,foods};
+const catalog={schemaVersion:1,version:11,region:'VN-DN',updatedAt,sources,foods};
 const {isCatalog,reviewScope}=require('./load-typescript.cjs')('src/services/foodCatalog.ts');
 for(const food of foods) food.allergenReview={scope:reviewScope(food),checkedAt:'2026-12-14'};
 assert.ok(isCatalog(catalog),'Invalid catalog. Existing foods.json was not overwritten.');

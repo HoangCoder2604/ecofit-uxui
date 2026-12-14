@@ -17,6 +17,7 @@ function legacy() {
     delete f.price.packLabel;
     delete f.price.conversion;
     delete f.price.benchmark;
+    delete f.price.outOfStock;
     delete f.price.sourceCheckedAt;
     delete f.price.collectedAt;
   }
