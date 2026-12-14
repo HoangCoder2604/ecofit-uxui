@@ -1316,7 +1316,7 @@ function Frontend() {
       >
         <SplashMotion active={current === 6}>
           {current===32 ? <BudgetPlanner key={authUser?.uid} uid={authUser?.uid} fields={data.fields}
-            target={energyTarget} paused={mealEditor} back={back}
+            target={energyTarget} paused={mealEditor} back={back} onProfile={()=>go(13)}
             onPick={authUser?.emailVerified && !journalBusy ? (selection,index)=>{
               openMealEditor();
               setSuggestedMeal({...selection,mealType:(['breakfast','lunch','dinner'] as const)[index]});

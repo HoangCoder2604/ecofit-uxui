@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "task": "food-image-classification",
+  "catalogVersion": 4,
+  "minClasses": 3,
+  "minimumPerClass": {
+    "train": 20,
+    "validation": 5,
+    "test": 5
+  },
+  "imageRoot": "images",
+  "recognition": {
+    "topK": 3,
+    "confidenceThreshold": 0.8,
+    "alwaysRequireFoodConfirmation": true,
+    "alwaysRequirePortionEntry": true
+  }
+}

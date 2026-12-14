@@ -1,8 +1,9 @@
+const load=require('./load-typescript.cjs');
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const seed=require('../src/data/foods.json');
 const {formatPriceInput,readPriceRange,searchFoods}=require('../src/services/foodCatalog.ts');
-const {applyPrices}=require('../src/services/budget.ts');
+const {applyPrices}=load('src/services/budget.ts');
 
 test('format Vietnamese amounts while typing, pasting and clearing',()=>{
   for(const [value,result] of [['',''],['0','0'],['0030000','30.000'],['30.0000','300.000'],

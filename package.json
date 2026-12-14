@@ -12,9 +12,13 @@
     "export:web": "expo export --platform web",
     "validate:design": "node scripts/validate-design.cjs",
     "test:macro": "node --test scripts/test-p0-01.cjs scripts/test-p0-02.cjs scripts/test-p0-02-ui.cjs scripts/test-p0-03.cjs",
-    "test:core": "node --test scripts/test-p0-01.cjs scripts/test-p0-02.cjs scripts/test-p0-02-ui.cjs scripts/test-p0-03.cjs scripts/test-nutrition.cjs scripts/test-profile-session.cjs scripts/test-session-ui.cjs scripts/test-multi-food.cjs scripts/test-mvp-scope.cjs scripts/test-flow-loading.cjs scripts/test-qa-core.cjs",
+    "test:core": "node --test scripts/test-p0-01.cjs scripts/test-p0-02.cjs scripts/test-p0-02-ui.cjs scripts/test-p0-03.cjs scripts/test-nutrition.cjs scripts/test-profile-session.cjs scripts/test-session-ui.cjs scripts/test-multi-food.cjs scripts/test-mvp-scope.cjs scripts/test-flow-loading.cjs scripts/test-qa-core.cjs scripts/test-meal-planner.cjs scripts/test-planner-ui.cjs scripts/test-image-readiness.cjs",
     "test:all": "firebase emulators:exec --only firestore --project demo-ecofit --config firebase.json \"node scripts/run-integration.cjs\"",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-ecofit --config firebase.json \"node --test scripts/test-firestore-rules.cjs\""
+    "test:rules": "firebase emulators:exec --only firestore --project demo-ecofit --config firebase.json \"node --test scripts/test-firestore-rules.cjs\"",
+    "test:planner": "node --test scripts/test-budget.cjs scripts/test-meal-planner.cjs scripts/test-planner-ui.cjs scripts/test-image-readiness.cjs",
+    "audit:catalog": "node scripts/audit-ai-catalog.cjs",
+    "evaluate:planner": "node scripts/evaluate-meal-planner.cjs",
+    "prepare:images": "node scripts/prepare-image-dataset.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",

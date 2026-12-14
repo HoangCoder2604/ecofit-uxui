@@ -1,6 +1,7 @@
+const load=require('./load-typescript.cjs');
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {suggest,applyPrices,priceKey,validPrice}=require('../src/services/budget.ts');
+const {suggest,applyPrices,priceKey,validPrice}=load('src/services/budget.ts');
 const {isCatalog}=require('../src/services/foodCatalog.ts');
 const seed=require('../src/data/foods.json');
 const get=(c,id)=>c.foods.find(f=>f.id===id);

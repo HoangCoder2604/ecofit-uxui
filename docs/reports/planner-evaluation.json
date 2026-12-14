@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "plannerVersion": "baseline-2",
+  "catalogVersion": 4,
+  "fixtureVersion": 1,
+  "evaluationKind": "deterministic rule-baseline scenarios; not trained-model recognition accuracy",
+  "status": "pass",
+  "hardGates": {
+    "expectedStatuses": true,
+    "budgetViolations": 0,
+    "restrictedSuggestions": 0,
+    "arithmeticViolations": 0,
+    "nonDeterministicCases": 0,
+    "tamperRejectionRate": 1
+  },
+  "softMetrics": {
+    "meanTopRelativeEnergyError": 0.3020798754789273,
+    "meanTopMacroError": 0.32231881226053644,
+    "energyWithin20Percent": 3,
+    "macroMeanWithin30Percent": 4,
+    "evaluableCases": 6
+  },
+  "thresholds": {
+    "hardConstraintViolationsAllowed": 0,
+    "tamperRejectionRate": 1,
+    "arithmeticTolerance": 0.0001,
+    "energyNearTarget": 0.2,
+    "meanMacroNearTarget": 0.3
+  },
+  "cases": [
+    {
+      "id": "balanced-70k",
+      "expectedStatus": "ready",
+      "status": "ready",
+      "pass": true,
+      "planCount": 20,
+      "minimum": 31000,
+      "top": {
+        "ids": [
+          "bm-trung",
+          "com-ca",
+          "com-dau"
+        ],
+        "counts": [
+          1,
+          2,
+          2
+        ],
+        "cost": 66500,
+        "kcal": 1990.82,
+        "macros": {
+          "proteinGrams": 119.03,
+          "carbsGrams": 274.58,
+          "fatGrams": 48.739999999999995
+        },
+        "relativeEnergyError": 0.0045900000000000316,
+        "meanRelativeMacroError": 0.08958666666666669,
+        "warnings": []
+      }
+    },
+    {
+      "id": "economy-70k",
+      "expectedStatus": "ready",
+      "status": "ready",
+      "pass": true,
+      "planCount": 20,
+      "minimum": 31000,
+      "top": {
+        "ids": [
+          "bm-trung",
+          "bun-dau",
+          "com-dau"
+        ],
+        "counts": [
+          1,
+          1,
+          2
+        ],
+        "cost": 39500,
+        "kcal": 1677.56,
+        "macros": {
+          "proteinGrams": 77.53999999999999,
+          "carbsGrams": 219.03,
+          "fatGrams": 59.19
+        },
+        "relativeEnergyError": 0.16122000000000003,
+        "meanRelativeMacroError": 0.18965999999999997,
+        "warnings": []
+      }
+    },
+    {
+      "id": "minimum-cook",
+      "expectedStatus": "ready",
+      "status": "ready",
+      "pass": true,
+      "planCount": 1,
+      "minimum": 31000,
+      "top": {
+        "ids": [
+          "bm-trung",
+          "bun-dau",
+          "com-dau"
+        ],
+        "counts": [
+          1,
+          1,
+          1
+        ],
+        "cost": 31000,
+        "kcal": 1210.1799999999998,
+        "macros": {
+          "proteinGrams": 56.45,
+          "carbsGrams": 157.85,
+          "fatGrams": 42.36
+        },
+        "relativeEnergyError": 0.3044942528735633,
+        "meanRelativeMacroError": 0.2929195402298851,
+        "warnings": [
+          "Năng lượng lệch quá 20% mục tiêu."
+        ]
+      }
+    },
+    {
+      "id": "minimum-buy",
+      "expectedStatus": "ready",
+      "status": "ready",
+      "pass": true,
+      "planCount": 5,
+      "minimum": 52000,
+      "top": {
+        "ids": [
+          "cuon-nho",
+          "cao-lau",
+          "com-cuon"
+        ],
+        "counts": [
+          1,
+          1,
+          1
+        ],
+        "cost": 52000,
+        "kcal": 946.98,
+        "macros": {
+          "proteinGrams": 37.44,
+          "carbsGrams": 131.82,
+          "fatGrams": 31.47
+        },
+        "relativeEnergyError": 0.52651,
+        "meanRelativeMacroError": 0.5355800000000001,
+        "warnings": [
+          "Năng lượng lệch quá 20% mục tiêu.",
+          "Macro trung bình lệch quá 30% mục tiêu."
+        ]
+      }
+    },
+    {
+      "id": "below-minimum",
+      "expectedStatus": "insufficient-budget",
+      "status": "insufficient-budget",
+      "pass": true,
+      "planCount": 0,
+      "minimum": 31000,
+      "top": null
+    },
+    {
+      "id": "zero-budget",
+      "expectedStatus": "invalid-input",
+      "status": "invalid-input",
+      "pass": true,
+      "planCount": 0,
+      "minimum": null,
+      "top": null
+    },
+    {
+      "id": "missing-target",
+      "expectedStatus": "missing-target",
+      "status": "missing-target",
+      "pass": true,
+      "planCount": 0,
+      "minimum": 31000,
+      "top": null
+    },
+    {
+      "id": "unknown-allergy",
+      "expectedStatus": "restrictions-unverified",
+      "status": "restrictions-unverified",
+      "pass": true,
+      "planCount": 0,
+      "minimum": null,
+      "top": null
+    },
+    {
+      "id": "milk-avoid",
+      "expectedStatus": "restrictions-unverified",
+      "status": "restrictions-unverified",
+      "pass": true,
+      "planCount": 0,
+      "minimum": null,
+      "top": null
+    },
+    {
+      "id": "peanut-avoid",
+      "expectedStatus": "restrictions-unverified",
+      "status": "restrictions-unverified",
+      "pass": true,
+      "planCount": 0,
+      "minimum": null,
+      "top": null
+    },
+    {
+      "id": "avoid-ingredient",
+      "expectedStatus": "restrictions-unverified",
+      "status": "restrictions-unverified",
+      "pass": true,
+      "planCount": 0,
+      "minimum": null,
+      "top": null
+    },
+    {
+      "id": "expired-prices",
+      "expectedStatus": "no-eligible-foods",
+      "status": "no-eligible-foods",
+      "pass": true,
+      "planCount": 0,
+      "minimum": null,
+      "top": null
+    },
+    {
+      "id": "future-catalog",
+      "expectedStatus": "invalid-catalog",
+      "status": "invalid-catalog",
+      "pass": true,
+      "planCount": 0,
+      "minimum": null,
+      "top": null
+    },
+    {
+      "id": "no-prices",
+      "expectedStatus": "no-eligible-foods",
+      "status": "no-eligible-foods",
+      "pass": true,
+      "planCount": 0,
+      "minimum": null,
+      "top": null
+    },
+    {
+      "id": "bad-macros",
+      "expectedStatus": "invalid-catalog",
+      "status": "invalid-catalog",
+      "pass": true,
+      "planCount": 0,
+      "minimum": null,
+      "top": null
+    },
+    {
+      "id": "personal-price",
+      "expectedStatus": "ready",
+      "status": "ready",
+      "pass": true,
+      "planCount": 20,
+      "minimum": 37500,
+      "top": {
+        "ids": [
+          "bm-trung",
+          "bun-dau",
+          "com-cuon"
+        ],
+        "counts": [
+          1,
+          2,
+          2
+        ],
+        "cost": 64500,
+        "kcal": 1763.58,
+        "macros": {
+          "proteinGrams": 79.61000000000001,
+          "carbsGrams": 243.82,
+          "fatGrams": 56.300000000000004
+        },
+        "relativeEnergyError": 0.11821000000000004,
+        "meanRelativeMacroError": 0.13374666666666668,
+        "warnings": []
+      }
+    },
+    {
+      "id": "high-target-low-budget",
+      "expectedStatus": "ready",
+      "status": "ready",
+      "pass": true,
+      "planCount": 1,
+      "minimum": 31000,
+      "top": {
+        "ids": [
+          "bm-trung",
+          "bun-dau",
+          "com-dau"
+        ],
+        "counts": [
+          1,
+          1,
+          1
+        ],
+        "cost": 31000,
+        "kcal": 1210.1799999999998,
+        "macros": {
+          "proteinGrams": 56.45,
+          "carbsGrams": 157.85,
+          "fatGrams": 42.36
+        },
+        "relativeEnergyError": 0.697455,
+        "meanRelativeMacroError": 0.6924199999999999,
+        "warnings": [
+          "Năng lượng lệch quá 20% mục tiêu.",
+          "Macro trung bình lệch quá 30% mục tiêu."
+        ]
+      }
+    }
+  ],
+  "attacks": [
+    {
+      "id": "wrong-cost",
+      "rejected": true,
+      "code": "total-mismatch"
+    },
+    {
+      "id": "wrong-kcal",
+      "rejected": true,
+      "code": "total-mismatch"
+    },
+    {
+      "id": "wrong-protein",
+      "rejected": true,
+      "code": "total-mismatch"
+    },
+    {
+      "id": "wrong-carb",
+      "rejected": true,
+      "code": "total-mismatch"
+    },
+    {
+      "id": "wrong-fat",
+      "rejected": true,
+      "code": "total-mismatch"
+    },
+    {
+      "id": "wrong-serving-cost",
+      "rejected": true,
+      "code": "cost-mismatch"
+    },
+    {
+      "id": "unknown-id",
+      "rejected": true,
+      "code": "meal-invalid"
+    },
+    {
+      "id": "duplicate-dish",
+      "rejected": true,
+      "code": "meal-invalid"
+    },
+    {
+      "id": "zero-count",
+      "rejected": true,
+      "code": "meal-invalid"
+    },
+    {
+      "id": "fraction-count",
+      "rejected": true,
+      "code": "meal-invalid"
+    },
+    {
+      "id": "missing-meal",
+      "rejected": true,
+      "code": "meal-count"
+    },
+    {
+      "id": "invented-food-kcal",
+      "rejected": true,
+      "code": "food-mismatch"
+    }
+  ],
+  "limitations": [
+    "Soft nutrition thresholds label plan quality; low budgets may not permit matching the target.",
+    "Estimated nutrients/prices and unverified allergens are not turned into verified facts."
+  ]
+}
