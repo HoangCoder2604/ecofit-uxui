@@ -209,7 +209,7 @@ Các hướng dẫn `FIREBASE_SETUP.md`, `FIREBASE_AUTH_INTEGRATION.md`, `EMAIL_
 - Màn hình **22 và 24** mở form trống khi chọn **Thêm vào nhật ký**. Chỉ lưu sau khi người dùng nhập món và dinh dưỡng cho khẩu phần đã ăn rồi bấm **Lưu bữa ăn**. Kết quả nhận diện vẫn là minh họa.
 - Màn hình **36 — Nước uống**: **+ Ghi 250 ml nước**, **+ Lượng khác**, danh sách và xóa từng lần.
 - Màn hình **1 (Trang chủ)**, **21**, **34 (Macro)**, **35 (Năng lượng)** và **36**: hiển thị tổng theo Firestore của ngày hôm nay; không còn dùng 1.480 kcal hoặc 1,6 L làm mặc định. Mục tiêu sử dụng hồ sơ hợp lệ và bộ tính chung.
-- Màn 32 sử dụng ngân sách và lựa chọn dị ứng từ hồ sơ. Tra cứu hỗ trợ 232 mục, lọc giá và giá cá nhân. Xem [kiểm thử tích hợp](docs/P1-04.md).
+- Màn 32 sử dụng ngân sách và lựa chọn dị ứng từ hồ sơ. Tra cứu hỗ trợ 351 mục, lọc giá và giá cá nhân. Xem [kiểm thử tích hợp](docs/P1-04.md).
 - Danh sách trên màn hình 21 chỉ có 3 ô trong thiết kế gốc; mở **Xem tất cả bản ghi** để xem đầy đủ nhật ký trong ngày.
 
 ### Quan trọng: Deploy Security Rules
@@ -261,7 +261,7 @@ Kho thực phẩm có dữ liệu offline và gợi ý theo quy tắc/ngân sác
 Xem [hướng dẫn nghiệm thu và schema](docs/Backlog_12_13.md).
 
 - Thêm/sửa món từ nhật ký theo ngày hoặc chi tiết; sửa giữ nguyên ngày và thời điểm tạo. Tổng ăn uống cập nhật qua listener Firestore.
-- Chọn thực phẩm có nguồn theo 100 g, phân biệt sống/chín; nhập gram hoặc số phần có khối lượng xác định. Kho hiện có 232 mục; hai mục gạo/cơm USDA SR28 cũ được giữ tương thích. Mỗi bữa có tối đa sáu thực phẩm, app tự cộng dinh dưỡng theo khẩu phần. Xem [luồng nhiều thực phẩm](docs/Meal_multi_food.md). Nhập thủ công dùng giá trị trên nhãn cho cả khẩu phần.
+- Chọn thực phẩm có nguồn theo 100 g, phân biệt sống/chín; nhập gram hoặc số phần có khối lượng xác định. Kho hiện có 351 mục. Hai mục gạo/cơm USDA SR28 cũ được giữ tương thích. Mỗi bữa có tối đa sáu thực phẩm, app tự cộng dinh dưỡng theo khẩu phần. Xem [luồng nhiều thực phẩm](docs/Meal_multi_food.md). Nhập thủ công dùng giá trị trên nhãn cho cả khẩu phần.
 - Lưu/khôi phục ngân sách `dailyBudgetVnd`, `allergyStatus`, `avoidedFoods`; lựa chọn không dị ứng loại trừ các thực phẩm tránh. Hồ sơ cũ thiếu các trường này cần hoàn thiện lại thiết lập, không tự gán ngân sách/dị ứng.
 - Màn Tiến độ và lịch sử cân nặng đọc `users/{uid}/measurements/{YYYY-MM-DD}`, mỗi ngày Việt Nam một bản ghi mới nhất; không tạo lại lịch sử trước ngày bắt đầu ghi.
 - Lỗi tải hồ sơ có nút thử lại/đăng xuất. Deep link không bỏ qua đăng nhập. Kết quả tải muộn từ phiên cũ bị bỏ qua.
@@ -279,6 +279,6 @@ npm run export:web
 
 `test:rules` chỉ dùng project `demo-ecofit` trên emulator port 8085. Cài Firebase CLI nếu máy chưa có; không cần đăng nhập tài khoản Firebase để kiểm thử project demo.
 
-## Review tích hợp AI-01 ngày 14/12/2026
+## AI-01 · Danh mục Đà Nẵng v11
 
-Xem [kết quả review và nghiệm thu](docs/PR-2-review.md). Bản hợp nhất đã qua 233 kiểm thử tự động, kiểm tra TypeScript, thiết kế và export web. Cần Publish Rules mới và nghiệm thu lại trên điện thoại.
+Chạy `npm run test:catalog` để kiểm tra dữ liệu, thực đơn và nhật ký trên máy. Xem [nghiệm thu và bàn giao v11](docs/AI-01.7.md), [đồng bộ Firebase](docs/AI-01.6.md) và [lịch sử review PR #2](docs/PR-2-review.md).
