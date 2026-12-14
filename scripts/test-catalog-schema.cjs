@@ -8,6 +8,8 @@ const get=(catalog,id)=>catalog.foods.find(f=>f.id===id);
 function legacy() {
   const c=structuredClone(seed);
   c.version=4;
+  c.updatedAt='2026-12-13';
+  c.foods=c.foods.filter(f=>f.evidence.nutritionCheckedAt<=c.updatedAt);
   delete c.schemaVersion;
   for(const f of c.foods) {
     delete f.evidence;
@@ -30,6 +32,7 @@ test('schema 1 distinguishes nutrition, price and allergen evidence across every
 
 test('v4 remains readable but cannot displace the new bundled catalog',async()=>{
   const old=legacy();
+  assert.equal(old.foods.length,232);
   assert.ok(isCatalog(old));
   const storage={getItem:async()=>JSON.stringify(old),setItem:async()=>assert.fail('rollback')};
   const seen=[];

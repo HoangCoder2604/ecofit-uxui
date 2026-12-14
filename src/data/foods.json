@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": 5,
+  "version": 6,
   "region": "VN-DN",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "sources": {
     "hanh": "https://gapmon.com/quan/quan-chay-hanh-vegan-hai-ho/menu/",
     "cuon203": "https://gapmon.com/quan/banh-cuon-nong-203-thanh-khe/menu/",
@@ -8709,6 +8709,6105 @@
         "nutritionCheckedAt": "2026-12-13",
         "allergens": "ingredients",
         "price": "listing"
+      }
+    },
+    {
+      "id": "07024",
+      "name": "Xúc xích gà",
+      "category": "Thịt",
+      "state": "ready",
+      "grams": 100,
+      "proteinGrams": 15.51,
+      "fatGrams": 16.19,
+      "carbsGrams": 2.74,
+      "calories": 223,
+      "source": "Frankfurter, chicken",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 15000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "10089",
+      "name": "Sườn heo om bỏ xương",
+      "category": "Thịt",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 29.06,
+      "fatGrams": 30.3,
+      "carbsGrams": 0,
+      "calories": 397,
+      "source": "Pork, fresh, spareribs, separable lean and fat, cooked, braised",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 25000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "05103",
+      "name": "Cánh gà nướng cả da bỏ xương",
+      "category": "Thịt",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 23.79,
+      "fatGrams": 16.87,
+      "carbsGrams": 0,
+      "calories": 254,
+      "source": "Chicken, broilers or fryers, wing, meat and skin, cooked, roasted",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 18000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "05028",
+      "name": "Gan gà luộc",
+      "category": "Thịt",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 24.46,
+      "fatGrams": 6.51,
+      "carbsGrams": 0.87,
+      "calories": 167,
+      "source": "Chicken, liver, all classes, cooked, simmered",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 10000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "11053",
+      "name": "Đậu cô ve luộc",
+      "category": "Rau củ",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 1.89,
+      "fatGrams": 0.28,
+      "carbsGrams": 7.88,
+      "calories": 35,
+      "source": "Beans, snap, green, cooked, boiled, drained, without salt",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 4500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "11210",
+      "name": "Cà tím luộc",
+      "category": "Rau củ",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 0.83,
+      "fatGrams": 0.23,
+      "carbsGrams": 8.73,
+      "calories": 35,
+      "source": "Eggplant, cooked, boiled, drained, without salt",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 4000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "11283",
+      "name": "Hành tây luộc",
+      "category": "Rau củ",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 1.36,
+      "fatGrams": 0.19,
+      "carbsGrams": 10.15,
+      "calories": 44,
+      "source": "Onions, cooked, boiled, drained, without salt",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "11478",
+      "name": "Bí ngòi luộc",
+      "category": "Rau củ",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 1.14,
+      "fatGrams": 0.36,
+      "carbsGrams": 2.69,
+      "calories": 15,
+      "source": "Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "11530",
+      "name": "Cà chua nấu chín",
+      "category": "Rau củ",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 0.95,
+      "fatGrams": 0.11,
+      "carbsGrams": 4.01,
+      "calories": 18,
+      "source": "Tomatoes, red, ripe, cooked",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 2500,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "15047",
+      "name": "Cá thu Đại Tây Dương nướng",
+      "category": "Thủy sản",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 23.85,
+      "fatGrams": 17.81,
+      "carbsGrams": 0,
+      "calories": 262,
+      "source": "Fish, mackerel, Atlantic, cooked, dry heat",
+      "allergens": [
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 26000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "15089",
+      "name": "Cá mòi sốt cà đóng hộp để ráo",
+      "category": "Thủy sản",
+      "state": "ready",
+      "grams": 100,
+      "proteinGrams": 20.86,
+      "fatGrams": 10.45,
+      "carbsGrams": 0.54,
+      "calories": 185,
+      "source": "Fish, sardine, Pacific, canned in tomato sauce, drained solids with bone",
+      "allergens": [
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 20000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "20121",
+      "name": "Nui lúa mì luộc",
+      "category": "Tinh bột",
+      "state": "cooked",
+      "grams": 100,
+      "proteinGrams": 5.8,
+      "fatGrams": 0.93,
+      "carbsGrams": 30.86,
+      "calories": 158,
+      "source": "Pasta, cooked, enriched, without added salt",
+      "allergens": [
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 3000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "01026",
+      "name": "Phô mai mozzarella",
+      "category": "Sữa",
+      "state": "ready",
+      "grams": 100,
+      "proteinGrams": 22.17,
+      "fatGrams": 22.35,
+      "carbsGrams": 2.19,
+      "calories": 300,
+      "source": "Cheese, mozzarella, whole milk",
+      "allergens": [
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 35000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "09298",
+      "name": "Nho khô không hạt",
+      "category": "Trái cây",
+      "state": "dry",
+      "grams": 100,
+      "proteinGrams": 3.07,
+      "fatGrams": 0.46,
+      "carbsGrams": 79.18,
+      "calories": 299,
+      "source": "Raisins, seedless",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 18000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "09316",
+      "name": "Dâu tây",
+      "category": "Trái cây",
+      "state": "raw",
+      "grams": 100,
+      "proteinGrams": 0.67,
+      "fatGrams": 0.3,
+      "carbsGrams": 7.68,
+      "calories": 32,
+      "source": "Strawberries, raw",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 25000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "12037",
+      "name": "Nhân hạt hướng dương rang",
+      "category": "Đậu và hạt",
+      "state": "ready",
+      "grams": 100,
+      "proteinGrams": 19.33,
+      "fatGrams": 49.8,
+      "carbsGrams": 24.07,
+      "calories": 582,
+      "source": "Seeds, sunflower seed kernels, dry roasted, without salt",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 16000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "12061",
+      "name": "Hạnh nhân",
+      "category": "Đậu và hạt",
+      "state": "ready",
+      "grams": 100,
+      "proteinGrams": 21.15,
+      "fatGrams": 49.93,
+      "carbsGrams": 21.55,
+      "calories": 579,
+      "source": "Nuts, almonds",
+      "allergens": [
+        "hạt cây"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 35000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "16098",
+      "name": "Bơ đậu phộng",
+      "category": "Đậu và hạt",
+      "state": "ready",
+      "grams": 100,
+      "proteinGrams": 22.21,
+      "fatGrams": 51.36,
+      "carbsGrams": 22.31,
+      "calories": 598,
+      "source": "Peanut butter, smooth style, with salt",
+      "allergens": [
+        "đậu phộng"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 18000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "12117",
+      "name": "Nước cốt dừa",
+      "category": "Gia vị",
+      "state": "ready",
+      "grams": 100,
+      "proteinGrams": 2.29,
+      "fatGrams": 23.84,
+      "carbsGrams": 5.54,
+      "calories": 230,
+      "source": "Nuts, coconut milk, raw (liquid expressed from grated meat and water)",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 8000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "19165",
+      "name": "Bột ca cao không đường",
+      "category": "Gia vị",
+      "state": "dry",
+      "grams": 100,
+      "proteinGrams": 19.6,
+      "fatGrams": 13.7,
+      "carbsGrams": 57.9,
+      "calories": 228,
+      "source": "Cocoa, dry powder, unsweetened",
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 40000,
+        "unit": "package",
+        "packageGrams": 100,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "ingredient",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "sr28",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "manual",
+        "price": "assumption"
+      }
+    },
+    {
+      "id": "com-suon-rim",
+      "name": "Cơm sườn non rim ốp la",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 437,
+      "proteinGrams": 40.01,
+      "fatGrams": 35.41,
+      "carbsGrams": 75.87,
+      "calories": 799.37,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 240
+        },
+        {
+          "id": "10089",
+          "grams": 90
+        },
+        {
+          "id": "01128",
+          "grams": 50
+        },
+        {
+          "id": "19335",
+          "grams": 6
+        },
+        {
+          "id": "06179",
+          "grams": 6
+        },
+        {
+          "id": "11205",
+          "grams": 45
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "cá"
+      ],
+      "price": {
+        "seller": "sen",
+        "vnd": 55000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-04",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-04"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "com-ga-ngu-vi",
+      "name": "Cơm đùi gà ngũ vị",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 428,
+      "proteinGrams": 39.61,
+      "fatGrams": 11.36,
+      "carbsGrams": 74.32,
+      "calories": 572.62,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 230
+        },
+        {
+          "id": "05098",
+          "grams": 130
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "19335",
+          "grams": 6
+        },
+        {
+          "id": "11215",
+          "grams": 4
+        },
+        {
+          "id": "11205",
+          "grams": 50
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "sen",
+        "vnd": 50000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-04",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-04"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "com-ga-mam-toi",
+      "name": "Cơm gà ta sốt mắm tỏi",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 404,
+      "proteinGrams": 39.97,
+      "fatGrams": 21.44,
+      "carbsGrams": 78.62,
+      "calories": 682.6,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 240
+        },
+        {
+          "id": "05099",
+          "grams": 130
+        },
+        {
+          "id": "06179",
+          "grams": 10
+        },
+        {
+          "id": "11215",
+          "grams": 8
+        },
+        {
+          "id": "19335",
+          "grams": 8
+        },
+        {
+          "id": "04044",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "cá",
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "sen",
+        "vnd": 70000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-04",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-04"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "com-dui-xoi-mo",
+      "name": "Cơm đùi gà xối mỡ",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 452,
+      "proteinGrams": 42.1,
+      "fatGrams": 26.18,
+      "carbsGrams": 69.82,
+      "calories": 698.1,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 240
+        },
+        {
+          "id": "05098",
+          "grams": 140
+        },
+        {
+          "id": "04044",
+          "grams": 14
+        },
+        {
+          "id": "11205",
+          "grams": 50
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "daHuong",
+        "vnd": 62000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "com-canh-xoi-mo",
+      "name": "Cơm cánh gà xối mỡ",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 408,
+      "proteinGrams": 34.49,
+      "fatGrams": 30.14,
+      "carbsGrams": 66.82,
+      "calories": 690.49,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 230
+        },
+        {
+          "id": "05103",
+          "grams": 115
+        },
+        {
+          "id": "04044",
+          "grams": 10
+        },
+        {
+          "id": "11205",
+          "grams": 45
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "daHuong",
+        "vnd": 60000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "com-xa-xiu",
+      "name": "Cơm xá xíu",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 416,
+      "proteinGrams": 36.28,
+      "fatGrams": 4.64,
+      "carbsGrams": 78,
+      "calories": 512.85,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 240
+        },
+        {
+          "id": "10061",
+          "grams": 110
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "19335",
+          "grams": 8
+        },
+        {
+          "id": "11205",
+          "grams": 45
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "daHuong",
+        "vnd": 40000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "com-tho-bo",
+      "name": "Cơm thố bò",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 480,
+      "proteinGrams": 37.52,
+      "fatGrams": 19.98,
+      "carbsGrams": 77.05,
+      "calories": 650.92,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 250
+        },
+        {
+          "id": "23565",
+          "grams": 100
+        },
+        {
+          "id": "11283",
+          "grams": 50
+        },
+        {
+          "id": "11117",
+          "grams": 65
+        },
+        {
+          "id": "04044",
+          "grams": 7
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "daHuong",
+        "vnd": 60000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "com-tho-bo-ga",
+      "name": "Cơm thố bò gà",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 460,
+      "proteinGrams": 48.65,
+      "fatGrams": 17.74,
+      "carbsGrams": 71.89,
+      "calories": 660.07,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 250
+        },
+        {
+          "id": "23565",
+          "grams": 60
+        },
+        {
+          "id": "05064",
+          "grams": 75
+        },
+        {
+          "id": "11117",
+          "grams": 60
+        },
+        {
+          "id": "04044",
+          "grams": 7
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "daHuong",
+        "vnd": 60000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "mi-xao-bo",
+      "name": "Mì xào mềm bò",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 495,
+      "proteinGrams": 42.33,
+      "fatGrams": 29.47,
+      "carbsGrams": 68.45,
+      "calories": 711.52,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20510",
+          "grams": 250
+        },
+        {
+          "id": "23565",
+          "grams": 100
+        },
+        {
+          "id": "11117",
+          "grams": 90
+        },
+        {
+          "id": "11283",
+          "grams": 35
+        },
+        {
+          "id": "04044",
+          "grams": 12
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "trứng",
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "daHuong",
+        "vnd": 60000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "mien-tron-cay",
+      "name": "Miến trộn cay chay",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 342,
+      "proteinGrams": 16.72,
+      "fatGrams": 16.64,
+      "carbsGrams": 82.38,
+      "calories": 528.74,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "16082",
+          "grams": 80
+        },
+        {
+          "id": "14411",
+          "grams": 110
+        },
+        {
+          "id": "16129",
+          "grams": 80
+        },
+        {
+          "id": "11125",
+          "grams": 60
+        },
+        {
+          "id": "16123",
+          "grams": 10
+        },
+        {
+          "id": "02009",
+          "grams": 2
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 32000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "xoi-xiu-mai",
+      "name": "Xôi xíu mại",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 426,
+      "proteinGrams": 32.06,
+      "fatGrams": 26.37,
+      "carbsGrams": 55.91,
+      "calories": 600.4,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20055",
+          "grams": 250
+        },
+        {
+          "id": "10220",
+          "grams": 100
+        },
+        {
+          "id": "11530",
+          "grams": 55
+        },
+        {
+          "id": "11291",
+          "grams": 8
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "04044",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "choux",
+        "vnd": 52000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-03",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-03"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "xoi-xa-xiu",
+      "name": "Xôi xá xíu",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 372,
+      "proteinGrams": 31.92,
+      "fatGrams": 10.02,
+      "carbsGrams": 60.69,
+      "calories": 471.24,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20055",
+          "grams": 240
+        },
+        {
+          "id": "10061",
+          "grams": 100
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "19335",
+          "grams": 8
+        },
+        {
+          "id": "11677",
+          "grams": 10
+        },
+        {
+          "id": "04044",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "choux",
+        "vnd": 48000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-03",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-03"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "xoi-ngu-vi",
+      "name": "Xôi gà ngũ vị",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 380,
+      "proteinGrams": 34.29,
+      "fatGrams": 15.9,
+      "carbsGrams": 58.66,
+      "calories": 526.6,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20055",
+          "grams": 240
+        },
+        {
+          "id": "05098",
+          "grams": 115
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "19335",
+          "grams": 6
+        },
+        {
+          "id": "11215",
+          "grams": 5
+        },
+        {
+          "id": "04044",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "choux",
+        "vnd": 52000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-03",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-03"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "xoi-gan",
+      "name": "Xôi gan rim",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 333,
+      "proteinGrams": 24.67,
+      "fatGrams": 12.65,
+      "carbsGrams": 55.05,
+      "calories": 442.38,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20055",
+          "grams": 225
+        },
+        {
+          "id": "05028",
+          "grams": 80
+        },
+        {
+          "id": "11677",
+          "grams": 10
+        },
+        {
+          "id": "04044",
+          "grams": 7
+        },
+        {
+          "id": "06179",
+          "grams": 6
+        },
+        {
+          "id": "19335",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "cá"
+      ],
+      "price": {
+        "seller": "choux",
+        "vnd": 45000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-03",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-03"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "bm-xiu-mai",
+      "name": "Bánh mì xíu mại",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 281,
+      "proteinGrams": 33.88,
+      "fatGrams": 20.21,
+      "carbsGrams": 55.84,
+      "calories": 543.63,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "18029",
+          "grams": 100
+        },
+        {
+          "id": "10220",
+          "grams": 85
+        },
+        {
+          "id": "11530",
+          "grams": 55
+        },
+        {
+          "id": "11205",
+          "grams": 30
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        },
+        {
+          "id": "16123",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "choux",
+        "vnd": 35000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-03",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-03"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "bm-xa-xiu",
+      "name": "Bánh mì xá xíu",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 230,
+      "proteinGrams": 32.49,
+      "fatGrams": 5.32,
+      "carbsGrams": 58.59,
+      "calories": 415.1,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "18029",
+          "grams": 100
+        },
+        {
+          "id": "10061",
+          "grams": 80
+        },
+        {
+          "id": "11205",
+          "grams": 35
+        },
+        {
+          "id": "16123",
+          "grams": 6
+        },
+        {
+          "id": "19335",
+          "grams": 5
+        },
+        {
+          "id": "11165",
+          "grams": 4
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "choux",
+        "vnd": 35000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-03",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-03"
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "xoi-dau-xanh",
+      "name": "Xôi đậu xanh cốt dừa",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 363,
+      "proteinGrams": 12.98,
+      "fatGrams": 13.08,
+      "carbsGrams": 77.45,
+      "calories": 472.94,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20055",
+          "grams": 220
+        },
+        {
+          "id": "16081",
+          "grams": 90
+        },
+        {
+          "id": "12117",
+          "grams": 35
+        },
+        {
+          "id": "12023",
+          "grams": 8
+        },
+        {
+          "id": "19335",
+          "grams": 10
+        }
+      ],
+      "allergens": [
+        "mè"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 15000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "xoi-dau-den",
+      "name": "Xôi đậu đen dừa nạo",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 348,
+      "proteinGrams": 16.7,
+      "fatGrams": 16.71,
+      "carbsGrams": 80.62,
+      "calories": 530.01,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20055",
+          "grams": 210
+        },
+        {
+          "id": "16015",
+          "grams": 90
+        },
+        {
+          "id": "12104",
+          "grams": 25
+        },
+        {
+          "id": "16390",
+          "grams": 15
+        },
+        {
+          "id": "19335",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "đậu phộng"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 11500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "xoi-bap",
+      "name": "Xôi bắp đậu phộng",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 353,
+      "proteinGrams": 14.34,
+      "fatGrams": 21.12,
+      "carbsGrams": 79.51,
+      "calories": 538.41,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20055",
+          "grams": 190
+        },
+        {
+          "id": "11168",
+          "grams": 110
+        },
+        {
+          "id": "16390",
+          "grams": 25
+        },
+        {
+          "id": "12104",
+          "grams": 20
+        },
+        {
+          "id": "19335",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "đậu phộng"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 14000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "xoi-trung",
+      "name": "Xôi trứng xúc xích",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 366,
+      "proteinGrams": 21.1,
+      "fatGrams": 17.61,
+      "carbsGrams": 48.1,
+      "calories": 444.68,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20055",
+          "grams": 210
+        },
+        {
+          "id": "01128",
+          "grams": 50
+        },
+        {
+          "id": "07024",
+          "grams": 60
+        },
+        {
+          "id": "11205",
+          "grams": 40
+        },
+        {
+          "id": "16123",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 20000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "bm-ca-moi",
+      "name": "Bánh mì cá mòi sốt cà",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 259,
+      "proteinGrams": 26.65,
+      "fatGrams": 10.25,
+      "carbsGrams": 53.11,
+      "calories": 412.32,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "18029",
+          "grams": 95
+        },
+        {
+          "id": "15089",
+          "grams": 75
+        },
+        {
+          "id": "11530",
+          "grams": 50
+        },
+        {
+          "id": "11205",
+          "grams": 35
+        },
+        {
+          "id": "11165",
+          "grams": 4
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 23000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "bm-trung-pho-mai",
+      "name": "Bánh mì trứng phô mai",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 265,
+      "proteinGrams": 24.4,
+      "fatGrams": 18.97,
+      "carbsGrams": 53.36,
+      "calories": 483.1,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "18029",
+          "grams": 95
+        },
+        {
+          "id": "01132",
+          "grams": 90
+        },
+        {
+          "id": "01009",
+          "grams": 20
+        },
+        {
+          "id": "11529",
+          "grams": 40
+        },
+        {
+          "id": "11250",
+          "grams": 20
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "trứng",
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 25000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "bm-chuoi",
+      "name": "Sandwich chuối bơ đậu phộng",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 230,
+      "proteinGrams": 19.07,
+      "fatGrams": 18.92,
+      "carbsGrams": 70.26,
+      "calories": 504.1,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "18075",
+          "grams": 90
+        },
+        {
+          "id": "09040",
+          "grams": 110
+        },
+        {
+          "id": "16098",
+          "grams": 30
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "đậu phộng"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 19500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "bm-ca-ngu",
+      "name": "Sandwich cá ngừ trứng luộc",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 275,
+      "proteinGrams": 27.49,
+      "fatGrams": 9.03,
+      "carbsGrams": 47.3,
+      "calories": 382.9,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "18069",
+          "grams": 90
+        },
+        {
+          "id": "15121",
+          "grams": 65
+        },
+        {
+          "id": "01129",
+          "grams": 50
+        },
+        {
+          "id": "11205",
+          "grams": 50
+        },
+        {
+          "id": "11250",
+          "grams": 20
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "cá",
+        "trứng"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 36500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "yen-mach-tao",
+      "name": "Yến mạch táo nho khô",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 380,
+      "proteinGrams": 20.7,
+      "fatGrams": 18.12,
+      "carbsGrams": 84.56,
+      "calories": 561.3,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20038",
+          "grams": 65
+        },
+        {
+          "id": "01211",
+          "grams": 180
+        },
+        {
+          "id": "09003",
+          "grams": 100
+        },
+        {
+          "id": "09298",
+          "grams": 20
+        },
+        {
+          "id": "12061",
+          "grams": 15
+        }
+      ],
+      "allergens": [
+        "yến mạch",
+        "sữa",
+        "hạt cây"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 29500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "yen-mach-bi",
+      "name": "Cháo yến mạch bí đỏ thịt băm",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 424,
+      "proteinGrams": 24.84,
+      "fatGrams": 14.95,
+      "carbsGrams": 48.49,
+      "calories": 424.35,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20038",
+          "grams": 65
+        },
+        {
+          "id": "11423",
+          "grams": 100
+        },
+        {
+          "id": "10220",
+          "grams": 50
+        },
+        {
+          "id": "14411",
+          "grams": 200
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        },
+        {
+          "id": "06179",
+          "grams": 4
+        }
+      ],
+      "allergens": [
+        "yến mạch",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 19000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "yen-mach-cacao",
+      "name": "Yến mạch ca cao chuối",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 373,
+      "proteinGrams": 23.34,
+      "fatGrams": 21.48,
+      "carbsGrams": 87.23,
+      "calories": 595.09,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20038",
+          "grams": 65
+        },
+        {
+          "id": "09040",
+          "grams": 120
+        },
+        {
+          "id": "19165",
+          "grams": 8
+        },
+        {
+          "id": "01211",
+          "grams": 160
+        },
+        {
+          "id": "16098",
+          "grams": 20
+        }
+      ],
+      "allergens": [
+        "yến mạch",
+        "sữa",
+        "đậu phộng"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 23500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "yen-mach-xoai",
+      "name": "Yến mạch xoài hạt chia",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 325,
+      "proteinGrams": 19.84,
+      "fatGrams": 19.04,
+      "carbsGrams": 71.15,
+      "calories": 514.5,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20038",
+          "grams": 60
+        },
+        {
+          "id": "09176",
+          "grams": 120
+        },
+        {
+          "id": "01116",
+          "grams": 120
+        },
+        {
+          "id": "12006",
+          "grams": 10
+        },
+        {
+          "id": "12037",
+          "grams": 15
+        }
+      ],
+      "allergens": [
+        "yến mạch",
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 25000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-trung-ca",
+      "name": "Cơm trứng xào cà chua",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 466,
+      "proteinGrams": 18.01,
+      "fatGrams": 17.8,
+      "carbsGrams": 76.59,
+      "calories": 548.39,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 250
+        },
+        {
+          "id": "01132",
+          "grams": 100
+        },
+        {
+          "id": "11530",
+          "grams": 100
+        },
+        {
+          "id": "04044",
+          "grams": 6
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        },
+        {
+          "id": "06179",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "đậu nành",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 16500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-trung-dau",
+      "name": "Cơm đậu hũ chiên trứng luộc",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 458,
+      "proteinGrams": 30.99,
+      "fatGrams": 24.28,
+      "carbsGrams": 81.53,
+      "calories": 658.74,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 250
+        },
+        {
+          "id": "16129",
+          "grams": 90
+        },
+        {
+          "id": "01129",
+          "grams": 50
+        },
+        {
+          "id": "11205",
+          "grams": 60
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "trứng",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 15000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-trung-luoc",
+      "name": "Cơm trứng luộc rau muống",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 466,
+      "proteinGrams": 21.85,
+      "fatGrams": 11.57,
+      "carbsGrams": 76.38,
+      "calories": 505.2,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 250
+        },
+        {
+          "id": "01129",
+          "grams": 100
+        },
+        {
+          "id": "11504",
+          "grams": 100
+        },
+        {
+          "id": "06179",
+          "grams": 8
+        },
+        {
+          "id": "09159",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 16500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-trung-xuc-xich",
+      "name": "Cơm xúc xích ốp la",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 433,
+      "proteinGrams": 24.65,
+      "fatGrams": 18.76,
+      "carbsGrams": 75.19,
+      "calories": 581.19,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 250
+        },
+        {
+          "id": "07024",
+          "grams": 65
+        },
+        {
+          "id": "01128",
+          "grams": 50
+        },
+        {
+          "id": "11205",
+          "grams": 60
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 20500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-thit-kho",
+      "name": "Cơm thịt kho trứng",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 424,
+      "proteinGrams": 34.37,
+      "fatGrams": 8.87,
+      "carbsGrams": 75.94,
+      "calories": 537.52,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 240
+        },
+        {
+          "id": "10061",
+          "grams": 80
+        },
+        {
+          "id": "01129",
+          "grams": 50
+        },
+        {
+          "id": "12119",
+          "grams": 40
+        },
+        {
+          "id": "06179",
+          "grams": 8
+        },
+        {
+          "id": "19335",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 29000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-suon",
+      "name": "Cơm sườn rim dưa leo",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 412,
+      "proteinGrams": 33.37,
+      "fatGrams": 28.02,
+      "carbsGrams": 76.37,
+      "calories": 705.12,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 240
+        },
+        {
+          "id": "10089",
+          "grams": 90
+        },
+        {
+          "id": "06179",
+          "grams": 6
+        },
+        {
+          "id": "19335",
+          "grams": 6
+        },
+        {
+          "id": "11205",
+          "grams": 70
+        }
+      ],
+      "allergens": [
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 29000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-bam-bi",
+      "name": "Cơm thịt băm bí đỏ",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 433,
+      "proteinGrams": 24.39,
+      "fatGrams": 20.26,
+      "carbsGrams": 73.62,
+      "calories": 584.14,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 240
+        },
+        {
+          "id": "10220",
+          "grams": 65
+        },
+        {
+          "id": "11423",
+          "grams": 110
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        },
+        {
+          "id": "06179",
+          "grams": 7
+        },
+        {
+          "id": "04044",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "cá",
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 19500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-ca-tim",
+      "name": "Cơm cà tím thịt băm",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 460,
+      "proteinGrams": 24.12,
+      "fatGrams": 21.53,
+      "carbsGrams": 83.49,
+      "calories": 629.62,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 250
+        },
+        {
+          "id": "11210",
+          "grams": 130
+        },
+        {
+          "id": "10220",
+          "grams": 60
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "04044",
+          "grams": 8
+        },
+        {
+          "id": "11215",
+          "grams": 4
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 21000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-dau-thit",
+      "name": "Cơm đậu hũ sốt thịt băm",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 485,
+      "proteinGrams": 29.15,
+      "fatGrams": 21.4,
+      "carbsGrams": 72.85,
+      "calories": 603.55,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 240
+        },
+        {
+          "id": "16427",
+          "grams": 110
+        },
+        {
+          "id": "10220",
+          "grams": 50
+        },
+        {
+          "id": "11530",
+          "grams": 75
+        },
+        {
+          "id": "06179",
+          "grams": 5
+        },
+        {
+          "id": "04044",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 19000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-dau-nam",
+      "name": "Cơm đậu hũ kho nấm",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 472,
+      "proteinGrams": 33.11,
+      "fatGrams": 20.26,
+      "carbsGrams": 78.35,
+      "calories": 612.18,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 250
+        },
+        {
+          "id": "16426",
+          "grams": 140
+        },
+        {
+          "id": "11261",
+          "grams": 60
+        },
+        {
+          "id": "16123",
+          "grams": 10
+        },
+        {
+          "id": "04044",
+          "grams": 7
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 25500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-dau-me",
+      "name": "Cơm đậu hũ áp chảo sốt mè",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 518,
+      "proteinGrams": 35.09,
+      "fatGrams": 27,
+      "carbsGrams": 85.3,
+      "calories": 704.02,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 260
+        },
+        {
+          "id": "16426",
+          "grams": 140
+        },
+        {
+          "id": "12023",
+          "grams": 12
+        },
+        {
+          "id": "04044",
+          "grams": 8
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "11110",
+          "grams": 90
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "mè",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 15000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-lac",
+      "name": "Cơm muối đậu phộng và rau luộc",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 429,
+      "proteinGrams": 19.68,
+      "fatGrams": 24.64,
+      "carbsGrams": 90.23,
+      "calories": 646.24,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 260
+        },
+        {
+          "id": "16390",
+          "grams": 40
+        },
+        {
+          "id": "12023",
+          "grams": 8
+        },
+        {
+          "id": "02047",
+          "grams": 1
+        },
+        {
+          "id": "11110",
+          "grams": 120
+        }
+      ],
+      "allergens": [
+        "đậu phộng",
+        "mè"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 12500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-ca-moi",
+      "name": "Cơm cá mòi sốt cà",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 465,
+      "proteinGrams": 23.56,
+      "fatGrams": 8.7,
+      "carbsGrams": 76.38,
+      "calories": 487.85,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 250
+        },
+        {
+          "id": "15089",
+          "grams": 75
+        },
+        {
+          "id": "11530",
+          "grams": 75
+        },
+        {
+          "id": "11205",
+          "grams": 60
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 22500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-ca-ngu",
+      "name": "Cơm cá ngừ trộn rong biển",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 420,
+      "proteinGrams": 23.82,
+      "fatGrams": 8.59,
+      "carbsGrams": 71.71,
+      "calories": 462.12,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 240
+        },
+        {
+          "id": "15121",
+          "grams": 75
+        },
+        {
+          "id": "11446",
+          "grams": 30
+        },
+        {
+          "id": "11205",
+          "grams": 60
+        },
+        {
+          "id": "04058",
+          "grams": 7
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "cá",
+        "mè",
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 39000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-ca-thu",
+      "name": "Cơm cá thu sốt cà",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 446,
+      "proteinGrams": 29.44,
+      "fatGrams": 21.84,
+      "carbsGrams": 74.62,
+      "calories": 624.9,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 250
+        },
+        {
+          "id": "15047",
+          "grams": 90
+        },
+        {
+          "id": "11530",
+          "grams": 90
+        },
+        {
+          "id": "06179",
+          "grams": 6
+        },
+        {
+          "id": "04044",
+          "grams": 5
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "cá",
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 30500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-ga-bap",
+      "name": "Cơm gà xé bắp cải",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 462,
+      "proteinGrams": 38.04,
+      "fatGrams": 10.99,
+      "carbsGrams": 80.14,
+      "calories": 576.9,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 250
+        },
+        {
+          "id": "05065",
+          "grams": 90
+        },
+        {
+          "id": "11109",
+          "grams": 90
+        },
+        {
+          "id": "09159",
+          "grams": 10
+        },
+        {
+          "id": "06179",
+          "grams": 7
+        },
+        {
+          "id": "16390",
+          "grams": 15
+        }
+      ],
+      "allergens": [
+        "cá",
+        "đậu phộng"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 19000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-lut-ga",
+      "name": "Cơm gạo lứt ức gà bông cải",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 458,
+      "proteinGrams": 43.18,
+      "fatGrams": 13.7,
+      "carbsGrams": 69.21,
+      "calories": 576.09,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20037",
+          "grams": 240
+        },
+        {
+          "id": "05064",
+          "grams": 110
+        },
+        {
+          "id": "11091",
+          "grams": 100
+        },
+        {
+          "id": "04053",
+          "grams": 7
+        },
+        {
+          "id": "02030",
+          "grams": 1
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 31500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-lut-dau",
+      "name": "Cơm gạo lứt đậu đỏ và bí ngòi",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 488,
+      "proteinGrams": 22.64,
+      "fatGrams": 13.29,
+      "carbsGrams": 96.65,
+      "calories": 583.24,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20037",
+          "grams": 240
+        },
+        {
+          "id": "16033",
+          "grams": 120
+        },
+        {
+          "id": "11478",
+          "grams": 100
+        },
+        {
+          "id": "12037",
+          "grams": 20
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 18000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-rang-bap",
+      "name": "Cơm rang bắp xúc xích",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 419,
+      "proteinGrams": 22.59,
+      "fatGrams": 24.12,
+      "carbsGrams": 82.08,
+      "calories": 637.25,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 230
+        },
+        {
+          "id": "11168",
+          "grams": 70
+        },
+        {
+          "id": "07024",
+          "grams": 55
+        },
+        {
+          "id": "01132",
+          "grams": 50
+        },
+        {
+          "id": "04044",
+          "grams": 8
+        },
+        {
+          "id": "16123",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 21000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-rang-tom",
+      "name": "Cơm rang tôm đậu cô ve",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 444,
+      "proteinGrams": 29.02,
+      "fatGrams": 15.55,
+      "carbsGrams": 75.21,
+      "calories": 567.12,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 240
+        },
+        {
+          "id": "15151",
+          "grams": 70
+        },
+        {
+          "id": "11053",
+          "grams": 70
+        },
+        {
+          "id": "01132",
+          "grams": 50
+        },
+        {
+          "id": "04044",
+          "grams": 8
+        },
+        {
+          "id": "06179",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "giáp xác",
+        "trứng",
+        "đậu nành",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 26000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-chien-thom",
+      "name": "Cơm chiên thơm hạt điều",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 392,
+      "proteinGrams": 14.15,
+      "fatGrams": 21.82,
+      "carbsGrams": 88.18,
+      "calories": 598.36,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 220
+        },
+        {
+          "id": "09266",
+          "grams": 80
+        },
+        {
+          "id": "12087",
+          "grams": 25
+        },
+        {
+          "id": "11305",
+          "grams": 50
+        },
+        {
+          "id": "04044",
+          "grams": 10
+        },
+        {
+          "id": "16123",
+          "grams": 7
+        }
+      ],
+      "allergens": [
+        "hạt cây",
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 21000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "com-bo-dau",
+      "name": "Cơm bò xào đậu cô ve",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 445,
+      "proteinGrams": 29.47,
+      "fatGrams": 17.49,
+      "carbsGrams": 79.68,
+      "calories": 599.88,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 245
+        },
+        {
+          "id": "23565",
+          "grams": 70
+        },
+        {
+          "id": "11053",
+          "grams": 110
+        },
+        {
+          "id": "11215",
+          "grams": 5
+        },
+        {
+          "id": "04044",
+          "grams": 8
+        },
+        {
+          "id": "16123",
+          "grams": 7
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 32500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "bun-thit",
+      "name": "Bún thịt nướng đậu phộng",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 409,
+      "proteinGrams": 34.26,
+      "fatGrams": 15.54,
+      "carbsGrams": 70.16,
+      "calories": 560.47,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20134",
+          "grams": 240
+        },
+        {
+          "id": "10223",
+          "grams": 80
+        },
+        {
+          "id": "11205",
+          "grams": 55
+        },
+        {
+          "id": "16390",
+          "grams": 20
+        },
+        {
+          "id": "06179",
+          "grams": 8
+        },
+        {
+          "id": "19335",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "đậu phộng",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 27000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "bun-ga",
+      "name": "Bún gà xé trộn chua ngọt",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 428,
+      "proteinGrams": 30.38,
+      "fatGrams": 3.16,
+      "carbsGrams": 71.53,
+      "calories": 443.66,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20134",
+          "grams": 240
+        },
+        {
+          "id": "05065",
+          "grams": 85
+        },
+        {
+          "id": "11109",
+          "grams": 75
+        },
+        {
+          "id": "09159",
+          "grams": 12
+        },
+        {
+          "id": "06179",
+          "grams": 8
+        },
+        {
+          "id": "19335",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 18000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "bun-ca",
+      "name": "Bún cá rô phi nấu thơm",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 673,
+      "proteinGrams": 28.91,
+      "fatGrams": 2.98,
+      "carbsGrams": 63.99,
+      "calories": 399.1,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20134",
+          "grams": 220
+        },
+        {
+          "id": "15262",
+          "grams": 90
+        },
+        {
+          "id": "09266",
+          "grams": 60
+        },
+        {
+          "id": "11530",
+          "grams": 75
+        },
+        {
+          "id": "14411",
+          "grams": 220
+        },
+        {
+          "id": "06179",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 21000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "bun-dau-ca",
+      "name": "Bún đậu hũ cà chua",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 623,
+      "proteinGrams": 22.65,
+      "fatGrams": 18.78,
+      "carbsGrams": 67.57,
+      "calories": 513.44,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20134",
+          "grams": 230
+        },
+        {
+          "id": "16129",
+          "grams": 90
+        },
+        {
+          "id": "11530",
+          "grams": 90
+        },
+        {
+          "id": "14411",
+          "grams": 200
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 13000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "mi-trung-cai",
+      "name": "Mì trứng xào cải thìa",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 441,
+      "proteinGrams": 21.6,
+      "fatGrams": 22.51,
+      "carbsGrams": 63.93,
+      "calories": 544.81,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20510",
+          "grams": 240
+        },
+        {
+          "id": "01132",
+          "grams": 85
+        },
+        {
+          "id": "11117",
+          "grams": 100
+        },
+        {
+          "id": "04044",
+          "grams": 8
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "trứng",
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 23000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "mi-ga-nam",
+      "name": "Mì gà nấm hương",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 641,
+      "proteinGrams": 32.04,
+      "fatGrams": 12.6,
+      "carbsGrams": 63.73,
+      "calories": 496.7,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20510",
+          "grams": 220
+        },
+        {
+          "id": "05099",
+          "grams": 80
+        },
+        {
+          "id": "11269",
+          "grams": 45
+        },
+        {
+          "id": "11120",
+          "grams": 70
+        },
+        {
+          "id": "14411",
+          "grams": 220
+        },
+        {
+          "id": "06179",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "trứng",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 34000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "mi-dau-phong",
+      "name": "Mì trộn sốt đậu phộng",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 350,
+      "proteinGrams": 18.71,
+      "fatGrams": 20.52,
+      "carbsGrams": 70.88,
+      "calories": 527.64,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20510",
+          "grams": 240
+        },
+        {
+          "id": "16098",
+          "grams": 30
+        },
+        {
+          "id": "11205",
+          "grams": 60
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "09159",
+          "grams": 10
+        },
+        {
+          "id": "11819",
+          "grams": 2
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "trứng",
+        "đậu phộng",
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 18500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "mien-ga",
+      "name": "Miến gà rau cải",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 557,
+      "proteinGrams": 24.31,
+      "fatGrams": 8.99,
+      "carbsGrams": 66.61,
+      "calories": 452.4,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "16082",
+          "grams": 75
+        },
+        {
+          "id": "05099",
+          "grams": 90
+        },
+        {
+          "id": "11117",
+          "grams": 80
+        },
+        {
+          "id": "14411",
+          "grams": 300
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        },
+        {
+          "id": "06179",
+          "grams": 7
+        }
+      ],
+      "allergens": [
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 28500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "mien-trung",
+      "name": "Miến xào trứng giá đỗ",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 388,
+      "proteinGrams": 13.2,
+      "fatGrams": 21.22,
+      "carbsGrams": 75.63,
+      "calories": 546.44,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "16082",
+          "grams": 80
+        },
+        {
+          "id": "01132",
+          "grams": 100
+        },
+        {
+          "id": "11043",
+          "grams": 80
+        },
+        {
+          "id": "04044",
+          "grams": 10
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        },
+        {
+          "id": "14411",
+          "grams": 110
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 26000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "nui-bo",
+      "name": "Nui xào bò sốt cà",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 468,
+      "proteinGrams": 35.91,
+      "fatGrams": 17.94,
+      "carbsGrams": 85.22,
+      "calories": 653.48,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20121",
+          "grams": 250
+        },
+        {
+          "id": "23565",
+          "grams": 70
+        },
+        {
+          "id": "11530",
+          "grams": 100
+        },
+        {
+          "id": "11283",
+          "grams": 40
+        },
+        {
+          "id": "04044",
+          "grams": 7
+        },
+        {
+          "id": "02047",
+          "grams": 1
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 34000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "nui-trung",
+      "name": "Nui chiên trứng",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 344,
+      "proteinGrams": 23.51,
+      "fatGrams": 23.08,
+      "carbsGrams": 70.34,
+      "calories": 591.16,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20121",
+          "grams": 220
+        },
+        {
+          "id": "01132",
+          "grams": 100
+        },
+        {
+          "id": "04044",
+          "grams": 10
+        },
+        {
+          "id": "11291",
+          "grams": 6
+        },
+        {
+          "id": "16123",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "trứng",
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 17500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "nui-pho-mai",
+      "name": "Nui xúc xích phô mai",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 405,
+      "proteinGrams": 31.17,
+      "fatGrams": 19.76,
+      "carbsGrams": 76.6,
+      "calories": 616.6,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20121",
+          "grams": 230
+        },
+        {
+          "id": "07024",
+          "grams": 60
+        },
+        {
+          "id": "01026",
+          "grams": 35
+        },
+        {
+          "id": "11530",
+          "grams": 80
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 30500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "nui-ga",
+      "name": "Nui gà cà rốt",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 611,
+      "proteinGrams": 38.3,
+      "fatGrams": 4.77,
+      "carbsGrams": 74.69,
+      "calories": 506.05,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20121",
+          "grams": 220
+        },
+        {
+          "id": "05065",
+          "grams": 85
+        },
+        {
+          "id": "11125",
+          "grams": 80
+        },
+        {
+          "id": "14411",
+          "grams": 220
+        },
+        {
+          "id": "06179",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "lúa mì",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 21500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "chao-thit",
+      "name": "Cháo thịt băm trứng",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 542,
+      "proteinGrams": 26.96,
+      "fatGrams": 18.28,
+      "carbsGrams": 51.92,
+      "calories": 493.72,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 180
+        },
+        {
+          "id": "10220",
+          "grams": 60
+        },
+        {
+          "id": "01129",
+          "grams": 50
+        },
+        {
+          "id": "14411",
+          "grams": 240
+        },
+        {
+          "id": "11291",
+          "grams": 6
+        },
+        {
+          "id": "06179",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 18500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "main",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "them-ga",
+      "name": "Gà lát thêm",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 100,
+      "proteinGrams": 28.98,
+      "fatGrams": 3.03,
+      "carbsGrams": 0,
+      "calories": 151,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "05065",
+          "grams": 100
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "daHuong",
+        "vnd": 34000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "them-suon",
+      "name": "Sườn thêm",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 90,
+      "proteinGrams": 26.15,
+      "fatGrams": 27.27,
+      "carbsGrams": 0,
+      "calories": 357.3,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "10089",
+          "grams": 90
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "daHuong",
+        "vnd": 32000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "them-xiu",
+      "name": "Xá xíu thêm",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 95,
+      "proteinGrams": 22.65,
+      "fatGrams": 3.01,
+      "carbsGrams": 5.25,
+      "calories": 143.55,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "10061",
+          "grams": 85
+        },
+        {
+          "id": "16123",
+          "grams": 5
+        },
+        {
+          "id": "19335",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "daHuong",
+        "vnd": 30000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "them-rang",
+      "name": "Cơm chiên thêm",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 176,
+      "proteinGrams": 4.8,
+      "fatGrams": 6.49,
+      "carbsGrams": 45.69,
+      "calories": 265.29,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "20445",
+          "grams": 160
+        },
+        {
+          "id": "04044",
+          "grams": 6
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        },
+        {
+          "id": "16123",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "sen",
+        "vnd": 15000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-04",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-04"
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "bap-bo",
+      "name": "Bắp xào bơ",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 180,
+      "proteinGrams": 5.7,
+      "fatGrams": 12.15,
+      "carbsGrams": 34.16,
+      "calories": 242.2,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "11168",
+          "grams": 160
+        },
+        {
+          "id": "01001",
+          "grams": 12
+        },
+        {
+          "id": "11291",
+          "grams": 8
+        }
+      ],
+      "allergens": [
+        "sữa"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 22000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "goi-du-du",
+      "name": "Gỏi đu đủ chay",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 208,
+      "proteinGrams": 5.07,
+      "fatGrams": 7.93,
+      "carbsGrams": 30.51,
+      "calories": 197.16,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "09226",
+          "grams": 140
+        },
+        {
+          "id": "11124",
+          "grams": 30
+        },
+        {
+          "id": "16390",
+          "grams": 15
+        },
+        {
+          "id": "09159",
+          "grams": 10
+        },
+        {
+          "id": "19335",
+          "grams": 8
+        },
+        {
+          "id": "16123",
+          "grams": 5
+        }
+      ],
+      "allergens": [
+        "đậu phộng",
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "hanh",
+        "vnd": 22000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "khoai-me",
+      "name": "Khoai lang chấm muối mè",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 171,
+      "proteinGrams": 3.97,
+      "fatGrams": 5.19,
+      "carbsGrams": 30.7,
+      "calories": 178.9,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "11510",
+          "grams": 160
+        },
+        {
+          "id": "12023",
+          "grams": 10
+        },
+        {
+          "id": "02047",
+          "grams": 1
+        }
+      ],
+      "allergens": [
+        "mè"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "trung-tieu",
+      "name": "Trứng luộc muối tiêu",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 52,
+      "proteinGrams": 6.39,
+      "fatGrams": 5.34,
+      "carbsGrams": 1.2,
+      "calories": 80.01,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "01129",
+          "grams": 50
+        },
+        {
+          "id": "02047",
+          "grams": 1
+        },
+        {
+          "id": "02030",
+          "grams": 1
+        }
+      ],
+      "allergens": [
+        "trứng"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "dau-hanh",
+      "name": "Đậu hũ chiên mỡ hành",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 101,
+      "proteinGrams": 15.73,
+      "fatGrams": 21.2,
+      "carbsGrams": 8.12,
+      "calories": 266.58,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "16129",
+          "grams": 80
+        },
+        {
+          "id": "11291",
+          "grams": 10
+        },
+        {
+          "id": "04044",
+          "grams": 5
+        },
+        {
+          "id": "16123",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "đậu nành",
+        "lúa mì"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "rau-toi",
+      "name": "Rau muống xào tỏi",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 143,
+      "proteinGrams": 3.09,
+      "fatGrams": 6.34,
+      "carbsGrams": 6.79,
+      "calories": 87.98,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "11504",
+          "grams": 130
+        },
+        {
+          "id": "11215",
+          "grams": 6
+        },
+        {
+          "id": "04044",
+          "grams": 6
+        },
+        {
+          "id": "02047",
+          "grams": 1
+        }
+      ],
+      "allergens": [
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "canh-bi",
+      "name": "Canh bí đao thịt băm",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 298,
+      "proteinGrams": 8.38,
+      "fatGrams": 6.44,
+      "carbsGrams": 3.48,
+      "calories": 105.78,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "11594",
+          "grams": 100
+        },
+        {
+          "id": "10220",
+          "grams": 30
+        },
+        {
+          "id": "14411",
+          "grams": 160
+        },
+        {
+          "id": "06179",
+          "grams": 4
+        },
+        {
+          "id": "11291",
+          "grams": 4
+        }
+      ],
+      "allergens": [
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 9500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "canh-ca-dau",
+      "name": "Canh cà chua đậu hũ",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 296,
+      "proteinGrams": 5.6,
+      "fatGrams": 2.95,
+      "carbsGrams": 4.3,
+      "calories": 59.8,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "11530",
+          "grams": 70
+        },
+        {
+          "id": "16427",
+          "grams": 60
+        },
+        {
+          "id": "14411",
+          "grams": 160
+        },
+        {
+          "id": "11291",
+          "grams": 5
+        },
+        {
+          "id": "02047",
+          "grams": 1
+        }
+      ],
+      "allergens": [
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 4500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "canh-rau-den",
+      "name": "Canh rau dền tôm",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 284,
+      "proteinGrams": 8.94,
+      "fatGrams": 0.67,
+      "carbsGrams": 4.3,
+      "calories": 56,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "11004",
+          "grams": 90
+        },
+        {
+          "id": "15151",
+          "grams": 30
+        },
+        {
+          "id": "14411",
+          "grams": 160
+        },
+        {
+          "id": "06179",
+          "grams": 4
+        }
+      ],
+      "allergens": [
+        "giáp xác",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 9500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "canh-bau",
+      "name": "Canh bầu nấu trứng",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 294,
+      "proteinGrams": 5.24,
+      "fatGrams": 4.96,
+      "carbsGrams": 4.19,
+      "calories": 81.95,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "11219",
+          "grams": 90
+        },
+        {
+          "id": "01132",
+          "grams": 45
+        },
+        {
+          "id": "14411",
+          "grams": 155
+        },
+        {
+          "id": "06179",
+          "grams": 4
+        }
+      ],
+      "allergens": [
+        "trứng",
+        "cá"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "salad-traicay",
+      "name": "Salad táo và nho khô",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 197,
+      "proteinGrams": 5.15,
+      "fatGrams": 8.18,
+      "carbsGrams": 32.75,
+      "calories": 208.49,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "09003",
+          "grams": 110
+        },
+        {
+          "id": "09298",
+          "grams": 15
+        },
+        {
+          "id": "01116",
+          "grams": 60
+        },
+        {
+          "id": "12037",
+          "grams": 12
+        }
+      ],
+      "allergens": [
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 16500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "sua-chua-mit",
+      "name": "Sữa chua mít",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 180,
+      "proteinGrams": 5.01,
+      "fatGrams": 7.05,
+      "carbsGrams": 22.46,
+      "calories": 162.9,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "01116",
+          "grams": 100
+        },
+        {
+          "id": "09144",
+          "grams": 70
+        },
+        {
+          "id": "12104",
+          "grams": 10
+        }
+      ],
+      "allergens": [
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 12000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "sua-chua-dau",
+      "name": "Sữa chua dâu tây",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 176,
+      "proteinGrams": 5.74,
+      "fatGrams": 1.76,
+      "carbsGrams": 17.36,
+      "calories": 103.64,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "01117",
+          "grams": 100
+        },
+        {
+          "id": "09316",
+          "grams": 70
+        },
+        {
+          "id": "19296",
+          "grams": 6
+        }
+      ],
+      "allergens": [
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 28000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "sua-chua-chuoi",
+      "name": "Sữa chua chuối hạnh nhân",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 197,
+      "proteinGrams": 6.93,
+      "fatGrams": 9.52,
+      "carbsGrams": 26.66,
+      "calories": 206.13,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "01116",
+          "grams": 100
+        },
+        {
+          "id": "09040",
+          "grams": 85
+        },
+        {
+          "id": "12061",
+          "grams": 12
+        }
+      ],
+      "allergens": [
+        "sữa",
+        "hạt cây"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 14500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "che-dau-den",
+      "name": "Chè đậu đen nước cốt dừa",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 245,
+      "proteinGrams": 9.55,
+      "fatGrams": 7.69,
+      "carbsGrams": 40.37,
+      "calories": 259.05,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "16015",
+          "grams": 100
+        },
+        {
+          "id": "12117",
+          "grams": 30
+        },
+        {
+          "id": "19335",
+          "grams": 15
+        },
+        {
+          "id": "14411",
+          "grams": 100
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "che-dau-xanh",
+      "name": "Chè đậu xanh hạt chia",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 240,
+      "proteinGrams": 8.34,
+      "fatGrams": 2.84,
+      "carbsGrams": 34.52,
+      "calories": 190.32,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "16081",
+          "grams": 100
+        },
+        {
+          "id": "12006",
+          "grams": 8
+        },
+        {
+          "id": "19335",
+          "grams": 12
+        },
+        {
+          "id": "14411",
+          "grams": 120
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 9500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "che-bap",
+      "name": "Chè bắp dừa nạo",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 262,
+      "proteinGrams": 5.16,
+      "fatGrams": 12.78,
+      "carbsGrams": 40.84,
+      "calories": 272.24,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "11168",
+          "grams": 120
+        },
+        {
+          "id": "12104",
+          "grams": 15
+        },
+        {
+          "id": "12117",
+          "grams": 25
+        },
+        {
+          "id": "19335",
+          "grams": 12
+        },
+        {
+          "id": "14411",
+          "grams": 90
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 9500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "hat-rang",
+      "name": "Hạt điều và hạt hướng dương",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 33,
+      "proteinGrams": 6.18,
+      "fatGrams": 15.36,
+      "carbsGrams": 9.04,
+      "calories": 186.84,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "12087",
+          "grams": 18
+        },
+        {
+          "id": "12037",
+          "grams": 15
+        }
+      ],
+      "allergens": [
+        "hạt cây"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 10000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "side",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "chanh-day-xay",
+      "name": "Chanh dây xay đá",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 280,
+      "proteinGrams": 1.32,
+      "fatGrams": 0.42,
+      "carbsGrams": 34.02,
+      "calories": 135.6,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "09231",
+          "grams": 60
+        },
+        {
+          "id": "19335",
+          "grams": 20
+        },
+        {
+          "id": "14411",
+          "grams": 200
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "daHuong",
+        "vnd": 15000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-27",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-27"
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "ca-phe-den",
+      "name": "Cà phê đen Sài Gòn",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 172,
+      "proteinGrams": 0.1,
+      "fatGrams": 0.02,
+      "carbsGrams": 12,
+      "calories": 47.24,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "14209",
+          "grams": 80
+        },
+        {
+          "id": "19335",
+          "grams": 12
+        },
+        {
+          "id": "14411",
+          "grams": 80
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "choux",
+        "vnd": 20000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-03",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-03"
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "ca-phe-dau",
+      "name": "Cà phê sữa đậu nành",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 265,
+      "proteinGrams": 4.97,
+      "fatGrams": 2.64,
+      "carbsGrams": 9.42,
+      "calories": 81.55,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "14209",
+          "grams": 55
+        },
+        {
+          "id": "16120",
+          "grams": 150
+        },
+        {
+          "id": "14411",
+          "grams": 60
+        }
+      ],
+      "allergens": [
+        "đậu nành"
+      ],
+      "price": {
+        "seller": "choux",
+        "vnd": 25000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-03",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-03"
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "tra-da",
+      "name": "Trà đá",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 300,
+      "proteinGrams": 0.44,
+      "fatGrams": 0,
+      "carbsGrams": 0,
+      "calories": 2,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "14278",
+          "grams": 200
+        },
+        {
+          "id": "14411",
+          "grams": 100
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "choux",
+        "vnd": 7500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": "2026-10-03",
+        "checked": "2026-12-14",
+        "sourceCheckedAt": "2026-09-14",
+        "collectedAt": "2026-10-03"
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "listing"
+      }
+    },
+    {
+      "id": "sinh-to-chuoi",
+      "name": "Sinh tố chuối sữa",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 330,
+      "proteinGrams": 6.03,
+      "fatGrams": 5.3,
+      "carbsGrams": 34.58,
+      "calories": 198.3,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "09040",
+          "grams": 120
+        },
+        {
+          "id": "01211",
+          "grams": 150
+        },
+        {
+          "id": "14411",
+          "grams": 60
+        }
+      ],
+      "allergens": [
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 10000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "sinh-to-bo",
+      "name": "Sinh tố bơ sữa đặc",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 300,
+      "proteinGrams": 6.81,
+      "fatGrams": 19.78,
+      "carbsGrams": 26.43,
+      "calories": 295.15,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "09037",
+          "grams": 100
+        },
+        {
+          "id": "01095",
+          "grams": 25
+        },
+        {
+          "id": "01211",
+          "grams": 90
+        },
+        {
+          "id": "14411",
+          "grams": 85
+        }
+      ],
+      "allergens": [
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 12000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "sinh-to-xoai",
+      "name": "Sinh tố xoài sữa chua",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 300,
+      "proteinGrams": 4.5,
+      "fatGrams": 3.73,
+      "carbsGrams": 23.39,
+      "calories": 136,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "09176",
+          "grams": 125
+        },
+        {
+          "id": "01116",
+          "grams": 100
+        },
+        {
+          "id": "14411",
+          "grams": 75
+        }
+      ],
+      "allergens": [
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 13000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "sinh-to-dau",
+      "name": "Sinh tố dâu tây",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 300,
+      "proteinGrams": 4.8,
+      "fatGrams": 4.55,
+      "carbsGrams": 22.13,
+      "calories": 141.7,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "09316",
+          "grams": 100
+        },
+        {
+          "id": "01211",
+          "grams": 130
+        },
+        {
+          "id": "19296",
+          "grams": 10
+        },
+        {
+          "id": "14411",
+          "grams": 60
+        }
+      ],
+      "allergens": [
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 33500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "dua-hau-xay",
+      "name": "Dưa hấu xay với chanh",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 298,
+      "proteinGrams": 1.46,
+      "fatGrams": 0.36,
+      "carbsGrams": 18.21,
+      "calories": 71.4,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "09326",
+          "grams": 230
+        },
+        {
+          "id": "09159",
+          "grams": 8
+        },
+        {
+          "id": "14411",
+          "grams": 60
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 5500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "tra-chanh",
+      "name": "Trà chanh mật ong",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 293,
+      "proteinGrams": 0.57,
+      "fatGrams": 0.04,
+      "carbsGrams": 14.26,
+      "calories": 52.8,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "14278",
+          "grams": 180
+        },
+        {
+          "id": "09159",
+          "grams": 18
+        },
+        {
+          "id": "19296",
+          "grams": 15
+        },
+        {
+          "id": "14411",
+          "grams": 80
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 7000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "cacao-sua",
+      "name": "Ca cao sữa nóng",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 220,
+      "proteinGrams": 8.26,
+      "fatGrams": 7.91,
+      "carbsGrams": 25.35,
+      "calories": 183.5,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "19165",
+          "grams": 10
+        },
+        {
+          "id": "01211",
+          "grams": 200
+        },
+        {
+          "id": "19335",
+          "grams": 10
+        }
+      ],
+      "allergens": [
+        "sữa"
+      ],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 12500,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
+      }
+    },
+    {
+      "id": "dua-chia",
+      "name": "Nước dừa hạt chia",
+      "category": "Suất ăn",
+      "state": "portion",
+      "grams": 260,
+      "proteinGrams": 3.45,
+      "fatGrams": 3.57,
+      "carbsGrams": 13.49,
+      "calories": 96.1,
+      "source": "EcoFit × SR28",
+      "parts": [
+        {
+          "id": "12119",
+          "grams": 250
+        },
+        {
+          "id": "12006",
+          "grams": 10
+        }
+      ],
+      "allergens": [],
+      "price": {
+        "seller": "ecofit",
+        "kind": "estimate",
+        "vnd": 15000,
+        "unit": "portion",
+        "packageGrams": null,
+        "observed": null,
+        "checked": "2026-12-14",
+        "sourceCheckedAt": null,
+        "collectedAt": null
+      },
+      "role": "drink",
+      "allergenStatus": "unverified",
+      "evidence": {
+        "nutrition": "recipe",
+        "nutritionCheckedAt": "2026-12-14",
+        "allergens": "ingredients",
+        "price": "recipeCost"
       }
     }
   ]

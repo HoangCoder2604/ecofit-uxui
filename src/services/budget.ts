@@ -41,6 +41,8 @@ export type Meal={food:Food;count:number;cost:number};
 type Plan={meals:Meal[];total:number;kcal:number;score:number};
 type Options={budget:number;target:number;unrestricted:boolean;buyOnly:boolean;today:string};
 const morning=/^(bm-|xoi-|cuon-|yen-mach|banh-cuon)/;
+const planLimit=20;
+const comparePlans=(a:Plan,b:Plan)=>a.score-b.score||a.total-b.total;
 export function suggest(c:Catalog,o:Options) {
   const plans:Plan[]=[];
   let minimum=Infinity;
@@ -57,14 +59,18 @@ export function suggest(c:Catalog,o:Options) {
   });
   const breakfast=eligible.filter(f=>morning.test(f.id));
   const mains=eligible.filter(f=>!morning.test(f.id));
+  const families=mains.map(f=>f.id.split('-')[0]);
+  const major=mains.map(f=>new Set(f.parts!.filter(p=>p.grams>=40).map(p=>p.id)));
+  // The lunch/dinner penalty is independent of breakfast. Compute it once per pair.
+  const penalties=mains.map((b,i)=>mains.map((_,j)=>i<j && (families[i]===families[j] ||
+    b.parts!.some(p=>p.grams>=40 && major[j].has(p.id))) ? 0.06 : 0));
   // Evaluate a unique trio once. Optionally add one paid serving to lunch or dinner.
   for(const a of breakfast) for(let i=0;i<mains.length;i++) for(let j=i+1;j<mains.length;j++){
     const b=mains[i],d=mains[j];
     const base=a.price!.vnd+b.price!.vnd+d.price!.vnd;
     minimum=Math.min(minimum,base);
     if(base>o.budget) continue;
-    const shared=b.parts?.some(x=>x.grams>=40 && d.parts?.some(y=>y.grams>=40 && y.id===x.id));
-    const penalty=shared || b.id.split('-')[0]===d.id.split('-')[0] ? 0.06 : 0;
+    const penalty=penalties[i][j];
     let best:Plan|undefined;
     for(const extra of o.target>0?[null,b,d]:[null]){
       const total=base+(extra?.price?.vnd??0);
@@ -72,6 +78,11 @@ export function suggest(c:Catalog,o:Options) {
       const kcal=a.calories+b.calories+d.calories+(extra?.calories??0);
       const delta=o.target>0?Math.abs(kcal-o.target)/o.target:0;
       const score=delta+0.12*total/o.budget+penalty;
+      // Later ties stay behind earlier trios, as in the original stable sort.
+      if(plans.length===planLimit){
+        const last=plans[planLimit-1];
+        if(score>last.score || (score===last.score && total>=last.total)) continue;
+      }
       if(!best||score<best.score){
         const meals=[a,b,d].map(food=>{
           const count=food===extra?2:1;
@@ -80,8 +91,12 @@ export function suggest(c:Catalog,o:Options) {
         best={meals,total,kcal,score};
       }
     }
-    if(best) plans.push(best);
+    if(best){
+      let pos=plans.length;
+      while(pos>0 && comparePlans(best,plans[pos-1])<0) pos--;
+      plans.splice(pos,0,best);
+      if(plans.length>planLimit) plans.pop();
+    }
   }
-  plans.sort((a,b)=>a.score-b.score||a.total-b.total);
-  return {plans:plans.slice(0,20),minimum};
+  return {plans,minimum};
 }

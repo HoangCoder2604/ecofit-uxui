@@ -4,7 +4,7 @@ const {suggest,applyPrices,priceKey,validPrice}=require('../src/services/budget.
 const {isCatalog}=require('../src/services/foodCatalog.ts');
 const seed=require('../src/data/foods.json');
 const get=(c,id)=>c.foods.find(f=>f.id===id);
-const opts={today:'2026-12-13',unrestricted:true,budget:70000,buyOnly:false,target:1740};
+const opts={today:'2026-12-14',unrestricted:true,budget:70000,buyOnly:false,target:1740};
 const plan=(o={},c=seed)=>suggest(c,{...opts,...o});
 test('catalog preserves listed prices, labels estimates and derives recipe costs',()=>{
   assert.ok(isCatalog(seed));
@@ -47,6 +47,23 @@ test('whole meals respect exact limits, variety and calories including paid extr
       }
     }
   }
+});
+test('student day options stay ranked, affordable and close to the sample energy target',()=>{
+  for(const budget of [50000,70000,100000]){
+    const {plans}=plan({target:2500,budget});
+    assert.equal(plans.length,20);
+    for(const [i,p] of plans.entries()){
+      assert.ok(p.total<=budget);
+      if(i) assert.ok(p.score>plans[i-1].score || (p.score===plans[i-1].score && p.total>=plans[i-1].total));
+    }
+    assert.ok(Math.abs(plans[0].kcal-2500)<=(budget===50000?200:50));
+  }
+  assert.equal(plan({budget:50000,buyOnly:true}).plans.length,0);
+});
+test('price overrides propagate from a new ingredient to homemade dishes only',()=>{
+  const changed=applyPrices(seed,{'20121:100':6000,'10089:100':50000});
+  assert.ok(get(changed,'nui-trung').price.vnd>get(seed,'nui-trung').price.vnd);
+  assert.equal(get(changed,'com-suon-rim').price.vnd,55000);
 });
 test('unknown restrictions, stale prices, future dates and incomplete data block recommendations',()=>{
   for(const o of [{unrestricted:false},{unrestricted:undefined},{budget:0},{today:'2027-04-01'},{today:'2025-01-01'}]){

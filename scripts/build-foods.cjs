@@ -146,18 +146,23 @@ dish('com-xiu','Cơm thịt xíu ốp la','20445:200 10061:75 01128:46 16123:6 1
 
 const drinks = new Set(['sua-dau','cam','chanh','chanh-day','ca-phe-sua','bac-xiu','dau-xanh','dau-nanh-203']);
 const sides = new Set(['op-la','com-them','banh-beo']);
+const originalCount=foods.length;
+const updatedAt='2026-12-14';
+require('./student-foods.cjs')({group,dish,drinks,sides});
 for (const food of foods) {
   food.role = !food.parts ? 'ingredient' : drinks.has(food.id) ? 'drink' : sides.has(food.id) ? 'side' : 'main';
   food.allergenStatus = 'unverified';
 }
 require('./prices-danang.cjs')(foods,sources,date);
-// This is a schema change. Do not advance any observation date on rebuild.
-for (const food of foods) {
+// Keep the original ingredient, recipe and price review dates for the v5 rows.
+for (const [index,food] of foods.entries()) {
   const p=food.price;
+  const reviewed=index<originalCount?date:updatedAt;
+  p.checked=reviewed;
   const listed=p.kind!=='estimate';
   food.evidence={
     nutrition:food.parts?'recipe':'sr28',
-    nutritionCheckedAt:date,
+    nutritionCheckedAt:reviewed,
     allergens:food.parts?'ingredients':'manual',
     price:listed?'listing':food.parts?'recipeCost':'assumption',
   };
@@ -166,7 +171,7 @@ for (const food of foods) {
   p.sourceCheckedAt=menuCollections[p.seller]?'2026-09-14':null;
   p.collectedAt=menuCollections[p.seller]??null;
 }
-const catalog={schemaVersion:1,version:5,region:'VN-DN',updatedAt:date,sources,foods};
+const catalog={schemaVersion:1,version:6,region:'VN-DN',updatedAt,sources,foods};
 const {isCatalog}=require('./load-typescript.cjs')('src/services/foodCatalog.ts');
 assert.ok(isCatalog(catalog),'Invalid catalog. Existing foods.json was not overwritten.');
 fs.mkdirSync('src/data',{recursive:true});
