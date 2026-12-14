@@ -13,7 +13,7 @@ const tick=()=>new Promise(setImmediate);
 function boot(account,read) {
   const state={History:[9],fields:{}};
   const ctx={...load('src/services/sessionState.ts'),...load('src/services/profileModel.ts'),
-    loaded:true,profileSaveRequest:{current:null},sessionUid:{current:null},pending:{current:null},scrollPositions:{current:{}},
+    loaded:true,profileSaveRequest:{current:null},journalWriteRequest:{current:null},sessionUid:{current:null},pending:{current:null},scrollPositions:{current:{}},
     setTimeout,clearTimeout,profileRetry:0,useEffect:f=>f(),observeAuth:f=>{state.change=f;f(account)},
     ensureUserProfile:async()=>{},getUserProfile:read,patch:v=>Object.assign(state,v),
     clearAccount:()=>{state.fields={};state.choices={};}};

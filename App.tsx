@@ -36,7 +36,7 @@ import { addMeal, updateMeal, deleteMeal, subscribeMeals, localDateKey, mealTota
 import { vietnamDateLabel, vietnamKeyLabel, shiftVietnamDateKey } from "./src/services/vietnamDate";
 import { addWater, deleteWater, subscribeWater, totalWater, type WaterEntry } from "./src/services/waterService";
 import { calculateBmi, calculateHealth, parseBirthday, formatBirthday, type BiologicalSex, isHealthGoal, GOAL_LABELS, type HealthGoal } from "./src/services/healthCalculations";
-import { allergySelection, profileToFields, profileChoices, type ProfileValues } from "./src/services/profileModel";
+import { allergySelection, profileToFields, profileChoices, profileChoicesFromFields, type ProfileValues } from "./src/services/profileModel";
 import { isPublicScreen, isCurrentSession, profileLoadMessage } from "./src/services/sessionState";
 import { subscribeMeasurements, type Measurement } from "./src/services/progressService";
 import { watchLoad, loadErrorMessage } from './src/services/loadState';
@@ -149,6 +149,8 @@ function Frontend() {
   const [journalRetry,setJournalRetry]=useState(0);
   const [historyRetry,setHistoryRetry]=useState(0);
   const [journalBusy, setJournalBusy] = useState(false);
+  const journalWriteRequest=useRef<object|null>(null);
+  const [historyWriteError,setHistoryWriteError]=useState('');
   const [suggestedMeal,setSuggestedMeal]=useState<(FoodSelection & {mealType:MealType}) | null>(null);
   const [mealEditor, setMealEditor] = useState(false);
   const [waterEditor, setWaterEditor] = useState(false);
@@ -195,7 +197,7 @@ function Frontend() {
         setMealEditor(false);setWaterEditor(false);setJournalListOpen(null);setGoalPickerOpen(false);
         setOverlay(null);setEditor(null);setDirectory(false);setProfileLoading(false);
         setProfileStatus('idle');setProfileError('');setJournalError('');setHistoryError('');
-        setProfileSaveError('');profileSaveRequest.current=null;setJournalReadError('');
+        setProfileSaveError('');profileSaveRequest.current=null;setJournalReadError('');journalWriteRequest.current=null;setHistoryWriteError('');
         scrollPositions.current={};
         if(pending.current)clearTimeout(pending.current);
         if(!nextUid)setHistory(h=>isPublicScreen(h[h.length-1])?h:[9]);
@@ -277,7 +279,7 @@ function Frontend() {
   }, [journalListOpen, historyDateKey, authUser?.uid, authUser?.emailVerified, historyRetry]);
 
   const openJournalHistory = (kind: "meal"|"water") => {
-    setHistoryDateKey(localDateKey());
+    setHistoryDateKey(localDateKey());setHistoryWriteError('');
     setJournalListOpen(kind);
   };
   const historyDayMealsTotal = useMemo(() => mealTotals(historyMeals), [historyMeals]);
@@ -290,14 +292,16 @@ function Frontend() {
     setSuggestedMeal(null);setEditingMeal(meal); setJournalError(""); setJournalListOpen(null); setMealEditor(true);
   };
   const recordMeal = async (input: MealInput) => {
-    if (journalBusy) return;
+    if (journalBusy || journalWriteRequest.current) return;
     if (!authUser?.emailVerified) { showToast("Hãy đăng nhập và xác minh email trước."); return; }
-    setJournalError(""); setJournalBusy(true);
     const uid = authUser.uid;
+    if(sessionUid.current!==uid)return;
+    const request={};journalWriteRequest.current=request;
+    setJournalError("");setJournalBusy(true);
     try {
       if (editingMeal) await updateMeal(editingMeal.id,input,uid);
       else await addMeal(input,uid);
-      if (sessionUid.current !== uid) return;
+      if (sessionUid.current !== uid || journalWriteRequest.current!==request) return;
       if (editingMeal && selectedMeal?.id === editingMeal.id) {
         const {basis,quantityGrams,items,...entry}=editingMeal;
         setSelectedMeal({...entry,...input});
@@ -305,20 +309,29 @@ function Frontend() {
       setMealEditor(false); setEditingMeal(null);
       showToast(editingMeal ? "Đã cập nhật bữa ăn!" : "Đã thêm bữa ăn vào nhật ký!");
     } catch (err) {
-      if (sessionUid.current === uid) setJournalError((err as {code?:string}).code==='permission-denied'
+      if (sessionUid.current === uid && journalWriteRequest.current===request) setJournalError((err as {code?:string}).code==='permission-denied'
           ? "Không có quyền lưu bữa ăn. Hãy kiểm tra phiên đăng nhập và Firestore Rules."
           : err instanceof Error ? err.message : "Không lưu được bữa ăn. Vui lòng thử lại.");
-    } finally { if (sessionUid.current === uid) setJournalBusy(false); }
+    } finally { if(journalWriteRequest.current===request){journalWriteRequest.current=null;if(sessionUid.current===uid)setJournalBusy(false);} }
   };
   const recordWater = async (ml: number) => {
-    if (journalBusy) return;
-    setJournalError("");
+    if (journalBusy || journalWriteRequest.current) return;
     if (!authUser?.emailVerified) { showToast("Hãy đăng nhập và xác minh email trước."); return; }
-    setJournalBusy(true);
     const uid=authUser.uid;
-    try { await addWater(ml); if(sessionUid.current!==uid)return; setWaterEditor(false); showToast(`Đã ghi ${ml} ml nước!`); }
-    catch (_err) { if(sessionUid.current===uid)setJournalError("Không lưu được lượng nước. Vui lòng thử lại."); }
-    finally { if(sessionUid.current===uid)setJournalBusy(false); }
+    if(sessionUid.current!==uid)return;
+    const request={};journalWriteRequest.current=request;
+    setJournalError("");setJournalBusy(true);
+    try { await addWater(ml,uid); if(sessionUid.current!==uid||journalWriteRequest.current!==request)return; setWaterEditor(false); showToast(`Đã ghi ${ml} ml nước!`); }
+    catch (_err) { if(sessionUid.current===uid&&journalWriteRequest.current===request)setJournalError("Không lưu được lượng nước. Vui lòng thử lại."); }
+    finally {if(journalWriteRequest.current===request){journalWriteRequest.current=null;if(sessionUid.current===uid)setJournalBusy(false);}}
+  };
+  const removeJournalEntry=async(kind:'meal'|'water',id:string)=>{
+    const uid=authUser?.uid;
+    if(!uid||!authUser?.emailVerified||sessionUid.current!==uid||journalWriteRequest.current)return;
+    const request={};journalWriteRequest.current=request;setJournalBusy(true);setHistoryWriteError('');
+    try{if(kind==='meal')await deleteMeal(id,uid);else await deleteWater(id,uid);}
+    catch{if(sessionUid.current===uid&&journalWriteRequest.current===request)setHistoryWriteError('Không xóa được bản ghi. Dữ liệu vẫn được giữ; hãy thử lại.');}
+    finally{if(journalWriteRequest.current===request){journalWriteRequest.current=null;if(sessionUid.current===uid)setJournalBusy(false);}}
   };
   const firebaseErrorMessage = (error: unknown) => {
     const code = (error as { code?: string })?.code;
@@ -759,7 +772,7 @@ function Frontend() {
       return;
     }
     if(current===17 && name.startsWith('Choose') && node.id) {
-      const selection=allergySelection(data.choices,node.id);
+      const selection=allergySelection({...data.choices,...profileChoicesFromFields(data.fields)},node.id);
       patch({fields:{...data.fields,allergyStatus:selection.allergyStatus,avoidedFoods:selection.avoidedFoods.join(',')},
         choices:{...data.choices,'148:3772':selection.allergyStatus==='none','148:3787':selection.avoidedFoods.includes('peanut'),'148:3802':selection.avoidedFoods.includes('milk')}});
       return;
@@ -1002,6 +1015,7 @@ function Frontend() {
     fields: data.fields,
     choices: {
       ...data.choices,
+      ...profileChoicesFromFields(data.fields),
       "202:3787": data.appearance === "light",
       "202:3790": data.appearance === "dark",
     },
@@ -1434,6 +1448,7 @@ function Frontend() {
                 {journalListOpen==="meal" && <Text style={{color:colors.muted,fontSize:12,marginTop:4}}>{`Protein ${formatGrams(historyDayMealsTotal.proteinGrams)} g · Carb ${formatGrams(historyDayMealsTotal.carbsGrams)} g · Fat ${formatGrams(historyDayMealsTotal.fatGrams)} g`}</Text>}
               </View>
             }
+            {!!historyWriteError && <Text accessibilityRole="alert" style={{color:colors.text}}>{historyWriteError}</Text>}
             <ScrollView style={{maxHeight:280}} nestedScrollEnabled>
               {historyLoaded && !historyError && journalListOpen==="meal" && historyMeals.map(m=>(
                 <View key={m.id} style={{paddingVertical:12,borderBottomWidth:1,borderColor:colors.border,flexDirection:"row",alignItems:"center",gap:8}}>
@@ -1446,7 +1461,7 @@ function Frontend() {
                   </Pressable>
                   <Pressable accessibilityLabel={`Sửa món ${m.name}`} disabled={journalBusy} onPress={()=>openMealEditor(m)} style={{padding:8}}><Text style={{color:colors.accent}}>Sửa</Text></Pressable>
                   <Pressable accessibilityLabel={`Xóa món ${m.name}`} disabled={journalBusy}
-                    onPress={()=>{setJournalBusy(true);void deleteMeal(m.id).catch(()=>showToast("Không xóa được món ăn.")).finally(()=>setJournalBusy(false));}}
+                    onPress={()=>void removeJournalEntry('meal',m.id)}
                     style={{padding:8}}><Text style={{color:"#ff8d88"}}>Xóa</Text></Pressable>
                 </View>
               ))}
@@ -1454,7 +1469,7 @@ function Frontend() {
                 <View key={w.id} style={{paddingVertical:12,borderBottomWidth:1,borderColor:colors.border,flexDirection:"row",alignItems:"center"}}>
                   <Text style={{flex:1,color:colors.text}}>{w.amountMl} ml</Text>
                   <Pressable accessibilityLabel={`Xóa lần uống ${w.amountMl} ml`} disabled={journalBusy}
-                    onPress={()=>{setJournalBusy(true);void deleteWater(w.id).catch(()=>showToast("Không xóa được lần uống.")).finally(()=>setJournalBusy(false));}}
+                    onPress={()=>void removeJournalEntry('water',w.id)}
                     style={{padding:8}}><Text style={{color:"#ff8d88"}}>Xóa</Text></Pressable>
                 </View>
               ))}
