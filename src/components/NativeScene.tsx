@@ -7,6 +7,7 @@ import { DesignImage } from './DesignImage';
 import { useNodeMotion } from './SplashMotion';
 import motionAssetVariants from '../design/motion-assets.json';
 import { DesignLabel } from './DesignLabel';
+import { mvpTree } from '../design/mvpScope';
 import { initialChoice } from '../design/sceneState';
 import { colorContext, themeStyle, useTheme, type ColorContext } from '../design/theme';
 
@@ -176,5 +177,6 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
   return <View pointerEvents="box-none" testID={node.id} style={style}>{gradient}{children}</View>;
 }
 export const NativeScene=memo(function NativeScene({screen,actions}:{screen:DesignScreen;actions:SceneActions}){
-  return <NativeNode node={screen.tree} actions={actions}/>;
+  const tree=mvpTree(screen);
+  return tree?<NativeNode node={tree} actions={actions}/>:null;
 });
