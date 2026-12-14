@@ -5,7 +5,7 @@ import { useTheme } from '../design/theme';
 import { weightSeries, type Measurement } from '../services/progressModel';
 
 type Props={entries:Measurement[];loading:boolean;error:string;onRetry:()=>void;onUpdate:()=>void;onNavigate:(screen:number)=>void;
-  detail:boolean;calories:number;waterMl:number;journalLoaded:boolean;targetKcal:number|null};
+  detail:boolean;calories:number;waterMl:number;journalLoaded:boolean;journalError?:string;targetKcal:number|null};
 export function ProgressDashboard(p:Props) {
   const {colors}=useTheme();const rows=weightSeries(p.entries);const latest=rows.at(-1);const chart=rows.slice(-14);
   const low=Math.min(...chart.map(e=>e.weightKg));const high=Math.max(...chart.map(e=>e.weightKg));
@@ -40,7 +40,7 @@ export function ProgressDashboard(p:Props) {
       {!p.detail && <>
         {button('Xem toàn bộ số đo',()=>p.onNavigate(61))}
         <Text style={{fontSize:19,color:colors.text}}>Nhật ký hôm nay</Text>
-        <Text style={{color:colors.text}}>{p.journalLoaded?`${Math.round(p.calories).toLocaleString('vi-VN')} kcal đã ăn · ${p.waterMl.toLocaleString('vi-VN')} ml nước`:'Đang tải nhật ký...'}</Text>
+        <Text style={{color:colors.text}}>{p.journalError?'Nhật ký chưa tải được. Hãy thử tải lại.':p.journalLoaded?`${Math.round(p.calories).toLocaleString('vi-VN')} kcal đã ăn · ${p.waterMl.toLocaleString('vi-VN')} ml nước`:'Đang tải nhật ký...'}</Text>
         <Text style={{color:colors.muted}}>{p.targetKcal==null?'Hoàn thiện hồ sơ để có mục tiêu năng lượng.':`Mục tiêu: ${p.targetKcal.toLocaleString('vi-VN')} kcal`}</Text>
       </>}
     </ScrollView>

@@ -68,3 +68,11 @@ export function allergySelection(choices:Record<string,boolean>,id:string): {all
   if(id==='148:3802'?!choices[id]:choices['148:3802']) avoidedFoods.push('milk');
   return {allergyStatus:avoidedFoods.length?'avoid':'unspecified',avoidedFoods};
 }
+
+/** Fields are authoritative while editing; stale UI choice flags cannot override them. */
+export function profileChoicesFromFields(fields:Record<string,string>):Record<string,boolean>{
+  return profileChoices({activityFactor:fields.activityFactor?Number(fields.activityFactor):null,
+    dailyBudgetVnd:fields.dailyBudgetVnd?Number(fields.dailyBudgetVnd):null,
+    allergyStatus:fields.allergyStatus as AllergyStatus,
+    avoidedFoods:(fields.avoidedFoods||'').split(',').filter(v=>v==='peanut'||v==='milk')});
+}
