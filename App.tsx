@@ -323,7 +323,7 @@ function Frontend() {
       else await addMeal(input,uid);
       if (sessionUid.current !== uid) return;
       if (editingMeal && selectedMeal?.id === editingMeal.id) {
-        const {basis,quantityGrams,...entry}=editingMeal;
+        const {basis,quantityGrams,items,...entry}=editingMeal;
         setSelectedMeal({...entry,...input});
       }
       setMealEditor(false); setEditingMeal(null);
@@ -1121,13 +1121,13 @@ function Frontend() {
         const labels: Record<MealType,string> = {breakfast:"Bữa sáng",lunch:"Bữa trưa",dinner:"Bữa tối",snack:"Bữa phụ"};
         const n = (v:number) => v.toLocaleString("vi-VN",{maximumFractionDigits:2});
         // Nutrition popup content uses the saved Firestore entry. Ingredients
-        // are deliberately not invented because the add-meal form has none.
+        // are shown only when the entry contains recorded ingredients.
         if (overlay === "195:4419") {
           if (node.id === "195:4420") return meal.name;
           if (node.id === "195:4421") return `${labels[meal.mealType]} · Các chỉ số bạn đã nhập`;
           if (text === "310 kcal · 18 g đạm") return `${n(meal.calories)} kcal · ${n(meal.proteinGrams)} g protein`;
           if (text === "Yến mạch, trái cây và sữa.") return `Carb: ${n(meal.carbsGrams)} g · Fat: ${n(meal.fatGrams)} g`;
-          if (text === "Thay sữa phù hợp với sở thích của bạn.") return "Bạn chưa nhập danh sách nguyên liệu cho món ăn này.";
+          if (text === "Thay sữa phù hợp với sở thích của bạn.") return meal.items?.length ? meal.items.map(item=>`${item.name}: ${formatGrams(item.quantityGrams)} g`).join(" · ") : "Bản ghi này chưa có danh sách thực phẩm.";
           if (text === "Xem gợi ý bữa sáng") return "Xem món ăn";
           if (text === "Quay lại kết quả") return "Đóng chi tiết";
         } else {
@@ -1417,7 +1417,7 @@ function Frontend() {
               historyError ? <Text style={{color:"#ff8d88"}}>{historyError}</Text> :
               <View style={{backgroundColor:colors.input,padding:12,borderRadius:12}}>
                 <Text style={{fontFamily:bodyFont,color:colors.text}}>{journalListOpen==="meal"
-                  ? `${historyDayMealsTotal.count} món · ${Math.round(historyDayMealsTotal.calories).toLocaleString("vi-VN")} kcal`
+                  ? `${historyDayMealsTotal.count} bữa · ${Math.round(historyDayMealsTotal.calories).toLocaleString("vi-VN")} kcal`
                   : `${historyWater.length} lần uống · ${historyDayWaterTotal.toLocaleString("vi-VN")} ml`}</Text>
                 {journalListOpen==="meal" && <Text style={{color:colors.muted,fontSize:12,marginTop:4}}>{`Protein ${formatGrams(historyDayMealsTotal.proteinGrams)} g · Carb ${formatGrams(historyDayMealsTotal.carbsGrams)} g · Fat ${formatGrams(historyDayMealsTotal.fatGrams)} g`}</Text>}
               </View>
@@ -1430,6 +1430,7 @@ function Frontend() {
                     <Text style={{color:colors.text,fontFamily:bodyFont}}>{m.name}</Text>
                     <Text style={{color:colors.muted,fontSize:12}}>{({breakfast:"Bữa sáng",lunch:"Bữa trưa",dinner:"Bữa tối",snack:"Bữa phụ"} as Record<MealType,string>)[m.mealType]} · {formatGrams(m.calories)} kcal</Text>
                     <Text style={{color:colors.muted,fontSize:11}}>P {formatGrams(m.proteinGrams)} g · C {formatGrams(m.carbsGrams)} g · F {formatGrams(m.fatGrams)} g</Text>
+                    {!!m.items?.length && <Text style={{color:colors.muted,fontSize:11}}>{m.items.map(item=>`${item.name} (${formatGrams(item.quantityGrams)} g)`).join(' · ')}</Text>}
                   </Pressable>
                   <Pressable accessibilityLabel={`Sửa món ${m.name}`} disabled={journalBusy} onPress={()=>openMealEditor(m)} style={{padding:8}}><Text style={{color:colors.accent}}>Sửa</Text></Pressable>
                   <Pressable accessibilityLabel={`Xóa món ${m.name}`} disabled={journalBusy}
@@ -1446,7 +1447,7 @@ function Frontend() {
                 </View>
               ))}
               {historyLoaded && !historyError && journalListOpen==="meal" && historyMeals.length===0 &&
-                <Text style={{color:colors.muted,paddingVertical:12}}>Chưa có món ăn nào trong ngày này.</Text>}
+                <Text style={{color:colors.muted,paddingVertical:12}}>Chưa có bữa ăn nào trong ngày này.</Text>}
               {historyLoaded && !historyError && journalListOpen==="water" && historyWater.length===0 &&
                 <Text style={{color:colors.muted,paddingVertical:12}}>Chưa ghi nước uống trong ngày này.</Text>}
             </ScrollView>

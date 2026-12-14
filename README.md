@@ -224,7 +224,7 @@ Rules hợp nhất cho phép chủ tài khoản xác minh sửa món, giữ nguy
 4. Đăng xuất → đăng nhập tài khoản khác: không nhìn thấy nhật ký của tài khoản cũ.
 5. Kiểm tra không có món ăn nào: calorie bằng 0, nước bằng 0 (không còn số demo).
 
-Lưu ý giai đoạn hiện tại: lịch sử 7 ngày, biểu đồ tiến độ, kho thực phẩm và gợi ý AI chưa được đồng bộ hoàn chỉnh. Kiểm tra mạng và Firestore Rules nếu không hiển thị dữ liệu; UI sẽ báo lỗi tải nhật ký khi listener gặp sự cố.
+Kho thực phẩm có dữ liệu offline và gợi ý theo quy tắc/ngân sách; chưa có model AI đã huấn luyện hoặc nhận diện món bằng ảnh. Kiểm tra mạng và Firestore Rules nếu không hiển thị dữ liệu; UI sẽ báo lỗi tải nhật ký khi listener gặp sự cố.
 
 
 ## Múi giờ của nhật ký ăn uống và uống nước (Việt Nam)
@@ -241,7 +241,7 @@ Lưu ý giai đoạn hiện tại: lịch sử 7 ngày, biểu đồ tiến đ�
 
 - Từ **Ăn uống → Nhật ký dinh dưỡng hôm nay**, chạm thẻ bữa ăn có dữ liệu, hoặc mở **Mở nhật ký hôm nay** rồi chạm tên món.
 - Màn hình chi tiết đọc món đã chọn từ nhật ký Firestore của tài khoản, hiển thị đúng **tên món, loại bữa, kcal, protein, carb và fat**.
-- **Xem thành phần** hiển thị lại các chỉ số dinh dưỡng đã ghi. Form hiện tại **chưa thu thập nguyên liệu**, nên app không tự tạo danh sách nguyên liệu. Hình minh họa món ăn vẫn là ảnh mẫu Figma.
+- **Xem thành phần** hiển thị danh sách thực phẩm và số gram đã lưu cho bữa tự tính; bản ghi thủ công cũ hiển thị các tổng đã nhập. Hình minh họa món ăn vẫn là ảnh mẫu Figma.
 - Nút lưu trên màn hình chi tiết không thêm trùng một món đã tồn tại. Để xóa, chọn **Mở nhật ký hôm nay → Xóa** tại món tương ứng.
 - Các thẻ trống không mở trang món ăn mẫu nữa.
 
@@ -261,7 +261,7 @@ Lưu ý giai đoạn hiện tại: lịch sử 7 ngày, biểu đồ tiến đ�
 Xem [hướng dẫn nghiệm thu và schema](docs/Backlog_12_13.md).
 
 - Thêm/sửa món từ nhật ký theo ngày hoặc chi tiết; sửa giữ nguyên ngày và thời điểm tạo. Tổng ăn uống cập nhật qua listener Firestore.
-- Chọn thực phẩm có nguồn theo 100 g, phân biệt sống/chín; nhập gram hoặc số phần có khối lượng xác định. Danh mục khởi đầu có hai mục gạo/cơm USDA SR28; chưa phải kho thực phẩm đầy đủ cho AI. Nhập thủ công dùng giá trị trên nhãn cho cả khẩu phần.
+- Chọn thực phẩm có nguồn theo 100 g, phân biệt sống/chín; nhập gram hoặc số phần có khối lượng xác định. Kho hiện có 232 mục; hai mục gạo/cơm USDA SR28 cũ được giữ tương thích. Mỗi bữa có tối đa sáu thực phẩm, app tự cộng dinh dưỡng theo khẩu phần. Xem [luồng nhiều thực phẩm](docs/Meal_multi_food.md). Nhập thủ công dùng giá trị trên nhãn cho cả khẩu phần.
 - Lưu/khôi phục ngân sách `dailyBudgetVnd`, `allergyStatus`, `avoidedFoods`; lựa chọn không dị ứng loại trừ các thực phẩm tránh. Hồ sơ cũ thiếu các trường này cần hoàn thiện lại thiết lập, không tự gán ngân sách/dị ứng.
 - Màn Tiến độ và lịch sử cân nặng đọc `users/{uid}/measurements/{YYYY-MM-DD}`, mỗi ngày Việt Nam một bản ghi mới nhất; không tạo lại lịch sử trước ngày bắt đầu ghi.
 - Lỗi tải hồ sơ có nút thử lại/đăng xuất. Deep link không bỏ qua đăng nhập. Kết quả tải muộn từ phiên cũ bị bỏ qua.
@@ -278,3 +278,7 @@ npm run export:web
 ```
 
 `test:rules` chỉ dùng project `demo-ecofit` trên emulator port 8085. Cài Firebase CLI nếu máy chưa có; không cần đăng nhập tài khoản Firebase để kiểm thử project demo.
+
+## Review tích hợp AI-01 ngày 14/12/2026
+
+Xem [kết quả review và nghiệm thu](docs/PR-2-review.md). Bản hợp nhất đã qua 233 kiểm thử tự động, kiểm tra TypeScript, thiết kế và export web. Cần Publish Rules mới và nghiệm thu lại trên điện thoại.

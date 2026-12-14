@@ -136,3 +136,21 @@ it('preserves the live six-ingredient format and protects it from single-food ed
   await assert.rejects(journal.updateMeal('multi',meal(),uid),/nhiều nguyên liệu/);
   assert.equal((await getDoc(ref)).data().items.length,6);
 });
+
+it('six prepared dishes with saved serving definitions can be created and edited as one meal',async()=>{
+  const source=require('../src/data/foods.json');const {journalFood}=load('src/services/foodCatalog.ts');
+  const f=journalFood(source,source.foods.find(f=>f.id==='com-trung'));
+  const basis={foodId:f.id,state:f.state,source:f.source,per100g:f.per100g,servingGrams:f.servingGrams};
+  const items=Array.from({length:6},()=>({name:f.name,quantityGrams:50,basis}));
+  const service=load('src/services/nutritionService.ts',{'./auth':{auth:{currentUser:{uid:'alice',emailVerified:true}}},'./firebase':{db:alice}});
+  const id=await service.addMeal(food.buildMeal('Six dishes','lunch',items),'alice');
+  const ref=doc(alice,'users/alice/meal_logs',id);const original=(await getDoc(ref)).data();
+  assert.equal(original.calories,undefined);assert.equal(original.items.length,6);
+  const restored=service.mealEntryFromData(id,original);assert.ok(Math.abs(restored.calories-f.per100g.calories*3)<0.0001);
+  await service.updateMeal(id,food.buildMeal('Edited dishes','lunch',items.slice(0,2)),'alice');
+  const edited=(await getDoc(ref)).data();assert.equal(edited.items.length,2);assert.equal(edited.dateKey,original.dateKey);
+  await assertFails(updateDoc(ref,{'calories':1,updatedAt:serverTimestamp()}));
+  await assertFails(updateDoc(ref,{items:Array(7).fill(items[0]),updatedAt:serverTimestamp()}));
+  await assertFails(updateDoc(ref,{items:[{...items[0],basis:{...basis,servingGrams:0}}],updatedAt:serverTimestamp()}));
+  await service.deleteMeal(id);
+});

@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type {Firestore} from 'firebase/firestore';
 import {loadCatalog,offlineCatalog} from './catalogStore';
@@ -7,6 +7,7 @@ import type {Food} from './foodCatalog';
 
 export function useFoodPrices(uid?:string,emulator?:Firestore,paused=false){
   const key='food-prices:VN-DN:'+(emulator?'demo:':'')+(uid||'guest');
+  const activeKey=useRef(key);activeKey.current=key;
   const [base,setBase]=useState(offlineCatalog);
   const [local,setLocal]=useState<{key:string;prices:Prices}>();
   const [status,setStatus]=useState('Đang kiểm tra cập nhật…');
@@ -19,7 +20,7 @@ export function useFoodPrices(uid?:string,emulator?:Firestore,paused=false){
       const data=JSON.parse(raw||'{}');
       if(!data||typeof data!=='object'||Array.isArray(data)) throw Error();
       if(active) setLocal({key,prices:data});
-    }).catch(()=>{if(active)setError('Không đọc được giá cá nhân trên máy.');});
+    }).catch(()=>{if(active){setLocal({key,prices:{}});setError('Không đọc được giá cá nhân trên máy. Bạn có thể nhập lại giá.');}});
     void loadCatalog(next=>{if(active)setBase(next);},emulator).then(result=>{
       if(active)setStatus(result==='updated'||result==='unchanged'?'Đã đồng bộ':
         result==='invalid'?'Bỏ qua bản cập nhật lỗi':'Dùng dữ liệu trên máy');
@@ -35,10 +36,11 @@ export function useFoodPrices(uid?:string,emulator?:Firestore,paused=false){
     else prices[priceKey(f)]=value;
     try{
       await AsyncStorage.setItem(key,JSON.stringify(prices));
+      if(activeKey.current!==key)return false;
       setLocal({key,prices});
       setError('');
       return true;
-    }catch{setError('Không lưu được giá trên máy. Vui lòng thử lại.');return false;}
+    }catch{if(activeKey.current===key)setError('Không lưu được giá trên máy. Vui lòng thử lại.');return false;}
   }
   return {catalog,ready,status,save,error};
 }

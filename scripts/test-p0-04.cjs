@@ -25,14 +25,15 @@ function mountEditor(props){
   const react={
     useState(initial){
       const i=pos++;
-      if(i>=hooks.length)hooks.push(initial);
+      if(i>=hooks.length)hooks.push(typeof initial==='function'?initial():initial);
       return [hooks[i],v=>{hooks[i]=typeof v==='function'?v(hooks[i]):v;}];
     },
+    useRef(initial){const i=pos++;if(i>=hooks.length)hooks.push({current:initial});return hooks[i];},
     createElement:(type,props,...children)=>({type,...props,children}),
   };
   const modules={'react':react,'react-native':new Proxy({Platform:{OS:'android'}},{get:(o,k)=>o[k]??k}),
     '../design/theme':{useTheme:()=>({colors:{}})},'./FoodPicker':{FoodPicker:'FoodPicker'},
-    '../services/foodCalculations':calc,'../services/foodCatalog':catalog};
+    '../services/mealDraft':load('src/services/mealDraft.ts'),'../services/foodCalculations':calc,'../services/foodCatalog':catalog};
   const exports={};
   vm.compileFunction(editorCode,['exports','require'])(exports,k=>modules[k]);
   function nodes(){
@@ -49,7 +50,8 @@ function mountEditor(props){
   return {
     find:type=>nodes().find(n=>n.type===type),
     inputs:()=>nodes().filter(n=>n.type==='TextInput'),
-    press:label=>nodes().find(n=>n.type==='Pressable'&&n.children[0]?.children?.includes(label)).onPress(),
+    field:label=>nodes().find(n=>n.type==='TextInput'&&n.accessibilityLabel===label),
+    press:label=>nodes().find(n=>n.type==='Pressable'&&(n.accessibilityLabel===label||n.children[0]?.children?.includes(label))).onPress(),
   };
 }
 function frontend(current){
@@ -76,10 +78,11 @@ for(const screen of [21,22,24])test('Screen '+screen+' requires explicit entry a
   assert.ok(editor.inputs().every(n=>n.value===''));
   editor.press('Lưu bữa ăn');
   assert.equal(ctx.writes.length,0);
-  ['Bún','150','-320','20','45','6,5'].forEach((value,i)=>editor.inputs()[i].onChangeText(value));
+  editor.press('Nhập tổng từ nhãn');
+  [['Tên bữa ăn','Bún'],['Khối lượng cả bữa','150'],['Năng lượng (kcal)','-320'],['Protein (g)','20'],['Carb (g)','45'],['Fat (g)','6,5']].forEach(([label,value])=>editor.field(label).onChangeText(value));
   editor.press('Lưu bữa ăn');
   assert.equal(ctx.writes.length,0);
-  editor.inputs()[2].onChangeText('320');
+  editor.field('Năng lượng (kcal)').onChangeText('320');
   editor.press('Lưu bữa ăn');
   await ctx.done;
   assert.equal(ctx.writes.length,1);
@@ -93,12 +96,12 @@ test('editing history preserves the record and keeps the form open on denial',as
   ctx.updateMeal=async()=>{throw {code:'permission-denied'};};
   ctx.run('openMealEditor(entry)');
   const editor=ctx.mount();
-  assert.equal(editor.inputs()[2].value,'320');
-  editor.inputs()[2].onChangeText('400');
+  assert.equal(editor.field('Năng lượng (kcal)').value,'320');
+  editor.field('Năng lượng (kcal)').onChangeText('400');
   editor.press('Lưu bữa ăn');await ctx.done;
   assert.match(ctx.error,/quyền/);
   assert.ok(ctx.open);
-  assert.equal(editor.inputs()[2].value,'400');
+  assert.equal(editor.field('Năng lượng (kcal)').value,'400');
   ctx.updateMeal=async(id,input,uid)=>{ctx.saved={uid,id,calories:input.calories};};
   editor.press('Lưu bữa ăn');await ctx.done;
   assert.deepEqual(ctx.saved,{uid:'owner',id:'old',calories:400});
@@ -109,23 +112,24 @@ test('budget dish, picker, gram and serving edits use the same source snapshot',
   const food=catalog.journalFood(seed,dish);
   let saved;
   const editor=mountEditor({suggestion:{food,quantityGrams:food.servingGrams*2,mealType:'lunch'},onSave:v=>saved=v});
-  editor.press(food.servingLabel);
-  assert.equal(editor.inputs()[1].value,'2');
-  editor.inputs()[1].onChangeText('0,5');
+  editor.press('Dùng phần thực phẩm 1');
+  assert.equal(editor.field('Khẩu phần thực phẩm 1').value,'2');
+  editor.field('Khẩu phần thực phẩm 1').onChangeText('0,5');
   editor.press('Lưu bữa ăn');
   assert.equal(saved.mealType,'lunch');
   assert.equal(saved.quantityGrams,dish.grams/2);
   assert.ok(Math.abs(saved.calories-dish.calories/2)<0.0001);
   const edit=mountEditor({initial:saved,onSave:v=>saved=v});
-  edit.press(food.servingLabel);
-  assert.equal(edit.inputs()[1].value,'0.5');
+  edit.press('Dùng phần thực phẩm 1');
+  assert.equal(edit.field('Khẩu phần thực phẩm 1').value,'0.5');
   edit.press('Tra cứu thực phẩm');
   edit.find('FoodPicker').onPick({food:catalog.journalFood(seed,seed.foods.find(f=>f.id==='20445')),quantityGrams:150});
   edit.press('Lưu bữa ăn');
-  assert.equal(saved.calories,195);
-  assert.equal(saved.basis.foodId,'20445');
-  edit.press('Nhập từ nhãn');
-  edit.press('Lưu bữa ăn');
-  assert.equal(saved.basis,undefined);
-  assert.equal(saved.calories,195);
+  assert.ok(Math.abs(saved.calories-(dish.calories/2+195))<0.0001);
+  assert.deepEqual(saved.items.map(item=>item.basis.foodId),[dish.id,'20445']);
+  const legacyFood=catalog.journalFood(seed,seed.foods.find(f=>f.id==='20445'));
+  const legacy={name:legacyFood.name,mealType:'lunch',quantityGrams:150,basis:{foodId:legacyFood.id,state:legacyFood.state,source:legacyFood.source,per100g:legacyFood.per100g},...calc.calculatePortion(legacyFood.per100g,150)};
+  const manual=mountEditor({initial:legacy,onSave:v=>saved=v});
+  manual.press('Nhập tổng từ nhãn');manual.press('Lưu bữa ăn');
+  assert.equal(saved.basis,undefined);assert.equal(saved.calories,195);
 });

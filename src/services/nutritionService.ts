@@ -3,7 +3,7 @@ import { addDoc, collection, deleteDoc, doc, onSnapshot, query, where, serverTim
 import { auth } from "./auth";
 import { db } from "./firebase";
 
-import { calculatePortion, validateMealInput, type MealBasis, type MealInput } from './foodCalculations';
+import { calculateMeal, validateMealInput, type MealInput } from './foodCalculations';
 export type { MealInput, MealType } from './foodCalculations';
 export type MealEntry = MealInput & { id: string; dateKey: string; createdAt?: unknown };
 export type MealTotals = { calories: number; proteinGrams: number; carbsGrams: number; fatGrams: number; count: number };
@@ -18,11 +18,15 @@ function verifiedUid(expectedUid?:string): string {
   if(expectedUid!==undefined && user.uid!==expectedUid) throw new Error('Phiên đăng nhập đã thay đổi.');
   return user.uid;
 }
+function mealPayload(input:MealInput){return input.items?{name:input.name,mealType:input.mealType,items:input.items}:input;}
+export function mealEntryFromData(id:string,data:Record<string,unknown>):MealEntry {
+  return {...data,...(data.items!==undefined?calculateMeal(data.items as NonNullable<MealInput['items']>):{}),id} as MealEntry;
+}
 export async function addMeal(input: MealInput, expectedUid?:string): Promise<string> {
   const uid = verifiedUid(expectedUid);
   const values = validateMealInput(input);
   const created = await addDoc(collection(db, "users", uid, "meal_logs"), {
-    ...values,
+    ...mealPayload(values),
     dateKey: localDateKey(), createdAt: serverTimestamp(),
   });
   return created.id;
@@ -37,8 +41,8 @@ export async function updateMeal(id: string, input: MealInput, expectedUid?:stri
     if (!snapshot.exists()) throw new Error('Món ăn đã bị xóa. Hãy tải lại nhật ký.');
     verifiedUid(uid);
     const old = snapshot.data();
-    if (Array.isArray(old.items)) throw new Error('Bữa nhiều nguyên liệu cần được sửa trong phiên bản hỗ trợ từng nguyên liệu.');
-    transaction.set(ref, {...values,dateKey:old.dateKey,createdAt:old.createdAt,updatedAt:serverTimestamp()});
+    if(Array.isArray(old.items) && !values.items)throw new Error('Bữa nhiều nguyên liệu cần được sửa theo từng nguyên liệu.');
+    transaction.set(ref, {...mealPayload(values),dateKey:old.dateKey,createdAt:old.createdAt,updatedAt:serverTimestamp()});
   });
 }
 export async function deleteMeal(id: string): Promise<void> {
@@ -52,13 +56,7 @@ export function subscribeMeals(uid: string, dateKey: string, onData: (items: Mea
     try {
       for(const doc of snapshot.docs) {
         const data=doc.data();
-        if(Array.isArray(data.items)){
-          const parts=data.items.map((item:{basis:MealBasis;quantityGrams:number})=>
-            calculatePortion(item.basis.per100g,item.quantityGrams));
-          const {count,...totals}=mealTotals(parts);
-          Object.assign(data,totals);
-        }
-        rows.push({...data,id:doc.id} as MealEntry);
+        rows.push(mealEntryFromData(doc.id,data));
       }
     } catch {
       onError(new Error('Dữ liệu thành phần bữa ăn không hợp lệ.'));

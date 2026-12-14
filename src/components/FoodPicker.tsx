@@ -77,7 +77,7 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
         </>}
       </View>
       {warning&&<Text accessibilityLiveRegion="polite" style={{color:c.text}}>{warning}</Text>}
-      {button('Trở lại nhập tay',onCancel)}
+      {button('Trở lại bữa ăn',onCancel)}
       {!warning&&<Text accessibilityLiveRegion="polite" style={{color:c.muted}}>{results.length} kết quả · Giá tham khảo tại Đà Nẵng</Text>}
       {results.slice(0,limit).map(f=><Pressable key={f.id} accessibilityRole="button"
         onPress={()=>{select(f.id);setAmount(String(f.grams));}}
