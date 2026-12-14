@@ -130,8 +130,8 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
   const changed=node.id?actions.choices[node.id]:undefined;
   const isChoice=node.name?.startsWith('Choose');
   const choiceSelected=changed??initialChoice(node);
-  const active=selected||choiceSelected;
-  if(isChoice&&changed!==undefined){style.backgroundColor=changed?colors.secondary:colors.surface;}
+  const active=isChoice?choiceSelected:Boolean(selected);
+  if(isChoice&&changed!==undefined){style.backgroundColor=changed?colors.secondary:colors.surface;style.borderWidth=1.5;style.borderColor=changed?colors.accent:'transparent';}
   const appearance=node.id==='202:3787'||node.id==='202:3790';
   if(appearance&&changed){style.borderColor=colors.accent;style.borderWidth=1.5;}
   if(node.name==='Radio'&&!active)return <View style={[style,{borderWidth:1.5,borderColor:colors.muted,borderRadius:20}]}/>;

@@ -46,3 +46,25 @@ test('integration: new profile -> saved goal -> multi-food journal -> restore ->
     assert.ok(data.meals[0].createdAt.isEqual(stored.createdAt));
     await restored.meal.deleteMeal(id);data=await read(restored,0);assert.equal(data.meals.length,0);assert.equal(data.water.length,1);
   });
+
+test('QA network: offline empty cache times out, reconnect confirms empty, disconnect reports error and retry restores water',
+ {skip:process.env.ECOFIT_TEST_EMULATOR!=='1',timeout:25000},async t=>{
+  const app=initializeApp({projectId:'demo-ecofit'},randomUUID());t.after(()=>deleteApp(app));
+  const db=store.getFirestore(app),uid='network-'+randomUUID();const [host,port]=process.env.FIRESTORE_EMULATOR_HOST.split(':');
+  store.connectFirestoreEmulator(db,host,Number(port),{mockUserToken:{sub:uid,email_verified:true}});
+  const api=load('src/services/waterService.ts',{'./auth':{auth:{currentUser:{uid,emailVerified:true}}},'./firebase':{db}});
+  const {watchLoad}=load('src/services/loadState.ts');const {vietnamDateKey}=load('src/services/vietnamDate.ts');const day=vietnamDateKey();
+  await store.disableNetwork(db);let delivered=0;
+  const offlineError=await new Promise(resolve=>watchLoad((data,error)=>api.subscribeWater(uid,day,data,error),()=>delivered++,resolve,()=>true,150));
+  assert.equal(offlineError.code,'deadline-exceeded');assert.equal(delivered,0);
+  await store.enableNetwork(db);
+  let stop=()=>{},onDisconnect;const disconnected=new Promise(resolve=>onDisconnect=resolve);
+  const first=await new Promise((resolve,reject)=>{
+    stop=watchLoad((data,error)=>api.subscribeWater(uid,day,data,error),resolve,e=>{onDisconnect(e);},()=>true,5000);
+  });assert.equal(first.length,0);
+  await store.disableNetwork(db);const error=await disconnected;assert.equal(error.code,'unavailable');stop();
+  await store.enableNetwork(db);const id=await api.addWater(250,uid);
+  const restored=await new Promise((resolve,reject)=>{
+    let end=()=>{};end=watchLoad((data,error)=>api.subscribeWater(uid,day,data,error),rows=>{if(rows.some(r=>r.id===id)){end();resolve(rows);}},reject,()=>true,5000);
+  });assert.equal(api.totalWater(restored),250);await api.deleteWater(id,uid);
+ });

@@ -290,3 +290,7 @@ Bản chạy chỉ hiển thị các luồng đã có xử lý thật. Các màn
 ## GHÉP hồ sơ, mục tiêu và nhật ký
 
 Luồng có trạng thái tải/lỗi và thử lại, giữ dữ liệu khi lưu thất bại và chỉ chuyển bước sau xác nhận lưu. Xem [nghiệm thu GHÉP ngày 14/12](docs/Integration_14_12.md).
+
+## QA-E2E lõi ngày 14/12
+
+Xem [báo cáo QA, lỗi đã sửa, phạm vi kiểm chứng và rà PR](docs/QA_E2E_14_12.md). Bản QA giữ phạm vi MVP; dữ liệu nhật ký được xác nhận từ server, mất kết nối có thử lại và thao tác lưu được chống lặp.
