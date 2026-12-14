@@ -48,13 +48,13 @@ test('actual search and BMI buttons dispatch to real meal editor and explanatory
   const expr=declarations.find(n=>n.name.getText(file)==='press').initializer.getText(file);
   let edits=0,opened=null;
   for(const current of [2,62]){
-    const press=run(expr,{current,overlay:null,nav:navigation,byId:new Map(screens.map(s=>[s.id,s])),cancelPending:()=>{},content:()=>'',openMealEditor:()=>edits++,setOverlay:id=>opened=id});
+    const press=run(expr,{current,profileLoading:false,overlay:null,nav:navigation,byId:new Map(screens.map(s=>[s.id,s])),cancelPending:()=>{},content:()=>'',openMealEditor:()=>edits++,setOverlay:id=>opened=id});
     press(nodes(screens[current-1].tree).find(n=>n.id===(current===2?'244:4616':'244:5071')));
   }
   assert.equal(edits,1);assert.equal(opened,'501:8422');
 });
 test('actual budget entry still opens the existing planner',()=>{
   const expr=declarations.find(n=>n.name.getText(file)==='press').initializer.getText(file);let destination=null;
-  const press=run(expr,{current:2,overlay:null,nav:navigation,byId:new Map(screens.map(s=>[s.id,s])),cancelPending:()=>{},content:()=> 'Theo ngân sách',go:n=>destination=n});
+  const press=run(expr,{current:2,profileLoading:false,overlay:null,nav:navigation,byId:new Map(screens.map(s=>[s.id,s])),cancelPending:()=>{},content:()=> 'Theo ngân sách',go:n=>destination=n});
   press(nodes(screens[1].tree).find(n=>n.id==='244:4620'));assert.equal(destination,32);
 });

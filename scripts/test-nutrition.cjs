@@ -55,7 +55,7 @@ it('a scan mock opens an empty form without writing a fake meal',()=>{
   const declarations=frontend.body.statements.filter(ts.isVariableStatement).flatMap(n=>[...n.declarationList.declarations]);
   const press=declarations.find(n=>n.name.getText(source)==='press').initializer.getText(source);
   let opened=0,written=0;
-  const context={module:{exports:null},cancelPending:()=>{},content:()=> 'Thêm vào nhật ký',nav:{},byId:new Map(),current:24,overlay:null,
+  const context={module:{exports:null},profileLoading:false,cancelPending:()=>{},content:()=> 'Thêm vào nhật ký',nav:{},byId:new Map(),current:24,overlay:null,
     authUser:{uid:'alice',emailVerified:true},verified:true,showToast:()=>{},openMealEditor:()=>opened++,recordMeal:()=>written++};
   vm.runInNewContext(ts.transpileModule('module.exports='+press,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,context);
   context.module.exports({id:'mock-button',name:'Button'});

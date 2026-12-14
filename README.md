@@ -286,3 +286,7 @@ Xem [kết quả review và nghiệm thu](docs/PR-2-review.md). Bản hợp nh�
 ## Phạm vi MVP báo cáo
 
 Bản chạy chỉ hiển thị các luồng đã có xử lý thật. Các màn mô phỏng được ẩn khỏi giao diện và đường dẫn trực tiếp; giữ đầy đủ tài nguyên thiết kế. Gợi ý ngân sách, kho thực phẩm và nhật ký nhiều thành phần vẫn hoạt động. Xem [phạm vi và nghiệm thu MVP](docs/MVP_scope.md).
+
+## GHÉP hồ sơ, mục tiêu và nhật ký
+
+Luồng có trạng thái tải/lỗi và thử lại, giữ dữ liệu khi lưu thất bại và chỉ chuyển bước sau xác nhận lưu. Xem [nghiệm thu GHÉP ngày 14/12](docs/Integration_14_12.md).
