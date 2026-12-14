@@ -25,17 +25,27 @@ export type Macros = Record<'calories'|'proteinGrams'|'carbsGrams'|'fatGrams', n
 type Quote = {
   kind?: 'estimate'|'personal'; seller: string; vnd: number; observed: string|null; checked: string;
   unit: 'portion'|'package'; packageGrams: number|null;
+  sourceCheckedAt?: string|null; collectedAt?: string|null;
+};
+// Describes the shared catalog, never a user's local price override.
+export type FoodEvidence = {
+  nutrition: 'sr28'|'recipe';
+  nutritionCheckedAt: string;
+  allergens: 'manual'|'ingredients';
+  price: 'listing'|'assumption'|'recipeCost';
 };
 export const roles = { main:'Món chính', side:'Món thêm', drink:'Đồ uống', ingredient:'Nguyên liệu' };
 export const allergenLabels = ['trứng','sữa','đậu phộng','đậu nành','mè','lúa mì','cá','giáp xác',
   'nhuyễn thể','hạt cây','yến mạch','cần tây'] as const;
 export type Food = Macros & {
+  evidence?: FoodEvidence;
   role:keyof typeof roles; allergenStatus:'unverified';
   id: string; name: string; category: string; state: keyof typeof states;
   grams: number; source: string; allergens: string[]; price: Quote|null;
   parts?: {id:string; grams:number}[];
 };
 export type Catalog = {
+  schemaVersion?: 1;
   version: number; region:'VN-DN'; updatedAt:string; sources:Record<string,string>; foods:Food[];
 };
 const text = (v:unknown): v is string => typeof v === 'string' && !!v.trim();
@@ -44,10 +54,39 @@ const date = (v:string) => text(v) && /^\d{4}-\d{2}-\d{2}$/.test(v) &&
   Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0,10)===v;
 const metrics = ['calories','proteinGrams','carbsGrams','fatGrams'] as const;
 
+function validEvidence(f:Food,updatedAt:string) {
+  const e=f.evidence, p=f.price;
+  if (!e || !p || !date(e.nutritionCheckedAt) || e.nutritionCheckedAt>updatedAt) return false;
+  if (f.parts) {
+    if (e.nutrition!=='recipe' || e.allergens!=='ingredients') return false;
+  } else if (e.nutrition!=='sr28' || e.allergens!=='manual' || !/^\d{5}$/.test(f.id)) return false;
+  const {sourceCheckedAt, collectedAt}=p;
+  if (p.kind==='estimate') {
+    return e.price===(f.parts?'recipeCost':'assumption') && (f.parts || p.packageGrams===100)
+      && sourceCheckedAt===null && collectedAt===null;
+  }
+  if (e.price!=='listing' || p.seller==='sr28') return false;
+  if (collectedAt!==null && (!collectedAt || !date(collectedAt) || collectedAt>p.checked)) return false;
+  return sourceCheckedAt===null || (!!sourceCheckedAt && date(sourceCheckedAt) && sourceCheckedAt<=(collectedAt??p.checked));
+}
+
+// Keep historical menu observations for the existing planner, but do not
+// present them as confirmation by the vendor.
+export function priceDates(food:Food) {
+  const p=food.price;
+  if (!p || p.kind) return '';
+  return [
+    p.sourceCheckedAt ? 'Nguồn kiểm tra '+p.sourceCheckedAt : 'Chưa rõ ngày nguồn kiểm tra',
+    p.collectedAt && 'Thu thập '+p.collectedAt,
+    'EcoFit rà soát '+p.checked,
+  ].filter(Boolean).join(' · ');
+}
+
 export function isCatalog(value:unknown): value is Catalog {
   const c=value as Catalog;
   if (!c || c.region!=='VN-DN' || !Number.isSafeInteger(c.version) || c.version<2 ||
-      !date(c.updatedAt) || !c.sources || !Object.hasOwn(c.sources,'sr28') ||
+      (c.version>=5 ? c.schemaVersion!==1 : c.schemaVersion!==undefined) ||
+      !date(c.updatedAt) || !c.sources || Array.isArray(c.sources) || !Object.hasOwn(c.sources,'sr28') ||
       !Object.values(c.sources).every(url=>text(url)&&url.startsWith('https://')) ||
       !Array.isArray(c.foods) || !c.foods.length) return false;
   const index=new Map<string, Food>();
@@ -67,6 +106,8 @@ export function isCatalog(value:unknown): value is Catalog {
         (p.observed!==null && (!date(p.observed)||p.observed>p.checked)) ||
         (f.parts ? p.unit!=='portion'||p.packageGrams!==null :
           p.unit!=='package'||p.packageGrams===null||!positive(p.packageGrams)))) return false;
+    if (c.schemaVersion===1 && (!validEvidence(f,c.updatedAt) ||
+        new Set(f.allergens).size!==f.allergens.length || f.id!==f.id.trim())) return false;
     index.set(f.id,f);
   }
   for (const f of c.foods) {
@@ -78,6 +119,19 @@ export function isCatalog(value:unknown): value is Catalog {
       if (Math.abs(total-f[key])>0.00501) return false;
     }
     if (f.parts.some(p=>index.get(p.id)!.allergens.some(a=>!f.allergens.includes(a)))) return false;
+    if (c.schemaVersion===1) {
+      if (new Set(f.parts.map(p=>p.id)).size!==f.parts.length ||
+          f.allergens.some(a=>!f.parts!.some(p=>index.get(p.id)!.allergens.includes(a)))) return false;
+      if (f.evidence?.price==='recipeCost') {
+        let cost=0;
+        for (const part of f.parts) {
+          const price=index.get(part.id)!.price;
+          if (!price?.packageGrams) return false;
+          cost+=price.vnd*part.grams/price.packageGrams;
+        }
+        if (Math.ceil(cost/500)*500!==f.price?.vnd) return false;
+      }
+    }
   }
   return true;
 }
@@ -169,7 +223,7 @@ export function journalFood(catalog:Catalog,f:Food):JournalFood {
     source:{
       title:(f.parts?'EcoFit v'+catalog.version+' · '+f.name+' · công thức ước tính từ USDA SR28':
         'USDA SR28 · '+f.id+' · '+f.source).slice(0,200),
-      url:catalog.sources.sr28,accessedAt:catalog.updatedAt,
+      url:catalog.sources.sr28,accessedAt:f.evidence?.nutritionCheckedAt??catalog.updatedAt,
     },
   };
 }

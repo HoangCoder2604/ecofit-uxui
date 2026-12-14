@@ -1,6 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const seed=require('../src/data/foods.json');
+const nextVersion=seed.version+1;
 const api=require('../src/services/foodCatalog.ts');
 const {isCatalog,portion,searchFoods,refreshCatalog}=api;
 const {initializeApp,deleteApp}=require('firebase/app');
@@ -42,12 +43,12 @@ test('corrupt cache, offline, invalid snapshot and rollback keep last valid vers
   const load=cb=>refreshCatalog(seed,store,k,c=>active=c,cb);
   await store.setItem(k,'bad json');
   await load();assert.equal(active,seed);
-  assert.equal(await load(async()=>({...seed,version:5})),'updated');
+  assert.equal(await load(async()=>({...seed,version:nextVersion})),'updated');
   assert.equal(await load(async()=>{throw Error()}),'offline');
-  assert.equal(active.version,5);
+  assert.equal(active.version,nextVersion);
   assert.equal(await load(async()=>null),'invalid');
   assert.equal(await load(async()=>seed),'older');
-  assert.equal(active.version,5);
+  assert.equal(active.version,nextVersion);
 });
 
 test('Firestore emulator: verified get only, update cache and never write from client',
@@ -73,7 +74,7 @@ test('Firestore emulator: verified get only, update cache and never write from c
   }
   const result=await fetch('http://127.0.0.1:'+port+'/v1/projects/'+projectId+'/databases/(default)/documents/food_catalog/da-nang',
     {method:'PATCH',headers:{Authorization:'Bearer owner','Content-Type':'application/json'},
-    body:JSON.stringify(encode({...seed,version:5}).mapValue)});
+    body:JSON.stringify(encode({...seed,version:nextVersion}).mapValue)});
   assert.equal(result.status,200);
   const db=client('verified',true);
   const ref=db=>sdk.doc(db,'food_catalog','da-nang');
@@ -87,16 +88,16 @@ test('Firestore emulator: verified get only, update cache and never write from c
   require('node:vm').compileFunction(js,['exports','require'])(store,key=>modules[key]);
   const versions=[];
   assert.equal(await store.loadCatalog(c=>versions.push(c.version),db),'updated');
-  assert.deepEqual(versions,[4,5]);
+  assert.deepEqual(versions,[seed.version,nextVersion]);
   assert.throws(()=>store.loadCatalog(()=>{},{app:{options:{projectId:'real'}}}));
   await store.loadCatalog(c=>versions.push(c.version));
-  assert.equal(versions.at(-1),4);
+  assert.equal(versions.at(-1),seed.version);
   auth.currentUser.emailVerified=true;
   assert.equal(await store.loadCatalog(c=>versions.push(c.version)),'updated');
-  assert.equal(versions.at(-1),5);
+  assert.equal(versions.at(-1),nextVersion);
   await sdk.disableNetwork(db);
   assert.equal(await store.loadCatalog(c=>versions.push(c.version)),'offline');
-  assert.equal(versions.at(-1),5);
+  assert.equal(versions.at(-1),nextVersion);
   await sdk.enableNetwork(db);
   for(const other of [client('guest'),client('pending',false)])
     await assert.rejects(sdk.getDocFromServer(ref(other)),{code:'permission-denied'});

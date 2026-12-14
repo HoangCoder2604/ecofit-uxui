@@ -83,7 +83,7 @@ export function BudgetPlanner({uid,fields,target,paused,back,onPick}:Props){
             <Text style={{...title,color:c.accent}}>{money(cost)}</Text>
           </View>
           <Text style={title}>{f.name}</Text>
-          <Text style={small}>{sourceLabel(f)}{f.price?.observed&&!f.price.kind?' · '+f.price.observed:''} · {Math.round(f.calories*count)} kcal · {f.grams*count} g</Text>
+          <Text style={small}>{sourceLabel(f)}{f.price?.observed&&!f.price.kind?' · Giá tham khảo '+f.price.observed:''} · {Math.round(f.calories*count)} kcal · {f.grams*count} g</Text>
           {f.parts&&f.price?.seller==='ecofit'&&<Text style={small}>{f.parts.map(p=>catalog.foods.find(x=>x.id===p.id)?.name+' '+p.grams*count+' g').join(', ')}</Text>}
           {ready&&<PriceEditor food={f} save={save}/>}
           {onPick&&button('Điền vào nhật ký',()=>onPick({food:journalFood(catalog,f),quantityGrams:f.grams*count},i))}

@@ -6,7 +6,7 @@ const seed=require('../src/data/foods.json');
 const get=(c,id)=>c.foods.find(f=>f.id===id);
 const opts={today:'2026-12-13',unrestricted:true,budget:70000,buyOnly:false,target:1740};
 const plan=(o={},c=seed)=>suggest(c,{...opts,...o});
-test('v4 preserves listed prices, labels estimates and derives recipe costs',()=>{
+test('catalog preserves listed prices, labels estimates and derives recipe costs',()=>{
   assert.ok(isCatalog(seed));
   assert.deepEqual(applyPrices(seed,{}),seed);
   assert.equal(get(seed,'20444').price.packageGrams,5000);

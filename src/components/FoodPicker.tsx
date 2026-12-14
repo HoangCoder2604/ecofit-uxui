@@ -5,7 +5,7 @@ import type {Firestore} from 'firebase/firestore';
 import {useFoodPrices} from '../services/useFoodPrices';
 import {sourceLabel} from '../services/budget';
 import {PriceEditor} from './PriceEditor';
-import {formatPriceInput, readPriceRange, journalFood, portion, searchFoods, roles, states, type Food} from '../services/foodCatalog';
+import {formatPriceInput, readPriceRange, journalFood, portion, priceDates, searchFoods, roles, states, type Food} from '../services/foodCatalog';
 
 function price(f:Food) {
   const p=f.price;
@@ -94,7 +94,8 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
       <Text style={{color:c.muted}}>{item.parts
         ? 'Công thức EcoFit ước tính, không phải số đo của quán. '+item.parts.map(p=>catalog.foods.find(f=>f.id===p.id)?.name+' '+p.grams+' g').join(', ')
         : 'USDA SR28 · '+item.id+' · '+item.source}</Text>
-      <Text style={{color:c.muted}}>{price(item)}{item.price && !item.price.kind && (' · '+(item.price.observed ?? 'chưa rõ ngày báo giá'))}</Text>
+      <Text style={{color:c.muted}}>{price(item)}</Text>
+      {item.price && !item.price.kind && <Text style={{color:c.muted,fontSize:13}}>{priceDates(item)}</Text>}
       {item.price?.kind==='estimate'&&<Text style={{color:c.muted}}>{item.parts?'Chi phí nguyên liệu dùng cho một suất, chưa tính điện, gas và hao hụt.':'Mức dự trù cho 100 g, chưa có báo giá trực tiếp.'}</Text>}
       {ready&&<PriceEditor food={item} save={save}/>}
       {!!error&&<Text style={{color:c.text}}>{error}</Text>}

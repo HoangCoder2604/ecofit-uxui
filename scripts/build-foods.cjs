@@ -59,9 +59,14 @@ const sources = {
   choux:'https://gapmon.com/quan/xoi-me-choux-nguyen-hoang/menu/',
   ly:'https://gapmon.com/quan/com-ga-9-ly-ngo-van-so/'
 };
+const menuCollections={
+  hanh:'2026-10-27',cuon203:'2026-10-27',sen:'2026-10-04',daHuong:'2026-10-27',
+  bich:'2026-10-27',choux:'2026-10-03',ly:'2026-10-27',
+};
 function quote(seller,vnd,unit='portion',packageGrams=null) {
-  const observed={hanh:"2026-10-27",cuon203:"2026-10-27",sen:"2026-10-04",daHuong:'2026-10-27',bich:'2026-10-27',choux:'2026-10-03',ly:'2026-09-27'};
-  return {seller,vnd,unit,packageGrams,observed:observed[seller]??null,checked:date};
+  // Preserve the earlier v4 date for ga-xe until its price is rechecked.
+  const observed=seller==='ly'?'2026-09-27':menuCollections[seller]??null;
+  return {seller,vnd,unit,packageGrams,observed,checked:date};
 }
 const find=id=>foods.find(f=>f.id===id);
 for(const [id,amount] of Object.entries({'11205':28,'11003':22,'11250':35,'11220':30,'11503':20,'11116':25,'11593':28,'11024':35})) {
@@ -146,7 +151,24 @@ for (const food of foods) {
   food.allergenStatus = 'unverified';
 }
 require('./prices-danang.cjs')(foods,sources,date);
-const catalog={version:4,region:'VN-DN',updatedAt:date,sources,foods};
+// This is a schema change. Do not advance any observation date on rebuild.
+for (const food of foods) {
+  const p=food.price;
+  const listed=p.kind!=='estimate';
+  food.evidence={
+    nutrition:food.parts?'recipe':'sr28',
+    nutritionCheckedAt:date,
+    allergens:food.parts?'ingredients':'manual',
+    price:listed?'listing':food.parts?'recipeCost':'assumption',
+  };
+  // A menu page reports a source check and a later collection. Neither
+  // establishes the day on which the merchant changed the listed price.
+  p.sourceCheckedAt=menuCollections[p.seller]?'2026-09-14':null;
+  p.collectedAt=menuCollections[p.seller]??null;
+}
+const catalog={schemaVersion:1,version:5,region:'VN-DN',updatedAt:date,sources,foods};
+const {isCatalog}=require('./load-typescript.cjs')('src/services/foodCatalog.ts');
+assert.ok(isCatalog(catalog),'Invalid catalog. Existing foods.json was not overwritten.');
 fs.mkdirSync('src/data',{recursive:true});
 fs.writeFileSync('src/data/foods.json',JSON.stringify(catalog,null,2)+'\n');
 console.log({count:foods.length, priced:foods.filter(f=>f.price).length});
