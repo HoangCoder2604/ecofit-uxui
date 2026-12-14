@@ -3,7 +3,7 @@ import { addDoc, collection, deleteDoc, doc, onSnapshot, query, where, serverTim
 import { auth } from "./auth";
 import { db } from "./firebase";
 
-import { validateMealInput, type MealInput } from './foodCalculations';
+import { calculateMeal, validateMealInput, type MealInput } from './foodCalculations';
 export type { MealInput, MealType } from './foodCalculations';
 export type MealEntry = MealInput & { id: string; dateKey: string; createdAt?: unknown };
 export type MealTotals = { calories: number; proteinGrams: number; carbsGrams: number; fatGrams: number; count: number };
@@ -12,30 +12,37 @@ import { vietnamDateKey } from "./vietnamDate";
 
 /** Legacy name kept for App.tsx; always returns a Vietnam calendar date. */
 export const localDateKey = vietnamDateKey;
-function verifiedUid(): string {
+function verifiedUid(expectedUid?:string): string {
   const user = auth.currentUser;
   if (!user || !user.emailVerified) throw new Error("Bạn cần đăng nhập bằng email đã xác minh.");
+  if(expectedUid!==undefined && user.uid!==expectedUid) throw new Error('Phiên đăng nhập đã thay đổi.');
   return user.uid;
 }
-export async function addMeal(input: MealInput): Promise<string> {
-  const uid = verifiedUid();
+function mealPayload(input:MealInput){return input.items?{name:input.name,mealType:input.mealType,items:input.items}:input;}
+export function mealEntryFromData(id:string,data:Record<string,unknown>):MealEntry {
+  return {...data,...(data.items!==undefined?calculateMeal(data.items as NonNullable<MealInput['items']>):{}),id} as MealEntry;
+}
+export async function addMeal(input: MealInput, expectedUid?:string): Promise<string> {
+  const uid = verifiedUid(expectedUid);
   const values = validateMealInput(input);
   const created = await addDoc(collection(db, "users", uid, "meal_logs"), {
-    ...values,
+    ...mealPayload(values),
     dateKey: localDateKey(), createdAt: serverTimestamp(),
   });
   return created.id;
 }
-export async function updateMeal(id: string, input: MealInput): Promise<void> {
-  const uid = verifiedUid();
+export async function updateMeal(id: string, input: MealInput, expectedUid?:string): Promise<void> {
+  const uid = verifiedUid(expectedUid);
   if (!id || id.includes('/')) throw new Error('Mã bản ghi không hợp lệ.');
   const values = validateMealInput(input);
   const ref = doc(db, 'users', uid, 'meal_logs', id);
   await runTransaction(db, async transaction => {
     const snapshot = await transaction.get(ref);
     if (!snapshot.exists()) throw new Error('Món ăn đã bị xóa. Hãy tải lại nhật ký.');
+    verifiedUid(uid);
     const old = snapshot.data();
-    transaction.set(ref, {...values,dateKey:old.dateKey,createdAt:old.createdAt,updatedAt:serverTimestamp()});
+    if(Array.isArray(old.items) && !values.items)throw new Error('Bữa nhiều nguyên liệu cần được sửa theo từng nguyên liệu.');
+    transaction.set(ref, {...mealPayload(values),dateKey:old.dateKey,createdAt:old.createdAt,updatedAt:serverTimestamp()});
   });
 }
 export async function deleteMeal(id: string): Promise<void> {
@@ -45,13 +52,22 @@ export function subscribeMeals(uid: string, dateKey: string, onData: (items: Mea
   if (verifiedUid() !== uid) throw new Error("Không được đọc nhật ký người khác.");
   const q = query(collection(db, "users", uid, "meal_logs"), where("dateKey", "==", dateKey));
   return onSnapshot(q, snapshot => {
-    const rows = snapshot.docs.map(d => ({ ...(d.data() as Omit<MealEntry, "id">), id: d.id }));
+    const rows: MealEntry[] = [];
+    try {
+      for(const doc of snapshot.docs) {
+        const data=doc.data();
+        rows.push(mealEntryFromData(doc.id,data));
+      }
+    } catch {
+      onError(new Error('Dữ liệu thành phần bữa ăn không hợp lệ.'));
+      return;
+    }
     rows.sort((a,b) => (a.createdAt as any)?.seconds - (b.createdAt as any)?.seconds || 0);
     onData(rows);
   }, onError);
 }
-export function mealTotals(items: MealEntry[]): MealTotals {
-  return items.reduce((total, meal) => ({
+export function mealTotals(items: Pick<MealEntry, "calories"|"proteinGrams"|"carbsGrams"|"fatGrams">[]): MealTotals {
+  return items.reduce<MealTotals>((total, meal) => ({
     calories: total.calories + meal.calories,
     proteinGrams: total.proteinGrams + meal.proteinGrams,
     carbsGrams: total.carbsGrams + meal.carbsGrams,
