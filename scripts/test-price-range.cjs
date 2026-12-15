@@ -1,8 +1,9 @@
+const load=require('./load-typescript.cjs');
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const seed=require('../src/data/foods.json');
 const {formatPriceInput,readPriceRange,searchFoods}=require('../src/services/foodCatalog.ts');
-const {applyPrices}=require('../src/services/budget.ts');
+const {applyPrices}=load('src/services/budget.ts');
 
 test('format Vietnamese amounts while typing, pasting and clearing',()=>{
   for(const [value,result] of [['',''],['0','0'],['0030000','30.000'],['30.0000','300.000'],
@@ -14,7 +15,7 @@ test('both bounds required, reversed rejected, equality accepted, clear restores
   }
   assert.deepEqual(readPriceRange('30.000','30.000').range,{min:30000,max:30000});
   assert.deepEqual(readPriceRange('',''),{});
-  assert.equal(searchFoods(seed,'',readPriceRange('','').range).length,232);
+  assert.equal(searchFoods(seed,'',readPriceRange('','').range).length,seed.foods.length);
 });
 test('range includes both endpoints and searches all roles with original pack prices',()=>{
   const all=searchFoods(seed,'',{min:0,max:99999999});
@@ -31,7 +32,9 @@ test('range includes both endpoints and searches all roles with original pack pr
 test('personal prices override originals, missing prices never match zero',()=>{
   const local=applyPrices(seed,{'com-trung:portion':51000});
   assert.ok(searchFoods(local,'com chien trung',{min:50000,max:52000}).some(f=>f.id==='com-trung'));
-  assert.equal(searchFoods(local,'com chien trung',{min:0,max:25000}).length,0);
+  const low=searchFoods(local,'com chien trung',{min:0,max:25000});
+  assert.ok(!low.some(f=>f.id==='com-trung'));
+  assert.ok(low.some(f=>f.id==='com-trung-dau'));
   const partial={...seed,foods:[{...seed.foods[0],price:null}]};
   assert.equal(searchFoods(partial,'',{min:0,max:10000}).length,0);
   assert.equal(searchFoods(partial,'').length,1);

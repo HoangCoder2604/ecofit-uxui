@@ -75,7 +75,7 @@ it('real editor enforces the supported food count and enables adding again after
   ui.click('Thêm '+catalog[0].name);ui.click('Lưu bữa ăn');assert.equal(ui.saved().items.length,calc.MAX_MEAL_ITEMS);
 });
 
-it('all 232 AI-01 foods become editable multi-food snapshots, including dry and prepared dishes',()=>{
+it('all AI-01 foods become editable multi-food snapshots, including dry and prepared dishes',()=>{
   const source=require('../src/data/foods.json');const api=load('src/services/foodCatalog.ts');
   for(const f of source.foods){
     const food=api.journalFood(source,f);const draft=drafts.draftFromSelection({food,quantityGrams:f.grams},f.id);

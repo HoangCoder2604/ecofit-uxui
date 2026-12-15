@@ -59,9 +59,14 @@ const sources = {
   choux:'https://gapmon.com/quan/xoi-me-choux-nguyen-hoang/menu/',
   ly:'https://gapmon.com/quan/com-ga-9-ly-ngo-van-so/'
 };
+const menuCollections={
+  hanh:'2026-10-27',cuon203:'2026-10-27',sen:'2026-10-04',daHuong:'2026-10-27',
+  bich:'2026-10-27',choux:'2026-10-03',ly:'2026-10-27',
+};
 function quote(seller,vnd,unit='portion',packageGrams=null) {
-  const observed={hanh:"2026-10-27",cuon203:"2026-10-27",sen:"2026-10-04",daHuong:'2026-10-27',bich:'2026-10-27',choux:'2026-10-03',ly:'2026-09-27'};
-  return {seller,vnd,unit,packageGrams,observed:observed[seller]??null,checked:date};
+  // Preserve the earlier v4 date for ga-xe until its price is rechecked.
+  const observed=seller==='ly'?'2026-09-27':menuCollections[seller]??null;
+  return {seller,vnd,unit,packageGrams,observed,checked:date};
 }
 const find=id=>foods.find(f=>f.id===id);
 for(const [id,amount] of Object.entries({'11205':28,'11003':22,'11250':35,'11220':30,'11503':20,'11116':25,'11593':28,'11024':35})) {
@@ -141,12 +146,46 @@ dish('com-xiu','Cơm thịt xíu ốp la','20445:200 10061:75 01128:46 16123:6 1
 
 const drinks = new Set(['sua-dau','cam','chanh','chanh-day','ca-phe-sua','bac-xiu','dau-xanh','dau-nanh-203']);
 const sides = new Set(['op-la','com-them','banh-beo']);
+const originalCount=foods.length;
+const updatedAt='2026-12-14';
+require('./student-foods.cjs')({group,dish,drinks,sides});
+// Pork and ham are proxies for the topping. Only the price is from the bakery.
+dish('bm-cha-bong','Bánh mì chà bông dăm bông','18029:70 10061:20 07029:15 19335:3');
 for (const food of foods) {
   food.role = !food.parts ? 'ingredient' : drinks.has(food.id) ? 'drink' : sides.has(food.id) ? 'side' : 'main';
   food.allergenStatus = 'unverified';
 }
-require('./prices-danang.cjs')(foods,sources,date);
-const catalog={version:4,region:'VN-DN',updatedAt:date,sources,foods};
+const refuse=new Map(rows('FOOD_DES').map(row=>[row[0],Number(row[8])]));
+require('./prices-danang.cjs')(foods,sources,date,refuse);
+// Keep the original ingredient, recipe and price review dates for the v5 rows.
+for (const [index,food] of foods.entries()) {
+  const p=food.price;
+  const reviewed=index<originalCount?date:updatedAt;
+  // The team re-read the seven historical menus on 14 Dec. Preserve both
+  // the vendor's source check and observation date for the expiry policy.
+  if(!p.product) p.checked=menuCollections[p.seller]||p.conversion||p.benchmark?'2026-12-14':reviewed;
+  if(p.kind==='estimate' && food.parts){
+    for(const part of food.parts){
+      const checked=find(part.id).price.checked;
+      if(checked>p.checked) p.checked=checked;
+    }
+  }
+  const listed=p.kind!=='estimate';
+  food.evidence={
+    nutrition:food.parts?'recipe':'sr28',
+    nutritionCheckedAt:reviewed,
+    allergens:food.parts?'ingredients':'manual',
+    price:listed?'listing':food.parts?'recipeCost':p.conversion?'conversion':p.benchmark?'benchmark':'assumption',
+  };
+  // A menu page reports a source check and a later collection. Neither
+  // establishes the day on which the merchant changed the listed price.
+  p.sourceCheckedAt=menuCollections[p.seller]?'2026-09-14':null;
+  p.collectedAt=menuCollections[p.seller]??null;
+}
+const catalog={schemaVersion:1,version:11,region:'VN-DN',updatedAt,sources,foods};
+const {isCatalog,reviewScope}=require('./load-typescript.cjs')('src/services/foodCatalog.ts');
+for(const food of foods) food.allergenReview={scope:reviewScope(food),checkedAt:'2026-12-14'};
+assert.ok(isCatalog(catalog),'Invalid catalog. Existing foods.json was not overwritten.');
 fs.mkdirSync('src/data',{recursive:true});
 fs.writeFileSync('src/data/foods.json',JSON.stringify(catalog,null,2)+'\n');
 console.log({count:foods.length, priced:foods.filter(f=>f.price).length});

@@ -1,0 +1,20 @@
+{
+  "status": "blocked",
+  "imageCount": 0,
+  "counts": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "classes": {},
+  "errors": [],
+  "reasons": [
+    "No real photos, labels or usage permissions have been supplied.",
+    "Fewer than 3 reviewed classes."
+  ],
+  "trainedModel": false,
+  "limitations": [
+    "File signatures and hashes are checked; actual food labels, image quality and usage permissions require human review.",
+    "Readiness minimums are project experiment entry criteria, not evidence of recognition accuracy."
+  ]
+}

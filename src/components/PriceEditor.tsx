@@ -2,7 +2,7 @@ import React,{useState} from 'react';
 import {Modal,View,Text,TextInput,Pressable} from 'react-native';
 import {useTheme} from '../design/theme';
 import type {Food} from '../services/foodCatalog';
-import {validPrice} from '../services/budget';
+import {priceUnit,validPrice} from '../services/budget';
 
 export function PriceEditor({food,save}:{food:Food;save:(food:Food,value:number|null)=>Promise<boolean>}){
   const {colors:c}=useTheme();
@@ -33,7 +33,7 @@ export function PriceEditor({food,save}:{food:Food;save:(food:Food,value:number|
       <View style={{flex:1,paddingHorizontal:18,paddingTop:55,backgroundColor:'rgba(0,0,0,0.55)'}}>
         <View style={{backgroundColor:c.surface,padding:18,gap:10,borderRadius:18}}>
         <Text style={{fontSize:18,fontWeight:'700',color:c.text}}>{food.name}</Text>
-      <Text style={{color:c.text}}>Giá trên máy (đ / {p.unit==='portion'?'suất':p.packageGrams+' g'})</Text>
+      <Text style={{color:c.text}}>Giá trên máy (đ / {priceUnit(food)})</Text>
       <TextInput accessibilityLabel="Giá cá nhân" keyboardType="number-pad" selectTextOnFocus autoFocus
         value={draft} onChangeText={v=>{if(/^\d{0,8}$/.test(v))setDraft(v);}}
         style={{padding:12,borderRadius:10,backgroundColor:c.input,color:c.text}}/>

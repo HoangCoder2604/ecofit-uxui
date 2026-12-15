@@ -46,8 +46,8 @@ const frontend=file.statements.find(n=>n.name?.text==='Frontend');
 const declarations=frontend.body.statements.filter(ts.isVariableStatement).flatMap(n=>[...n.declarationList.declarations]);
 const effects=frontend.body.statements.filter(ts.isExpressionStatement).map(n=>n.expression).filter(ts.isCallExpression).filter(n=>n.expression.getText(file)==='useEffect');
 function compile(expr,ctx){ctx.module={exports:null};vm.runInNewContext(ts.transpileModule('module.exports='+expr,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,ctx);return ctx.module.exports;}
-function daily(status='ready'){
-  const f=feeds(),state={},ctx={authUser:{uid:'alice',emailVerified:true},profileStatus:status,sessionUid:{current:'alice'},dateKey:'2026-12-14',loadErrorMessage,watchJournalDay:f.api.watchJournalDay};
+function daily(status='ready',readOnly=false){
+  const f=feeds(),state={},ctx={readOnly,authUser:{uid:'alice',emailVerified:true},profileStatus:status,sessionUid:{current:'alice'},dateKey:'2026-12-14',loadErrorMessage,watchJournalDay:f.api.watchJournalDay};
   for(const name of ['Meals','WaterEntries','JournalLoaded','JournalReadError'])ctx['set'+name]=v=>state[name]=v;
   const expr=effects.find(e=>e.arguments[0].getText(file).includes('setMeals([]); setWaterEntries([]); setJournalLoaded(false)')).arguments[0].getText(file);
   const stop=compile(expr,ctx)();return {f,state,ctx,stop};
@@ -62,7 +62,7 @@ test('actual journal effect waits for profile, reports error without fake empty 
 test('actual history effect retries the selected old day and ignores closed-dialog responses',()=>{
   const expr=effects.find(e=>e.arguments[0].getText(file).includes('if (!journalListOpen ||')).arguments[0].getText(file);
   let data,error,unsubscribed=0;const state={};
-  const ctx={watchLoad,loadErrorMessage,journalListOpen:'meal',historyDateKey:'2026-12-13',authUser:{uid:'alice',emailVerified:true},sessionUid:{current:'alice'},
+  const ctx={readOnly:false,watchLoad,loadErrorMessage,journalListOpen:'meal',historyDateKey:'2026-12-13',authUser:{uid:'alice',emailVerified:true},sessionUid:{current:'alice'},
     subscribeMeals:(uid,date,d,e)=>{assert.equal(date,'2026-12-13');data=d;error=e;return()=>unsubscribed++;}};
   for(const name of ['HistoryMeals','HistoryWater','HistoryLoaded','HistoryError'])ctx['set'+name]=v=>state[name]=v;
   const effect=compile(expr,ctx);effect();error({code:'unavailable'});assert.match(state.HistoryError,/kết nối/);assert.equal(state.HistoryLoaded,true);
@@ -70,7 +70,7 @@ test('actual history effect retries the selected old day and ignores closed-dial
   stop();data([{id:'late'}]);assert.equal(state.HistoryMeals[0].id,'yesterday');assert.equal(unsubscribed,2);
 });
 function profile(write){
-  const ctx={authUser:{uid:'alice',emailVerified:true},sessionUid:{current:'alice'},profileSaveRequest:{current:null},profileStatus:'ready',profileLoading:false,verified:true,
+  const ctx={readOnly:false,deviceProfile:{save:async()=>{}},authUser:{uid:'alice',emailVerified:true},sessionUid:{current:'alice'},profileSaveRequest:{current:null},profileStatus:'ready',profileLoading:false,verified:true,
     data:{fields:{goal:'maintain',sex:'male',birthDate:'2000-01-01',dailyBudgetVnd:'70000',allergyStatus:'none',avoidedFoods:''}},
     isHealthGoal:()=>true,measurement:Number,getMetrics:()=>({heightCm:175,weightKg:70,activityFactor:1.55}),
     saveHealthProfile:write,firebaseErrorMessage:e=>e.message,setGoalPickerOpen:()=>{},setVerificationOpen:()=>{},showToast:()=>{},patch:v=>ctx.savedPatch=v,
@@ -89,4 +89,16 @@ test('actual profile save rejects duplicate taps and late completion from old ac
   let finish,writes=0;const f=profile(()=>{writes++;return new Promise(r=>finish=r);});
   const first=f.saveHealth(true);assert.equal(f.ctx.profileLoading,true);assert.equal(await f.saveHealth(true),false);assert.equal(writes,1);
   f.ctx.sessionUid.current='bob';f.ctx.profileSaveRequest.current=null;f.ctx.profileLoading=false;finish();assert.equal(await first,false);assert.equal(f.ctx.savedPatch,undefined);assert.equal(f.ctx.profileLoading,false);
+});
+
+test('offline cached profile opens no daily listeners and blocks profile changes',async()=>{
+  const day=daily('ready',true);
+  assert.equal(Object.keys(day.f.channels).length,0);
+  assert.equal(day.state.JournalLoaded,false);
+  let writes=0;
+  const f=profile(async()=>writes++);
+  f.ctx.readOnly=true;
+  assert.equal(await f.saveHealth(true),false);
+  assert.equal(writes,0);
+  assert.equal(f.ctx.profileSaveRequest.current,null);
 });

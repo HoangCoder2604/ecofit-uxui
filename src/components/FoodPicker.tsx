@@ -3,9 +3,10 @@ import {Keyboard, Platform, Pressable, ScrollView, Text, TextInput, View} from '
 import {useTheme} from '../design/theme';
 import type {Firestore} from 'firebase/firestore';
 import {useFoodPrices} from '../services/useFoodPrices';
-import {sourceLabel} from '../services/budget';
+import {conversionNote,priceNotice,priceUnit,reviewPrices,sourceLabel} from '../services/budget';
+import {vietnamDateKey} from '../services/vietnamDate';
 import {PriceEditor} from './PriceEditor';
-import {formatPriceInput, readPriceRange, journalFood, portion, searchFoods, roles, states, type Food} from '../services/foodCatalog';
+import {allergenDetails, formatPriceInput, readPriceRange, journalFood, portion, priceDates, searchFoods, roles, states, type Food} from '../services/foodCatalog';
 
 export const Vision = __DEV__ && Platform.OS==='android' && process.env.EXPO_PUBLIC_VISION_QA==='1'
   ? (require('./VisionPicker') as typeof import('./VisionPicker')).VisionPicker : null;
@@ -13,10 +14,10 @@ export const Vision = __DEV__ && Platform.OS==='android' && process.env.EXPO_PUB
 function price(f:Food) {
   const p=f.price;
   if (!p) return 'Chưa có giá Đà Nẵng';
-  return sourceLabel(f)+' · '+p.vnd.toLocaleString('vi-VN')+' đ / '+(p.unit==='portion'?'suất':p.packageGrams+' g');
+  return sourceLabel(f)+' · '+p.vnd.toLocaleString('vi-VN')+' đ / '+priceUnit(f);
 }
 export type FoodSelection = {food:ReturnType<typeof journalFood>;quantityGrams:number};
-export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?:Firestore;onPick:(meal:FoodSelection)=>void;onCancel:()=>void}) {
+export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?:Firestore;onPick?:(meal:FoodSelection)=>void;onCancel:()=>void}) {
   const {colors:c}=useTheme();
   const [query,setQuery]=useState('');
   const [scanning,setScanning]=useState(false);
@@ -29,6 +30,10 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
   const [amount,setAmount]=useState('');
   const {catalog,status,save,ready,error}=useFoodPrices(uid,emulator);
   const item=catalog.foods.find(f=>f.id===id);
+  const allergy=useMemo(()=>item?allergenDetails(item,catalog):null,[item,catalog]);
+  const today=vietnamDateKey();
+  const reviews=useMemo(()=>reviewPrices(catalog,today),[catalog,today]);
+  const notice=item?priceNotice(reviews.get(item.id)!):'';
   const results=useMemo(()=>warning?[]:searchFoods(catalog,query,range),[catalog,query,range,warning]);
   const grams=/^\d+([.,]\d+)?$/.test(amount)?Number(amount.replace(',','.')):0;
   const totals=item && grams>0 && grams<=10000 ? portion(item,grams) : null;
@@ -84,7 +89,7 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
         </>}
       </View>
       {warning&&<Text accessibilityLiveRegion="polite" style={{color:c.text}}>{warning}</Text>}
-      {button('Trở lại bữa ăn',onCancel)}
+      {button(onPick?'Trở lại bữa ăn':'Đóng tra cứu',onCancel)}
       {!warning&&<Text accessibilityLiveRegion="polite" style={{color:c.muted}}>{results.length} kết quả · Giá tham khảo tại Đà Nẵng</Text>}
       {results.slice(0,limit).map(f=><Pressable key={f.id} accessibilityRole="button"
         onPress={()=>{select(f.id);setAmount(String(f.grams));}}
@@ -101,11 +106,25 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
       <Text style={{color:c.muted}}>{item.parts
         ? 'Công thức EcoFit ước tính, không phải số đo của quán. '+item.parts.map(p=>catalog.foods.find(f=>f.id===p.id)?.name+' '+p.grams+' g').join(', ')
         : 'USDA SR28 · '+item.id+' · '+item.source}</Text>
-      <Text style={{color:c.muted}}>{price(item)}{item.price && !item.price.kind && (' · '+(item.price.observed ?? 'chưa rõ ngày báo giá'))}</Text>
-      {item.price?.kind==='estimate'&&<Text style={{color:c.muted}}>{item.parts?'Chi phí nguyên liệu dùng cho một suất, chưa tính điện, gas và hao hụt.':'Mức dự trù cho 100 g, chưa có báo giá trực tiếp.'}</Text>}
+      <Text style={{color:c.muted}}>{price(item)}</Text>
+      {item.price?.product && !item.price.kind && <Text style={{color:c.muted}}>Sản phẩm tham khảo · {item.price.product} · Ghi nhận {item.price.observed}</Text>}
+      {item.id==='bm-cha-bong' && <Text style={{color:c.muted}}>Dùng thịt heo quay và đường để ước tính phần chà bông.</Text>}
+      {!!notice && <Text style={{color:c.text}}>{notice}</Text>}
+      {item.price && !item.price.kind && <Text style={{color:c.muted,fontSize:13}}>{priceDates(item)}</Text>}
+      {item.price?.kind==='estimate'&&<Text style={{color:c.muted}}>{item.parts?'Chi phí nguyên liệu dùng cho một suất, chưa tính điện, gas và hao hụt.':conversionNote(item,catalog)||'Mức dự trù cho 100 g, chưa có báo giá trực tiếp.'}</Text>}
       {ready&&<PriceEditor food={item} save={save}/>}
       {!!error&&<Text style={{color:c.text}}>{error}</Text>}
-      <Text style={{color:c.muted}}>Chưa xác minh dị ứng với nơi bán. Thành phần cần lưu ý{item.allergens.length ? ' · '+item.allergens.join(', ') : ' chưa rõ'}</Text>
+      {allergy&&<View style={{borderWidth:1,borderColor:c.border,borderRadius:14,padding:12,gap:6}}>
+        <Text style={{color:c.text,fontWeight:'700'}}>Lưu ý dị ứng · Chưa xác minh</Text>
+        {allergy.warnings.length ? allergy.warnings.map(w=>
+          <Text key={w.label} style={{color:c.text}}>• {w.label}{item.parts?' — '+w.ingredients.join(', '):''}</Text>
+        ) : <Text style={{color:c.text}}>Chưa ghi nhận nhóm gây dị ứng trong dữ liệu hiện có. Vẫn có thể có thành phần chưa rõ.</Text>}
+        {!!allergy.check.length&&<Text style={{color:c.muted}}>Cần kiểm tra nhãn hoặc cách làm của {allergy.check.join(', ')}.</Text>}
+        <Text style={{color:c.muted}}>{allergy.scope==='menu'
+          ? 'Thành phần theo công thức ước tính. Hãy hỏi quán về nguyên liệu, gia vị và nguy cơ tiếp xúc chéo.'
+          : 'Kiểm tra thành phần thực tế và nguy cơ tiếp xúc chéo trước khi dùng.'}</Text>
+        {allergy.checkedAt&&<Text style={{color:c.muted,fontSize:13}}>EcoFit rà soát dữ liệu ngày {allergy.checkedAt}</Text>}
+      </View>}
       <Text style={{color:c.text}}>Khối lượng ăn được (g)</Text>
       <TextInput accessibilityLabel="Khối lượng ăn được theo gam" value={amount} onChangeText={setAmount}
         keyboardType="decimal-pad" selectTextOnFocus style={input}/>
@@ -117,7 +136,7 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
           <Text style={{color:c.onSecondary,fontSize:21,fontWeight:'700'}}>{totals.calories} kcal</Text>
           <Text style={{color:c.onSecondary}}>Đạm {totals.proteinGrams} g · Carb {totals.carbsGrams} g · Béo {totals.fatGrams} g</Text>
         </View>
-        {button('Điền vào nhật ký',()=>onPick({food:journalFood(catalog,item),quantityGrams:grams}),true)}
+        {onPick&&button('Điền vào nhật ký',()=>onPick({food:journalFood(catalog,item),quantityGrams:grams}),true)}
       </> : <Text style={{color:c.text}}>Nhập lượng lớn hơn 0 và không quá 10.000 g.</Text>}
     </>}
   </ScrollView>;
