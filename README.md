@@ -2,7 +2,7 @@
 
 Ứng dụng EcoFit gồm **100 màn hình** và **37 hộp thoại/trạng thái** dựng từ Figma (page *EcoFit V4 • Refined interface*, node `73:2`, file `QCszU0931h1RJ7EvUqfIok`). Đây là tài liệu **thống nhất** cho phiên bản source hiện tại; các hướng dẫn Firebase trước đây được gộp vào đây để tránh thông tin trùng hoặc lỗi thời.
 
-**Trạng thái hiện tại:** Đã có lớp client tích hợp Firebase Authentication (email/mật khẩu, xác minh email, đăng nhập/đăng xuất/khôi phục mật khẩu) và Firestore (hồ sơ, chỉ số cơ thể). Đã kết nối **nhật ký ăn uống và nước uống theo ngày** với Firestore. Các phần luyện tập, giấc ngủ, gợi ý AI và một số màn hình khác vẫn dùng dữ liệu mô phỏng; không xem các giá trị đó là dữ liệu đo thực tế. Không nhầm các chỉ số demo với dữ liệu sức khỏe đã đo.
+**Trạng thái hiện tại:** Đã tích hợp Firebase Authentication (email/mật khẩu, xác minh email, đăng nhập/đăng xuất/khôi phục mật khẩu) và Firestore (hồ sơ, chỉ số cơ thể, cân nặng/tiến độ, nhật ký ăn uống và nước uống theo ngày), cùng bộ gợi ý thực đơn theo ngân sách/dị ứng/macro (`AI-01..AI-05`, danh mục Đà Nẵng v11 gồm 351 mục). Nhánh nhận diện món ăn từ ảnh (`feature/image-02-recognition`) dùng Gemini 3.1 Flash Lite ở chế độ QA nội bộ 18+ (`EXPO_PUBLIC_VISION_QA='1'`, tắt mặc định ở bản phát hành). Các phần luyện tập, giấc ngủ và các tính năng ngoài phạm vi MVP được ẩn hoặc giữ dữ liệu mẫu thiết kế; không nhầm các chỉ số demo với dữ liệu sức khỏe đã đo.
 
 ## 1. Cài đặt & chạy Expo
 
@@ -296,8 +296,18 @@ Luồng có trạng thái tải/lỗi và thử lại, giữ dữ liệu khi lư
 
 Xem [báo cáo QA, lỗi đã sửa, phạm vi kiểm chứng và rà PR](docs/QA_E2E_14_12.md). Bản QA giữ phạm vi MVP; dữ liệu nhật ký được xác nhận từ server, mất kết nối có thử lại và thao tác lưu được chống lặp.
 
-## Sprint 14–15/12: gợi ý thực đơn có kiểm chứng
+## Sprint 14–15/12: gợi ý thực đơn và nghiệm thu thiết bị
 
-Màn ngân sách có ưu tiên cân bằng dinh dưỡng/tiết kiệm, xét kcal và macro, hiển thị phần chưa đạt mục tiêu và kiểm tra lại số liệu trước khi điền form nhật ký. Xem [kết quả task 15/12](docs/AI_15_12.md).
+Màn ngân sách có ưu tiên cân bằng dinh dưỡng/tiết kiệm, xét kcal và macro, hiển thị phần chưa đạt mục tiêu và kiểm tra lại số liệu trước khi điền form nhật ký. Xem [kết quả task 15/12](docs/AI_15_12.md), [báo cáo đánh giá AI-05](docs/AI-05-eval.md) và [biên bản QA thiết bị thật 15/12](docs/QA_Device_15_12.md).
 
-Chạy `npm run test:planner`, `npm run evaluate:planner`, `npm run audit:catalog` để đối chiếu. `npm run prepare:images` hiện báo **blocked**: chưa có ảnh/nhãn/quyền sử dụng; [bộ khung MODEL/IMAGE](datasets/README.md) đã chuẩn bị, chưa huấn luyện model.
+Chạy `npm run test:planner`, `npm run evaluate:planner`, `npm run audit:catalog` để đối chiếu.
+
+## Nhận diện món ăn qua ảnh (IMAGE-01 / IMAGE-02)
+
+Nhóm thống nhất tận dụng **Gemini 3.1 Flash Lite** (`vision/gemini-spec.json`) kết hợp danh mục EcoFit v11 (63 biến thể món ăn thuộc 12 nhóm) và bộ tính dinh dưỡng dùng chung, thay cho việc tự huấn luyện mô hình ML riêng:
+
+- **Đánh giá trên 150 ảnh (`IMAGE-01`):** xem `../ecofit-image-ai/IMAGE-01.7.md` — đạt 95% đúng ở lựa chọn đầu (114/120), 95,83% trong top 3 (115/120), phân biệt 30/30 ảnh đối chứng (`outside` / `nonfood` / ảnh khó), trung vị 3,479 giây.
+- **Tích hợp & QA trên Android (`IMAGE-02`):** xem [hướng dẫn & kết quả kiểm thử IMAGE-02](docs/IMAGE-02.md). Tính năng chỉ bật khi `EXPO_PUBLIC_VISION_QA='1'` trên bản phát triển Android 18+ kết nối máy chủ ghép nối cục bộ (`.\vision\start-qa.ps1` cổng `8791`). Đã kiểm thử 12 nhóm món trên Redmi K20 Pro (11/12 đúng lựa chọn đầu, 1 ca `0fb58bdc` báo `outside`) và trọn luồng nhận diện → chỉnh `0,5 suất` → lưu Firestore → cập nhật Trang chủ/Tiến độ.
+- **Giới hạn & khung tự train (`MODEL`):** không tự huấn luyện model on-device; [bộ khung MODEL/IMAGE](datasets/README.md) (`npm run prepare:images`) được giữ nguyên trạng thái chưa huấn luyện để bảo toàn kiểm thử `test-image-readiness.cjs`. Chưa mở tính năng Gemini ảnh cho bản phát hành công khai hoặc người dùng dưới 18 tuổi.
+
+Cổng kiểm thử tổng hợp sau khi đồng bộ nhánh: `npm run test:core` (`282/282`), `npm run test:all` với Firestore Emulator (`387/387`), `npm run typecheck`, `npm run validate:design` (`100` màn hình, `37` hộp thoại, `500` tài nguyên) và `npm run export:web`.
