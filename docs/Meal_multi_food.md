@@ -31,7 +31,7 @@ Theo sheet phân công:
 - **P1-06**: tính dinh dưỡng theo lượng ăn, dùng kho P1-05.
 - **AI-01**: bổ sung dữ liệu món/thực đơn, giá, nguyên liệu, dị ứng và ngày cập nhật. Hạn 15/12/2026.
 
-Kho AI-01 hiện có 232 mục trong `src/data/foods.json`: nguyên liệu và món chế biến. Nút **Tra cứu thực phẩm** mở kho đầy đủ; chọn một mục sẽ thêm vào danh sách đang nhập. Hai mục gạo/cơm USDA cũ vẫn dùng được để tương thích nhật ký. Nguồn, trạng thái và định lượng mỗi phần được lưu cùng bữa. Dữ liệu món ước tính và giá ước tính cần đọc đúng nhãn nguồn; đây chưa phải chức năng nhận diện món bằng ảnh hay model AI đã huấn luyện.
+Kho [AI-01 v11](AI-01.7.md) có 203 nguyên liệu và 148 món trong `src/data/foods.json`. Nút **Tra cứu thực phẩm** mở kho đầy đủ; chọn một mục sẽ thêm vào danh sách đang nhập. Hai mục gạo/cơm USDA cũ vẫn dùng được để tương thích nhật ký. Nguồn, trạng thái và định lượng mỗi phần được lưu cùng bữa. Dữ liệu món ước tính và giá ước tính cần đọc đúng nhãn nguồn; đây chưa phải chức năng nhận diện món bằng ảnh hay model AI đã huấn luyện.
 
 ## Kiểm thử và triển khai
 

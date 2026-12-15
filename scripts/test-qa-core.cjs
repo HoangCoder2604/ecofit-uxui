@@ -5,7 +5,7 @@ const body=file.statements.find(n=>n.name?.text==='Frontend').body;
 const declarations=body.statements.filter(ts.isVariableStatement).flatMap(n=>[...n.declarationList.declarations]);
 const init=name=>declarations.find(d=>d.name.getText(file)===name).initializer;
 function evaluate(expr,ctx){ctx.module={exports:null};vm.runInNewContext(ts.transpileModule('module.exports='+expr,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,ctx);return ctx.module.exports;}
-function writer(){let finish;const calls=[];const ctx={authUser:{uid:'alice',emailVerified:true},sessionUid:{current:'alice'},journalBusy:false,journalWriteRequest:{current:null},editingMeal:null,selectedMeal:null,
+function writer(){let finish;const calls=[];const ctx={readOnly:false,authUser:{uid:'alice',emailVerified:true},sessionUid:{current:'alice'},journalBusy:false,journalWriteRequest:{current:null},editingMeal:null,selectedMeal:null,
   setJournalError:()=>{},setJournalBusy:()=>{},setMealEditor:()=>{},setEditingMeal:()=>{},setWaterEditor:()=>{},showToast:()=>{},
   addMeal:async(input,uid)=>{calls.push(['meal',uid]);await new Promise(r=>finish=r);},addWater:async(ml,uid)=>{calls.push(['water',uid]);await new Promise(r=>finish=r);}};
   return {ctx,calls,finish:()=>finish(),meal:evaluate(init('recordMeal').getText(file),ctx),water:evaluate(init('recordWater').getText(file),ctx)};
@@ -44,7 +44,7 @@ test('QA: water add and both deletes reject a stale expected account before cont
   await assert.rejects(meal.deleteMeal('id','alice'),/Phiên/);await assert.rejects(water.deleteWater('id','alice'),/Phiên/);await assert.rejects(water.addWater(250,'alice'),/Phiên/);
 });
 test('QA: delete failure keeps the entry, displays a retryable error and releases its lock',async()=>{
-  let error,deleted=0;const ctx={authUser:{uid:'alice',emailVerified:true},sessionUid:{current:'alice'},journalWriteRequest:{current:null},setJournalBusy:()=>{},setHistoryWriteError:v=>error=v,deleteMeal:async(id,uid)=>{assert.equal(uid,'alice');deleted++;throw Error('denied');}};
+  let error,deleted=0;const ctx={readOnly:false,authUser:{uid:'alice',emailVerified:true},sessionUid:{current:'alice'},journalWriteRequest:{current:null},setJournalBusy:()=>{},setHistoryWriteError:v=>error=v,deleteMeal:async(id,uid)=>{assert.equal(uid,'alice');deleted++;throw Error('denied');}};
   const remove=evaluate(init('removeJournalEntry').getText(file),ctx);await remove('meal','id');assert.match(error,/Không xóa/);assert.equal(deleted,1);assert.equal(ctx.journalWriteRequest.current,null);
 });
 test('QA: server queries ignore startup cache and pending local writes; disconnect becomes retryable',()=>{
@@ -92,4 +92,18 @@ test('QA auth: register sends verification and clears its temporary session even
 test('QA: logout and re-login with the same UID cannot let an old save close a new form',async()=>{
   const f=writer();let closed=0;f.ctx.setMealEditor=()=>closed++;
   const pending=f.meal({name:'old'});f.ctx.journalWriteRequest.current={};f.finish();await pending;assert.equal(closed,0);
+});
+
+test('offline journal blocks meal, water and delete before acquiring a write lock',async()=>{
+  const f=writer(), errors=[];
+  Object.assign(f.ctx,{readOnly:true,setJournalError:m=>errors.push(m),setHistoryWriteError:m=>errors.push(m)});
+  await f.meal({name:'test'});
+  await f.water(250);
+  const remove=evaluate(init('removeJournalEntry').getText(file),f.ctx);
+  await remove('meal','id');
+  await remove('water','id');
+  assert.equal(errors.length,4);
+  for(const error of errors)assert.match(error,/kết nối mạng/);
+  assert.equal(f.calls.length,0);
+  assert.equal(f.ctx.journalWriteRequest.current,null);
 });

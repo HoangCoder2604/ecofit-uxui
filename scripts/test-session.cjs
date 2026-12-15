@@ -13,9 +13,11 @@ const tick=()=>new Promise(setImmediate);
 function boot(account,read) {
   const state={History:[9],fields:{}};
   const ctx={...load('src/services/sessionState.ts'),...load('src/services/profileModel.ts'),
-    loaded:true,profileSaveRequest:{current:null},journalWriteRequest:{current:null},sessionUid:{current:null},pending:{current:null},scrollPositions:{current:{}},
+    loaded:true,profileStatus:'idle',profileSaveRequest:{current:null},journalWriteRequest:{current:null},sessionUid:{current:null},pending:{current:null},scrollPositions:{current:{}},
     setTimeout,clearTimeout,profileRetry:0,useEffect:f=>f(),observeAuth:f=>{state.change=f;f(account)},
-    ensureUserProfile:async()=>{},getUserProfile:read,patch:v=>Object.assign(state,v),
+    ensureUserProfile:async()=>{},getUserProfile:async()=>({uid:account.uid,...await read()}),patch:v=>Object.assign(state,v),
+    ...load('src/services/profileCache.ts'),NetInfo:{fetch:async()=>({isConnected:true})},
+    deviceProfile:{save:async()=>{},read:async()=>null,clear:async()=>{}},
     clearAccount:()=>{state.fields={};state.choices={};}};
   for(const name of new Set((observe+profile).match(/\bset[A-Z]\w+/g))){
     if(name==='setTimeout')continue;

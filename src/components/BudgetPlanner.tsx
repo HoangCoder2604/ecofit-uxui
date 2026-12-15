@@ -2,7 +2,7 @@ import React,{useMemo,useState} from 'react';
 import {Pressable,ScrollView,Text,TextInput,View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useTheme} from '../design/theme';
-import {money,sourceLabel,suggest,validPrice} from '../services/budget';
+import {money,priceNotice,reviewPrices,sourceLabel,suggest,validPrice} from '../services/budget';
 import {useFoodPrices} from '../services/useFoodPrices';
 import {vietnamDateKey} from '../services/vietnamDate';
 import {journalFood} from '../services/foodCatalog';
@@ -23,6 +23,7 @@ export function BudgetPlanner({uid,fields,target,paused,back,onPick}:Props){
   const restricted=fields.allergyStatus==='avoid'||avoid.length>0;
   const budget=Number(input);
   const today=vietnamDateKey();
+  const reviews=useMemo(()=>reviewPrices(catalog,today),[catalog,today]);
   const {plans,minimum}=useMemo(()=>suggest(catalog,{budget,target,buyOnly,today,
     unrestricted:confirmed&&!restricted}),[catalog,budget,target,buyOnly,today,confirmed,restricted]);
   const plan=plans.length?plans[index%plans.length]:undefined;
@@ -65,7 +66,7 @@ export function BudgetPlanner({uid,fields,target,paused,back,onPick}:Props){
         {button('Tôi có thực phẩm cần tránh',back)}
       </View>:!validPrice(budget)?<Text style={title}>Nhập ngân sách từ 1 đến 99.999.999 đồng.</Text>
       :!plan?<View style={card}><Text style={title}>Chưa ghép được 3 bữa</Text>
-        <Text style={small}>{Number.isFinite(minimum)?'Cần ít nhất '+money(minimum)+' theo giá hiện có. Còn thiếu '+money(minimum-budget)+'.':'Chưa đủ món có giá trong 90 ngày gần đây.'}</Text>
+        <Text style={small}>{Number.isFinite(minimum)?'Cần ít nhất '+money(minimum)+' theo giá hiện có. Còn thiếu '+money(minimum-budget)+'.':'Chưa đủ món có giá hợp lệ trong 90 ngày. Vào Tra cứu thực phẩm để cập nhật giá trên máy.'}</Text>
       </View>:<>
         <View style={{...card,backgroundColor:c.secondary}}>
           <Text style={{color:c.onSecondary,fontWeight:'700'}}>DỰ TOÁN  ·  CÒN {money(budget-plan.total)}</Text>
@@ -74,7 +75,8 @@ export function BudgetPlanner({uid,fields,target,paused,back,onPick}:Props){
             <View style={{height:7,width:`${100*plan.total/budget}%`,backgroundColor:c.primary}}/>
           </View>
           <Text style={{color:c.onSecondary}}>{Math.round(plan.kcal)}{target>0?' / '+Math.round(target):''} kcal · Đạm {macro('proteinGrams')} g · Carb {macro('carbsGrams')} g · Béo {macro('fatGrams')} g</Text>
-          <Text style={{color:c.onSecondary}}>{target>0?'Ưu tiên gần mục tiêu năng lượng, đa dạng món và tiết kiệm.':'Ưu tiên tiết kiệm và đa dạng món.'} {target>0&&Math.round(plan.kcal)<Math.round(target)?'Còn thiếu '+(Math.round(target)-Math.round(plan.kcal))+' kcal.':''}</Text>
+          {target>0&&Math.round(plan.kcal)<Math.round(target)&&
+            <Text style={{color:c.onSecondary,fontWeight:'700'}}>Còn thiếu {Math.round(target)-Math.round(plan.kcal)} kcal so với mục tiêu. {buyOnly?'Thử cho phép tự nấu hoặc đổi ngân sách.':'Bạn có thể đổi thực đơn hoặc điều chỉnh ngân sách.'}</Text>}
           {plans.length>1&&button('Đổi thực đơn',()=>setIndex((index+1)%plans.length),true)}
         </View>
         {plan.meals.map(({food:f,count,cost},i)=><View key={f.id} style={card}>
@@ -83,12 +85,13 @@ export function BudgetPlanner({uid,fields,target,paused,back,onPick}:Props){
             <Text style={{...title,color:c.accent}}>{money(cost)}</Text>
           </View>
           <Text style={title}>{f.name}</Text>
-          <Text style={small}>{sourceLabel(f)}{f.price?.observed&&!f.price.kind?' · '+f.price.observed:''} · {Math.round(f.calories*count)} kcal · {f.grams*count} g</Text>
+          <Text style={small}>{sourceLabel(f)}{f.price?.observed&&!f.price.kind?' · Giá tham khảo '+f.price.observed:''} · {Math.round(f.calories*count)} kcal · {f.grams*count} g</Text>
+          {!!priceNotice(reviews.get(f.id)!) && <Text style={small}>{priceNotice(reviews.get(f.id)!)}</Text>}
           {f.parts&&f.price?.seller==='ecofit'&&<Text style={small}>{f.parts.map(p=>catalog.foods.find(x=>x.id===p.id)?.name+' '+p.grams*count+' g').join(', ')}</Text>}
           {ready&&<PriceEditor food={f} save={save}/>}
           {onPick&&button('Điền vào nhật ký',()=>onPick({food:journalFood(catalog,f),quantityGrams:f.grams*count},i))}
         </View>)}
-        <Text style={small}>Giá tham khảo trong 90 ngày hoặc giá bạn nhập. Tự nấu tính lượng nguyên liệu sử dụng, chưa tính mua nguyên gói, điện, gas, hao hụt hay phí giao hàng. Dinh dưỡng ước tính theo công thức. Hãy kiểm tra lại với nơi bán.</Text>
+        <Text style={small}>Giá theo lần ghi nhận trong 90 ngày hoặc giá bạn nhập. Tự nấu tính lượng nguyên liệu sử dụng, chưa tính mua nguyên gói, điện, gas, hao hụt hay phí giao hàng. Dinh dưỡng ước tính theo công thức. Hãy kiểm tra lại với nơi bán.</Text>
         {button('Xem lại hạn chế ăn uống',()=>setConfirmed(false))}
       </>}
     </ScrollView>
