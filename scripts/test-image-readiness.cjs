@@ -23,5 +23,5 @@ test('IMAGE detects duplicate hashes and capture-group leakage between splits',t
   assert.equal(result.status,'invalid');assert.match(result.errors.join(' '),/duplicate image content/);assert.match(result.errors.join(' '),/leaked across splits/);
 });
 test('AI-01 audit is reproducible and labels unverified data honestly',()=>{
-  const result=require('./audit-ai-catalog.cjs').audit(seed,'2026-12-14');assert.equal(result.structurallyValid,true);assert.equal(result.counts.foods,232);assert.equal(result.counts.verifiedAllergenRecords,0);assert.equal(result.sourcesCheckedOnline,false);assert.ok(result.maxNutritionDifference<=.00501);
+  const result=require('./audit-ai-catalog.cjs').audit(seed,'2026-12-14');assert.equal(result.structurallyValid,true);assert.equal(result.counts.foods,351);assert.equal(result.counts.verifiedAllergenRecords,0);assert.equal(result.sourcesCheckedOnline,false);assert.ok(result.maxNutritionDifference<=.00501);
 });

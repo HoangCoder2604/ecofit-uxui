@@ -31,7 +31,7 @@
       "options": {
         "today": "2026-12-15",
         "unrestricted": true,
-        "budget": 31000,
+        "budget": 34000,
         "buyOnly": false,
         "target": 1740,
         "preference": "balanced"
@@ -43,7 +43,7 @@
       "options": {
         "today": "2026-12-15",
         "unrestricted": true,
-        "budget": 52000,
+        "budget": 50000,
         "buyOnly": true,
         "target": 2000,
         "preference": "balanced"
@@ -55,7 +55,7 @@
       "options": {
         "today": "2026-12-15",
         "unrestricted": true,
-        "budget": 30999,
+        "budget": 33999,
         "buyOnly": false,
         "target": 2000,
         "preference": "balanced"
@@ -177,7 +177,7 @@
         "target": 2000,
         "preference": "balanced"
       },
-      "expectedStatus": "no-eligible-foods",
+      "expectedStatus": "invalid-catalog",
       "transform": "no-prices"
     },
     {
@@ -211,7 +211,7 @@
       "options": {
         "today": "2026-12-15",
         "unrestricted": true,
-        "budget": 31000,
+        "budget": 34000,
         "buyOnly": false,
         "target": 4000,
         "preference": "balanced"

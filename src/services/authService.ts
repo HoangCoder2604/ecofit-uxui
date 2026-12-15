@@ -144,11 +144,11 @@ export async function refreshVerification(): Promise<boolean> {
   return user.emailVerified;
 }
 
-export async function saveHealthProfile(uid:string,values:Partial<ProfileValues>):Promise<void> {
+export async function saveHealthProfile(uid:string,values:Partial<ProfileValues>){
   const user=auth.currentUser;
   if(!user || user.uid!==uid || !user.emailVerified)throw new Error('Cần xác minh email để lưu hồ sơ.');
   const profileRef=doc(db,'users',uid);
-  await runTransaction(db,async tx=>{
+  return runTransaction(db,async tx=>{
     const snapshot=await tx.get(profileRef);
     if(!snapshot.exists())throw new Error('Chưa tải được hồ sơ. Hãy thử tải lại.');
     const existing=normalizeProfile(snapshot.data());
@@ -168,6 +168,8 @@ export async function saveHealthProfile(uid:string,values:Partial<ProfileValues>
     const oldMeasurement=record && touchesMeasurement ? await tx.get(record) : null;
     tx.update(profileRef,{...valid,...(needsMigration && values.setupComplete===undefined?{setupComplete:false}:{}),updatedAt:serverTimestamp()});
     if(record && measurement && touchesMeasurement && (changed || !oldMeasurement?.exists()))tx.set(record,{...measurement,createdAt:oldMeasurement?.exists()?oldMeasurement.data().createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+    const name=snapshot.data().name;
+    return {...merged,uid,name:typeof name==='string'?name:''};
   });
 }
 

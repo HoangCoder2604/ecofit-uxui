@@ -6,14 +6,35 @@ const effect=frontend.body.statements.filter(ts.isExpressionStatement).map(n=>n.
   .find(n=>n.expression.getText(file)==='useEffect' && n.arguments[0].getText(file).includes("setProfileStatus('loading')")).arguments[0];
 const compiled=ts.transpileModule('module.exports='+effect.getText(file),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
-function runProfileEffect(read,sessionUid={current:'alice'}) {
+function runProfileEffect(read,sessionUid={current:'alice'},options={}) {
   const events={patches:[],status:[],error:[],history:[9]};
   const context={module:{exports:null},loaded:true,verified:true,authUser:{uid:'alice',displayName:'Alice'},sessionUid,
-    ensureUserProfile:async()=>{},getUserProfile:read,setTimeout,clearTimeout,
+    profileStatus:'idle',ensureUserProfile:async()=>{},getUserProfile:async()=>({uid:'alice',...await read()}),setTimeout,clearTimeout,
+    ...load('src/services/profileCache.ts'),NetInfo:{fetch:async()=>({isConnected:true})},
+    deviceProfile:{save:async()=>{},read:async()=>null,clear:async()=>{}},setCachedProfile:v=>events.cached=v,
     ...session,...model,patch:value=>events.patches.push(value),setProfileStatus:value=>events.status.push(value),
     setProfileError:value=>events.error.push(value),setDisplayName:()=>{},setHistory:fn=>{events.history=fn(events.history);}};
+  Object.assign(context,options);
   vm.runInNewContext(compiled,context);const cleanup=context.module.exports();return {events,cleanup};
 }
+it('actual offline startup restores a complete verified profile without reading Firestore',async()=>{
+  const profile={...model.EMPTY_PROFILE,uid:'alice',name:'An',sex:'male',birthDate:'2000-01-01',
+    heightCm:175,weightKg:70,goal:'maintain',activityFactor:1.55,dailyBudgetVnd:70000,
+    allergyStatus:'avoid',avoidedFoods:['milk'],setupComplete:true};
+  let raw,calls=0;
+  const {createProfileCache}=load('src/services/profileCache.ts');
+  const deviceProfile=createProfileCache({read:async()=>raw,write:async value=>{raw=value;},clear:async()=>{raw=null;}});
+  await deviceProfile.save(profile);
+  const task=runProfileEffect(async()=>{calls++;return profile;},undefined,{
+    deviceProfile,NetInfo:{fetch:async()=>({isConnected:false})}});
+  await tick();task.cleanup();
+  assert.equal(calls,0);
+  assert.equal(task.events.cached,true);
+  assert.equal(task.events.status.at(-1),'ready');
+  assert.equal(task.events.history.at(-1),1);
+  assert.equal(task.events.patches[0].fields.dailyBudgetVnd,'70000');
+  assert.equal(task.events.patches[0].fields.avoidedFoods,'milk');
+});
 it('actual profile-loading effect discards late responses after switching accounts',async()=>{
   let resolve;const promise=new Promise(r=>resolve=r);const uid={current:'alice'};
   const task=runProfileEffect(()=>promise,uid);await tick();uid.current='bob';

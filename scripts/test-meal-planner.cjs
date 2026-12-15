@@ -48,7 +48,7 @@ test('AI-04: unknown input shapes and unsavable source snapshots never escape th
   const c=structuredClone(seed);c.sources.sr28='https:// bad';const plan=recommendPlans(seed,options).plans[0];assert.equal(validatePlan(c,plan,options).ok,false);
 });
 test('AI-03/04: large target gaps are visible warnings, not claims of meeting the target',()=>{
-  const result=recommendPlans(seed,{...options,budget:31000,target:4000});assert.equal(result.status,'ready');assert.ok(result.plans[0].warnings.length);assert.ok(result.plans[0].components.energy>.2);
+  const result=recommendPlans(seed,{...options,budget:34000,target:4000});assert.equal(result.status,'ready');assert.ok(result.plans[0].warnings.length);assert.ok(result.plans[0].components.energy>.2);
 });
 test('AI-05 report enforces zero hard violations, deterministic output and all tamper rejections',()=>{
   const report=require('./evaluate-meal-planner.cjs').evaluate(seed,fixtures);assert.equal(report.status,'pass');assert.equal(report.hardGates.tamperRejectionRate,1);assert.equal(report.hardGates.budgetViolations,0);assert.equal(report.hardGates.restrictedSuggestions,0);

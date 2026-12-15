@@ -39,7 +39,7 @@ function render(screen, nodeId, options = {}) {
     energyTarget:metrics?.targetKcal ?? 0,
     macroTargetP:macros?.proteinGrams ?? 0,macroTargetC:macros?.carbsGrams ?? 0,macroTargetF:macros?.fatGrams ?? 0,
     totals:options.totals ?? {calories:1480,proteinGrams:105,carbsGrams:175,fatGrams:40,count:3},
-    journalLoaded:options.loaded ?? true,journalReadError:options.readError ?? '',selectedMeal:null,overlay:null,
+    readOnly:options.readOnly ?? false,journalLoaded:options.loaded ?? true,journalReadError:options.readError ?? '',selectedMeal:null,overlay:null,
     bindings:{values:{}},displayName:'Test',authUser:null,
   };
   vm.runInNewContext(compiled,context,{timeout:1000,filename:'macro-screen-under-test.cjs'});
@@ -80,3 +80,5 @@ it('energy explanation does not claim a target when missing', () => assert.equal
 
 for(const [screen,id] of [[1,'244:4493'],[2,'I244:4658;121:2603'],[21,'I152:3484;143:3249'],[34,'207:3959'],[35,'I157:3532;143:3249'],[36,'192:3390']])
   it('journal failure never displays zero or endless loading on screen '+screen,()=>assert.equal(render(screen,id,{loaded:false,readError:'denied'}),'Chưa tải được'));
+
+it('offline home distinguishes missing journal data from zero',()=>assert.equal(render(1,'244:4493',{loaded:false,readOnly:true}),'Ngoại tuyến'));

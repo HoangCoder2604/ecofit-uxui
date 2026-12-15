@@ -1,6 +1,6 @@
 import {journalFood,type Catalog} from './foodCatalog';
 import {buildMeal,type MealType,type Nutrients} from './foodCalculations';
-import {eligibleMeal,isBreakfast,isPlannerCatalog,optionIssue,rankPlan,type Meal,type Plan,type PlanOptions} from './budget';
+import {eligibleMeal,isBreakfast,isPlannerCatalog,optionIssue,rankPlan,reviewPrices,type Meal,type Plan,type PlanOptions} from './budget';
 const keys=['calories','proteinGrams','carbsGrams','fatGrams'] as const;
 const fail=(code:string,message:string)=>({ok:false as const,code,message});
 const close=(a:unknown,b:number)=>typeof a==='number'&&Number.isFinite(a)&&Math.abs(a-b)<=0.0001;
@@ -12,13 +12,14 @@ export function validatePlan(c:Catalog,value:unknown,o:PlanOptions):{ok:true;pla
   if(!isPlannerCatalog(c)||c.updatedAt>o.today)return fail('invalid-catalog','Kho thực phẩm chưa hợp lệ.');
   const p=value as Partial<Plan>;
   if(!p||!Array.isArray(p.meals)||p.meals.length!==3)return fail('meal-count','Thực đơn phải có đúng ba bữa.');
+  const reviews=reviewPrices(c,o.today);
   const foods=new Map(c.foods.map(f=>[f.id,f])),seen=new Set<string>();
   const totals:Nutrients={calories:0,proteinGrams:0,carbsGrams:0,fatGrams:0};const meals:Meal[]=[];
   for(const [index,raw] of p.meals.entries()){
     const f=raw&&foods.get(raw.food?.id);
     if(!f||seen.has(f.id)||!Number.isSafeInteger(raw.count)||raw.count<1||raw.count>2||
       (index===0?(raw.count!==1||!isBreakfast(f)):isBreakfast(f)))return fail('meal-invalid','Món, bữa hoặc số suất chưa hợp lệ.');
-    if(!eligibleMeal(f,o))return fail('food-ineligible','Món vi phạm hạn chế, thiếu giá hoặc giá đã hết hạn.');
+    if(!eligibleMeal(f,o,reviews))return fail('food-ineligible','Món vi phạm hạn chế, thiếu giá hoặc giá đã hết hạn.');
     seen.add(f.id);const cost=f.price!.vnd*raw.count;
     if(!close(raw.cost,cost))return fail('cost-mismatch','Giá món không khớp dữ liệu hiện tại.');
     for(const key of keys)if(Object.hasOwn(raw.food,key)&&!close(raw.food[key],f[key]))return fail('food-mismatch','Dinh dưỡng món đã thay đổi.');

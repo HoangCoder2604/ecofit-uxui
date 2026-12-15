@@ -1,7 +1,7 @@
 {
   "version": 1,
   "task": "food-image-classification",
-  "catalogVersion": 4,
+  "catalogVersion": 11,
   "minClasses": 3,
   "minimumPerClass": {
     "train": 20,

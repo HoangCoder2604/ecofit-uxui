@@ -1,7 +1,7 @@
 {
   "version": 1,
   "plannerVersion": "baseline-2",
-  "catalogVersion": 4,
+  "catalogVersion": 11,
   "fixtureVersion": 1,
   "evaluationKind": "deterministic rule-baseline scenarios; not trained-model recognition accuracy",
   "status": "pass",
@@ -14,9 +14,9 @@
     "tamperRejectionRate": 1
   },
   "softMetrics": {
-    "meanTopRelativeEnergyError": 0.3020798754789273,
-    "meanTopMacroError": 0.32231881226053644,
-    "energyWithin20Percent": 3,
+    "meanTopRelativeEnergyError": 0.22635625957854402,
+    "meanTopMacroError": 0.29180272030651344,
+    "energyWithin20Percent": 4,
     "macroMeanWithin30Percent": 4,
     "evaluableCases": 6
   },
@@ -34,27 +34,27 @@
       "status": "ready",
       "pass": true,
       "planCount": 20,
-      "minimum": 31000,
+      "minimum": 34000,
       "top": {
         "ids": [
           "bm-trung",
-          "com-ca",
-          "com-dau"
+          "bun-ga",
+          "com-ca-thu"
         ],
         "counts": [
           1,
-          2,
+          1,
           2
         ],
-        "cost": 66500,
-        "kcal": 1990.82,
+        "cost": 64500,
+        "kcal": 2007.6200000000003,
         "macros": {
-          "proteinGrams": 119.03,
-          "carbsGrams": 274.58,
-          "fatGrams": 48.739999999999995
+          "proteinGrams": 104.69,
+          "carbsGrams": 263.81000000000006,
+          "fatGrams": 55.66
         },
-        "relativeEnergyError": 0.0045900000000000316,
-        "meanRelativeMacroError": 0.08958666666666669,
+        "relativeEnergyError": 0.0038099999999999454,
+        "meanRelativeMacroError": 0.07319999999999997,
         "warnings": []
       }
     },
@@ -64,27 +64,27 @@
       "status": "ready",
       "pass": true,
       "planCount": 20,
-      "minimum": 31000,
+      "minimum": 34000,
       "top": {
         "ids": [
-          "bm-trung",
-          "bun-dau",
-          "com-dau"
+          "xoi-dau-den",
+          "com-dau",
+          "com-lac"
         ],
         "counts": [
           1,
           1,
-          2
+          1
         ],
-        "cost": 39500,
-        "kcal": 1677.56,
+        "cost": 34000,
+        "kcal": 1643.63,
         "macros": {
-          "proteinGrams": 77.53999999999999,
-          "carbsGrams": 219.03,
-          "fatGrams": 59.19
+          "proteinGrams": 57.47,
+          "carbsGrams": 232.03000000000003,
+          "fatGrams": 58.18
         },
-        "relativeEnergyError": 0.16122000000000003,
-        "meanRelativeMacroError": 0.18965999999999997,
+        "relativeEnergyError": 0.17818499999999995,
+        "meanRelativeMacroError": 0.21978666666666666,
         "warnings": []
       }
     },
@@ -93,31 +93,29 @@
       "expectedStatus": "ready",
       "status": "ready",
       "pass": true,
-      "planCount": 1,
-      "minimum": 31000,
+      "planCount": 3,
+      "minimum": 34000,
       "top": {
         "ids": [
-          "bm-trung",
-          "bun-dau",
-          "com-dau"
+          "xoi-dau-den",
+          "com-dau",
+          "com-lac"
         ],
         "counts": [
           1,
           1,
           1
         ],
-        "cost": 31000,
-        "kcal": 1210.1799999999998,
+        "cost": 34000,
+        "kcal": 1643.63,
         "macros": {
-          "proteinGrams": 56.45,
-          "carbsGrams": 157.85,
-          "fatGrams": 42.36
+          "proteinGrams": 57.47,
+          "carbsGrams": 232.03000000000003,
+          "fatGrams": 58.18
         },
-        "relativeEnergyError": 0.3044942528735633,
-        "meanRelativeMacroError": 0.2929195402298851,
-        "warnings": [
-          "Năng lượng lệch quá 20% mục tiêu."
-        ]
+        "relativeEnergyError": 0.05538505747126431,
+        "meanRelativeMacroError": 0.2473563218390805,
+        "warnings": []
       }
     },
     {
@@ -126,10 +124,10 @@
       "status": "ready",
       "pass": true,
       "planCount": 5,
-      "minimum": 52000,
+      "minimum": 50000,
       "top": {
         "ids": [
-          "cuon-nho",
+          "bm-cha-bong",
           "cao-lau",
           "com-cuon"
         ],
@@ -138,15 +136,15 @@
           1,
           1
         ],
-        "cost": 52000,
-        "kcal": 946.98,
+        "cost": 50000,
+        "kcal": 944.29,
         "macros": {
-          "proteinGrams": 37.44,
-          "carbsGrams": 131.82,
-          "fatGrams": 31.47
+          "proteinGrams": 43.33,
+          "carbsGrams": 137.32999999999998,
+          "fatGrams": 26.37
         },
-        "relativeEnergyError": 0.52651,
-        "meanRelativeMacroError": 0.5355800000000001,
+        "relativeEnergyError": 0.527855,
+        "meanRelativeMacroError": 0.5431266666666668,
         "warnings": [
           "Năng lượng lệch quá 20% mục tiêu.",
           "Macro trung bình lệch quá 30% mục tiêu."
@@ -159,7 +157,7 @@
       "status": "insufficient-budget",
       "pass": true,
       "planCount": 0,
-      "minimum": 31000,
+      "minimum": 34000,
       "top": null
     },
     {
@@ -177,7 +175,7 @@
       "status": "missing-target",
       "pass": true,
       "planCount": 0,
-      "minimum": 31000,
+      "minimum": 34000,
       "top": null
     },
     {
@@ -236,8 +234,8 @@
     },
     {
       "id": "no-prices",
-      "expectedStatus": "no-eligible-foods",
-      "status": "no-eligible-foods",
+      "expectedStatus": "invalid-catalog",
+      "status": "invalid-catalog",
       "pass": true,
       "planCount": 0,
       "minimum": null,
@@ -262,23 +260,23 @@
       "top": {
         "ids": [
           "bm-trung",
-          "bun-dau",
-          "com-cuon"
+          "bun-ga",
+          "com-ca-thu"
         ],
         "counts": [
           1,
-          2,
+          1,
           2
         ],
         "cost": 64500,
-        "kcal": 1763.58,
+        "kcal": 2007.6200000000003,
         "macros": {
-          "proteinGrams": 79.61000000000001,
-          "carbsGrams": 243.82,
-          "fatGrams": 56.300000000000004
+          "proteinGrams": 104.69,
+          "carbsGrams": 263.81000000000006,
+          "fatGrams": 55.66
         },
-        "relativeEnergyError": 0.11821000000000004,
-        "meanRelativeMacroError": 0.13374666666666668,
+        "relativeEnergyError": 0.0038099999999999454,
+        "meanRelativeMacroError": 0.07319999999999997,
         "warnings": []
       }
     },
@@ -287,28 +285,28 @@
       "expectedStatus": "ready",
       "status": "ready",
       "pass": true,
-      "planCount": 1,
-      "minimum": 31000,
+      "planCount": 3,
+      "minimum": 34000,
       "top": {
         "ids": [
-          "bm-trung",
-          "bun-dau",
-          "com-dau"
+          "xoi-dau-den",
+          "com-dau",
+          "com-lac"
         ],
         "counts": [
           1,
           1,
           1
         ],
-        "cost": 31000,
-        "kcal": 1210.1799999999998,
+        "cost": 34000,
+        "kcal": 1643.63,
         "macros": {
-          "proteinGrams": 56.45,
-          "carbsGrams": 157.85,
-          "fatGrams": 42.36
+          "proteinGrams": 57.47,
+          "carbsGrams": 232.03000000000003,
+          "fatGrams": 58.18
         },
-        "relativeEnergyError": 0.697455,
-        "meanRelativeMacroError": 0.6924199999999999,
+        "relativeEnergyError": 0.5890925,
+        "meanRelativeMacroError": 0.5941466666666667,
         "warnings": [
           "Năng lượng lệch quá 20% mục tiêu.",
           "Macro trung bình lệch quá 30% mục tiêu."

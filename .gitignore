@@ -13,3 +13,7 @@ dist/
 # Training photos stay outside source control; keep the reviewed manifest only.
 /datasets/images/*
 !/datasets/images/.gitkeep
+
+# Accidental nested checkout is not a configured submodule.
+/ecofit-uxui/
+/radio-fix.patch

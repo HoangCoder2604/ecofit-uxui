@@ -2,7 +2,7 @@ import React,{useMemo,useState} from 'react';
 import {Pressable,ScrollView,Text,TextInput,View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useTheme} from '../design/theme';
-import {money,sourceLabel,validPrice,type PlanOptions,type PlanPreference} from '../services/budget';
+import {money,priceNotice,reviewPrices,sourceLabel,validPrice,type PlanOptions,type PlanPreference} from '../services/budget';
 import {useFoodPrices} from '../services/useFoodPrices';
 import {vietnamDateKey} from '../services/vietnamDate';
 import {journalFood} from '../services/foodCatalog';
@@ -31,6 +31,7 @@ export function BudgetPlanner({uid,fields,target,paused,back,onProfile,onPick}:P
   const restricted=fields.allergyStatus==='avoid'||avoid.length>0||!['none','unspecified','',undefined].includes(fields.allergyStatus);
   const budget=Number(input);
   const today=vietnamDateKey();
+  const reviews=useMemo(()=>reviewPrices(catalog,today),[catalog,today]);
   const options=useMemo<PlanOptions>(()=>({budget,target,buyOnly,today,preference,
     unrestricted:confirmed&&!restricted,avoid:avoid.map(v=>v==='milk'?'sữa':v==='peanut'?'đậu phộng':v)}),
     [budget,target,buyOnly,today,preference,confirmed,restricted,fields.avoidedFoods]);
@@ -113,12 +114,13 @@ export function BudgetPlanner({uid,fields,target,paused,back,onProfile,onPick}:P
             <Text style={{...title,color:c.accent}}>{money(cost)}</Text>
           </View>
           <Text style={title}>{f.name}</Text>
-          <Text style={small}>{sourceLabel(f)}{f.price?.observed&&!f.price.kind?' · '+f.price.observed:''} · {Math.round(f.calories*count)} kcal · {f.grams*count} g</Text>
+          <Text style={small}>{sourceLabel(f)}{f.price?.observed&&!f.price.kind?' · Giá tham khảo '+f.price.observed:''} · {Math.round(f.calories*count)} kcal · {f.grams*count} g</Text>
+          {!!priceNotice(reviews.get(f.id)!) && <Text style={small}>{priceNotice(reviews.get(f.id)!)}</Text>}
           {f.parts&&f.price?.seller==='ecofit'&&<Text style={small}>{f.parts.map(p=>catalog.foods.find(x=>x.id===p.id)?.name+' '+p.grams*count+' g').join(', ')}</Text>}
           {ready&&<PriceEditor food={f} save={save}/>}
           {onPick&&button('Điền vào nhật ký',()=>pick(i),false,false,!ready)}
         </View>)}
-        <Text style={small}>Giá tham khảo trong 90 ngày hoặc giá bạn nhập. Tự nấu tính lượng nguyên liệu sử dụng, chưa tính mua nguyên gói, điện, gas, hao hụt hay phí giao hàng. Dinh dưỡng ước tính theo công thức. Hãy kiểm tra lại với nơi bán.</Text>
+        <Text style={small}>Giá theo lần ghi nhận trong 90 ngày hoặc giá bạn nhập. Tự nấu tính lượng nguyên liệu sử dụng, chưa tính mua nguyên gói, điện, gas, hao hụt hay phí giao hàng. Dinh dưỡng ước tính theo công thức. Hãy kiểm tra lại với nơi bán.</Text>
         {button('Xem lại hạn chế ăn uống',()=>setConfirmed(false))}
       </>}
     </ScrollView>
