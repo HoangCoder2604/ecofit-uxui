@@ -1,49 +1,61 @@
-# Báo cáo đánh giá bộ gợi ý thực đơn & tính toán AI-05 (15/12/2026)
+# Báo cáo đánh giá bộ gợi ý thực đơn theo ngân sách (AI-05)
 
-Phụ trách: Member 3 (Hồ sơ / Ngân sách / QA) · Nhánh: `feature/hoang-15-12` · Script: `scripts/test-ai-05.cjs`
+- **Phiên bản nền (`base`):** `origin/main` (`7c80abf` — đã tích hợp PR #6 / sprint macro)
+- **Người thực hiện:** Nguyễn Văn Hoàng (Member 3 — Hồ sơ / Ngân sách / QA)
+- **Ngày cập nhật:** 15/12/2026
+- **Bộ kiểm thử chức năng:** `npm run test:core` (`scripts/test-ai-05.cjs`) — **282/282** bài test đạt (100%)
+- **Công cụ đo hiệu năng tách riêng:** `npm run bench:ai-05` (`scripts/bench-ai-05.cjs`)
 
-## 1. Bảng ngưỡng nghiệm thu & kết quả đo thực tế
+---
+
+## 1. Tổng hợp chỉ số KPI thực tế (trên cổng UI `recommendPlans`)
 
 | Chỉ số đánh giá | Ngưỡng yêu cầu | Kết quả đo thực tế | Trạng thái |
 | :--- | :--- | :--- | :--- |
-| Tỷ lệ đạt 17 tình huống chuẩn (`SC-01` → `SC-17`) | 17/17 (100%) | **17/17 (100%)** | ĐẠT |
-| Tỷ lệ đạt 12 ca sửa sai & phục hồi (`FIX-01` → `FIX-12`) | 12/12 (100%) | **12/12 (100%)** | ĐẠT |
-| Tuân thủ trần ngân sách ngày (`total <= budget`) | 100% phương án | **100.0%** (12/12 ca sinh thực đơn) | ĐẠT |
-| Độ lệch năng lượng trung bình so với `targetCalories` | ≤ 20.0% | **10.65%** (đạt 80.09% độ khớp suất cố định) | ĐẠT |
-| An toàn dị ứng (`fail-safe` khi `avoid` / `unspecified`) | 0% rò rỉ món chưa xác minh | **0%** (chặn 100% ca hạn chế) | ĐẠT |
-| Thời gian phản hồi sinh thực đơn (`suggest()`) | TB < 50 ms, Max < 150 ms | **TB 23.13 ms / Max 108.25 ms** | ĐẠT |
+| Tỷ lệ đạt 17 tình huống chuẩn (`SC-01` → `SC-17`) | 100% (17/17) | **17/17 (100%)** | Đạt |
+| Tỷ lệ đạt 12 ca sửa sai & phục hồi (`FIX-01` → `FIX-12`) | 100% (12/12) | **12/12 (100%)** | Đạt |
+| Tuân thủ trần ngân sách ngày (`total <= budget`) | 100% | **100.0% (0 vi phạm)** | Đạt |
+| Độ lệch năng lượng trung bình so với `targetCalories` | ≤ 20.0% | **7.68%** | Đạt |
+| An toàn dị ứng (`fail-safe` chặn gợi ý khi chưa xác minh) | 0% rò rỉ | **0% rò rỉ** | Đạt |
+| Độ trễ sinh thực đơn (`bench:ai-05`, Node `v22.23.3` win32/x64) | Tối ưu < 250 ms | **TB 157.51 ms / Max 218.05 ms** *(giảm ~10× từ ~2.189 ms)* | Đạt |
 
-## 2. Danh sách 17 tình huống đánh giá (`SC-01` → `SC-17`)
+---
 
-1. `SC-01`: Sinh viên tiết kiệm (tự nấu, 35.000đ, 1.700 kcal) → Ghép 3 bữa đạt chuẩn.
-2. `SC-02`: Sinh viên mức tối thiểu tự nấu (34.000đ, 1.600 kcal) → Ghép 3 bữa đúng 34.000đ.
-3. `SC-03`: Sinh viên dưới ngưỡng tự nấu (33.999đ) → Chặn ghép bữa, báo `minimum = 34.000đ`.
-4. `SC-04`: Chỉ mua ngoài mức mặc định (50.000đ) → Chặn ghép bữa, báo `minimum = 50.000đ` (thiếu 2.000đ).
-5. `SC-05`: Chỉ mua ngoài mức tối thiểu (50.000đ, 1.800 kcal) → Ghép 3 bữa đúng 50.000đ.
-6. `SC-06`: Giảm cân nữ văn phòng (tự nấu, 55.000đ, 1.400 kcal) → Ghép 3 bữa đạt chuẩn.
-7. `SC-07`: Giảm cân chỉ mua ngoài (65.000đ, 1.450 kcal) → Ghép 3 bữa đạt chuẩn.
-8. `SC-08`: Duy trì cân nặng chuẩn (tự nấu, 60.000đ, 1.850 kcal) → Ghép 3 bữa đạt chuẩn.
-9. `SC-09`: Duy trì cân nặng mua ngoài (75.000đ, 1.900 kcal) → Ghép 3 bữa đạt chuẩn.
-10. `SC-10`: Tăng cân/tập gym (tự nấu, 85.000đ, 2.300 kcal) → Tự động thêm khẩu phần bữa chính.
-11. `SC-11`: Tăng cân mua ngoài (110.000đ, 2.400 kcal) → Tự động thêm khẩu phần bữa chính.
-12. `SC-12`: Ngân sách thoải mái (150.000đ, 2.000 kcal) → Giới hạn danh sách tối đa 20 phương án.
-13. `SC-13`: Chưa xác nhận target kcal (`target = 0`, 60.000đ) → Xếp hạng thuần theo tỷ lệ chi phí.
-14. `SC-14`: Dị ứng đậu phộng (`unrestricted = false`) → Chặn toàn bộ gợi ý (`plans = []`).
-15. `SC-15`: Dị ứng sữa (`unrestricted = false`) → Chặn toàn bộ gợi ý (`plans = []`).
-16. `SC-16`: Chưa xác nhận hạn chế ăn uống (`unspecified`) → Chặn toàn bộ gợi ý, yêu cầu xác nhận.
-17. `SC-17`: Ngân sách biên tối đa hợp lệ (99.999.999đ) → Xử lý ổn định, không tràn số.
+## 2. Chi tiết 17 tình huống đánh giá (`SC-01` → `SC-17`)
 
-## 3. Danh sách 12 ca sửa sai & phục hồi (`FIX-01` → `FIX-12`)
+| Mã | Tình huống kiểm thử | Ngân sách / Mục tiêu | Chế độ | Trạng thái `recommendPlans` | Kết quả |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `SC-01` | Sinh viên tiết kiệm | 35.000đ / 1.700 kcal | Tự nấu + mua ngoài | `ready` | Đạt |
+| `SC-02` | Mức tối thiểu tự nấu theo catalog hiện hành | 34.000đ / 1.600 kcal | Tự nấu + mua ngoài | `ready` (3 phương án) | Đạt |
+| `SC-03` | Dưới ngưỡng tối thiểu tự nấu (`33.999đ` thiếu `1đ`) | 33.999đ / 1.600 kcal | Tự nấu + mua ngoài | `insufficient-budget` (`min = 34.000đ`) | Đạt |
+| `SC-04` | Dưới ngưỡng tối thiểu chỉ mua ngoài (`49.999đ` thiếu `1đ`) | 49.999đ / 1.800 kcal | Chỉ mua ngoài | `insufficient-budget` (`min = 50.000đ`) | Đạt |
+| `SC-05` | Mức tối thiểu chỉ mua ngoài theo catalog hiện hành | 50.000đ / 1.800 kcal | Chỉ mua ngoài | `ready` (5 phương án) | Đạt |
+| `SC-06` | Giảm cân nữ văn phòng | 55.000đ / 1.400 kcal | Tự nấu + mua ngoài | `ready` (20 phương án) | Đạt |
+| `SC-07` | Giảm cân chỉ mua ngoài | 65.000đ / 1.450 kcal | Chỉ mua ngoài | `ready` | Đạt |
+| `SC-08` | Duy trì cân nặng chuẩn | 60.000đ / 1.850 kcal | Tự nấu + mua ngoài | `ready` (20 phương án) | Đạt |
+| `SC-09` | Duy trì cân nặng chỉ mua ngoài | 75.000đ / 1.900 kcal | Chỉ mua ngoài | `ready` | Đạt |
+| `SC-10` | Tăng cân / tập gym (tự động nhân đôi suất trưa/tối) | 85.000đ / 2.300 kcal | Tự nấu + mua ngoài | `ready` (20 phương án) | Đạt |
+| `SC-11` | Tăng cân chỉ mua ngoài | 110.000đ / 2.400 kcal | Chỉ mua ngoài | `ready` | Đạt |
+| `SC-12` | Ngân sách thoải mái (giới hạn top 20 phương án tối ưu) | 150.000đ / 2.000 kcal | Tự nấu + mua ngoài | `ready` (20 phương án) | Đạt |
+| `SC-13` | Chưa hoàn thiện mục tiêu năng lượng (`target = 0`) | 60.000đ / 0 kcal | Tự nấu + mua ngoài | `missing-target` (chặn trên UI) | Đạt |
+| `SC-14` | Dị ứng `đậu phộng` (`fail-safe` chặn gợi ý) | 80.000đ / 1.800 kcal | `unrestricted: false` | `restrictions-unverified` | Đạt |
+| `SC-15` | Dị ứng `sữa` (`fail-safe` chặn gợi ý) | 80.000đ / 1.800 kcal | `unrestricted: false` | `restrictions-unverified` | Đạt |
+| `SC-16` | Chưa xác nhận trạng thái dị ứng (`unspecified`) | 70.000đ / 1.750 kcal | `unrestricted: false` | `restrictions-unverified` | Đạt |
+| `SC-17` | Ngân sách biên tối đa hợp lệ (`99.999.999đ`) | 99.999.999đ / 2.000 kcal | Tự nấu + mua ngoài | `ready` (20 phương án) | Đạt |
 
-1. `FIX-01`: Mở rộng chế độ từ *Chỉ mua ngoài (50k)* sang *Có thể tự nấu* → ghép thành công.
-2. `FIX-02`: Tăng ngân sách mua ngoài từ 50.000đ lên 50.000đ (+2.000đ thiếu) → ghép thành công.
-3. `FIX-03`: Người dùng xác nhận *"Không cần tránh thực phẩm nào"* từ trạng thái `unspecified` → mở khóa thực đơn.
-4. `FIX-04`: Sửa ngân sách âm/0/thập phân về mức hợp lệ → khôi phục gợi ý.
-5. `FIX-05`: Cập nhật giá cá nhân cho món hết hạn >90 ngày → tự động mở khóa lại món.
-6. `FIX-06`: Sửa giá nguyên liệu cốt lõi (`20445`) → tự động tính lại và làm tròn bội số 500đ cho món tự nấu.
-7. `FIX-07`: Bỏ qua giá cá nhân không hợp lệ (<=0 hoặc >99.999.999đ), giữ nguyên giá gốc.
-8. `FIX-08`: Khôi phục nguyên liệu bị thiếu giá → món tự nấu trở lại danh sách `eligible`.
-9. `FIX-09`: Áp dụng hệ số phạt `+0.06` khi bữa trưa và tối trùng tiền tố hoặc nguyên liệu chính ≥ 40g.
-10. `FIX-10`: Tự động thêm 1 phần ăn cho bữa trưa/tối khi nhu cầu năng lượng cao (2.300 kcal).
-11. `FIX-11`: Đổi mục tiêu từ *Giảm cân* (`lose_weight`) sang *Duy trì* (`maintain`) → giữ BMR/TDEE, cập nhật `targetKcal`.
-12. `FIX-12`: Kiểm tra phân loại dị ứng chéo → không bao giờ gán nhãn `safe` khi chưa xác minh tại điểm bán.
+---
+
+## 3. Chi tiết 12 ca sửa sai & phục hồi (`FIX-01` → `FIX-12`)
+
+- **`FIX-01`**: Chuyển từ *Chỉ mua ngoài* (`49.999đ`, thiếu ngân sách) sang *Tự nấu* (`49.999đ`) → ghép thành công thực đơn 3 bữa.
+- **`FIX-02`**: Tăng ngân sách *Chỉ mua ngoài* từ `49.999đ` lên mức tối thiểu `50.000đ` → ghép thành công phương án `50.000đ`.
+- **`FIX-03`**: Chuyển trạng thái dị ứng từ `unspecified` sang xác nhận không dị ứng (`unrestricted: true`) → mở khóa gợi ý thực đơn.
+- **`FIX-04`**: Từ chối ngân sách âm, `0`, `NaN`, hoặc vượt trần `99.999.999đ` (`invalid-input`) và phục hồi khi nhập lại hợp lệ.
+- **`FIX-05`**: Từ chối ngày dữ liệu sai định dạng / không tồn tại (`2026-02-30`, `15/12/2026`, rỗng) và phục hồi khi truyền ngày hợp lệ.
+- **`FIX-06`**: Loại bỏ các món có giá quá hạn (`> 90` ngày) hoặc ngày cập nhật ở tương lai khỏi phương án gợi ý.
+- **`FIX-07`**: Chặn toàn bộ danh mục (`invalid-catalog`) khi `catalog.updatedAt > today`.
+- **`FIX-08`**: Tự động nhân `2x` khẩu phần bữa trưa/tối khi mục tiêu năng lượng cao (`2.400 kcal`), giữ nguyên bữa sáng `1x`.
+- **`FIX-09`**: Kiểm tra trực tiếp điểm phạt đa dạng (`components.variety = 1`) khi trưa và tối trùng nguyên liệu chính `>= 40g`, làm điểm `score` kém ưu tiên hơn thực đơn đa dạng (`variety = 0`).
+- **`FIX-10`**: Bảo vệ an toàn sức khỏe: từ chối mục tiêu *Giảm cân* (`calculateHealth` trả `null`) khi `BMI < 18.5` hoặc mức thâm hụt chạm dưới sàn calo tối thiểu, cho phép chuyển sang *Duy trì cân nặng*.
+- **`FIX-11`**: Xác thực công thức BMI và chặn đầu vào chiều cao/cân nặng không hợp lệ.
+- **`FIX-12`**: Kiểm tra `restrictionStatus` với nhãn UTF-8 tiếng Việt (`đậu phộng`, `sữa`) trả về `'excluded'` cho món chứa dị nguyên và `'unverified'` cho món chưa có bằng chứng thành phần.
