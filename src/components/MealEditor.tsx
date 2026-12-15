@@ -1,7 +1,7 @@
 import React, {useRef,useState} from 'react';
 import {KeyboardAvoidingView,Linking,Modal,Platform,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
 import {useTheme} from '../design/theme';
-import {FoodPicker,type FoodSelection} from './FoodPicker';
+import {FoodPicker,Vision,type FoodSelection} from './FoodPicker';
 import {FOOD_CATALOG} from '../services/foodCatalog';
 import {calculatePortion,FOOD_STATE_LABELS,MAX_MEAL_ITEMS,MEAL_TYPE_LABELS,parseNutritionNumber,validateMealInput,
   type Food,type MealInput,type MealType,type Nutrients} from '../services/foodCalculations';
@@ -17,7 +17,7 @@ export function MealEditor({uid,suggestion,initial,busy,error,onSave,onClose}:Pr
   const [mealType,setMealType]=useState<MealType>(initial?.mealType??suggestion?.mealType??'breakfast');
   const [mode,setMode]=useState<'foods'|'manual'>(initial && !initial.items && !initial.basis?'manual':'foods');
   const [drafts,setDrafts]=useState(()=>initial?restoreIngredientDrafts(initial,FOOD_CATALOG):suggestion?[draftFromSelection(suggestion,'suggested')]:[]);
-  const [picking,setPicking]=useState(false);const [localError,setLocalError]=useState('');
+  const [picking,setPicking]=useState<false|'lookup'|'camera'|'library'>(false);const [localError,setLocalError]=useState('');
   const [manual,setManual]=useState({calories:String(initial?.calories??''),proteinGrams:String(initial?.proteinGrams??''),carbsGrams:String(initial?.carbsGrams??''),fatGrams:String(initial?.fatGrams??'')});
   const [manualGrams,setManualGrams]=useState(initial?.quantityGrams==null?'':String(initial.quantityGrams));
   let preview:MealInput|null=null;let previewError='';
@@ -44,12 +44,15 @@ export function MealEditor({uid,suggestion,initial,busy,error,onSave,onClose}:Pr
       setLocalError('');onSave(value);
     }catch(err){setLocalError(err instanceof Error?err.message:'Không thể lưu bữa ăn.');}
   };
+  const acceptFood=(selection:FoodSelection)=>{
+    const row=draftFromSelection(selection,`picked-${nextKey.current++}`);
+    setDrafts(rows=>rows.length>=MAX_MEAL_ITEMS?rows:[...rows,row]);setMode('foods');setPicking(false);setLocalError('');
+  };
   return <Modal visible transparent animationType="slide" onRequestClose={()=>{if(picking)setPicking(false);else if(!busy)onClose();}}>
     <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined} style={{flex:1,justifyContent:'center',backgroundColor:colors.scrim,padding:16}}>
-      {picking ? <FoodPicker uid={uid} onCancel={()=>setPicking(false)} onPick={selection=>{
-        const row=draftFromSelection(selection,`picked-${nextKey.current++}`);
-        setDrafts(rows=>rows.length>=MAX_MEAL_ITEMS?rows:[...rows,row]);setMode('foods');setPicking(false);setLocalError('');
-      }}/> : <View style={{backgroundColor:colors.surface,padding:18,borderRadius:22,maxHeight:'92%',gap:12}}>
+      {Vision && uid && (picking==='camera'||picking==='library') ?
+        <Vision uid={uid} initial={picking} onPick={acceptFood} onClose={()=>setPicking(false)} onManual={()=>setPicking('lookup')}/> :
+      picking ? <FoodPicker uid={uid} onCancel={()=>setPicking(false)} onPick={acceptFood}/> : <View style={{backgroundColor:colors.surface,padding:18,borderRadius:22,maxHeight:'92%',gap:12}}>
         <Text style={{fontSize:21,fontFamily:'Manrope_800ExtraBold',color:colors.text}}>{initial?'Sửa bữa ăn':'Thêm bữa ăn'}</Text>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:12}}>
           <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['breakfast','lunch','dinner','snack'] as MealType[]).map(type=><View key={type}>{button(MEAL_TYPE_LABELS[type],()=>setMealType(type),mealType===type)}</View>)}</View>
@@ -60,6 +63,13 @@ export function MealEditor({uid,suggestion,initial,busy,error,onSave,onClose}:Pr
           }setMode('manual');setLocalError('');},mode==='manual',Boolean(initial?.items))}</View>
           {initial?.items && <Text style={{color:colors.muted,fontSize:12}}>Bữa đã lưu có danh sách thực phẩm. Hãy sửa từng khẩu phần để giữ đầy đủ thành phần.</Text>}
           {mode==='foods'?<>
+            {Vision && uid && drafts.length<MAX_MEAL_ITEMS && <View style={{padding:12,gap:10,borderRadius:16,backgroundColor:colors.sage}}>
+              <Text style={{fontWeight:'700',color:colors.onSecondary}}>Nhận diện món qua ảnh · 18+</Text>
+              <View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
+                {button('Chụp món ăn',()=>setPicking('camera'),true)}
+                {button('Chọn từ thư viện',()=>setPicking('library'))}
+              </View>
+            </View>}
             <Text style={{fontSize:17,color:colors.text}}>Thực phẩm trong bữa · {drafts.length}/{MAX_MEAL_ITEMS}</Text>
             {drafts.length===0 && <Text style={{color:colors.muted}}>Chọn thực phẩm ở dưới. App sẽ cộng dinh dưỡng của từng khẩu phần.</Text>}
             {drafts.map((row,index)=>{
@@ -79,7 +89,7 @@ export function MealEditor({uid,suggestion,initial,busy,error,onSave,onClose}:Pr
                 {button('Bỏ thực phẩm',()=>setDrafts(rows=>rows.filter(r=>r.key!==row.key)),false,false,`Bỏ thực phẩm ${index+1}`)}
               </View>;
             })}
-            {button('Tra cứu thực phẩm',()=>setPicking(true),false,drafts.length>=MAX_MEAL_ITEMS)}
+            {button('Tra cứu thực phẩm',()=>setPicking('lookup'),false,drafts.length>=MAX_MEAL_ITEMS)}
             <Text style={{fontSize:17,color:colors.text}}>Thêm nhanh thực phẩm cơ bản</Text>
             {FOOD_CATALOG.map(food=><View key={food.id} style={{padding:10,gap:7,borderRadius:10,backgroundColor:colors.input}}>
               <Text style={{color:colors.text}}>{food.name} · {FOOD_STATE_LABELS[food.state]}</Text>

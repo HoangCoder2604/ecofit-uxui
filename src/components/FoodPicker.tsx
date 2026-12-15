@@ -7,7 +7,7 @@ import {sourceLabel} from '../services/budget';
 import {PriceEditor} from './PriceEditor';
 import {formatPriceInput, readPriceRange, journalFood, portion, searchFoods, roles, states, type Food} from '../services/foodCatalog';
 
-const Vision = __DEV__ && Platform.OS==='android' && process.env.EXPO_PUBLIC_VISION_QA==='1'
+export const Vision = __DEV__ && Platform.OS==='android' && process.env.EXPO_PUBLIC_VISION_QA==='1'
   ? (require('./VisionPicker') as typeof import('./VisionPicker')).VisionPicker : null;
 
 function price(f:Food) {
@@ -19,6 +19,7 @@ export type FoodSelection = {food:ReturnType<typeof journalFood>;quantityGrams:n
 export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?:Firestore;onPick:(meal:FoodSelection)=>void;onCancel:()=>void}) {
   const {colors:c}=useTheme();
   const [query,setQuery]=useState('');
+  const [scanning,setScanning]=useState(false);
   const [expanded,setExpanded]=useState(false);
   const [low,setLow]=useState('');
   const [high,setHigh]=useState('');
@@ -38,13 +39,14 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
       <Text style={{textAlign:'center',color:primary?c.onAccent:c.onSecondary,fontWeight:'700'}}>{title}</Text>
     </Pressable>
   );
+  if(scanning && Vision && uid && typeof onPick==='function') return <Vision uid={uid} onPick={onPick}
+    onManual={()=>setScanning(false)} onClose={onCancel}/>;
   return <ScrollView key={item?.id??'list'} keyboardShouldPersistTaps="handled" style={{height:item?undefined:"100%",flexGrow:0,backgroundColor:c.surface,borderRadius:22}}
       contentContainerStyle={{padding:18,gap:12}}>
     <Text style={{fontSize:20,fontWeight:'700',color:c.text}}>{item?.name ?? 'Tra cứu thực phẩm'}</Text>
     {!item ? <>
       <Text style={{color:c.muted}}>Đà Nẵng · v{catalog.version} · {status}</Text>
-      {Vision && uid && typeof onPick==='function' && <Vision foods={catalog.foods}
-        choose={food=>{select(food.id);setAmount(String(food.grams));}}/>}
+      {Vision && uid && typeof onPick==='function' && button('Nhận diện món qua ảnh',()=>setScanning(true))}
       <TextInput accessibilityLabel="Tìm thực phẩm" placeholder="Thử “mi quang”, “ức gà”, “cơm”…"
         placeholderTextColor={c.muted} value={query} onChangeText={v=>{setQuery(v);setLimit(20);}} style={input}/>
       <View style={{borderWidth:1,borderColor:range?c.accent:c.border,borderRadius:14,paddingHorizontal:12}}>

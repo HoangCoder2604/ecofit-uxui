@@ -25,7 +25,11 @@ export async function recognize(data:string,pin:string,signal:AbortSignal) {
       headers:{Authorization:'Bearer '+pin,'Content-Type':'text/plain'},body:data});
   } catch {throw Error('Không kết nối được máy thử. Kiểm tra USB hoặc tra cứu thủ công.');}
   if(response.status===429) throw Error('Đã chạm giới hạn lượt gửi. Hãy thử lại sau.');
-  if(response.status===401 || response.status===403) throw Error('Mã ghép nối sai hoặc hết hạn.');
+  if(response.status===401) throw Error('Mã chưa đúng. Kiểm tra 8 số trên máy thử rồi nhập lại.');
+  if(response.status===403) throw Error('Phiên ghép nối đã hết hạn hoặc bị khóa. Khởi động lại máy chủ để lấy mã mới.');
+  if(response.status===504) throw Error('Gemini phản hồi quá lâu. Kiểm tra mạng rồi thử lại.');
+  if(response.status===503) throw Error('Gemini tạm thời chưa sẵn sàng. Hãy thử lại sau.');
   if(!response.ok) throw Error('Chưa nhận diện được. Thử lại sau hoặc tra cứu thủ công.');
-  return response.json();
+  try {return await response.json();}
+  catch {throw Error('Không đọc được kết quả. Hãy thử lại hoặc tra cứu thủ công.');}
 }

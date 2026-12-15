@@ -21,7 +21,7 @@ $env:EXPO_PUBLIC_VISION_QA='1'
 npx expo start --localhost --port 8095
 ```
 
-1. Chọn Ăn uống → Nhật ký hôm nay → Thêm bữa ăn → Tra cứu thực phẩm → Nhận diện món qua ảnh.
+1. Chọn Ăn uống → Nhật ký hôm nay → Thêm bữa ăn → Chụp món ăn hoặc Chọn từ thư viện. Vẫn có thể mở nhận diện trong Tra cứu thực phẩm.
 2. Chụp hoặc chọn ảnh một món. Kiểm tra ảnh xem trước và nhập mã 8 số hiển thị ở máy chủ. Chỉ bấm đồng ý nếu ảnh được phép chia sẻ và không có người hoặc thông tin riêng tư. Dịch vụ miễn phí có thể dùng ảnh để cải thiện sản phẩm.
 3. Chọn đúng biến thể. Kiểm tra gram, giá ước tính và các chỉ số trước khi điền vào bữa. Thử đổi gram và hủy để kiểm tra không ghi nhật ký. Chỉ lưu trên tài khoản thử nếu được phép ghi dữ liệu. Không suy đoán dị ứng từ ảnh.
 4. Thử từ chối quyền camera, ảnh ngoài danh mục, mất kết nối, hủy giữa chừng và tra cứu thủ công. Nếu mã hết hạn, khởi động lại máy chủ. Dừng hai tiến trình bằng Ctrl+C, đóng PowerShell thử nghiệm và gỡ các cổng bằng adb reverse --remove tcp:8791 và adb reverse --remove tcp:8095.
@@ -30,19 +30,25 @@ npx expo start --localhost --port 8095
 
 ### Thử riêng khi chưa hoàn tất hồ sơ
 
-Giữ máy chủ ghép nối ở cổng 8791. Thay bước khởi động Expo trong PowerShell thứ hai bằng các lệnh sau để mở màn hình thử riêng tại exp://127.0.0.1:8096.
+Giữ máy chủ ghép nối ở cổng 8791. Thay bước khởi động Expo trong PowerShell thứ hai bằng các lệnh sau để mở màn hình thử riêng tại exp://127.0.0.1:8097.
 
 ```powershell
 adb reverse tcp:8791 tcp:8791
-adb reverse tcp:8096 tcp:8096
+adb reverse tcp:8097 tcp:8097
 $env:EXPO_PUBLIC_VISION_QA='1'
 $env:EXPO_PUBLIC_FIREBASE_APP_NAME='vision-sandbox'
-npx expo start --localhost --port 8096
+npx expo start --localhost --port 8097
 ```
 
-Chọn **Thử thêm bữa ăn → Tra cứu thực phẩm → Nhận diện món qua ảnh**. Màn hình này sử dụng trình sửa bữa ăn của ứng dụng. Thao tác lưu chỉ cập nhật trạng thái React trong phiên hiện tại. Đóng PowerShell sau khi thử và gỡ cổng 8096 bằng `adb reverse --remove tcp:8096`.
+Chọn **Thử thêm bữa ăn → Chọn từ thư viện**. Màn hình này sử dụng trình sửa bữa ăn của ứng dụng. Thao tác lưu chỉ cập nhật trạng thái React trong phiên hiện tại. Đóng PowerShell sau khi thử và gỡ cổng 8097 bằng `adb reverse --remove tcp:8097`.
 
 Ngày 15/12/2026, Redmi K20 Pro đã nhận diện ảnh mẫu 3da4da6e qua Gemini thật thành nhóm bánh mì. Danh mục v4 trả về 4 biến thể. Chọn bánh mì trứng rồi đổi từ 156 g xuống 78 g cho kết quả 314,16 → 157,08 kcal và 10.500 → 5.250 đ. Đã kiểm tra mở camera rồi hủy. Chưa chụp ảnh mới hoặc kiểm tra ghi Firestore trên thiết bị.
+
+### IMAGE-02.9 và IMAGE-02.10
+
+- Xem trước ảnh, xác nhận gửi rồi chọn thẻ món. Chọn 0,5 / 1 / 1,5 / 2 suất hoặc sửa gram. Bấm **Thêm vào bữa ăn** để tạo bản nháp, sau đó kiểm tra tổng trước khi lưu.
+- Khi nhận diện, có thể hủy hoặc tra cứu thủ công. Sau 10 giây, màn hình báo đang chờ. Sau 80 giây, ứng dụng dừng chờ. Thử lại giữ ảnh đã chọn. Hủy không thu hồi ảnh đã gửi.
+- Trên Redmi đã thử ảnh bánh mì từ thư viện và nút 0,5 suất. Kiểm thử tự động trong scripts/test-vision-ui.cjs dùng phản hồi mô phỏng để kiểm tra thử lại, chống bấm lặp, hủy, bỏ qua kết quả muộn và chuyển sang tra cứu thủ công.
 
 ### Phạm vi kỹ thuật
 
