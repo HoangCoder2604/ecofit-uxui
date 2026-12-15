@@ -50,6 +50,13 @@ Ngày 15/12/2026, Redmi K20 Pro đã nhận diện ảnh mẫu 3da4da6e qua Gemi
 - Khi nhận diện, có thể hủy hoặc tra cứu thủ công. Sau 10 giây, màn hình báo đang chờ. Sau 80 giây, ứng dụng dừng chờ. Thử lại giữ ảnh đã chọn. Hủy không thu hồi ảnh đã gửi.
 - Trên Redmi đã thử ảnh bánh mì từ thư viện và nút 0,5 suất. Kiểm thử tự động trong scripts/test-vision-ui.cjs dùng phản hồi mô phỏng để kiểm tra thử lại, chống bấm lặp, hủy, bỏ qua kết quả muộn và chuyển sang tra cứu thủ công.
 
+### IMAGE-02.11 và IMAGE-02.12
+
+- Ngày 15/12/2026 sau khi merge `origin/main` (`AI-01` v11 với 63 biến thể / 12 nhóm món), đã kiểm thử 12 ảnh đại diện đầu tiên của 12 nhóm từ `ecofit-image-ai/dataset/manifest.json` trên Redmi K20 Pro qua Gemini thật (sandbox cổng 8097 + `server.cjs` cổng 8791): **11/12 nhóm nhận diện đúng** ở lựa chọn đầu (`Cơm gà`, `Cơm sườn`, `Mì Quảng`, `Bánh mì`, `Xôi`, `Bánh cuốn`, `Bún thịt nướng`, `Mì xào`, `Miến`, `Cháo`, `Nui`); 1/12 ảnh (`0fb58bdc` – `com_chien`) trả trạng thái `outside` (*Món này ngoài 12 nhóm thử nghiệm. Hãy tra cứu thủ công.*, trùng với ca đã ghi nhận ở `IMAGE-01.7.md`). Ca `10_mien` kích hoạt và vượt qua trạng thái chờ lâu (*Vẫn đang chờ Gemini*).
+- Trên bản đầy đủ (cổng 8095) với tài khoản thử đã xác minh email (mục tiêu `2.248 kcal/ngày`), đã kiểm thử trọn luồng thật: **Ăn uống → + Thêm món ăn → Chọn từ thư viện (`01_com_ga`) → Gemini nhận diện nhóm Cơm gà → chọn Cơm gà lát (335 g · 403,65 kcal · 40.000 đ) → chọn 0,5 suất (`167.5 g` → `201,83 kcal` · `20.000 đ`) → Thêm vào bữa ăn → Lưu bữa ăn lên Firestore**.
+- Sau khi lưu: **Ăn uống** hiển thị `Đã ghi nhận 202 kcal`, `Còn lại 2.046 kcal`; **Trang chủ** hiển thị `202 / 2.248 kcal` (`9% mục tiêu`); **Tiến độ của bạn** (`ProgressDashboard`) cập nhật `202 kcal đã ăn · 0 ml nước`; tắt hẳn và mở lại Expo Go vẫn khôi phục đúng `202 / 2.248 kcal` và bản ghi `Bữa trưa · Cơm gà lát (167,5 g)` trong **Nhật ký ăn uống**.
+- Kiểm thử tự động sau khi đồng bộ `origin/main`: `npm run typecheck` đạt, `npm run validate:design` đạt (`100` màn hình, `37` hộp thoại, `500` tài nguyên), `test-vision.cjs` + `test-vision-ui.cjs` đạt `9/9`, `npm run test:core` đạt `282/282`, `npm run test:all` (Firestore Emulator) đạt `387/387`.
+
 ### Phạm vi kỹ thuật
 
 - Máy chủ Node chỉ lắng nghe 127.0.0.1 qua USB. Mã ghép nối hết hạn sau một giờ hoặc tám lần nhập sai. Không triển khai công khai. Các giới hạn nằm trong bộ nhớ, không phải giới hạn chi phí của Google.
