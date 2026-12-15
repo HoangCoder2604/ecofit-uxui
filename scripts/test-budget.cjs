@@ -1,6 +1,7 @@
+const load=require('./load-typescript.cjs');
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {suggest,applyPrices,priceKey,validPrice}=require('../src/services/budget.ts');
+const {suggest,applyPrices,priceKey,validPrice}=load('src/services/budget.ts');
 const {isCatalog}=require('../src/services/foodCatalog.ts');
 const seed=require('../src/data/foods.json');
 const get=(c,id)=>c.foods.find(f=>f.id===id);
@@ -56,8 +57,12 @@ test('student day options stay ranked, affordable and close to the sample energy
       assert.ok(p.total<=budget);
       if(i) assert.ok(p.score>plans[i-1].score || (p.score===plans[i-1].score && p.total>=plans[i-1].total));
     }
-    assert.equal(Math.round(plans[0].kcal),({50000:2447,70000:2414,100000:2483})[budget]);
-    assert.equal(plans[0].total,({50000:47500,70000:63500,100000:75000})[budget]);
+    // Macro-aware ranking may select a different winner from the kcal-only baseline.
+    // These sample budgets must still support energy within 10% and mean macro error within 30%.
+    assert.ok(Math.abs(plans[0].kcal-2500)/2500<=.1);
+    const targets={proteinGrams:156.25,carbsGrams:312.5,fatGrams:69.44444444444444};
+    const macroError=Object.keys(targets).reduce((sum,k)=>sum+Math.abs(plans[0].macros[k]-targets[k])/targets[k],0)/3;
+    assert.ok(macroError<=.3);
     // Keep the energy regression check with three pantry staples at their previous per-gram prices.
     const pantry=applyPrices(seed,{'16123:160':7200,'20134:500':10000,'06179:600':33000});
     const alternative=plan({target:2500,budget},pantry);

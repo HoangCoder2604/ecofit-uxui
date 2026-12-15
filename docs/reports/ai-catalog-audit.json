@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "asOf": "2026-12-15",
+  "catalogVersion": 11,
+  "structurallyValid": true,
+  "sourcesCheckedOnline": false,
+  "counts": {
+    "foods": 351,
+    "ingredients": 203,
+    "recipes": 148,
+    "mainDishes": 103,
+    "listedPrices": 181,
+    "estimatedPrices": 170,
+    "missingObservationDates": 0,
+    "verifiedAllergenRecords": 0,
+    "eligibleMainDishes": 103
+  },
+  "maxNutritionDifference": 0.005000000000002558,
+  "priceDatesToVerify": [],
+  "blockingForRestrictedPlans": [
+    "No complete verified allergen declarations: constrained recommendations remain blocked."
+  ],
+  "limitations": [
+    "Source URLs and historical timestamps are retained; prices were not re-surveyed online in this run.",
+    "Recipe nutrition and estimated prices remain estimates; internal consistency is not laboratory or vendor verification."
+  ]
+}

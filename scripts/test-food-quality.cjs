@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const seed=require('../src/data/foods.json');
 const {audit,csv}=require('./audit-foods.cjs');
 const {isCatalog,searchFoods}=require('../src/services/foodCatalog.ts');
-const {applyPrices,reviewPrices,priceNotice}=require('../src/services/budget.ts');
+const {applyPrices,reviewPrices,priceNotice}=require('./load-typescript.cjs')('src/services/budget.ts');
 const today='2026-12-14';
 const ids=(query,filter)=>searchFoods(seed,query,filter).map(f=>f.id);
 const get=(c,id)=>c.foods.find(f=>f.id===id);

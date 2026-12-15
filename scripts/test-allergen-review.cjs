@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const seed=require('../src/data/foods.json');
 const {isCatalog,allergenDetails,restrictionStatus,refreshCatalog,allergenLabels}=require('../src/services/foodCatalog.ts');
-const {applyPrices,suggest}=require('../src/services/budget.ts');
+const {applyPrices,suggest}=require('./load-typescript.cjs')('src/services/budget.ts');
 const get=(id,c=seed)=>c.foods.find(f=>f.id===id);
 
 test('all warnings trace to actual components, including multiple ingredients per group',()=>{

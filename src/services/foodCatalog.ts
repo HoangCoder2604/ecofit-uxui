@@ -135,8 +135,16 @@ export function priceDates(food:Food) {
   ].filter(Boolean).join(' · ');
 }
 
-export function isCatalog(value:unknown): value is Catalog {
-  const c=value as Catalog;
+export function isCatalog(value:unknown,personalPrices=false): value is Catalog {
+  let c=value as Catalog;
+  const personal=new Set<string>();
+  // Local overrides retain source evidence; remote callers always use the strict default.
+  if(personalPrices&&Array.isArray(c?.foods))c={...c,foods:c.foods.map(f=>{
+    if(f?.price?.kind!=='personal')return f;
+    personal.add(f.id);
+    const kind=f.evidence?f.evidence.price==='listing'?undefined:'estimate':f.price.seller==='ecofit'?'estimate':undefined;
+    return {...f,price:{...f.price,kind}};
+  })};
   if (!c || c.region!=='VN-DN' || !Number.isSafeInteger(c.version) || c.version<2 ||
       (c.version>=5 ? c.schemaVersion!==1 : c.schemaVersion!==undefined) ||
       !date(c.updatedAt) || !c.sources || Array.isArray(c.sources) || !Object.hasOwn(c.sources,'sr28') ||
@@ -159,7 +167,7 @@ export function isCatalog(value:unknown): value is Catalog {
       if(!b || p.kind!=='estimate'||p.conversion!==undefined||f.parts||p.packageGrams!==100||
         !text(b.url)||!b.url.startsWith('https://')||!text(b.name)||!text(b.note)||
         !Number.isSafeInteger(b.vnd)||b.vnd<=0||!positive(b.grams)||
-        Math.round(b.vnd*100/b.grams)!==p.vnd) return false;
+        (Math.round(b.vnd*100/b.grams)!==p.vnd && !personal.has(f.id))) return false;
     }
     if (p!==null && (!p || !text(p.seller) ||
         (p.outOfStock!==undefined && (p.outOfStock!==true || f.parts || !(p.product||p.benchmark||p.conversion?.base))) ||
@@ -199,7 +207,7 @@ export function isCatalog(value:unknown): value is Catalog {
           (base.url!==undefined && (!text(base.url)||!base.url.startsWith('https://')))) return false;
         cost=base.vnd100;
       }
-      if(Math.round(cost*10000/(ediblePct*yieldPct))!==f.price.vnd) return false;
+      if(Math.round(cost*10000/(ediblePct*yieldPct))!==f.price.vnd && !personal.has(f.id)) return false;
     }
     if (!f.parts) continue;
     if (!f.parts.every(p=>p && positive(p.grams) && index.has(p.id) && !index.get(p.id)?.parts) ||
@@ -219,7 +227,7 @@ export function isCatalog(value:unknown): value is Catalog {
           if (!price?.packageGrams) return false;
           cost+=price.vnd*part.grams/price.packageGrams;
         }
-        if (Math.ceil(cost/500)*500!==f.price?.vnd) return false;
+        if (Math.ceil(cost/500)*500!==f.price?.vnd && !personal.has(f.id)) return false;
       }
     }
   }

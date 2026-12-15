@@ -295,3 +295,9 @@ Luồng có trạng thái tải/lỗi và thử lại, giữ dữ liệu khi lư
 ## QA-E2E lõi ngày 14/12
 
 Xem [báo cáo QA, lỗi đã sửa, phạm vi kiểm chứng và rà PR](docs/QA_E2E_14_12.md). Bản QA giữ phạm vi MVP; dữ liệu nhật ký được xác nhận từ server, mất kết nối có thử lại và thao tác lưu được chống lặp.
+
+## Sprint 14–15/12: gợi ý thực đơn có kiểm chứng
+
+Màn ngân sách có ưu tiên cân bằng dinh dưỡng/tiết kiệm, xét kcal và macro, hiển thị phần chưa đạt mục tiêu và kiểm tra lại số liệu trước khi điền form nhật ký. Xem [kết quả task 15/12](docs/AI_15_12.md).
+
+Chạy `npm run test:planner`, `npm run evaluate:planner`, `npm run audit:catalog` để đối chiếu. `npm run prepare:images` hiện báo **blocked**: chưa có ảnh/nhãn/quyền sử dụng; [bộ khung MODEL/IMAGE](datasets/README.md) đã chuẩn bị, chưa huấn luyện model.

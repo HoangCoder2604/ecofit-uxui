@@ -1,7 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const seed=require('../src/data/foods.json');
-const {applyPrices,priceUnit,priceKey,reviewPrices,sourceLabel,suggest,usablePrice}=require('../src/services/budget.ts');
+const {applyPrices,priceUnit,priceKey,reviewPrices,sourceLabel,suggest,usablePrice}=require('./load-typescript.cjs')('src/services/budget.ts');
 const {isCatalog,searchFoods}=require('../src/services/foodCatalog.ts');
 const get=(c,id)=>c.foods.find(f=>f.id===id);
 const day='2026-12-14';

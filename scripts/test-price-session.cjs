@@ -1,5 +1,5 @@
 const {it}=require('node:test');const assert=require('node:assert/strict');const load=require('./load-typescript.cjs');
-const seed=require('../src/data/foods.json');const {priceKey}=require('../src/services/budget.ts');
+const seed=require('../src/data/foods.json');const {priceKey}=load('src/services/budget.ts');
 const tick=()=>new Promise(setImmediate);
 function priceHook(storage,network,loadCatalog=async show=>{show(seed);return 'local';}){
   const slots=[];let cursor=0;let effects=[];

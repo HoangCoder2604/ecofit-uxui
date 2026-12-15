@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const seed=require('../src/data/foods.json');
 const {isCatalog,refreshCatalog,journalFood,priceDates}=require('../src/services/foodCatalog.ts');
-const {applyPrices}=require('../src/services/budget.ts');
+const {applyPrices}=require('./load-typescript.cjs')('src/services/budget.ts');
 const get=(catalog,id)=>catalog.foods.find(f=>f.id===id);
 
 function legacy() {

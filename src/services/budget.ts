@@ -1,4 +1,5 @@
-import type {Catalog,Food} from './foodCatalog';
+import {isCatalog,restrictionStatus,type Catalog,type Food} from './foodCatalog';
+import {calculateMacroTargets,type MacroTargets} from './healthCalculations';
 
 export type Prices=Record<string,number>;
 export const priceKey=(f:Food)=>f.id+':'+(f.price?.packageGrams??'portion');
@@ -46,8 +47,6 @@ export function conversionNote(f:Food,c:Catalog){
 export const priceWindowDays=90;
 type Review={status:'personal'|'current'|'review'|'expired'|'missing'|'future';stamp?:string;stockWarning?:boolean};
 const dayMs=86400000;
-const validDay=(day:string)=>/^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day))
-  && new Date(day).toISOString().slice(0,10)===day;
 export const usablePrice=(r:Review)=>['current','personal','review'].includes(r.status);
 
 // The 90-day window uses the observation for menus and the team's check
@@ -140,62 +139,79 @@ export function applyPrices(c:Catalog,prices:Prices):Catalog {
 }
 
 export type Meal={food:Food;count:number;cost:number};
-type Plan={meals:Meal[];total:number;kcal:number;score:number};
-type Options={budget:number;target:number;unrestricted:boolean;buyOnly:boolean;today:string};
-const morning=/^(bm-|xoi-|cuon-|yen-mach|banh-cuon)/;
-const planLimit=20;
-const comparePlans=(a:Plan,b:Plan)=>a.score-b.score||a.total-b.total;
-export function suggest(c:Catalog,o:Options) {
-  const plans:Plan[]=[];
-  let minimum=Infinity;
-  if(!o.unrestricted || !validPrice(o.budget)) return {plans,minimum};
+export type PlanPreference='balanced'|'economy';
+export type PlanOptions={budget:number;target:number;unrestricted:boolean;buyOnly:boolean;today:string;
+  preference?:PlanPreference;avoid?:string[];avoidIngredientIds?:string[]};
+export type ScoreParts={energy:number;macro:number;cost:number;variety:number};
+export type Plan={meals:Meal[];total:number;kcal:number;macros:MacroTargets;score:number;components:ScoreParts};
+export const PLANNER_VERSION='baseline-2';
+export const SCORE_WEIGHTS={balanced:{energy:.5,macro:.3,cost:.15,variety:.05},economy:{energy:.25,macro:.15,cost:.55,variety:.05}};
+export const isBreakfast=(f:Food)=>/^(bm-|xoi-|cuon-|yen-mach|banh-cuon)/.test(f.id);
+const macroKeys=['proteinGrams','carbsGrams','fatGrams'] as const;
+export function validDay(value:string){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&
+  Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;}
+export function optionIssue(o:PlanOptions):string|null{
+  if(!o||!validPrice(o.budget)||!validDay(o.today)||!Number.isFinite(o.target)||o.target<0||o.target>10000||
+    typeof o.buyOnly!=='boolean'||(o.preference!==undefined&&!Object.hasOwn(SCORE_WEIGHTS,o.preference)))return 'invalid-input';
+  if(o.unrestricted!==true||[o.avoid,o.avoidIngredientIds].some(v=>v!==undefined&&(!Array.isArray(v)||v.length>0)))return 'restrictions-unverified';
+  return null;
+}
+/** Runtime prices can be personal; remote catalog validation deliberately excludes that local-only flag. */
+export function isPlannerCatalog(value:unknown):value is Catalog{
+  return isCatalog(value,true);
+}
+export function eligibleMeal(f:Food,o:PlanOptions,reviews?:ReturnType<typeof reviewPrices>){
+  const p=f.price;
+  if(f.role!=='main'||!f.parts||p?.unit!=='portion'||!validPrice(p.vnd)||
+    (o.buyOnly&&p.seller==='ecofit')||restrictionStatus(f,o.avoid??[],o.avoidIngredientIds??[])!=='unrestricted')return false;
+  if(reviews)return usablePrice(reviews.get(f.id)??{status:'missing'});
+  if(p.kind==='personal')return true;
+  const stamp=p.kind==='estimate'?p.checked:p.observed;
+  if(!stamp||!validDay(stamp))return false;
+  const age=Date.parse(o.today)-Date.parse(stamp);
+  return age>=0&&age<=90*86400000;
+}
+export function rankPlan(meals:Meal[],o:PlanOptions,targets=calculateMacroTargets(o.target),knownVariety?:number):Pick<Plan,'score'|'components'>{
+  const kcal=meals.reduce((sum,m)=>sum+m.food.calories*m.count,0);
+  const target=targets;
+  const energy=o.target>0?Math.abs(kcal-o.target)/o.target:0;
+  const macro=target?macroKeys.reduce((sum,k)=>sum+Math.abs(meals.reduce((n,m)=>n+m.food[k]*m.count,0)-target[k])/target[k],0)/3:0;
+  const cost=meals.reduce((sum,m)=>sum+m.cost,0)/o.budget;
+  const [b,d]=meals.slice(1).map(m=>m.food);
+  const variety=knownVariety??(b&&d&&(b.parts?.some(x=>x.grams>=40&&d.parts?.some(y=>y.grams>=40&&y.id===x.id))||b.id.split('-')[0]===d.id.split('-')[0])?1:0);
+  const components={energy,macro,cost,variety},weights=SCORE_WEIGHTS[o.preference??'balanced'];
+  return {components,score:Object.keys(components).reduce((sum,k)=>sum+components[k as keyof ScoreParts]*weights[k as keyof ScoreParts],0)};
+}
+export const planKey=(p:Pick<Plan,'meals'>)=>p.meals.map(m=>m.food.id+':'+m.count).join('|');
+export function suggest(c:Catalog,o:PlanOptions){
+  const plans:Plan[]=[];let minimum=Infinity;
+  const reason=optionIssue(o);
+  if(reason)return {plans,minimum,reason,eligibleCount:0};
+  if(!isPlannerCatalog(c)||c.updatedAt>o.today)return {plans,minimum,reason:'invalid-catalog',eligibleCount:0};
   const reviews=reviewPrices(c,o.today);
-  const eligible=c.foods.filter(f=>{
-    const p=f.price;
-    if(f.role!=='main'||!f.parts||p?.unit!=='portion'||!validPrice(p.vnd)) return false;
-    if(o.buyOnly && p.seller==='ecofit') return false;
-    return usablePrice(reviews.get(f.id)!);
-  });
-  const breakfast=eligible.filter(f=>morning.test(f.id));
-  const mains=eligible.filter(f=>!morning.test(f.id));
-  const families=mains.map(f=>f.id.split('-')[0]);
-  const major=mains.map(f=>new Set(f.parts!.filter(p=>p.grams>=40).map(p=>p.id)));
-  // The lunch/dinner penalty is independent of breakfast. Compute it once per pair.
-  const penalties=mains.map((b,i)=>mains.map((_,j)=>i<j && (families[i]===families[j] ||
-    b.parts!.some(p=>p.grams>=40 && major[j].has(p.id))) ? 0.06 : 0));
-  // Evaluate a unique trio once. Optionally add one paid serving to lunch or dinner.
-  for(const a of breakfast) for(let i=0;i<mains.length;i++) for(let j=i+1;j<mains.length;j++){
-    const b=mains[i],d=mains[j];
-    const base=a.price!.vnd+b.price!.vnd+d.price!.vnd;
-    minimum=Math.min(minimum,base);
-    if(base>o.budget) continue;
-    const penalty=penalties[i][j];
+  const eligible=c.foods.filter(f=>eligibleMeal(f,o,reviews)).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  const breakfast=eligible.filter(isBreakfast),mains=eligible.filter(f=>!isBreakfast(f));
+  const targets=calculateMacroTargets(o.target);
+  const penalties=mains.map(b=>mains.map(d=>b.parts?.some(x=>x.grams>=40&&d.parts?.some(y=>y.grams>=40&&x.id===y.id))||b.id.split('-')[0]===d.id.split('-')[0]?1:0));
+  for(const a of breakfast)for(let i=0;i<mains.length;i++)for(let j=i+1;j<mains.length;j++){
+    const b=mains[i],d=mains[j],base=a.price!.vnd+b.price!.vnd+d.price!.vnd;
+    minimum=Math.min(minimum,base);if(base>o.budget)continue;
     let best:Plan|undefined;
-    for(const extra of o.target>0?[null,b,d]:[null]){
-      const total=base+(extra?.price?.vnd??0);
-      if(total>o.budget) continue;
-      const kcal=a.calories+b.calories+d.calories+(extra?.calories??0);
-      const delta=o.target>0?Math.abs(kcal-o.target)/o.target:0;
-      const score=delta+0.12*total/o.budget+penalty;
-      // Later ties stay behind earlier trios, as in the original stable sort.
-      if(plans.length===planLimit){
-        const last=plans[planLimit-1];
-        if(score>last.score || (score===last.score && total>=last.total)) continue;
-      }
-      if(!best||score<best.score){
-        const meals=[a,b,d].map(food=>{
-          const count=food===extra?2:1;
-          return {food,count,cost:food.price!.vnd*count};
-        });
-        best={meals,total,kcal,score};
-      }
+    for(const lunchCount of o.target>0?[1,2]:[1])for(const dinnerCount of o.target>0?[1,2]:[1]){
+      const meals=[a,b,d].map((food,index)=>{const count=index===0?1:index===1?lunchCount:dinnerCount;return {food,count,cost:food.price!.vnd*count};});
+      const total=meals.reduce((sum,m)=>sum+m.cost,0);if(total>o.budget)continue;
+      const kcal=meals.reduce((sum,m)=>sum+m.food.calories*m.count,0);
+      const macros=Object.fromEntries(macroKeys.map(k=>[k,meals.reduce((sum,m)=>sum+m.food[k]*m.count,0)])) as MacroTargets;
+      const candidate={meals,total,kcal,macros,...rankPlan(meals,o,targets,penalties[i][j])};
+      if(!best||candidate.score<best.score)best=candidate;
     }
     if(best){
-      let pos=plans.length;
-      while(pos>0 && comparePlans(best,plans[pos-1])<0) pos--;
-      plans.splice(pos,0,best);
-      if(plans.length>planLimit) plans.pop();
+      const compare=(a:Plan,b:Plan)=>a.score-b.score||a.total-b.total||planKey(a).localeCompare(planKey(b));
+      let pos=plans.length;while(pos>0&&compare(best,plans[pos-1])<0)pos--;
+      plans.splice(pos,0,best);if(plans.length>20)plans.pop();
     }
   }
-  return {plans,minimum};
+  plans.sort((a,b)=>a.score-b.score||a.total-b.total||planKey(a).localeCompare(planKey(b)));
+  return {plans:plans.slice(0,20),minimum,eligibleCount:eligible.length,
+    reason:plans.length?'ready':Number.isFinite(minimum)?'insufficient-budget':'no-eligible-foods'};
 }

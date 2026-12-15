@@ -1,11 +1,12 @@
+const load=require('./load-typescript.cjs');
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {suggest, applyPrices, validPrice} = require('../src/services/budget.ts');
+const {suggest, applyPrices, validPrice} = load('src/services/budget.ts');
 const {restrictionStatus} = require('../src/services/foodCatalog.ts');
 const seed = require('../src/data/foods.json');
 
 const get = (c, id) => c.foods.find((f) => f.id === id);
-const baseOpts = {today: '2026-12-13', unrestricted: true, budget: 70000, buyOnly: false, target: 1740};
+const baseOpts = {today: '2026-12-15', unrestricted: true, budget: 70000, buyOnly: false, target: 1740};
 
 test('AI-02 EC-01: allergy restrictions classify excluded vs unverified and block meal suggestions', () => {
   const peanutDish = seed.foods.find((f) => f.role === 'main' && f.allergens.includes('đậu phộng'));
@@ -37,24 +38,24 @@ test('AI-02 EC-02 & EC-03: unspecified restrictions and invalid budgets return e
 });
 
 test('AI-02 EC-04: insufficient budget returns exact minimum threshold and zero plans', () => {
-  // Self-cook allowed: minimum is 31,000 VND
-  const cookUnder = suggest(seed, {...baseOpts, buyOnly: false, budget: 30999});
+  // Self-cook allowed: minimum is 34,000 VND
+  const cookUnder = suggest(seed, {...baseOpts, buyOnly: false, budget: 33999});
   assert.equal(cookUnder.plans.length, 0);
-  assert.equal(cookUnder.minimum, 31000);
+  assert.equal(cookUnder.minimum, 34000);
 
-  const cookExact = suggest(seed, {...baseOpts, buyOnly: false, budget: 31000});
+  const cookExact = suggest(seed, {...baseOpts, buyOnly: false, budget: 34000});
   assert.ok(cookExact.plans.length > 0);
-  assert.equal(cookExact.plans[0].total, 31000);
+  assert.equal(cookExact.plans[0].total, 34000);
 
-  // Buy-only mode: minimum is 52,000 VND (50,000 VND default profile budget is short by 2,000 VND)
-  const buy50k = suggest(seed, {...baseOpts, buyOnly: true, budget: 50000});
+  // Buy-only: minimum is 50,000 VND; one dong below must fail.
+  const buy50k = suggest(seed, {...baseOpts, buyOnly: true, budget: 49999});
   assert.equal(buy50k.plans.length, 0);
-  assert.equal(buy50k.minimum, 52000);
-  assert.equal(buy50k.minimum - 50000, 2000);
+  assert.equal(buy50k.minimum, 50000);
+  assert.equal(buy50k.minimum - 49999, 1);
 
-  const buyExact = suggest(seed, {...baseOpts, buyOnly: true, budget: 52000});
+  const buyExact = suggest(seed, {...baseOpts, buyOnly: true, budget: 50000});
   assert.ok(buyExact.plans.length > 0);
-  assert.equal(buyExact.plans[0].total, 52000);
+  assert.equal(buyExact.plans[0].total, 50000);
 });
 
 test('AI-02 EC-05 & EC-06: stale (>90d) prices, future dates, and missing ingredient prices yield no invalid dishes', () => {

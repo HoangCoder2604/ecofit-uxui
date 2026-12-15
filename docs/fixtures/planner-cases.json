@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "purpose": "Deterministic baseline evaluation; these are test scenarios, not a trained-model accuracy set.",
+  "cases": [
+    {
+      "id": "balanced-70k",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced"
+      },
+      "expectedStatus": "ready"
+    },
+    {
+      "id": "economy-70k",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "economy"
+      },
+      "expectedStatus": "ready"
+    },
+    {
+      "id": "minimum-cook",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 34000,
+        "buyOnly": false,
+        "target": 1740,
+        "preference": "balanced"
+      },
+      "expectedStatus": "ready"
+    },
+    {
+      "id": "minimum-buy",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 50000,
+        "buyOnly": true,
+        "target": 2000,
+        "preference": "balanced"
+      },
+      "expectedStatus": "ready"
+    },
+    {
+      "id": "below-minimum",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 33999,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced"
+      },
+      "expectedStatus": "insufficient-budget"
+    },
+    {
+      "id": "zero-budget",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 0,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced"
+      },
+      "expectedStatus": "invalid-input"
+    },
+    {
+      "id": "missing-target",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 0,
+        "preference": "balanced"
+      },
+      "expectedStatus": "missing-target"
+    },
+    {
+      "id": "unknown-allergy",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": false,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced"
+      },
+      "expectedStatus": "restrictions-unverified"
+    },
+    {
+      "id": "milk-avoid",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": false,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced",
+        "avoid": [
+          "sữa"
+        ]
+      },
+      "expectedStatus": "restrictions-unverified"
+    },
+    {
+      "id": "peanut-avoid",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": false,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced",
+        "avoid": [
+          "đậu phộng"
+        ]
+      },
+      "expectedStatus": "restrictions-unverified"
+    },
+    {
+      "id": "avoid-ingredient",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced",
+        "avoidIngredientIds": [
+          "01001"
+        ]
+      },
+      "expectedStatus": "restrictions-unverified"
+    },
+    {
+      "id": "expired-prices",
+      "options": {
+        "today": "2027-04-01",
+        "unrestricted": true,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced"
+      },
+      "expectedStatus": "no-eligible-foods"
+    },
+    {
+      "id": "future-catalog",
+      "options": {
+        "today": "2025-01-01",
+        "unrestricted": true,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced"
+      },
+      "expectedStatus": "invalid-catalog"
+    },
+    {
+      "id": "no-prices",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced"
+      },
+      "expectedStatus": "invalid-catalog",
+      "transform": "no-prices"
+    },
+    {
+      "id": "bad-macros",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced"
+      },
+      "expectedStatus": "invalid-catalog",
+      "transform": "bad-macros"
+    },
+    {
+      "id": "personal-price",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 70000,
+        "buyOnly": false,
+        "target": 2000,
+        "preference": "balanced"
+      },
+      "expectedStatus": "ready",
+      "transform": "personal-price"
+    },
+    {
+      "id": "high-target-low-budget",
+      "options": {
+        "today": "2026-12-15",
+        "unrestricted": true,
+        "budget": 34000,
+        "buyOnly": false,
+        "target": 4000,
+        "preference": "balanced"
+      },
+      "expectedStatus": "ready"
+    }
+  ]
+}
