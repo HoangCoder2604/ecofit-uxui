@@ -7,10 +7,12 @@ import { DesignImage } from './DesignImage';
 import { useNodeMotion } from './SplashMotion';
 import motionAssetVariants from '../design/motion-assets.json';
 import { DesignLabel } from './DesignLabel';
+import { mvpTree } from '../design/mvpScope';
 import { initialChoice } from '../design/sceneState';
 import { colorContext, themeStyle, useTheme, type ColorContext } from '../design/theme';
 
 export type SceneActions = {
+  busy?: boolean;
   onPress: (node: DesignNode) => void;
   onDirectory: () => void;
   onField: (key: string, value: string) => void;
@@ -103,7 +105,7 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
         : (typeStyle.color || colors.muted);
       // The unit is a separate label: the numeric keyboard can never remove it.
       const field = <TextInput testID={'input-'+input.key} accessibilityLabel={fieldLabels[input.key]||'Nhập giá trị'}
-        value={numericValue} placeholder={unit ? (unit === 'cm' ? '178' : '76') : input.placeholder}
+        editable={!actions.busy} value={numericValue} placeholder={unit ? (unit === 'cm' ? '178' : '76') : input.placeholder}
         placeholderTextColor={placeholderColor} secureTextEntry={input.password} keyboardAppearance={isDark?'dark':'light'} selectionColor={colors.accent}
         autoCapitalize="none" autoCorrect={false} keyboardType={input.numeric?'decimal-pad':input.key==='email'?'email-address':'default'}
         returnKeyType={input.key==='chat'?'send':'done'}
@@ -128,8 +130,8 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
   const changed=node.id?actions.choices[node.id]:undefined;
   const isChoice=node.name?.startsWith('Choose');
   const choiceSelected=changed??initialChoice(node);
-  const active=selected||choiceSelected;
-  if(isChoice&&changed!==undefined){style.backgroundColor=changed?colors.secondary:colors.surface;}
+  const active=isChoice?choiceSelected:Boolean(selected);
+  if(isChoice&&changed!==undefined){style.backgroundColor=changed?colors.secondary:colors.surface;style.borderWidth=1.5;style.borderColor=changed?colors.accent:'transparent';}
   const appearance=node.id==='202:3787'||node.id==='202:3790';
   if(appearance&&changed){style.borderColor=colors.accent;style.borderWidth=1.5;}
   if(node.name==='Radio'&&!active)return <View style={[style,{borderWidth:1.5,borderColor:colors.muted,borderRadius:20}]}/>;
@@ -165,7 +167,7 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
     <Text style={{color:'white',fontFamily:'Manrope_700Bold',fontSize:14}}>Khám phá EcoFit</Text>
     <Text style={{color:'white',fontFamily:'Manrope_700Bold',fontSize:21}}>→</Text>
   </Pressable>;
-  if(interactive)return <Pressable hitSlop={{left:x,right:x,top:y,bottom:y}} testID={node.id} accessibilityLabel={actionLabel(node,text)}
+  if(interactive)return <Pressable disabled={actions.busy} hitSlop={{left:x,right:x,top:y,bottom:y}} testID={node.id} accessibilityLabel={actionLabel(node,text)}
     accessibilityRole={reminder?'switch':isChoice?'checkbox':node.name?.startsWith('Tab /')?'tab':'button'}
     aria-checked={reminder?(actions.reminders[node.id||'']??true):isChoice?active:undefined}
     accessibilityState={reminder?{checked:actions.reminders[node.id||'']??true}:isChoice?{checked:active}:appearance?{selected:Boolean(changed)}:undefined} onPress={()=>actions.onPress(node)} onLongPress={node.name==='Frame'&&!text?actions.onDirectory:undefined}
@@ -176,5 +178,6 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
   return <View pointerEvents="box-none" testID={node.id} style={style}>{gradient}{children}</View>;
 }
 export const NativeScene=memo(function NativeScene({screen,actions}:{screen:DesignScreen;actions:SceneActions}){
-  return <NativeNode node={screen.tree} actions={actions}/>;
+  const tree=mvpTree(screen);
+  return tree?<NativeNode node={tree} actions={actions}/>:null;
 });

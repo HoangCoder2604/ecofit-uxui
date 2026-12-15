@@ -1,5 +1,6 @@
+import {subscribeServerQuery} from './serverQuery';
 /** Daily meal journal stored per verified Firebase user. */
-import { addDoc, collection, deleteDoc, doc, onSnapshot, query, where, serverTimestamp, runTransaction, type Unsubscribe } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, query, where, serverTimestamp, runTransaction, type Unsubscribe } from "firebase/firestore";
 import { auth } from "./auth";
 import { db } from "./firebase";
 
@@ -45,13 +46,13 @@ export async function updateMeal(id: string, input: MealInput, expectedUid?:stri
     transaction.set(ref, {...mealPayload(values),dateKey:old.dateKey,createdAt:old.createdAt,updatedAt:serverTimestamp()});
   });
 }
-export async function deleteMeal(id: string): Promise<void> {
-  await deleteDoc(doc(db, "users", verifiedUid(), "meal_logs", id));
+export async function deleteMeal(id: string, expectedUid?:string): Promise<void> {
+  await deleteDoc(doc(db, "users", verifiedUid(expectedUid), "meal_logs", id));
 }
 export function subscribeMeals(uid: string, dateKey: string, onData: (items: MealEntry[]) => void, onError: (error: Error) => void): Unsubscribe {
   if (verifiedUid() !== uid) throw new Error("Không được đọc nhật ký người khác.");
   const q = query(collection(db, "users", uid, "meal_logs"), where("dateKey", "==", dateKey));
-  return onSnapshot(q, snapshot => {
+  return subscribeServerQuery(q, snapshot => {
     const rows: MealEntry[] = [];
     try {
       for(const doc of snapshot.docs) {

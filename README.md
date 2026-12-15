@@ -282,3 +282,16 @@ npm run export:web
 ## AI-01 · Danh mục Đà Nẵng v11
 
 Chạy `npm run test:catalog` để kiểm tra dữ liệu, thực đơn và nhật ký trên máy. Xem [nghiệm thu và bàn giao v11](docs/AI-01.7.md), [đồng bộ Firebase](docs/AI-01.6.md) và [lịch sử review PR #2](docs/PR-2-review.md).
+
+
+## Phạm vi MVP báo cáo
+
+Bản chạy chỉ hiển thị các luồng đã có xử lý thật. Các màn mô phỏng được ẩn khỏi giao diện và đường dẫn trực tiếp; giữ đầy đủ tài nguyên thiết kế. Gợi ý ngân sách, kho thực phẩm và nhật ký nhiều thành phần vẫn hoạt động. Xem [phạm vi và nghiệm thu MVP](docs/MVP_scope.md).
+
+## GHÉP hồ sơ, mục tiêu và nhật ký
+
+Luồng có trạng thái tải/lỗi và thử lại, giữ dữ liệu khi lưu thất bại và chỉ chuyển bước sau xác nhận lưu. Xem [nghiệm thu GHÉP ngày 14/12](docs/Integration_14_12.md).
+
+## QA-E2E lõi ngày 14/12
+
+Xem [báo cáo QA, lỗi đã sửa, phạm vi kiểm chứng và rà PR](docs/QA_E2E_14_12.md). Bản QA giữ phạm vi MVP; dữ liệu nhật ký được xác nhận từ server, mất kết nối có thử lại và thao tác lưu được chống lặp.
