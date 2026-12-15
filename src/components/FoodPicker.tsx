@@ -1,11 +1,14 @@
 import React, {useMemo, useState} from 'react';
-import {Keyboard, Pressable, ScrollView, Text, TextInput, View} from 'react-native';
+import {Keyboard, Platform, Pressable, ScrollView, Text, TextInput, View} from 'react-native';
 import {useTheme} from '../design/theme';
 import type {Firestore} from 'firebase/firestore';
 import {useFoodPrices} from '../services/useFoodPrices';
 import {sourceLabel} from '../services/budget';
 import {PriceEditor} from './PriceEditor';
 import {formatPriceInput, readPriceRange, journalFood, portion, searchFoods, roles, states, type Food} from '../services/foodCatalog';
+
+const Vision = __DEV__ && Platform.OS==='android' && process.env.EXPO_PUBLIC_VISION_QA==='1'
+  ? (require('./VisionPicker') as typeof import('./VisionPicker')).VisionPicker : null;
 
 function price(f:Food) {
   const p=f.price;
@@ -40,6 +43,8 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
     <Text style={{fontSize:20,fontWeight:'700',color:c.text}}>{item?.name ?? 'Tra cứu thực phẩm'}</Text>
     {!item ? <>
       <Text style={{color:c.muted}}>Đà Nẵng · v{catalog.version} · {status}</Text>
+      {Vision && uid && typeof onPick==='function' && <Vision foods={catalog.foods}
+        choose={food=>{select(food.id);setAmount(String(food.grams));}}/>}
       <TextInput accessibilityLabel="Tìm thực phẩm" placeholder="Thử “mi quang”, “ức gà”, “cơm”…"
         placeholderTextColor={c.muted} value={query} onChangeText={v=>{setQuery(v);setLimit(20);}} style={input}/>
       <View style={{borderWidth:1,borderColor:range?c.accent:c.border,borderRadius:14,paddingHorizontal:12}}>
@@ -104,6 +109,9 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
         keyboardType="decimal-pad" selectTextOnFocus style={input}/>
       {totals ? <>
         <View style={{backgroundColor:c.secondary,borderRadius:12,padding:14,gap:6}}>
+          {Vision && item.price?.unit==='portion' && <Text style={{color:c.onSecondary}}>
+            Ước tính theo khối lượng · {Math.round(item.price.vnd*grams/item.grams).toLocaleString('vi-VN')} đ
+          </Text>}
           <Text style={{color:c.onSecondary,fontSize:21,fontWeight:'700'}}>{totals.calories} kcal</Text>
           <Text style={{color:c.onSecondary}}>Đạm {totals.proteinGrams} g · Carb {totals.carbsGrams} g · Béo {totals.fatGrams} g</Text>
         </View>

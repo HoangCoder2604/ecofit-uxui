@@ -1,0 +1,35 @@
+# IMAGE-02 · Thử nhận diện một món trên Android qua USB
+
+Bản nội bộ dành cho nhóm phát triển từ 18 tuổi. Tắt mặc định và chỉ bật trong bản phát triển Android. Không cung cấp tính năng này cho ứng dụng có khả năng được người dưới 18 tuổi sử dụng. Xem [điều khoản Gemini](https://ai.google.dev/gemini-api/terms). Để phục vụ học sinh, cần đánh giá phương án khác, chẳng hạn mô hình chạy trên thiết bị.
+
+## Chạy thử
+
+Dùng Node 22 trở lên, Expo Go SDK 58, ADB và một điện thoại Android đã cho phép gỡ lỗi USB. Trong thư mục dự án, dùng npm ci sau khi chuyển nhánh. Giữ nguyên cấu hình Firebase của ứng dụng. Chỉ dùng tài khoản thử đã xác minh. Trước khi gửi ảnh, kiểm tra đúng dự án Free Tier chưa bật thanh toán trong [AI Studio](https://aistudio.google.com/api-keys). Máy chủ không tự xác minh được gói thanh toán.
+
+Trong PowerShell thứ nhất, chạy lệnh sau và nhập khóa khi được hỏi. Không dán khóa vào mã, biến EXPO_PUBLIC, tệp cấu hình Expo hoặc nội dung chat. Mã ghép nối chỉ dùng trong phiên riêng này.
+
+```powershell
+.\vision\start-qa.ps1
+```
+
+Trong PowerShell thứ hai, chạy các lệnh sau. Nếu đang dùng Metro khác, mở đúng địa chỉ exp://127.0.0.1:8095 trong Expo Go.
+
+```powershell
+adb reverse tcp:8791 tcp:8791
+adb reverse tcp:8095 tcp:8095
+$env:EXPO_PUBLIC_VISION_QA='1'
+npx expo start --localhost --port 8095
+```
+
+1. Chọn Ăn uống → Nhật ký hôm nay → Thêm bữa ăn → Tra cứu thực phẩm → Nhận diện món qua ảnh.
+2. Chụp hoặc chọn ảnh một món. Kiểm tra ảnh xem trước và nhập mã 8 số hiển thị ở máy chủ. Chỉ bấm đồng ý nếu ảnh được phép chia sẻ và không có người hoặc thông tin riêng tư. Dịch vụ miễn phí có thể dùng ảnh để cải thiện sản phẩm.
+3. Chọn đúng biến thể. Kiểm tra gram, giá ước tính và các chỉ số trước khi điền vào bữa. Thử đổi gram và hủy để kiểm tra không ghi nhật ký. Chỉ lưu trên tài khoản thử nếu được phép ghi dữ liệu. Không suy đoán dị ứng từ ảnh.
+4. Thử từ chối quyền camera, ảnh ngoài danh mục, mất kết nối, hủy giữa chừng và tra cứu thủ công. Nếu mã hết hạn, khởi động lại máy chủ. Dừng hai tiến trình bằng Ctrl+C, đóng PowerShell thử nghiệm và gỡ các cổng bằng adb reverse --remove tcp:8791 và adb reverse --remove tcp:8095.
+
+## Giới hạn và kiểm thử
+
+- Máy chủ Node chỉ lắng nghe 127.0.0.1 qua USB. Mã ghép nối hết hạn sau một giờ hoặc tám lần nhập sai. Không triển khai công khai. Các giới hạn nằm trong bộ nhớ, không phải giới hạn chi phí của Google.
+- Mỗi lần chỉ nhận một JPEG mã hóa base64 tối đa 2 triệu ký tự. Ứng dụng thu cạnh dài về tối đa 1024 px và mã hóa lại. Máy chủ kiểm tra định dạng cơ bản, không lưu ảnh, không gửi hồ sơ, UID hoặc tên tệp. Thư viện ảnh và bộ nhớ đệm thiết bị có thể chứa bản sao cục bộ.
+- Tối đa 30 lượt gọi mỗi phiên máy chủ gồm cả thử lại. Khoảng cách tối thiểu 5 giây. Chờ tối đa 18 giây mỗi lượt, thử lại tối đa hai lần khi mất mạng hoặc HTTP 503. Dừng khi gặp 429.
+- Dùng đặc tả Gemini 3.1 Flash Lite từ IMAGE-01. Chỉ lấy trạng thái và thứ tự nhóm. Ánh xạ ID theo danh mục hiện tại. Bản main 2bd2d84 có 27 biến thể thuộc 7 nhóm. AI-01 3a4f5ac có 63 biến thể thuộc 12 nhóm. Thiếu nhóm thì chuyển sang tra cứu thủ công. Giá theo gram là ước tính tuyến tính theo suất.
+- Chạy node --test scripts/test-vision.cjs để kiểm tra giao thức mô phỏng, sau đó npm run test:all với Firestore Emulator. Chạy lại 150 dự đoán Colab trên danh mục v11 cho 125 phản hồi có gợi ý và 25 phản hồi không tạo lựa chọn. Đây là kiểm tra ánh xạ, chưa đo lại độ chính xác với ảnh chụp thật.
