@@ -28,6 +28,24 @@ npx expo start --localhost --port 8095
 
 ## Giới hạn và kiểm thử
 
+### Thử riêng khi chưa hoàn tất hồ sơ
+
+Giữ máy chủ ghép nối ở cổng 8791. Thay bước khởi động Expo trong PowerShell thứ hai bằng các lệnh sau để mở màn hình thử riêng tại exp://127.0.0.1:8096.
+
+```powershell
+adb reverse tcp:8791 tcp:8791
+adb reverse tcp:8096 tcp:8096
+$env:EXPO_PUBLIC_VISION_QA='1'
+$env:EXPO_PUBLIC_FIREBASE_APP_NAME='vision-sandbox'
+npx expo start --localhost --port 8096
+```
+
+Chọn **Thử thêm bữa ăn → Tra cứu thực phẩm → Nhận diện món qua ảnh**. Màn hình này sử dụng trình sửa bữa ăn của ứng dụng. Thao tác lưu chỉ cập nhật trạng thái React trong phiên hiện tại. Đóng PowerShell sau khi thử và gỡ cổng 8096 bằng `adb reverse --remove tcp:8096`.
+
+Ngày 15/12/2026, Redmi K20 Pro đã nhận diện ảnh mẫu 3da4da6e qua Gemini thật thành nhóm bánh mì. Danh mục v4 trả về 4 biến thể. Chọn bánh mì trứng rồi đổi từ 156 g xuống 78 g cho kết quả 314,16 → 157,08 kcal và 10.500 → 5.250 đ. Đã kiểm tra mở camera rồi hủy. Chưa chụp ảnh mới hoặc kiểm tra ghi Firestore trên thiết bị.
+
+### Phạm vi kỹ thuật
+
 - Máy chủ Node chỉ lắng nghe 127.0.0.1 qua USB. Mã ghép nối hết hạn sau một giờ hoặc tám lần nhập sai. Không triển khai công khai. Các giới hạn nằm trong bộ nhớ, không phải giới hạn chi phí của Google.
 - Mỗi lần chỉ nhận một JPEG mã hóa base64 tối đa 2 triệu ký tự. Ứng dụng thu cạnh dài về tối đa 1024 px và mã hóa lại. Máy chủ kiểm tra định dạng cơ bản, không lưu ảnh, không gửi hồ sơ, UID hoặc tên tệp. Thư viện ảnh và bộ nhớ đệm thiết bị có thể chứa bản sao cục bộ.
 - Tối đa 30 lượt gọi mỗi phiên máy chủ gồm cả thử lại. Khoảng cách tối thiểu 5 giây. Chờ tối đa 18 giây mỗi lượt, thử lại tối đa hai lần khi mất mạng hoặc HTTP 503. Dừng khi gặp 429.
