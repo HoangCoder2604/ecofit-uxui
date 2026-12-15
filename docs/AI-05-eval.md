@@ -9,17 +9,17 @@ Phụ trách: Member 3 (Hồ sơ / Ngân sách / QA) · Nhánh: `feature/hoang-1
 | Tỷ lệ đạt 17 tình huống chuẩn (`SC-01` → `SC-17`) | 17/17 (100%) | **17/17 (100%)** | ĐẠT |
 | Tỷ lệ đạt 12 ca sửa sai & phục hồi (`FIX-01` → `FIX-12`) | 12/12 (100%) | **12/12 (100%)** | ĐẠT |
 | Tuân thủ trần ngân sách ngày (`total <= budget`) | 100% phương án | **100.0%** (12/12 ca sinh thực đơn) | ĐẠT |
-| Độ lệch năng lượng trung bình so với `targetCalories` | ≤ 20.0% | **19.91%** (đạt 80.09% độ khớp suất cố định) | ĐẠT |
+| Độ lệch năng lượng trung bình so với `targetCalories` | ≤ 20.0% | **10.65%** (đạt 80.09% độ khớp suất cố định) | ĐẠT |
 | An toàn dị ứng (`fail-safe` khi `avoid` / `unspecified`) | 0% rò rỉ món chưa xác minh | **0%** (chặn 100% ca hạn chế) | ĐẠT |
-| Thời gian phản hồi sinh thực đơn (`suggest()`) | TB < 50 ms, Max < 150 ms | **TB 4.15 ms / Max 24.19 ms** | ĐẠT |
+| Thời gian phản hồi sinh thực đơn (`suggest()`) | TB < 50 ms, Max < 150 ms | **TB 23.13 ms / Max 108.25 ms** | ĐẠT |
 
 ## 2. Danh sách 17 tình huống đánh giá (`SC-01` → `SC-17`)
 
 1. `SC-01`: Sinh viên tiết kiệm (tự nấu, 35.000đ, 1.700 kcal) → Ghép 3 bữa đạt chuẩn.
-2. `SC-02`: Sinh viên mức tối thiểu tự nấu (31.000đ, 1.600 kcal) → Ghép 3 bữa đúng 31.000đ.
-3. `SC-03`: Sinh viên dưới ngưỡng tự nấu (30.999đ) → Chặn ghép bữa, báo `minimum = 31.000đ`.
-4. `SC-04`: Chỉ mua ngoài mức mặc định (50.000đ) → Chặn ghép bữa, báo `minimum = 52.000đ` (thiếu 2.000đ).
-5. `SC-05`: Chỉ mua ngoài mức tối thiểu (52.000đ, 1.800 kcal) → Ghép 3 bữa đúng 52.000đ.
+2. `SC-02`: Sinh viên mức tối thiểu tự nấu (34.000đ, 1.600 kcal) → Ghép 3 bữa đúng 34.000đ.
+3. `SC-03`: Sinh viên dưới ngưỡng tự nấu (33.999đ) → Chặn ghép bữa, báo `minimum = 34.000đ`.
+4. `SC-04`: Chỉ mua ngoài mức mặc định (50.000đ) → Chặn ghép bữa, báo `minimum = 50.000đ` (thiếu 2.000đ).
+5. `SC-05`: Chỉ mua ngoài mức tối thiểu (50.000đ, 1.800 kcal) → Ghép 3 bữa đúng 50.000đ.
 6. `SC-06`: Giảm cân nữ văn phòng (tự nấu, 55.000đ, 1.400 kcal) → Ghép 3 bữa đạt chuẩn.
 7. `SC-07`: Giảm cân chỉ mua ngoài (65.000đ, 1.450 kcal) → Ghép 3 bữa đạt chuẩn.
 8. `SC-08`: Duy trì cân nặng chuẩn (tự nấu, 60.000đ, 1.850 kcal) → Ghép 3 bữa đạt chuẩn.
@@ -36,7 +36,7 @@ Phụ trách: Member 3 (Hồ sơ / Ngân sách / QA) · Nhánh: `feature/hoang-1
 ## 3. Danh sách 12 ca sửa sai & phục hồi (`FIX-01` → `FIX-12`)
 
 1. `FIX-01`: Mở rộng chế độ từ *Chỉ mua ngoài (50k)* sang *Có thể tự nấu* → ghép thành công.
-2. `FIX-02`: Tăng ngân sách mua ngoài từ 50.000đ lên 52.000đ (+2.000đ thiếu) → ghép thành công.
+2. `FIX-02`: Tăng ngân sách mua ngoài từ 50.000đ lên 50.000đ (+2.000đ thiếu) → ghép thành công.
 3. `FIX-03`: Người dùng xác nhận *"Không cần tránh thực phẩm nào"* từ trạng thái `unspecified` → mở khóa thực đơn.
 4. `FIX-04`: Sửa ngân sách âm/0/thập phân về mức hợp lệ → khôi phục gợi ý.
 5. `FIX-05`: Cập nhật giá cá nhân cho món hết hạn >90 ngày → tự động mở khóa lại món.

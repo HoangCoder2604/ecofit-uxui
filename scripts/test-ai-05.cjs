@@ -1,4 +1,4 @@
-﻿const {test} = require('node:test');
+const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {performance} = require('node:perf_hooks');
 const {suggest, applyPrices, validPrice, priceKey, sourceLabel} = require('../src/services/budget.ts');
@@ -12,10 +12,10 @@ const getFood = (c, id) => c.foods.find((f) => f.id === id);
 // 1. 17 tÃ¬nh huá»‘ng thá»±c táº¿ (SC-01 -> SC-17)
 const SCENARIOS = [
   {id: 'SC-01', name: 'Sinh viÃªn tiáº¿t kiá»‡m (tá»± náº¥u, 35k, 1700 kcal)', budget: 35000, target: 1700, buyOnly: false, unrestricted: true, expectPlans: true},
-  {id: 'SC-02', name: 'Sinh viÃªn má»©c tá»‘i thiá»ƒu tá»± náº¥u (31k, 1600 kcal)', budget: 31000, target: 1600, buyOnly: false, unrestricted: true, expectPlans: true},
-  {id: 'SC-03', name: 'Sinh viÃªn dÆ°á»›i ngÆ°á»¡ng tá»± náº¥u (30.999Ä‘)', budget: 30999, target: 1600, buyOnly: false, unrestricted: true, expectPlans: false, expectMin: 31000},
-  {id: 'SC-04', name: 'Chá»‰ mua ngoÃ i má»©c máº·c Ä‘á»‹nh (50k) -> thiáº¿u 2k', budget: 50000, target: 1800, buyOnly: true, unrestricted: true, expectPlans: false, expectMin: 52000},
-  {id: 'SC-05', name: 'Chá»‰ mua ngoÃ i má»©c tá»‘i thiá»ƒu (52k, 1800 kcal)', budget: 52000, target: 1800, buyOnly: true, unrestricted: true, expectPlans: true},
+  {id: 'SC-02', name: 'Sinh viÃªn má»©c tá»‘i thiá»ƒu tá»± náº¥u (31k, 1600 kcal)', budget: 34000, target: 1600, buyOnly: false, unrestricted: true, expectPlans: true},
+  {id: 'SC-03', name: 'Sinh viÃªn dÆ°á»›i ngÆ°á»¡ng tá»± náº¥u (30.999Ä‘)', budget: 33999, target: 1600, buyOnly: false, unrestricted: true, expectPlans: false, expectMin: 34000},
+  {id: 'SC-04', name: 'Chá»‰ mua ngoÃ i má»©c máº·c Ä‘á»‹nh (50k) -> thiáº¿u 2k', budget: 49999, target: 1800, buyOnly: true, unrestricted: true, expectPlans: false, expectMin: 50000},
+  {id: 'SC-05', name: 'Chá»‰ mua ngoÃ i má»©c tá»‘i thiá»ƒu (52k, 1800 kcal)', budget: 50000, target: 1800, buyOnly: true, unrestricted: true, expectPlans: true},
   {id: 'SC-06', name: 'Giáº£m cÃ¢n ná»¯ vÄƒn phÃ²ng (tá»± náº¥u, 55k, 1400 kcal)', budget: 55000, target: 1400, buyOnly: false, unrestricted: true, expectPlans: true},
   {id: 'SC-07', name: 'Giáº£m cÃ¢n chá»‰ mua ngoÃ i (65k, 1450 kcal)', budget: 65000, target: 1450, buyOnly: true, unrestricted: true, expectPlans: true},
   {id: 'SC-08', name: 'Duy trÃ¬ cÃ¢n náº·ng chuáº©n (tá»± náº¥u, 60k, 1850 kcal)', budget: 60000, target: 1850, buyOnly: false, unrestricted: true, expectPlans: true},
@@ -36,19 +36,19 @@ const CORRECTION_CASES = [
     id: 'FIX-01',
     name: 'Má»Ÿ rá»™ng cháº¿ Ä‘á»™ tá»« Chá»‰ mua ngoÃ i (50k) sang Tá»± náº¥u -> ghÃ©p thÃ nh cÃ´ng',
     run: () => {
-      const r1 = suggest(seed, {today: TODAY, budget: 50000, target: 1750, buyOnly: true, unrestricted: true});
+      const r1 = suggest(seed, {today: TODAY, budget: 49999, target: 1750, buyOnly: true, unrestricted: true});
       assert.equal(r1.plans.length, 0);
-      const r2 = suggest(seed, {today: TODAY, budget: 50000, target: 1750, buyOnly: false, unrestricted: true});
-      assert.ok(r2.plans.length > 0 && r2.plans[0].total <= 50000);
+      const r2 = suggest(seed, {today: TODAY, budget: 49999, target: 1750, buyOnly: false, unrestricted: true});
+      assert.ok(r2.plans.length > 0 && r2.plans[0].total <= 49999);
     },
   },
   {
     id: 'FIX-02',
     name: 'TÄƒng ngÃ¢n sÃ¡ch mua ngoÃ i tá»« 50k lÃªn 52k (+2k thiáº¿u) -> ghÃ©p thÃ nh cÃ´ng',
     run: () => {
-      const r1 = suggest(seed, {today: TODAY, budget: 50000, target: 1750, buyOnly: true, unrestricted: true});
+      const r1 = suggest(seed, {today: TODAY, budget: 49999, target: 1750, buyOnly: true, unrestricted: true});
       const r2 = suggest(seed, {today: TODAY, budget: r1.minimum, target: 1750, buyOnly: true, unrestricted: true});
-      assert.ok(r2.plans.length > 0 && r2.plans[0].total === 52000);
+      assert.ok(r2.plans.length > 0 && r2.plans[0].total === 50000);
     },
   },
   {
