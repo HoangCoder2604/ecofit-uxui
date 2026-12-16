@@ -1,8 +1,8 @@
 # Báo cáo đánh giá bộ gợi ý thực đơn theo ngân sách (AI-05)
 
-- **Phiên bản nền (`base`):** `origin/main` (`7c80abf` — đã tích hợp PR #6 / sprint macro)
+- **Phiên bản nền (`base`):** `origin/main` (`fe02a16` — đã tích hợp PR #5 và PR #7 / `IMAGE-02`)
 - **Người thực hiện:** Nguyễn Văn Hoàng (Member 3 — Hồ sơ / Ngân sách / QA)
-- **Ngày cập nhật:** 15/12/2026
+- **Ngày cập nhật:** 16/12/2026
 - **Bộ kiểm thử chức năng:** `npm run test:core` (`scripts/test-ai-05.cjs`) — **282/282** bài test đạt (100%)
 - **Công cụ đo hiệu năng tách riêng:** `npm run bench:ai-05` (`scripts/bench-ai-05.cjs`)
 
@@ -16,6 +16,7 @@
 | Tỷ lệ đạt 12 ca sửa sai & phục hồi (`FIX-01` → `FIX-12`) | 100% (12/12) | **12/12 (100%)** | Đạt |
 | Tuân thủ trần ngân sách ngày (`total <= budget`) | 100% | **100.0% (0 vi phạm)** | Đạt |
 | Độ lệch năng lượng trung bình so với `targetCalories` | ≤ 20.0% | **7.68%** | Đạt |
+| Đánh giá sai lệch macro (`protein`, `carb`, `fat`) & trọng số `balanced`/`economy` | Nhất quán & hữu hạn | **Đã kiểm chứng khớp công thức `calculateMacroTargets`** | Đạt |
 | An toàn dị ứng (`fail-safe` chặn gợi ý khi chưa xác minh) | 0% rò rỉ | **0% rò rỉ** | Đạt |
 | Độ trễ sinh thực đơn (`bench:ai-05`, Node `v22.23.3` win32/x64) | Tối ưu < 250 ms | **TB 157.51 ms / Max 218.05 ms** *(giảm ~10× từ ~2.189 ms)* | Đạt |
 

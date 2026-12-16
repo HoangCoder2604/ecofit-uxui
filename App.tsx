@@ -177,6 +177,32 @@ function Frontend() {
   const [journalLoaded, setJournalLoaded] = useState(false);
   const [journalReadError,setJournalReadError]=useState('');
   const [journalRetry,setJournalRetry]=useState(0);
+  const autoProfileRetries = useRef(0);
+  const autoJournalRetries = useRef(0);
+  useEffect(() => {
+    autoProfileRetries.current = 0;
+    autoJournalRetries.current = 0;
+  }, [authUser?.uid]);
+  useEffect(() => {
+    if (profileStatus === 'ready') { autoProfileRetries.current = 0; return; }
+    if (profileStatus !== 'error' || readOnly || !authUser?.emailVerified) return;
+    if (autoProfileRetries.current >= 2) return;
+    const t = setTimeout(() => {
+      autoProfileRetries.current += 1;
+      setProfileRetry(n => n + 1);
+    }, 1000);
+    return () => clearTimeout(t);
+  }, [profileStatus, readOnly, authUser?.uid, authUser?.emailVerified]);
+  useEffect(() => {
+    if (journalLoaded && !journalReadError) { autoJournalRetries.current = 0; return; }
+    if (!journalReadError || readOnly || !authUser?.emailVerified || profileStatus !== 'ready') return;
+    if (autoJournalRetries.current >= 2) return;
+    const t = setTimeout(() => {
+      autoJournalRetries.current += 1;
+      setJournalRetry(n => n + 1);
+    }, 1000);
+    return () => clearTimeout(t);
+  }, [journalLoaded, journalReadError, readOnly, authUser?.uid, authUser?.emailVerified, profileStatus]);
   const [historyRetry,setHistoryRetry]=useState(0);
   const [journalBusy, setJournalBusy] = useState(false);
   const journalWriteRequest=useRef<object|null>(null);
@@ -545,7 +571,19 @@ function Frontend() {
     }
     const metrics = getMetrics();
     if (!metrics) {
-      showToast("Nhập giới tính, ngày sinh (DD/MM/YYYY), chiều cao và cân nặng hợp lệ.");
+      const maintainCheck = goal === "lose_weight"
+        ? calculateHealth({
+            goal: "maintain",
+            sex: data.fields.sex === "female" ? "female" : data.fields.sex === "male" ? "male" : null,
+            birthDate: data.fields.birthDate || "",
+            heightCm: measurement(data.fields.height || ""),
+            weightKg: measurement(data.fields.weight || ""),
+            activityFactor: data.fields.activityFactor
+              ? measurement(data.fields.activityFactor)
+              : data.choices["148:3610"] ? 1.55 : data.choices["148:3595"] ? 1.375 : 1.2,
+          })
+        : null;
+      showToast(maintainCheck ? "Hồ sơ chưa đạt ngưỡng an toàn để giảm cân (BMI thấp hoặc chạm sàn năng lượng tối thiểu)." : "Nhập giới tính, ngày sinh (DD/MM/YYYY), chiều cao và cân nặng hợp lệ.");
       return false;
     }
     if(profileStatus!=='ready'){showToast("Hãy chờ tải hồ sơ hoặc thử tải lại.");return false;}
