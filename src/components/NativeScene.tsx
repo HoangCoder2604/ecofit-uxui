@@ -47,7 +47,10 @@ export function fontStyle(style: LayoutStyle) {
   const {fontWeight,fontFamily,...rest}=style;
   return {...rest,fontFamily:fontFamily==='Inter'?'Inter_400Regular':fontNames[fontWeight||500]||'Manrope_500Medium'};
 }
-function readText(node: DesignNode): string {return node.children.map(c=>typeof c==='string'?c:readText(c)).join(' ');}
+function readText(node: DesignNode,render?:SceneActions['text']): string {
+  if(render && node.tag==='p')return render(node,node.children.filter(c=>typeof c==='string').join(''));
+  return node.children.map(c=>typeof c==='string'?c:readText(c,render)).join(' ');
+}
 function gradientParts(value: string, width:number,height:number) {
   const colors=value.match(/#[0-9a-f]{6}|rgba?\([^)]+\)/gi)||['#145b46','#26765d'];
   const angle=+(value.match(/([\d.]+)deg/)?.[1]||140)*Math.PI/180;
@@ -167,7 +170,7 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
     <Text style={{color:'white',fontFamily:'Manrope_700Bold',fontSize:14}}>Khám phá EcoFit</Text>
     <Text style={{color:'white',fontFamily:'Manrope_700Bold',fontSize:21}}>→</Text>
   </Pressable>;
-  if(interactive)return <Pressable disabled={actions.busy} hitSlop={{left:x,right:x,top:y,bottom:y}} testID={node.id} accessibilityLabel={actionLabel(node,text)}
+  if(interactive)return <Pressable disabled={actions.busy} hitSlop={{left:x,right:x,top:y,bottom:y}} testID={node.id} accessibilityLabel={actionLabel(node,readText(node,actions.text))}
     accessibilityRole={reminder?'switch':isChoice?'checkbox':node.name?.startsWith('Tab /')?'tab':'button'}
     aria-checked={reminder?(actions.reminders[node.id||'']??true):isChoice?active:undefined}
     accessibilityState={reminder?{checked:actions.reminders[node.id||'']??true}:isChoice?{checked:active}:appearance?{selected:Boolean(changed)}:undefined} onPress={()=>actions.onPress(node)} onLongPress={node.name==='Frame'&&!text?actions.onDirectory:undefined}

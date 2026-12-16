@@ -1196,15 +1196,15 @@ function Frontend() {
           if (text === "Thay sữa phù hợp với sở thích của bạn.") return meal.items?.length ? meal.items.map(item=>`${item.name}: ${formatGrams(item.quantityGrams)} g`).join(" · ") : "Bản ghi này chưa có danh sách thực phẩm.";
           if (text === "Xem gợi ý bữa sáng") return "Xem món ăn";
           if (text === "Quay lại kết quả") return "Đóng chi tiết";
-        } else {
-          if (node.id === "209:4166") return labels[meal.mealType].toUpperCase();
-          if (node.id === "209:4168") return `${labels[meal.mealType]} của bạn`;
-          if (node.id === "209:4169") return `Thông tin dinh dưỡng đã lưu ngày ${vietnamKeyLabel(meal.dateKey)}.`;
-          if (node.id === "209:4176") return meal.name;
-          if (node.id === "209:4177") return `${n(meal.calories)} kcal · P ${n(meal.proteinGrams)} g · C ${n(meal.carbsGrams)} g · F ${n(meal.fatGrams)} g`;
-          if (node.id === "I209:4178;121:2603") return `Protein ${n(meal.proteinGrams)} g · Carb ${n(meal.carbsGrams)} g · Fat ${n(meal.fatGrams)} g`;
-          if (node.id === "I209:4192;143:3230") return "Đã có trong nhật ký";
         }
+        // Keep the saved meal visible behind its ingredients popup too.
+        if (node.id === "209:4166") return labels[meal.mealType].toUpperCase();
+        if (node.id === "209:4168") return `${labels[meal.mealType]} của bạn`;
+        if (node.id === "209:4169") return `Thông tin dinh dưỡng đã lưu ngày ${vietnamKeyLabel(meal.dateKey)}.`;
+        if (node.id === "209:4176") return meal.name;
+        if (node.id === "209:4177") return `${n(meal.calories)} kcal · P ${n(meal.proteinGrams)} g · C ${n(meal.carbsGrams)} g · F ${n(meal.fatGrams)} g`;
+        if (node.id === "I209:4178;121:2603") return `Protein ${n(meal.proteinGrams)} g · Carb ${n(meal.carbsGrams)} g · Fat ${n(meal.fatGrams)} g`;
+        if (node.id === "I209:4192;143:3230") return "Đã có trong nhật ký";
       }
       const journalValueIds=[
         '244:4493','244:4495','244:4499','244:4551','I244:4658;121:2603',
@@ -1366,6 +1366,9 @@ function Frontend() {
     <View style={{ flex: 1, backgroundColor: colors.canvas, alignItems: "center" }}>
       <StatusBar barStyle={isDark || [6, 46, 47].includes(current) ? "light-content" : "dark-content"} />
       <KeyboardAvoidingView
+        accessibilityElementsHidden={Boolean(activeOverlay)}
+        importantForAccessibility={activeOverlay?'no-hide-descendants':'auto'}
+        aria-hidden={Boolean(activeOverlay)}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={{
           flex: 1,
@@ -1400,12 +1403,12 @@ function Frontend() {
             onNavigate={go} detail={current===61} calories={totals.calories} waterMl={drankMl} journalLoaded={journalLoaded} journalError={readOnly?'Ngoại tuyến':journalReadError} targetKcal={health?.targetKcal ?? null}/>
             : <NativeScene screen={screen} actions={actions} />}
         </SplashMotion>
-        {!readOnly && [1,2,5,21,27,34,35,36,61].includes(current) && (!journalLoaded || journalReadError) && authUser?.emailVerified &&
+        {!readOnly && [1,2,5,21,27,34,35,36,61].includes(current) && (!journalLoaded || !!journalReadError) && authUser?.emailVerified &&
           <View accessibilityLiveRegion="polite" style={{position:'absolute',top:Math.max(insets.top+45,88),left:16,right:16,zIndex:17,padding:12,gap:8,borderRadius:12,backgroundColor:colors.surface,borderWidth:1,borderColor:colors.border}}>
             <Text accessibilityRole={journalReadError?'alert':undefined} style={{color:colors.text}}>{journalReadError || 'Đang tải nhật ký hôm nay...'}</Text>
             {!!journalReadError && <Pressable accessibilityRole="button" accessibilityLabel="Thử tải lại nhật ký hôm nay" onPress={()=>setJournalRetry(n=>n+1)}><Text style={{color:colors.accent}}>Thử tải lại</Text></Pressable>}
           </View>}
-        {(profileLoading || profileSaveError) && [13,14,15,16,17,18,19,20,62,63].includes(current) &&
+        {(profileLoading || !!profileSaveError) && [13,14,15,16,17,18,19,20,62,63].includes(current) &&
           <View accessibilityLiveRegion="polite" style={{position:'absolute',top:Math.max(insets.top+45,88),left:16,right:16,zIndex:18,padding:12,borderRadius:12,backgroundColor:colors.surface}}>
             <Text accessibilityRole={profileSaveError?'alert':undefined} style={{color:colors.text}}>{profileLoading?'Đang lưu hồ sơ...':`${profileSaveError} Thông tin đang nhập vẫn được giữ; hãy bấm lưu lại.`}</Text>
           </View>}
