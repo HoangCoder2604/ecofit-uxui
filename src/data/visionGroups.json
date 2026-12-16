@@ -1,0 +1,137 @@
+[
+  {
+    "key": "com_ga",
+    "label": "Cơm gà",
+    "ids": [
+      "com-ga",
+      "com-ga-quay",
+      "ga-xe",
+      "com-hoi-an",
+      "com-ga-sa",
+      "com-ga-mam",
+      "com-ga-ngu-vi",
+      "com-ga-mam-toi",
+      "com-dui-xoi-mo",
+      "com-canh-xoi-mo",
+      "com-ga-bap",
+      "com-lut-ga"
+    ]
+  },
+  {
+    "key": "com_suon",
+    "label": "Cơm sườn",
+    "ids": [
+      "com-suon-rim",
+      "com-suon"
+    ]
+  },
+  {
+    "key": "com_chien",
+    "label": "Cơm chiên",
+    "ids": [
+      "com-trung",
+      "com-duong-chau",
+      "com-chay",
+      "com-rang-bap",
+      "com-rang-tom",
+      "com-chien-thom"
+    ]
+  },
+  {
+    "key": "mi_quang",
+    "label": "Mì Quảng",
+    "ids": [
+      "mq-bo",
+      "mq-ga",
+      "mq-bo-trung",
+      "mq-ga-trung",
+      "mq-ga-bo",
+      "mq-chay"
+    ]
+  },
+  {
+    "key": "banh_mi",
+    "label": "Bánh mì",
+    "ids": [
+      "bm-ga",
+      "bm-thit",
+      "bm-trung",
+      "bm-muoi-ot",
+      "bm-xiu-mai",
+      "bm-xa-xiu",
+      "bm-ca-moi",
+      "bm-trung-pho-mai",
+      "bm-cha-bong"
+    ]
+  },
+  {
+    "key": "xoi",
+    "label": "Xôi",
+    "ids": [
+      "xoi-me",
+      "xoi-ga",
+      "xoi-thit",
+      "xoi-xiu-mai",
+      "xoi-xa-xiu",
+      "xoi-ngu-vi",
+      "xoi-gan",
+      "xoi-dau-xanh",
+      "xoi-dau-den",
+      "xoi-bap",
+      "xoi-trung"
+    ]
+  },
+  {
+    "key": "banh_cuon",
+    "label": "Bánh cuốn",
+    "ids": [
+      "cuon-nho",
+      "cuon-lon",
+      "cuon-xiu",
+      "banh-cuon-chay"
+    ]
+  },
+  {
+    "key": "bun_thit_nuong",
+    "label": "Bún thịt nướng",
+    "ids": [
+      "bun-thit"
+    ]
+  },
+  {
+    "key": "mi_xao",
+    "label": "Mì xào",
+    "ids": [
+      "mi-xao-bo",
+      "mi-trung-cai"
+    ]
+  },
+  {
+    "key": "mien",
+    "label": "Miến",
+    "ids": [
+      "mien-chay",
+      "mien-tron-cay",
+      "mien-ga",
+      "mien-trung"
+    ]
+  },
+  {
+    "key": "chao",
+    "label": "Cháo",
+    "ids": [
+      "yen-mach-bi",
+      "chao-thit"
+    ]
+  },
+  {
+    "key": "nui",
+    "label": "Nui",
+    "ids": [
+      "nui-bo",
+      "nui-trung",
+      "nui-pho-mai",
+      "nui-ga"
+    ]
+  }
+]

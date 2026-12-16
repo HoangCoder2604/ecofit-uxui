@@ -1,5 +1,5 @@
 import React, {useMemo, useState} from 'react';
-import {Keyboard, Pressable, ScrollView, Text, TextInput, View} from 'react-native';
+import {Keyboard, Platform, Pressable, ScrollView, Text, TextInput, View} from 'react-native';
 import {useTheme} from '../design/theme';
 import type {Firestore} from 'firebase/firestore';
 import {useFoodPrices} from '../services/useFoodPrices';
@@ -7,6 +7,9 @@ import {conversionNote,priceNotice,priceUnit,reviewPrices,sourceLabel} from '../
 import {vietnamDateKey} from '../services/vietnamDate';
 import {PriceEditor} from './PriceEditor';
 import {allergenDetails, formatPriceInput, readPriceRange, journalFood, portion, priceDates, searchFoods, roles, states, type Food} from '../services/foodCatalog';
+
+export const Vision = __DEV__ && Platform.OS==='android' && process.env.EXPO_PUBLIC_VISION_QA==='1'
+  ? (require('./VisionPicker') as typeof import('./VisionPicker')).VisionPicker : null;
 
 function price(f:Food) {
   const p=f.price;
@@ -17,6 +20,7 @@ export type FoodSelection = {food:ReturnType<typeof journalFood>;quantityGrams:n
 export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?:Firestore;onPick?:(meal:FoodSelection)=>void;onCancel:()=>void}) {
   const {colors:c}=useTheme();
   const [query,setQuery]=useState('');
+  const [scanning,setScanning]=useState(false);
   const [expanded,setExpanded]=useState(false);
   const [low,setLow]=useState('');
   const [high,setHigh]=useState('');
@@ -40,11 +44,14 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
       <Text style={{textAlign:'center',color:primary?c.onAccent:c.onSecondary,fontWeight:'700'}}>{title}</Text>
     </Pressable>
   );
+  if(scanning && Vision && uid && typeof onPick==='function') return <Vision uid={uid} onPick={onPick}
+    onManual={()=>setScanning(false)} onClose={onCancel}/>;
   return <ScrollView key={item?.id??'list'} keyboardShouldPersistTaps="handled" style={{height:item?undefined:"100%",flexGrow:0,backgroundColor:c.surface,borderRadius:22}}
       contentContainerStyle={{padding:18,gap:12}}>
     <Text style={{fontSize:20,fontWeight:'700',color:c.text}}>{item?.name ?? 'Tra cứu thực phẩm'}</Text>
     {!item ? <>
       <Text style={{color:c.muted}}>Đà Nẵng · v{catalog.version} · {status}</Text>
+      {Vision && uid && typeof onPick==='function' && button('Nhận diện món qua ảnh',()=>setScanning(true))}
       <TextInput accessibilityLabel="Tìm thực phẩm" placeholder="Thử “mi quang”, “ức gà”, “cơm”…"
         placeholderTextColor={c.muted} value={query} onChangeText={v=>{setQuery(v);setLimit(20);}} style={input}/>
       <View style={{borderWidth:1,borderColor:range?c.accent:c.border,borderRadius:14,paddingHorizontal:12}}>
@@ -123,6 +130,9 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
         keyboardType="decimal-pad" selectTextOnFocus style={input}/>
       {totals ? <>
         <View style={{backgroundColor:c.secondary,borderRadius:12,padding:14,gap:6}}>
+          {Vision && item.price?.unit==='portion' && <Text style={{color:c.onSecondary}}>
+            Ước tính theo khối lượng · {Math.round(item.price.vnd*grams/item.grams).toLocaleString('vi-VN')} đ
+          </Text>}
           <Text style={{color:c.onSecondary,fontSize:21,fontWeight:'700'}}>{totals.calories} kcal</Text>
           <Text style={{color:c.onSecondary}}>Đạm {totals.proteinGrams} g · Carb {totals.carbsGrams} g · Béo {totals.fatGrams} g</Text>
         </View>
