@@ -304,10 +304,18 @@ Chạy `npm run test:planner`, `npm run evaluate:planner`, `npm run audit:catalo
 
 ## Nhận diện món ăn qua ảnh (IMAGE-01 / IMAGE-02)
 
-Nhóm thống nhất tận dụng **Gemini 3.1 Flash Lite** (`vision/gemini-spec.json`) kết hợp danh mục EcoFit v11 (63 biến thể món ăn thuộc 12 nhóm) và bộ tính dinh dưỡng dùng chung, thay cho việc tự huấn luyện mô hình ML riêng:
+Chức năng nhận diện ảnh hiện dùng **Gemini 3.1 Flash Lite** (`vision/gemini-spec.json`) kết hợp danh mục EcoFit v11 (63 biến thể món ăn thuộc 12 nhóm) và bộ tính dinh dưỡng dùng chung. Gemini không phải model nhóm tự huấn luyện. Yêu cầu tự train của đồ án được triển khai riêng cho chức năng xếp hạng món ăn (MODEL-01 bên dưới):
 
 - **Đánh giá trên 150 ảnh (`IMAGE-01`):** xem `../ecofit-image-ai/IMAGE-01.7.md` — đạt 95% đúng ở lựa chọn đầu (114/120), 95,83% trong top 3 (115/120), phân biệt 30/30 ảnh đối chứng (`outside` / `nonfood` / ảnh khó), trung vị 3,479 giây.
 - **Tích hợp & QA trên Android (`IMAGE-02`):** xem [hướng dẫn & kết quả kiểm thử IMAGE-02](docs/IMAGE-02.md). Tính năng chỉ bật khi `EXPO_PUBLIC_VISION_QA='1'` trên bản phát triển Android 18+ kết nối máy chủ ghép nối cục bộ (`.\vision\start-qa.ps1` cổng `8791`). Đã kiểm thử 12 nhóm món trên Redmi K20 Pro (11/12 đúng lựa chọn đầu, 1 ca `0fb58bdc` báo `outside`) và trọn luồng nhận diện → chỉnh `0,5 suất` → lưu Firestore → cập nhật Trang chủ/Tiến độ.
-- **Giới hạn & khung tự train (`MODEL`):** không tự huấn luyện model on-device; [bộ khung MODEL/IMAGE](datasets/README.md) (`npm run prepare:images`) được giữ nguyên trạng thái chưa huấn luyện để bảo toàn kiểm thử `test-image-readiness.cjs`. Chưa mở tính năng Gemini ảnh cho bản phát hành công khai hoặc người dùng dưới 18 tuổi.
+- **Giới hạn & khung nhận diện ảnh:** chưa tự huấn luyện model nhận diện on-device; [bộ khung MODEL/IMAGE](datasets/README.md) (`npm run prepare:images`) được giữ nguyên trạng thái chưa huấn luyện để bảo toàn kiểm thử `test-image-readiness.cjs`. Chưa mở tính năng Gemini ảnh cho bản phát hành công khai hoặc người dùng dưới 18 tuổi.
 
 Cổng kiểm thử tổng hợp sau khi đồng bộ nhánh: `npm run test:core` (`282/282`), `npm run test:all` với Firestore Emulator (`387/387`), `npm run typecheck`, `npm run validate:design` (`100` màn hình, `37` hộp thoại, `500` tài nguyên) và `npm run export:web`.
+
+## MODEL-01: tự huấn luyện model xếp hạng món ăn
+
+Đang chuẩn bị dữ liệu, **chưa train và chưa tích hợp vào app**. Đã có 36 hồ sơ giả lập, 108 tình huống và 648 lượt chấm trống. Nhóm chấm nhãn trước khi train RandomForestRegressor; không coi gọi Gemini hay thuật toán baseline là tự train. Xem [hợp đồng, mẫu chấm nhãn và trình tự thực hiện](model/recommender/README.md).
+
+- `npm run model:validate`: kiểm tra nhãn; hiện trả `blocked` (exit 2) vì chưa chấm.
+- `npm run model:train`: train và đánh giá sau khi có đủ nhãn.
+- `npm run test:model`: kiểm thử pipeline Python; dữ liệu giả trong test chỉ là fixture tạm, không phải nhãn huấn luyện thật.

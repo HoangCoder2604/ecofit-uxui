@@ -17,3 +17,8 @@ dist/
 # Accidental nested checkout is not a configured submodule.
 /ecofit-uxui/
 /radio-fix.patch
+
+# MODEL local environment, bytecode and generated artifacts
+/model/recommender/.venv/
+/model/recommender/__pycache__/
+/model/recommender/artifacts/
