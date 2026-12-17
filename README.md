@@ -1,5 +1,7 @@
 # EcoFit — React Native / Expo + Firebase
 
+> Báo cáo 18/12: xem [Release Gate](docs/Release_Gate_18_12.md), [đánh giá AI hiện hành](docs/AI-05-eval.md) và [demo ngày 18](docs/Demo_Script_18_12.md). Các số test/hiệu năng trong phần lịch sử bên dưới thuộc phiên bản cũ; dùng Release Gate và JSON báo cáo để đối chiếu bản chốt. MODEL tự train đang tạm dừng; không trình bày là chức năng đã hoàn thành.
+
 Ứng dụng EcoFit gồm **100 màn hình** và **37 hộp thoại/trạng thái** dựng từ Figma (page *EcoFit V4 • Refined interface*, node `73:2`, file `QCszU0931h1RJ7EvUqfIok`). Đây là tài liệu **thống nhất** cho phiên bản source hiện tại; các hướng dẫn Firebase trước đây được gộp vào đây để tránh thông tin trùng hoặc lỗi thời.
 
 **Trạng thái hiện tại:** Đã tích hợp Firebase Authentication (email/mật khẩu, xác minh email, đăng nhập/đăng xuất/khôi phục mật khẩu) và Firestore (hồ sơ, chỉ số cơ thể, cân nặng/tiến độ, nhật ký ăn uống và nước uống theo ngày), cùng bộ gợi ý thực đơn theo ngân sách/dị ứng/macro (`AI-01..AI-05`, danh mục Đà Nẵng v11 gồm 351 mục). Nhánh nhận diện món ăn từ ảnh (`feature/image-02-recognition`) dùng Gemini 3.1 Flash Lite ở chế độ QA nội bộ 18+ (`EXPO_PUBLIC_VISION_QA='1'`, tắt mặc định ở bản phát hành). Các phần luyện tập, giấc ngủ và các tính năng ngoài phạm vi MVP được ẩn hoặc giữ dữ liệu mẫu thiết kế; không nhầm các chỉ số demo với dữ liệu sức khỏe đã đo.

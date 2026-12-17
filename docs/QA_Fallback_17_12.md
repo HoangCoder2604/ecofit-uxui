@@ -16,3 +16,8 @@
 | **2. Đổi tài khoản** | Đăng xuất khỏi tài khoản A rồi đăng nhập tài khoản B trên cùng thiết bị. | Xóa sạch dữ liệu hồ sơ, nhật ký bữa ăn, nước uống, số đo cân nặng và trạng thái phiên của tài khoản A trước khi tải dữ liệu tài khoản B; không rò rỉ dữ liệu chéo tài khoản. | Đạt |
 | **3. Gần giao ngày (`+07`)** | Kiểm tra mốc ngày Việt Nam (`YYYY-MM-DD` theo `+07`) quanh thời điểm giao ngày trên nhật ký bữa ăn, nước uống và cân nặng. | Mốc ngày được tính nhất quán theo múi giờ Việt Nam (`+07`) thay vì phụ thuộc lệch múi giờ hệ thống, tách bạch rõ ràng từng ngày. | Đạt |
 | **4. Khôi phục app (Kill & Reopen)** | Đóng hẳn ứng dụng (force stop / vuốt tắt khỏi đa nhiệm) rồi mở lại trên thiết bị thật với tài khoản đã xác minh email. | Khôi phục trạng thái xác thực phiên, tải lại hồ sơ và nhật ký hôm nay (kèm cơ chế tự động thử lại khi gặp lỗi tải tạm thời) mà không kẹt màn hình tải. | Đạt |
+
+
+## Phạm vi bằng chứng khi chốt báo cáo
+
+Bảng PASS phía trên do teammate ghi nhận; review không chạy lại điện thoại theo yêu cầu người dùng. Repo chưa kèm đầy đủ ảnh/log có timestamp, model máy/OS, ID ca và thời điểm trước/sau giao ngày. Gom bằng chứng thực tế đã có; không đổi bảng PASS thành khẳng định người review đã xác minh độc lập. Ca qua ngày cần phân biệt kiểm thử hàm ngày tự động với quan sát thiết bị qua thời điểm 00:00 thực tế. Các test timer/đổi ngày/đổi UID mới không thay cho bằng chứng thiết bị.
