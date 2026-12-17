@@ -1,0 +1,875 @@
+{
+  "catalogVersion": 11,
+  "method": "Independent exhaustive enumeration of all legal breakfast/main/main triples and 1/2 main servings, not only top 20 retained by production.",
+  "limitations": [
+    "Bounds apply only to current catalog/prices and fixed portion/meal constraints, not real-world affordability.",
+    "No invented food/price/nutrients or catalog changes."
+  ],
+  "rows": [
+    {
+      "options": {
+        "budget": 50000,
+        "buyOnly": true,
+        "target": 1800,
+        "today": "2026-12-17",
+        "unrestricted": true
+      },
+      "eligible": 50,
+      "breakfast": 17,
+      "mains": 33,
+      "feasiblePortionCombinations": 5,
+      "selected": {
+        "total": 50000,
+        "kcal": 944.29,
+        "errorPercent": 47.53944444444444,
+        "score": 0.5354061111111111,
+        "meals": [
+          {
+            "id": "bm-cha-bong",
+            "name": "Bánh mì chà bông dăm bông",
+            "count": 1,
+            "grams": 108,
+            "cost": 13000,
+            "kcal": 255.06
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 1,
+            "grams": 256,
+            "cost": 15000,
+            "kcal": 296.07
+          },
+          {
+            "id": "cao-lau",
+            "name": "Cao lầu chay",
+            "count": 1,
+            "grams": 314,
+            "cost": 22000,
+            "kcal": 393.16
+          }
+        ]
+      },
+      "maxKcal": {
+        "total": 50000,
+        "kcal": 944.29,
+        "errorPercent": 47.53944444444444,
+        "score": 0.5354061111111111,
+        "meals": [
+          {
+            "id": "bm-cha-bong",
+            "name": "Bánh mì chà bông dăm bông",
+            "count": 1,
+            "grams": 108,
+            "cost": 13000,
+            "kcal": 255.06
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 1,
+            "grams": 256,
+            "cost": 15000,
+            "kcal": 296.07
+          },
+          {
+            "id": "cao-lau",
+            "name": "Cao lầu chay",
+            "count": 1,
+            "grams": 314,
+            "cost": 22000,
+            "kcal": 393.16
+          }
+        ]
+      },
+      "closestKcal": {
+        "total": 50000,
+        "kcal": 944.29,
+        "errorPercent": 47.53944444444444,
+        "score": 0.5354061111111111,
+        "meals": [
+          {
+            "id": "bm-cha-bong",
+            "name": "Bánh mì chà bông dăm bông",
+            "count": 1,
+            "grams": 108,
+            "cost": 13000,
+            "kcal": 255.06
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 1,
+            "grams": 256,
+            "cost": 15000,
+            "kcal": 296.07
+          },
+          {
+            "id": "cao-lau",
+            "name": "Cao lầu chay",
+            "count": 1,
+            "grams": 314,
+            "cost": 22000,
+            "kcal": 393.16
+          }
+        ]
+      },
+      "minimumCostWithin20Percent": {
+        "total": 76000,
+        "kcal": 1464.0900000000001,
+        "errorPercent": 18.661666666666658,
+        "score": 0.43879944444444435,
+        "meals": [
+          {
+            "id": "cuon-lon",
+            "name": "Bánh cuốn lớn",
+            "count": 1,
+            "grams": 270,
+            "cost": 20000,
+            "kcal": 398.47
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 2,
+            "grams": 512,
+            "cost": 30000,
+            "kcal": 592.14
+          },
+          {
+            "id": "com-chay",
+            "name": "Cơm chiên Dương Châu chay",
+            "count": 1,
+            "grams": 326,
+            "cost": 26000,
+            "kcal": 473.48
+          }
+        ]
+      },
+      "minimumCostWithin5Percent": {
+        "total": 94000,
+        "kcal": 1776.93,
+        "errorPercent": 1.2816666666666632,
+        "score": 0.35408388888888886,
+        "meals": [
+          {
+            "id": "cuon-lon",
+            "name": "Bánh cuốn lớn",
+            "count": 1,
+            "grams": 270,
+            "cost": 20000,
+            "kcal": 398.47
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 2,
+            "grams": 512,
+            "cost": 30000,
+            "kcal": 592.14
+          },
+          {
+            "id": "cao-lau",
+            "name": "Cao lầu chay",
+            "count": 2,
+            "grams": 628,
+            "cost": 44000,
+            "kcal": 786.32
+          }
+        ]
+      }
+    },
+    {
+      "options": {
+        "budget": 55000,
+        "buyOnly": true,
+        "target": 1800,
+        "today": "2026-12-17",
+        "unrestricted": true
+      },
+      "eligible": 50,
+      "breakfast": 17,
+      "mains": 33,
+      "feasiblePortionCombinations": 13,
+      "selected": {
+        "total": 50000,
+        "kcal": 944.29,
+        "errorPercent": 47.53944444444444,
+        "score": 0.5217697474747475,
+        "meals": [
+          {
+            "id": "bm-cha-bong",
+            "name": "Bánh mì chà bông dăm bông",
+            "count": 1,
+            "grams": 108,
+            "cost": 13000,
+            "kcal": 255.06
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 1,
+            "grams": 256,
+            "cost": 15000,
+            "kcal": 296.07
+          },
+          {
+            "id": "cao-lau",
+            "name": "Cao lầu chay",
+            "count": 1,
+            "grams": 314,
+            "cost": 22000,
+            "kcal": 393.16
+          }
+        ]
+      },
+      "maxKcal": {
+        "total": 54000,
+        "kcal": 1024.6100000000001,
+        "errorPercent": 43.07722222222222,
+        "score": 0.5515143939393939,
+        "meals": [
+          {
+            "id": "bm-cha-bong",
+            "name": "Bánh mì chà bông dăm bông",
+            "count": 1,
+            "grams": 108,
+            "cost": 13000,
+            "kcal": 255.06
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 1,
+            "grams": 256,
+            "cost": 15000,
+            "kcal": 296.07
+          },
+          {
+            "id": "com-chay",
+            "name": "Cơm chiên Dương Châu chay",
+            "count": 1,
+            "grams": 326,
+            "cost": 26000,
+            "kcal": 473.48
+          }
+        ]
+      },
+      "closestKcal": {
+        "total": 54000,
+        "kcal": 1024.6100000000001,
+        "errorPercent": 43.07722222222222,
+        "score": 0.5515143939393939,
+        "meals": [
+          {
+            "id": "bm-cha-bong",
+            "name": "Bánh mì chà bông dăm bông",
+            "count": 1,
+            "grams": 108,
+            "cost": 13000,
+            "kcal": 255.06
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 1,
+            "grams": 256,
+            "cost": 15000,
+            "kcal": 296.07
+          },
+          {
+            "id": "com-chay",
+            "name": "Cơm chiên Dương Châu chay",
+            "count": 1,
+            "grams": 326,
+            "cost": 26000,
+            "kcal": 473.48
+          }
+        ]
+      },
+      "minimumCostWithin20Percent": {
+        "total": 76000,
+        "kcal": 1464.0900000000001,
+        "errorPercent": 18.661666666666658,
+        "score": 0.41807217171717165,
+        "meals": [
+          {
+            "id": "cuon-lon",
+            "name": "Bánh cuốn lớn",
+            "count": 1,
+            "grams": 270,
+            "cost": 20000,
+            "kcal": 398.47
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 2,
+            "grams": 512,
+            "cost": 30000,
+            "kcal": 592.14
+          },
+          {
+            "id": "com-chay",
+            "name": "Cơm chiên Dương Châu chay",
+            "count": 1,
+            "grams": 326,
+            "cost": 26000,
+            "kcal": 473.48
+          }
+        ]
+      },
+      "minimumCostWithin5Percent": {
+        "total": 94000,
+        "kcal": 1776.93,
+        "errorPercent": 1.2816666666666632,
+        "score": 0.32844752525252524,
+        "meals": [
+          {
+            "id": "cuon-lon",
+            "name": "Bánh cuốn lớn",
+            "count": 1,
+            "grams": 270,
+            "cost": 20000,
+            "kcal": 398.47
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 2,
+            "grams": 512,
+            "cost": 30000,
+            "kcal": 592.14
+          },
+          {
+            "id": "cao-lau",
+            "name": "Cao lầu chay",
+            "count": 2,
+            "grams": 628,
+            "cost": 44000,
+            "kcal": 786.32
+          }
+        ]
+      }
+    },
+    {
+      "options": {
+        "budget": 60000,
+        "buyOnly": true,
+        "target": 1800,
+        "today": "2026-12-17",
+        "unrestricted": true
+      },
+      "eligible": 50,
+      "breakfast": 17,
+      "mains": 33,
+      "feasiblePortionCombinations": 62,
+      "selected": {
+        "total": 57000,
+        "kcal": 1087.7,
+        "errorPercent": 39.57222222222222,
+        "score": 0.46235666666666664,
+        "meals": [
+          {
+            "id": "cuon-lon",
+            "name": "Bánh cuốn lớn",
+            "count": 1,
+            "grams": 270,
+            "cost": 20000,
+            "kcal": 398.47
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 1,
+            "grams": 256,
+            "cost": 15000,
+            "kcal": 296.07
+          },
+          {
+            "id": "cao-lau",
+            "name": "Cao lầu chay",
+            "count": 1,
+            "grams": 314,
+            "cost": 22000,
+            "kcal": 393.16
+          }
+        ]
+      },
+      "maxKcal": {
+        "total": 60000,
+        "kcal": 1093.78,
+        "errorPercent": 39.23444444444444,
+        "score": 0.52505,
+        "meals": [
+          {
+            "id": "cuon-lon",
+            "name": "Bánh cuốn lớn",
+            "count": 1,
+            "grams": 270,
+            "cost": 20000,
+            "kcal": 398.47
+          },
+          {
+            "id": "com-trung",
+            "name": "Cơm chiên trứng",
+            "count": 1,
+            "grams": 271,
+            "cost": 25000,
+            "kcal": 399.24
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 1,
+            "grams": 256,
+            "cost": 15000,
+            "kcal": 296.07
+          }
+        ]
+      },
+      "closestKcal": {
+        "total": 60000,
+        "kcal": 1093.78,
+        "errorPercent": 39.23444444444444,
+        "score": 0.52505,
+        "meals": [
+          {
+            "id": "cuon-lon",
+            "name": "Bánh cuốn lớn",
+            "count": 1,
+            "grams": 270,
+            "cost": 20000,
+            "kcal": 398.47
+          },
+          {
+            "id": "com-trung",
+            "name": "Cơm chiên trứng",
+            "count": 1,
+            "grams": 271,
+            "cost": 25000,
+            "kcal": 399.24
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 1,
+            "grams": 256,
+            "cost": 15000,
+            "kcal": 296.07
+          }
+        ]
+      },
+      "minimumCostWithin20Percent": {
+        "total": 76000,
+        "kcal": 1464.0900000000001,
+        "errorPercent": 18.661666666666658,
+        "score": 0.4007994444444444,
+        "meals": [
+          {
+            "id": "cuon-lon",
+            "name": "Bánh cuốn lớn",
+            "count": 1,
+            "grams": 270,
+            "cost": 20000,
+            "kcal": 398.47
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 2,
+            "grams": 512,
+            "cost": 30000,
+            "kcal": 592.14
+          },
+          {
+            "id": "com-chay",
+            "name": "Cơm chiên Dương Châu chay",
+            "count": 1,
+            "grams": 326,
+            "cost": 26000,
+            "kcal": 473.48
+          }
+        ]
+      },
+      "minimumCostWithin5Percent": {
+        "total": 94000,
+        "kcal": 1776.93,
+        "errorPercent": 1.2816666666666632,
+        "score": 0.3070838888888889,
+        "meals": [
+          {
+            "id": "cuon-lon",
+            "name": "Bánh cuốn lớn",
+            "count": 1,
+            "grams": 270,
+            "cost": 20000,
+            "kcal": 398.47
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 2,
+            "grams": 512,
+            "cost": 30000,
+            "kcal": 592.14
+          },
+          {
+            "id": "cao-lau",
+            "name": "Cao lầu chay",
+            "count": 2,
+            "grams": 628,
+            "cost": 44000,
+            "kcal": 786.32
+          }
+        ]
+      }
+    },
+    {
+      "options": {
+        "budget": 70000,
+        "buyOnly": true,
+        "target": 1800,
+        "today": "2026-12-17",
+        "unrestricted": true
+      },
+      "eligible": 50,
+      "breakfast": 17,
+      "mains": 33,
+      "feasiblePortionCombinations": 213,
+      "selected": {
+        "total": 65000,
+        "kcal": 1240.3600000000001,
+        "errorPercent": 31.091111111111104,
+        "score": 0.39679904761904755,
+        "meals": [
+          {
+            "id": "bm-cha-bong",
+            "name": "Bánh mì chà bông dăm bông",
+            "count": 1,
+            "grams": 108,
+            "cost": 13000,
+            "kcal": 255.06
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 2,
+            "grams": 512,
+            "cost": 30000,
+            "kcal": 592.14
+          },
+          {
+            "id": "cao-lau",
+            "name": "Cao lầu chay",
+            "count": 1,
+            "grams": 314,
+            "cost": 22000,
+            "kcal": 393.16
+          }
+        ]
+      },
+      "maxKcal": {
+        "total": 69000,
+        "kcal": 1320.68,
+        "errorPercent": 26.628888888888884,
+        "score": 0.4242060317460317,
+        "meals": [
+          {
+            "id": "bm-cha-bong",
+            "name": "Bánh mì chà bông dăm bông",
+            "count": 1,
+            "grams": 108,
+            "cost": 13000,
+            "kcal": 255.06
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 2,
+            "grams": 512,
+            "cost": 30000,
+            "kcal": 592.14
+          },
+          {
+            "id": "com-chay",
+            "name": "Cơm chiên Dương Châu chay",
+            "count": 1,
+            "grams": 326,
+            "cost": 26000,
+            "kcal": 473.48
+          }
+        ]
+      },
+      "closestKcal": {
+        "total": 69000,
+        "kcal": 1320.68,
+        "errorPercent": 26.628888888888884,
+        "score": 0.4242060317460317,
+        "meals": [
+          {
+            "id": "bm-cha-bong",
+            "name": "Bánh mì chà bông dăm bông",
+            "count": 1,
+            "grams": 108,
+            "cost": 13000,
+            "kcal": 255.06
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 2,
+            "grams": 512,
+            "cost": 30000,
+            "kcal": 592.14
+          },
+          {
+            "id": "com-chay",
+            "name": "Cơm chiên Dương Châu chay",
+            "count": 1,
+            "grams": 326,
+            "cost": 26000,
+            "kcal": 473.48
+          }
+        ]
+      },
+      "minimumCostWithin20Percent": {
+        "total": 76000,
+        "kcal": 1464.0900000000001,
+        "errorPercent": 18.661666666666658,
+        "score": 0.37365658730158724,
+        "meals": [
+          {
+            "id": "cuon-lon",
+            "name": "Bánh cuốn lớn",
+            "count": 1,
+            "grams": 270,
+            "cost": 20000,
+            "kcal": 398.47
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 2,
+            "grams": 512,
+            "cost": 30000,
+            "kcal": 592.14
+          },
+          {
+            "id": "com-chay",
+            "name": "Cơm chiên Dương Châu chay",
+            "count": 1,
+            "grams": 326,
+            "cost": 26000,
+            "kcal": 473.48
+          }
+        ]
+      },
+      "minimumCostWithin5Percent": {
+        "total": 94000,
+        "kcal": 1776.93,
+        "errorPercent": 1.2816666666666632,
+        "score": 0.2735124603174603,
+        "meals": [
+          {
+            "id": "cuon-lon",
+            "name": "Bánh cuốn lớn",
+            "count": 1,
+            "grams": 270,
+            "cost": 20000,
+            "kcal": 398.47
+          },
+          {
+            "id": "com-cuon",
+            "name": "Cơm cuộn rau củ chay",
+            "count": 2,
+            "grams": 512,
+            "cost": 30000,
+            "kcal": 592.14
+          },
+          {
+            "id": "cao-lau",
+            "name": "Cao lầu chay",
+            "count": 2,
+            "grams": 628,
+            "cost": 44000,
+            "kcal": 786.32
+          }
+        ]
+      }
+    },
+    {
+      "options": {
+        "budget": 50000,
+        "buyOnly": false,
+        "target": 1800,
+        "today": "2026-12-17",
+        "unrestricted": true
+      },
+      "eligible": 103,
+      "breakfast": 31,
+      "mains": 72,
+      "feasiblePortionCombinations": 789,
+      "selected": {
+        "total": 43000,
+        "kcal": 1689.69,
+        "errorPercent": 6.12833333333333,
+        "score": 0.23339500000000002,
+        "meals": [
+          {
+            "id": "xoi-dau-den",
+            "name": "Xôi đậu đen dừa nạo",
+            "count": 1,
+            "grams": 348,
+            "cost": 13000,
+            "kcal": 530.01
+          },
+          {
+            "id": "com-lac",
+            "name": "Cơm muối đậu phộng và rau luộc",
+            "count": 1,
+            "grams": 429,
+            "cost": 10000,
+            "kcal": 646.24
+          },
+          {
+            "id": "bun-dau-ca",
+            "name": "Bún đậu hũ cà chua",
+            "count": 1,
+            "grams": 623,
+            "cost": 20000,
+            "kcal": 513.44
+          }
+        ]
+      },
+      "maxKcal": {
+        "total": 47500,
+        "kcal": 2447.39,
+        "errorPercent": 35.966111111111104,
+        "score": 0.5211905555555556,
+        "meals": [
+          {
+            "id": "xoi-dau-den",
+            "name": "Xôi đậu đen dừa nạo",
+            "count": 1,
+            "grams": 348,
+            "cost": 13000,
+            "kcal": 530.01
+          },
+          {
+            "id": "com-lac",
+            "name": "Cơm muối đậu phộng và rau luộc",
+            "count": 2,
+            "grams": 858,
+            "cost": 20000,
+            "kcal": 1292.48
+          },
+          {
+            "id": "com-ca-thu",
+            "name": "Cơm cá thu sốt cà",
+            "count": 1,
+            "grams": 446,
+            "cost": 14500,
+            "kcal": 624.9
+          }
+        ]
+      },
+      "closestKcal": {
+        "total": 37500,
+        "kcal": 1801.15,
+        "errorPercent": 0.06388888888889395,
+        "score": 0.23979055555555556,
+        "meals": [
+          {
+            "id": "xoi-dau-den",
+            "name": "Xôi đậu đen dừa nạo",
+            "count": 1,
+            "grams": 348,
+            "cost": 13000,
+            "kcal": 530.01
+          },
+          {
+            "id": "com-lac",
+            "name": "Cơm muối đậu phộng và rau luộc",
+            "count": 1,
+            "grams": 429,
+            "cost": 10000,
+            "kcal": 646.24
+          },
+          {
+            "id": "com-ca-thu",
+            "name": "Cơm cá thu sốt cà",
+            "count": 1,
+            "grams": 446,
+            "cost": 14500,
+            "kcal": 624.9
+          }
+        ]
+      },
+      "minimumCostWithin20Percent": {
+        "total": 34000,
+        "kcal": 1643.63,
+        "errorPercent": 8.687222222222216,
+        "score": 0.2638361111111111,
+        "meals": [
+          {
+            "id": "xoi-dau-den",
+            "name": "Xôi đậu đen dừa nạo",
+            "count": 1,
+            "grams": 348,
+            "cost": 13000,
+            "kcal": 530.01
+          },
+          {
+            "id": "com-dau",
+            "name": "Cơm đậu hũ sốt cà",
+            "count": 1,
+            "grams": 341,
+            "cost": 11000,
+            "kcal": 467.38
+          },
+          {
+            "id": "com-lac",
+            "name": "Cơm muối đậu phộng và rau luộc",
+            "count": 1,
+            "grams": 429,
+            "cost": 10000,
+            "kcal": 646.24
+          }
+        ]
+      },
+      "minimumCostWithin5Percent": {
+        "total": 37500,
+        "kcal": 1801.15,
+        "errorPercent": 0.06388888888889395,
+        "score": 0.23979055555555556,
+        "meals": [
+          {
+            "id": "xoi-dau-den",
+            "name": "Xôi đậu đen dừa nạo",
+            "count": 1,
+            "grams": 348,
+            "cost": 13000,
+            "kcal": 530.01
+          },
+          {
+            "id": "com-lac",
+            "name": "Cơm muối đậu phộng và rau luộc",
+            "count": 1,
+            "grams": 429,
+            "cost": 10000,
+            "kcal": 646.24
+          },
+          {
+            "id": "com-ca-thu",
+            "name": "Cơm cá thu sốt cà",
+            "count": 1,
+            "grams": 446,
+            "cost": 14500,
+            "kcal": 624.9
+          }
+        ]
+      }
+    }
+  ]
+}

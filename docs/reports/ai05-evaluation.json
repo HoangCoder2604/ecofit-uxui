@@ -1,0 +1,648 @@
+{
+  "measuredAt": "2026-12-17T06:35:05.745Z",
+  "catalogHash": "57ba2f0cd1af797d937c3bc4d26891ac9928d6d4c935b201a8b0fbff667c4162",
+  "referenceDate": "2026-12-17",
+  "fixtureVersion": 1,
+  "node": "v24.9.0",
+  "platform": "win32",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+  "catalogVersion": 11,
+  "scope": "Offline independent comparison on predefined SC-01..SC-17; same canonical catalog and validator. Not a learned-model accuracy test or new Gemini test.",
+  "statusesPassed": 17,
+  "totalScenarios": 17,
+  "checkedPlanViolations": [],
+  "metrics": {
+    "top": {
+      "cases": 11,
+      "meanEnergyError": 0.10784117600191881,
+      "meanMacroError": 0.1899215660540864,
+      "meanCost": 67136.36363636363,
+      "meanScore": 0.2432936008064659
+    },
+    "cheapest": {
+      "cases": 11,
+      "meanEnergyError": 0.3495840666376704,
+      "meanMacroError": 0.38614845217947347,
+      "meanCost": 39818.181818181816,
+      "meanScore": 0.4316419318825411
+    },
+    "seededRandom": {
+      "cases": 11,
+      "meanEnergyError": 0.2594077545440912,
+      "meanMacroError": 0.3076593634883532,
+      "meanCost": 70913.63636363637,
+      "meanScore": 0.37870721079508923
+    }
+  },
+  "meanTopMacroRelativeErrors": {
+    "proteinGrams": 0.3256170570575313,
+    "carbsGrams": 0.12117564927866602,
+    "fatGrams": 0.12297199182606187
+  },
+  "benchmarkSubset": {
+    "ids": [
+      "SC-02",
+      "SC-05",
+      "SC-06",
+      "SC-08",
+      "SC-10",
+      "SC-12",
+      "SC-17"
+    ],
+    "cases": 7,
+    "meanEnergyError": 0.07681223364002873
+  },
+  "deterministicFixtureSuite": {
+    "cases": 17,
+    "status": "pass",
+    "hardGates": {
+      "expectedStatuses": true,
+      "budgetViolations": 0,
+      "restrictedSuggestions": 0,
+      "arithmeticViolations": 0,
+      "nonDeterministicCases": 0,
+      "tamperRejectionRate": 1
+    },
+    "softMetrics": {
+      "meanTopRelativeEnergyError": 0.22635625957854408,
+      "meanTopMacroError": 0.2918027203065134,
+      "energyWithin20Percent": 4,
+      "macroMeanWithin30Percent": 4,
+      "evaluableCases": 6
+    }
+  },
+  "baselineDefinitions": {
+    "cheapest": "One serving of cheapest eligible breakfast and two distinct cheapest mains.",
+    "seededRandom": "10 deterministic feasible draws per scenario; random 1/2 main servings, seed 42, up to 1000 attempts per draw then cheapest fallback. Not human preference evaluation."
+  },
+  "limitations": [
+    "Small synthetic scenario suites, no real-user preference study.",
+    "The 7 benchmark cases, 11 ready SC cases, and separate 17 fixture cases have different denominators.",
+    "Comparisons measure nutrition/cost tradeoffs under current fixed weights, not proof weights are optimal."
+  ],
+  "rows": [
+    {
+      "id": "SC-01",
+      "options": {
+        "id": "SC-01",
+        "name": "Sinh viên tiết kiệm (tự nấu, 35k, 1700 kcal)",
+        "budget": 35000,
+        "target": 1700,
+        "buyOnly": false,
+        "unrestricted": true,
+        "expectStatus": "ready",
+        "today": "2026-12-17"
+      },
+      "status": "ready",
+      "expectedStatus": "ready",
+      "planCount": 4,
+      "top": {
+        "cost": 34000,
+        "kcal": 1643.63,
+        "energy": 0.0331588235294117,
+        "macro": 0.2610196078431373,
+        "score": 0.29059957983193274,
+        "warnings": [],
+        "macroRelativeErrors": {
+          "proteinGrams": 0.4591058823529412,
+          "carbsGrams": 0.09190588235294131,
+          "fatGrams": 0.23204705882352944
+        }
+      },
+      "cheapest": {
+        "cost": 34000,
+        "energy": 0.1948941176470589,
+        "macro": 0.20539607843137253,
+        "score": 0.35478016806722695
+      },
+      "seededRandom": {
+        "cost": 34000,
+        "energy": 0.1948941176470589,
+        "macro": 0.20539607843137248,
+        "score": 0.354780168067227
+      }
+    },
+    {
+      "id": "SC-02",
+      "options": {
+        "id": "SC-02",
+        "name": "Sinh viên mức tối thiểu tự nấu (34k, 1600 kcal)",
+        "budget": 34000,
+        "target": 1600,
+        "buyOnly": false,
+        "unrestricted": true,
+        "expectStatus": "ready",
+        "today": "2026-12-17"
+      },
+      "status": "ready",
+      "expectedStatus": "ready",
+      "planCount": 3,
+      "top": {
+        "cost": 34000,
+        "kcal": 1586.56,
+        "energy": 0.008400000000000034,
+        "macro": 0.27805833333333335,
+        "score": 0.2876175,
+        "warnings": [],
+        "macroRelativeErrors": {
+          "proteinGrams": 0.4625,
+          "carbsGrams": 0.14430000000000007,
+          "fatGrams": 0.22737499999999997
+        }
+      },
+      "cheapest": {
+        "cost": 34000,
+        "energy": 0.1445750000000001,
+        "macro": 0.16646666666666662,
+        "score": 0.3222275
+      },
+      "seededRandom": {
+        "cost": 34000,
+        "energy": 0.1445750000000001,
+        "macro": 0.1664666666666666,
+        "score": 0.32222749999999994
+      }
+    },
+    {
+      "id": "SC-03",
+      "options": {
+        "id": "SC-03",
+        "name": "Sinh viên dưới ngưỡng tự nấu (33.999đ)",
+        "budget": 33999,
+        "target": 1600,
+        "buyOnly": false,
+        "unrestricted": true,
+        "expectStatus": "insufficient-budget",
+        "expectMin": 34000,
+        "today": "2026-12-17"
+      },
+      "status": "insufficient-budget",
+      "expectedStatus": "insufficient-budget",
+      "planCount": 0
+    },
+    {
+      "id": "SC-04",
+      "options": {
+        "id": "SC-04",
+        "name": "Chỉ mua ngoài dưới ngưỡng (49.999đ -> thiếu 1đ)",
+        "budget": 49999,
+        "target": 1800,
+        "buyOnly": true,
+        "unrestricted": true,
+        "expectStatus": "insufficient-budget",
+        "expectMin": 50000,
+        "today": "2026-12-17"
+      },
+      "status": "insufficient-budget",
+      "expectedStatus": "insufficient-budget",
+      "planCount": 0
+    },
+    {
+      "id": "SC-05",
+      "options": {
+        "id": "SC-05",
+        "name": "Chỉ mua ngoài mức tối thiểu (50k, 1800 kcal)",
+        "budget": 50000,
+        "target": 1800,
+        "buyOnly": true,
+        "unrestricted": true,
+        "expectStatus": "ready",
+        "today": "2026-12-17"
+      },
+      "status": "ready",
+      "expectedStatus": "ready",
+      "planCount": 5,
+      "top": {
+        "cost": 50000,
+        "kcal": 944.29,
+        "energy": 0.47539444444444445,
+        "macro": 0.4923629629629629,
+        "score": 0.5354061111111111,
+        "warnings": [
+          "Năng lượng lệch quá 20% mục tiêu.",
+          "Macro trung bình lệch quá 30% mục tiêu."
+        ],
+        "macroRelativeErrors": {
+          "proteinGrams": 0.6148444444444444,
+          "carbsGrams": 0.3896444444444444,
+          "fatGrams": 0.47259999999999996
+        }
+      },
+      "cheapest": {
+        "cost": 50000,
+        "energy": 0.5397444444444445,
+        "macro": 0.5783851851851852,
+        "score": 0.6433877777777779
+      },
+      "seededRandom": {
+        "cost": 50000,
+        "energy": 0.5397444444444445,
+        "macro": 0.5783851851851852,
+        "score": 0.6433877777777779
+      }
+    },
+    {
+      "id": "SC-06",
+      "options": {
+        "id": "SC-06",
+        "name": "Giảm cân nữ văn phòng (tự nấu, 55k, 1400 kcal)",
+        "budget": 55000,
+        "target": 1400,
+        "buyOnly": false,
+        "unrestricted": true,
+        "expectStatus": "ready",
+        "today": "2026-12-17"
+      },
+      "status": "ready",
+      "expectedStatus": "ready",
+      "planCount": 20,
+      "top": {
+        "cost": 55000,
+        "kcal": 1417.8600000000001,
+        "energy": 0.012757142857142948,
+        "macro": 0.04164761904761897,
+        "score": 0.16887285714285716,
+        "warnings": [],
+        "macroRelativeErrors": {
+          "proteinGrams": 0.03291428571428566,
+          "carbsGrams": 0.06788571428571426,
+          "fatGrams": 0.02414285714285699
+        }
+      },
+      "cheapest": {
+        "cost": 34000,
+        "energy": 0.022371428571428688,
+        "macro": 0.20472380952380956,
+        "score": 0.21533012987012995
+      },
+      "seededRandom": {
+        "cost": 43350,
+        "energy": 0.18602000000000005,
+        "macro": 0.283052380952381,
+        "score": 0.3411529870129871
+      }
+    },
+    {
+      "id": "SC-07",
+      "options": {
+        "id": "SC-07",
+        "name": "Giảm cân chỉ mua ngoài (65k, 1450 kcal)",
+        "budget": 65000,
+        "target": 1450,
+        "buyOnly": true,
+        "unrestricted": true,
+        "expectStatus": "ready",
+        "today": "2026-12-17"
+      },
+      "status": "ready",
+      "expectedStatus": "ready",
+      "planCount": 20,
+      "top": {
+        "cost": 65000,
+        "kcal": 1240.3600000000001,
+        "energy": 0.1445793103448275,
+        "macro": 0.1913747126436782,
+        "score": 0.2797020689655172,
+        "warnings": [],
+        "macroRelativeErrors": {
+          "proteinGrams": 0.3876965517241379,
+          "carbsGrams": 0.0156689655172414,
+          "fatGrams": 0.17075862068965522
+        }
+      },
+      "cheapest": {
+        "cost": 50000,
+        "energy": 0.42864827586206894,
+        "macro": 0.476616091954023,
+        "score": 0.5226935809018568
+      },
+      "seededRandom": {
+        "cost": 51500,
+        "energy": 0.4025,
+        "macro": 0.449543908045977,
+        "score": 0.49995932625994693
+      }
+    },
+    {
+      "id": "SC-08",
+      "options": {
+        "id": "SC-08",
+        "name": "Duy trì cân nặng chuẩn (tự nấu, 60k, 1850 kcal)",
+        "budget": 60000,
+        "target": 1850,
+        "buyOnly": false,
+        "unrestricted": true,
+        "expectStatus": "ready",
+        "today": "2026-12-17"
+      },
+      "status": "ready",
+      "expectedStatus": "ready",
+      "planCount": 20,
+      "top": {
+        "cost": 56500,
+        "kcal": 1851.3600000000001,
+        "energy": 0.000735135135135204,
+        "macro": 0.15417657657657668,
+        "score": 0.1878705405405406,
+        "warnings": [],
+        "macroRelativeErrors": {
+          "proteinGrams": 0.26019459459459465,
+          "carbsGrams": 0.1733621621621623,
+          "fatGrams": 0.02897297297297308
+        }
+      },
+      "cheapest": {
+        "cost": 34000,
+        "energy": 0.26017297297297304,
+        "macro": 0.2698234234234234,
+        "score": 0.3460335135135135
+      },
+      "seededRandom": {
+        "cost": 48600,
+        "energy": 0.11498864864864866,
+        "macro": 0.20888504504504501,
+        "score": 0.2916598378378379
+      }
+    },
+    {
+      "id": "SC-09",
+      "options": {
+        "id": "SC-09",
+        "name": "Duy trì cân nặng mua ngoài (75k, 1900 kcal)",
+        "budget": 75000,
+        "target": 1900,
+        "buyOnly": true,
+        "unrestricted": true,
+        "expectStatus": "ready",
+        "today": "2026-12-17"
+      },
+      "status": "ready",
+      "expectedStatus": "ready",
+      "planCount": 20,
+      "top": {
+        "cost": 72000,
+        "kcal": 1383.77,
+        "energy": 0.2717,
+        "macro": 0.29371929824561405,
+        "score": 0.3679657894736842,
+        "warnings": [
+          "Năng lượng lệch quá 20% mục tiêu."
+        ],
+        "macroRelativeErrors": {
+          "proteinGrams": 0.5374315789473684,
+          "carbsGrams": 0.1757052631578947,
+          "fatGrams": 0.16802105263157902
+        }
+      },
+      "cheapest": {
+        "cost": 50000,
+        "energy": 0.5639684210526316,
+        "macro": 0.6005754385964912,
+        "score": 0.6121568421052632
+      },
+      "seededRandom": {
+        "cost": 69200,
+        "energy": 0.38300526315789474,
+        "macro": 0.41373052631578944,
+        "score": 0.4740217894736841
+      }
+    },
+    {
+      "id": "SC-10",
+      "options": {
+        "id": "SC-10",
+        "name": "Tăng cân/tập gym (tự nấu, 85k, 2300 kcal, thêm phần)",
+        "budget": 85000,
+        "target": 2300,
+        "buyOnly": false,
+        "unrestricted": true,
+        "expectStatus": "ready",
+        "today": "2026-12-17"
+      },
+      "status": "ready",
+      "expectedStatus": "ready",
+      "planCount": 20,
+      "top": {
+        "cost": 63500,
+        "kcal": 2223.4700000000003,
+        "energy": 0.03327391304347835,
+        "macro": 0.10550144927536231,
+        "score": 0.16034621483375963,
+        "warnings": [],
+        "macroRelativeErrors": {
+          "proteinGrams": 0.26288695652173916,
+          "carbsGrams": 0.04831304347826102,
+          "fatGrams": 0.0053043478260869515
+        }
+      },
+      "cheapest": {
+        "cost": 34000,
+        "energy": 0.40492173913043483,
+        "macro": 0.4126840579710145,
+        "score": 0.43626608695652175
+      },
+      "seededRandom": {
+        "cost": 80000,
+        "energy": 0.24497782608695648,
+        "macro": 0.27854898550724644,
+        "score": 0.3822300792838874
+      }
+    },
+    {
+      "id": "SC-11",
+      "options": {
+        "id": "SC-11",
+        "name": "Tăng cân mua ngoài (110k, 2400 kcal, thêm phần)",
+        "budget": 110000,
+        "target": 2400,
+        "buyOnly": true,
+        "unrestricted": true,
+        "expectStatus": "ready",
+        "today": "2026-12-17"
+      },
+      "status": "ready",
+      "expectedStatus": "ready",
+      "planCount": 20,
+      "top": {
+        "cost": 109000,
+        "kcal": 1922.0900000000001,
+        "energy": 0.1991291666666666,
+        "macro": 0.19348333333333326,
+        "score": 0.3062459469696969,
+        "warnings": [],
+        "macroRelativeErrors": {
+          "proteinGrams": 0.3997333333333333,
+          "carbsGrams": 0.1642666666666666,
+          "fatGrams": 0.016449999999999958
+        }
+      },
+      "cheapest": {
+        "cost": 50000,
+        "energy": 0.6548083333333333,
+        "macro": 0.6837888888888889,
+        "score": 0.6507226515151516
+      },
+      "seededRandom": {
+        "cost": 97800,
+        "energy": 0.373725,
+        "macro": 0.38406555555555555,
+        "score": 0.4554458030303031
+      }
+    },
+    {
+      "id": "SC-12",
+      "options": {
+        "id": "SC-12",
+        "name": "Ngân sách thoải mái (150k, 2000 kcal) -> tối đa 20 phương án",
+        "budget": 150000,
+        "target": 2000,
+        "buyOnly": false,
+        "unrestricted": true,
+        "expectStatus": "ready",
+        "today": "2026-12-17"
+      },
+      "status": "ready",
+      "expectedStatus": "ready",
+      "planCount": 20,
+      "top": {
+        "cost": 64500,
+        "kcal": 2007.6200000000003,
+        "energy": 0.003810000000000059,
+        "macro": 0.07319999999999997,
+        "score": 0.08836500000000003,
+        "warnings": [],
+        "macroRelativeErrors": {
+          "proteinGrams": 0.16248,
+          "carbsGrams": 0.05524000000000001,
+          "fatGrams": 0.0018799999999999102
+        }
+      },
+      "cheapest": {
+        "cost": 34000,
+        "energy": 0.3156600000000001,
+        "macro": 0.3245866666666667,
+        "score": 0.339206
+      },
+      "seededRandom": {
+        "cost": 116300,
+        "energy": 0.13752550000000002,
+        "macro": 0.223672,
+        "score": 0.27216435
+      }
+    },
+    {
+      "id": "SC-13",
+      "options": {
+        "id": "SC-13",
+        "name": "Chưa xác nhận target kcal (target = 0, 60k) -> missing-target trên UI",
+        "budget": 60000,
+        "target": 0,
+        "buyOnly": false,
+        "unrestricted": true,
+        "expectStatus": "missing-target",
+        "today": "2026-12-17"
+      },
+      "status": "missing-target",
+      "expectedStatus": "missing-target",
+      "planCount": 0
+    },
+    {
+      "id": "SC-14",
+      "options": {
+        "id": "SC-14",
+        "name": "Dị ứng đậu phộng (fail-safe chặn gợi ý)",
+        "budget": 80000,
+        "target": 1800,
+        "buyOnly": false,
+        "unrestricted": false,
+        "avoid": [
+          "đậu phộng"
+        ],
+        "expectStatus": "restrictions-unverified",
+        "expectMin": "Infinity",
+        "today": "2026-12-17"
+      },
+      "status": "restrictions-unverified",
+      "expectedStatus": "restrictions-unverified",
+      "planCount": 0
+    },
+    {
+      "id": "SC-15",
+      "options": {
+        "id": "SC-15",
+        "name": "Dị ứng sữa (fail-safe chặn gợi ý)",
+        "budget": 80000,
+        "target": 1800,
+        "buyOnly": false,
+        "unrestricted": false,
+        "avoid": [
+          "sữa"
+        ],
+        "expectStatus": "restrictions-unverified",
+        "expectMin": "Infinity",
+        "today": "2026-12-17"
+      },
+      "status": "restrictions-unverified",
+      "expectedStatus": "restrictions-unverified",
+      "planCount": 0
+    },
+    {
+      "id": "SC-16",
+      "options": {
+        "id": "SC-16",
+        "name": "Chưa xác nhận hạn chế ăn uống (unspecified)",
+        "budget": 70000,
+        "target": 1750,
+        "buyOnly": false,
+        "unrestricted": false,
+        "expectStatus": "restrictions-unverified",
+        "expectMin": "Infinity",
+        "today": "2026-12-17"
+      },
+      "status": "restrictions-unverified",
+      "expectedStatus": "restrictions-unverified",
+      "planCount": 0
+    },
+    {
+      "id": "SC-17",
+      "options": {
+        "id": "SC-17",
+        "name": "Ngân sách biên tối đa hợp lệ (99.999.999đ)",
+        "budget": 99999999,
+        "target": 2000,
+        "buyOnly": false,
+        "unrestricted": true,
+        "expectStatus": "ready",
+        "today": "2026-12-17"
+      },
+      "status": "ready",
+      "expectedStatus": "ready",
+      "planCount": 20,
+      "top": {
+        "cost": 135000,
+        "kcal": 1993.37,
+        "energy": 0.0033150000000000544,
+        "macro": 0.0045933333333334,
+        "score": 0.003238000002025047,
+        "warnings": [],
+        "macroRelativeErrors": {
+          "proteinGrams": 0.002,
+          "carbsGrams": 0.0066400000000001,
+          "fatGrams": 0.0051400000000001
+        }
+      },
+      "cheapest": {
+        "cost": 34000,
+        "energy": 0.3156600000000001,
+        "macro": 0.3245866666666667,
+        "score": 0.30525700000051004
+      },
+      "seededRandom": {
+        "cost": 155300,
+        "energy": 0.13152950000000002,
+        "macro": 0.19250666666666666,
+        "score": 0.1287497000023295
+      }
+    }
+  ]
+}
