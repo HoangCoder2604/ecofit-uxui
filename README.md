@@ -308,7 +308,7 @@ Chạy `npm run test:planner`, `npm run evaluate:planner`, `npm run audit:catalo
 
 Nhóm thống nhất tận dụng **Gemini 3.1 Flash Lite** (`vision/gemini-spec.json`) kết hợp danh mục EcoFit v11 (63 biến thể món ăn thuộc 12 nhóm) và bộ tính dinh dưỡng dùng chung, thay cho việc tự huấn luyện mô hình ML riêng:
 
-- **Đánh giá trên 150 ảnh (`IMAGE-01`):** xem `../ecofit-image-ai/IMAGE-01.7.md` — đạt 95% đúng ở lựa chọn đầu (114/120), 95,83% trong top 3 (115/120), phân biệt 30/30 ảnh đối chứng (`outside` / `nonfood` / ảnh khó), trung vị 3,479 giây.
+- **Số liệu 150 ảnh do teammate cung cấp (`IMAGE-01`, chưa xác minh độc lập trong repo này):** xem `../ecofit-image-ai/IMAGE-01.7.md` — báo cáo 95% đúng ở lựa chọn đầu (114/120), 95,83% trong top 3 (115/120), phân biệt 30/30 ảnh đối chứng (`outside` / `nonfood` / ảnh khó), trung vị 3,479 giây.
 - **Tích hợp & QA trên Android (`IMAGE-02`):** xem [hướng dẫn & kết quả kiểm thử IMAGE-02](docs/IMAGE-02.md). Tính năng chỉ bật khi `EXPO_PUBLIC_VISION_QA='1'` trên bản phát triển Android 18+ kết nối máy chủ ghép nối cục bộ (`.\vision\start-qa.ps1` cổng `8791`). Đã kiểm thử 12 nhóm món trên Redmi K20 Pro (11/12 đúng lựa chọn đầu, 1 ca `0fb58bdc` báo `outside`) và trọn luồng nhận diện → chỉnh `0,5 suất` → lưu Firestore → cập nhật Trang chủ/Tiến độ.
 - **Giới hạn & khung tự train (`MODEL`):** không tự huấn luyện model on-device; [bộ khung MODEL/IMAGE](datasets/README.md) (`npm run prepare:images`) được giữ nguyên trạng thái chưa huấn luyện để bảo toàn kiểm thử `test-image-readiness.cjs`. Chưa mở tính năng Gemini ảnh cho bản phát hành công khai hoặc người dùng dưới 18 tuổi.
 

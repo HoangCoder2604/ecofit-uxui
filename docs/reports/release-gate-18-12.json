@@ -1,0 +1,39 @@
+{
+  "status": "pass",
+  "verifiedAt": "2026-12-17T06:48:52.133225+00:00",
+  "testedTree": "911edced0f6a447b29ca88b77d68a33cb3274c8e",
+  "pr8Fix": "492a3195ee9a4f743d6a7e873ca308d7a2812e76",
+  "pr9Candidate": "88ddcd78cda213ad7c92c8df8bfc94bf5c2d6bd9",
+  "localMainIncluded": "7499040",
+  "tests": {
+    "tests": 407,
+    "pass": 407,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "typecheck": "pass",
+  "design": {
+    "status": "pass",
+    "screens": 100,
+    "dialogs": 37,
+    "localAssets": 500
+  },
+  "webExport": "pass",
+  "androidHermesExport": "pass-not-apk",
+  "emulatorProject": "demo-ecofit",
+  "java": "Temurin 21.0.13.1+2",
+  "node": "v24.9.0",
+  "modelTraining": "paused-not-run",
+  "realDeviceRetest": "not-run-per-user-request",
+  "logs": [
+    "PR8-PR9-FINAL-tests-17-12.log",
+    "PR8-PR9-FINAL-web.log",
+    "PR8-PR9-FINAL-android.log"
+  ],
+  "limitations": [
+    "Automatic functional gate is not approval of every soft nutrition or latency goal.",
+    "Image accuracy source artifacts and detailed device evidence remain external/unverified.",
+    "Only documentation/metadata may change after this gate; compare executable files against testedTree before publishing."
+  ]
+}
