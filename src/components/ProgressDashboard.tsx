@@ -5,7 +5,7 @@ import { useTheme } from '../design/theme';
 import { weightSeries, type Measurement } from '../services/progressModel';
 
 type Props={entries:Measurement[];loading:boolean;error:string;onRetry:()=>void;onUpdate:()=>void;onNavigate:(screen:number)=>void;
-  detail:boolean;calories:number;waterMl:number;journalLoaded:boolean;journalError?:string;targetKcal:number|null};
+  navigation:React.ReactNode;detail:boolean;calories:number;waterMl:number;journalLoaded:boolean;journalError?:string;targetKcal:number|null};
 export function ProgressDashboard(p:Props) {
   const {colors}=useTheme();const rows=weightSeries(p.entries);const latest=rows.at(-1);const chart=rows.slice(-14);
   const low=Math.min(...chart.map(e=>e.weightKg));const high=Math.max(...chart.map(e=>e.weightKg));
@@ -44,8 +44,6 @@ export function ProgressDashboard(p:Props) {
         <Text style={{color:colors.muted}}>{p.targetKcal==null?'Hoàn thiện hồ sơ để có mục tiêu năng lượng.':`Mục tiêu: ${p.targetKcal.toLocaleString('vi-VN')} kcal`}</Text>
       </>}
     </ScrollView>
-    <View style={{padding:14,paddingBottom:28,flexDirection:'row',justifyContent:'space-around',gap:8}}>
-      {button('Trang chủ',()=>p.onNavigate(1))}{button('Ăn uống',()=>p.onNavigate(21))}{button(p.detail?'Tiến độ':'Cá nhân',()=>p.onNavigate(p.detail?5:96))}
-    </View>
+    {p.navigation}
   </View>;
 }

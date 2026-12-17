@@ -12,6 +12,7 @@ import { initialChoice } from '../design/sceneState';
 import { colorContext, themeStyle, useTheme, type ColorContext } from '../design/theme';
 
 export type SceneActions = {
+  weightGoal?: React.ReactNode;
   busy?: boolean;
   onPress: (node: DesignNode) => void;
   onDirectory: () => void;
@@ -76,6 +77,14 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
   const typeStyle={...inherited};
   for(const k of textKeys)if(own[k]!==undefined)typeStyle[k]=own[k];
   const style={...own};for(const k of textKeys)delete style[k];
+  // Let both metrics share the available width, including on narrow screens.
+  if(node.id==='148:3547')delete style.height;
+  if(node.id==='504:8409'){
+    delete style.height;
+    Object.assign(style,{width:'100%',flexDirection:'row',gap:12});
+  }
+  if(node.id==='501:8427')Object.assign(style,{position:'relative',width:'100%',flex:1});
+  if(node.id==='501:8430'){delete style.left;style.right=7;}
   if(node.id==='192:3392')style.width=((actions.waterProgress??0)*100)+'%';
   const text=readText(node);
   if(Platform.OS!=='web'){
@@ -93,19 +102,14 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
   }
   const input=node.id&&actions.inputBindings[node.id];
   if(node.tag==='p'){
-    const isPlaceholderMetric = ['148:3550', '148:3553', 'I148:3555;143:3249', 'I148:3558;143:3249', 'I501:8427;143:3249'].includes(node.id || '');
-    const placeholderStyle = isPlaceholderMetric ? {
-      color: isDark ? 'rgba(185, 200, 212, 0.52)' : 'rgba(83, 97, 110, 0.52)',
-      fontFamily: 'Manrope_500Medium',
-    } : {};
+    const isProfileValue = ['148:3550', '148:3553', 'I148:3555;143:3249', 'I148:3558;143:3249', 'I501:8427;143:3249'].includes(node.id || '');
     const s=fontStyle({...style,...typeStyle,includeFontPadding:false});
+    if(isProfileValue)Object.assign(s,{color:colors.text,fontFamily:'Manrope_500Medium'});
     if(input){
       const unit = input.key === 'height' ? 'cm' : input.key === 'weight' ? 'kg' : null;
       const inputValue = actions.fields[input.key] ?? input.initial ?? '';
       const numericValue = unit ? inputValue.replace(/[^0-9.,]/g, '') : inputValue;
-      const placeholderColor = isPlaceholderMetric
-        ? (isDark ? 'rgba(185, 200, 212, 0.52)' : 'rgba(83, 97, 110, 0.52)')
-        : (typeStyle.color || colors.muted);
+      const placeholderColor = isProfileValue ? colors.muted : (typeStyle.color || colors.muted);
       // The unit is a separate label: the numeric keyboard can never remove it.
       const field = <TextInput testID={'input-'+input.key} accessibilityLabel={fieldLabels[input.key]||'Nhập giá trị'}
         editable={!actions.busy} value={numericValue} placeholder={unit ? (unit === 'cm' ? '178' : '76') : input.placeholder}
@@ -114,19 +118,18 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
         returnKeyType={input.key==='chat'?'send':'done'}
         onChangeText={v=>actions.onField(input.key,unit ? v.replace(/[^0-9.,]/g,'') : v)}
         onSubmitEditing={()=>actions.onSubmit(input.key)}
-        style={[s,{padding:0,margin:0,minHeight:own.lineHeight||20,borderWidth:0,outlineWidth:0},unit?{width:undefined,flexGrow:0,flexShrink:1,minWidth:48}:{}, isPlaceholderMetric ? placeholderStyle : {}] as any}/>;
+        style={[s,{padding:0,margin:0,minHeight:own.lineHeight||20,borderWidth:0,outlineWidth:0},unit?{width:undefined,flexGrow:0,flexShrink:1,minWidth:48}:{}] as any}/>;
       if(!unit)return field;
       return <View style={{flexDirection:'row',alignItems:'baseline',width:'100%',minHeight:own.lineHeight||20}}>
         {field}
-        <Text accessibilityLabel={'Đơn vị '+unit} style={[s,{width:undefined,marginLeft:3,flexShrink:0}, isPlaceholderMetric ? placeholderStyle : {}]}>{unit}</Text>
+        <Text accessibilityLabel={'Đơn vị '+unit} style={[s,{width:undefined,marginLeft:3,flexShrink:0}]}>{unit}</Text>
       </View>;
     }
     const content=actions.text(node,node.children.filter(c=>typeof c==='string').join(''));
     const onLongPress=!insideButton && ((own.fontSize||0)>=20||/EcoFit|^Eco$|^Fit\.$/.test(content))?actions.onDirectory:undefined;
-    const finalStyle = isPlaceholderMetric ? [s, placeholderStyle] : s;
     // Render both splash labels inside their button so the entire surface receives taps.
     if(node.id==='79:18'||node.id==='79:19')return null;
-    return <DesignLabel animated={Boolean(motion)} testID={node.id} style={motion?[finalStyle,movingStyle]:finalStyle} onLongPress={onLongPress}>{content}</DesignLabel>;
+    return <DesignLabel animated={Boolean(motion)} testID={node.id} style={motion?[s,movingStyle]:s} onLongPress={onLongPress}>{content}</DesignLabel>;
   }
   const editableCard = ['148:3548','148:3551','202:4002'].includes(node.id||'');
   const interactive=(editableCard||node.tag==='a'||node.tag==='button'||node.name?.startsWith('Info /'))&&!actions.inputRoots[node.id||''];
@@ -153,6 +156,10 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
   const children=childNodes.map((child,i)=>typeof child==='string'?<Text key={i} style={fontStyle(typeStyle)}>{child}</Text>:<NativeNode key={child.id||i} node={child} inherited={typeStyle} actions={actions} selected={isChoice?choiceSelected:active} parentContext={context} assetIcon={icon} insideButton={insideButton||!!interactive}/>);
   if(isDay&&choiceSelected)children.push(<DesignImage key="day-check" testID={'check-'+node.id} asset={assets['8edf14315bdfbf9d92bc']} style={{position:'relative',flexShrink:0,width:20,height:20}} icon/>);
   const gradient=node.gradient&&<DesignGradient value={node.gradient} radius={style.borderRadius}/>;
+  if(node.id==='504:8409')return <View style={style}>
+    <View style={{flex:1}}>{children}</View>
+    <View style={{flex:1}}>{actions.weightGoal}</View>
+  </View>;
   if(node.scroll){
     const {alignItems,justifyContent,flexDirection,gap,...outer}=style;
     return <ScrollView testID={node.id} style={outer} contentContainerStyle={{alignItems,justifyContent,flexDirection,gap}} showsVerticalScrollIndicator={false}
@@ -180,6 +187,19 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
   if(motion)return <View style={style}><Animated.View testID={node.id} style={{width:'100%',height:'100%',opacity:motion.opacity,transform:motion.y?[{translateY:motion.y}]:[]}}>{gradient}{children}</Animated.View></View>;
   return <View pointerEvents="box-none" testID={node.id} style={style}>{gradient}{children}</View>;
 }
+// Custom dashboards keep their own scroll area but use the same Figma tabs and actions.
+export function SceneNavigation({screen,actions}:{screen:DesignScreen;actions:SceneActions}){
+  const tree=mvpTree(screen);
+  const shell=tree?.children.find((n):n is DesignNode=>typeof n!=='string' && n.name==='Layout / responsive shell');
+  const bar=shell?.children.find((n):n is DesignNode=>typeof n!=='string' && n.name==='Navigation / shared');
+  if(!shell || !bar)return null;
+  const {left,right,bottom,gap}=shell.style;
+  return <View style={{marginLeft:left,marginRight:right,marginTop:gap,
+    marginBottom:Platform.OS==='web'?bottom:Math.max(bottom,actions.bottomInset)}}>
+    <NativeNode node={bar} actions={actions}/>
+  </View>;
+}
+
 export const NativeScene=memo(function NativeScene({screen,actions}:{screen:DesignScreen;actions:SceneActions}){
   const tree=mvpTree(screen);
   return tree?<NativeNode node={tree} actions={actions}/>:null;

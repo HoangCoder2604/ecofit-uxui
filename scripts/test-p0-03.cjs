@@ -39,6 +39,47 @@ it('calculateHealth applies the selected goal without changing BMR/TDEE', () => 
 });
 
 // Check App.tsx integration without starting React Native or connecting Firebase.
+it('weight goal menu opens on tap, preserves selection on dismissal and emits only changed goals',()=>{
+  let anchor=null;
+  const changes=[];
+  const {WeightGoalSelect}=require('./load-typescript.cjs')('src/components/WeightGoalSelect.tsx',{
+    react:{...require('react'),useState:()=>[anchor,next=>anchor=next],
+      useRef:()=>({current:{measureInWindow:cb=>cb(190,400,169,96)}})},
+    'react-native':{View:'View',Pressable:'Pressable',Modal:'Modal',Text:'Text',ScrollView:'ScrollView',
+      Platform:{OS:'android'},StyleSheet:{},useWindowDimensions:()=>({width:390,height:844,fontScale:1})},
+    'react-native-safe-area-context':{useSafeAreaInsets:()=>({top:32,bottom:20})},
+    '../design/theme':{useTheme:()=>({colors:{}})}
+  });
+  function render(value){
+    const nodes={};
+    function visit(el){
+      if(Array.isArray(el))return el.forEach(visit);
+      if(!el?.props)return;
+      if(el.props.testID)nodes[el.props.testID]=el.props;
+      if(el.type==='Modal')nodes.modal=el.props;
+      visit(el.props.children);
+    }
+    visit(WeightGoalSelect({value,disabled:false,onChange:g=>changes.push(g)}));
+    return nodes;
+  }
+  for(const goal of ['maintain','gain_weight','lose_weight']){
+    const card=render(goal);
+    assert(!card.modal);
+    card['weight-goal'].onPress();
+    const menu=render(goal);
+    assert(menu['weight-goal-'+goal].accessibilityState.checked);
+    menu.modal.onRequestClose();
+    assert(!render(goal).modal);
+    card['weight-goal'].onPress();
+    render(goal)['weight-goal-'+goal].onPress();
+    assert(!render(goal).modal);
+  }
+  assert.deepEqual(changes,[]);
+  render('maintain')['weight-goal'].onPress();
+  render('maintain')['weight-goal-gain_weight'].onPress();
+  assert.deepEqual(changes,['gain_weight']);
+  assert(!render('gain_weight').modal);
+});
 const fs = require('node:fs');
 const vm = require('node:vm');
 const projectRoot = path.resolve(__dirname, '..');
@@ -48,7 +89,7 @@ const appSource = ts.createSourceFile(appPath, fs.readFileSync(appPath, 'utf8'),
 const frontend = appSource.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'Frontend');
 assert(frontend?.body, 'Frontend function must exist');
 
-it('goal-picker effect runs before the loading early return (hook-order check)', () => {
+it('profile keeps its saved goal without opening a picker on entry', () => {
   const loadingGuard = frontend.body.statements.find(node =>
     ts.isIfStatement(node) && /!loaded|!fontsLoaded/.test(node.expression.getText(appSource))
   );
@@ -57,9 +98,14 @@ it('goal-picker effect runs before the loading early return (hook-order check)',
     node.expression.expression.getText(appSource) === 'useEffect' &&
     node.expression.arguments[0]?.getText(appSource).includes('setGoalPickerOpen(true)')
   );
-  assert(loadingGuard && effect, 'Loading guard and goal-picker effect must exist');
-  assert(effect.getStart(appSource) < loadingGuard.getStart(appSource),
-    'Move the goal-picker useEffect above if (!loaded || !fontsLoaded) so every render calls the same hooks.');
+  assert(loadingGuard);
+  assert.equal(effect,undefined);
+  assert.match(frontend.getText(appSource), /WeightGoalSelect value=\{data.fields.goal\}/);
+  assert.match(frontend.getText(appSource), /onChange=\{goal=>setField\("goal",goal\)\}/);
+  for (const statement of frontend.body.statements) {
+    if (statement.getStart(appSource) > loadingGuard.getStart(appSource))
+      assert.doesNotMatch(statement.getText(appSource), /\buse(?:Effect|State|Memo|Ref|Callback)\(/);
+  }
 });
 
 it('screen 19 text renderer shows the selected goal instead of the Figma sample', () => {
