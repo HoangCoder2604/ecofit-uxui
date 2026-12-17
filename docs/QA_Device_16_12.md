@@ -29,3 +29,10 @@
 | **1. Chặn giảm cân dưới ngưỡng an toàn** | Bổ sung kiểm tra `maintainCheck` trong `saveHealth` (`App.tsx`) để phân biệt lỗi nhập liệu với hồ sơ không đạt ngưỡng giảm cân (`BMI < 18.5` hoặc chạm sàn `1.200 kcal` nữ / `1.500 kcal` nam). | Thử ca `155 cm / 45 kg / hệ số 1.2` (`1.156 kcal < 1.200 kcal`) với mục tiêu giảm cân: ứng dụng chặn lưu và thông báo rõ lý do chưa đạt ngưỡng an toàn; đổi sang mục tiêu giữ cân lưu thành công. | Đạt |
 | **2. Tự động khôi phục tải hồ sơ & nhật ký sau đăng nhập** | Bổ sung cơ chế tự động thử lại tối đa 2 lần (`1000ms`/lần) cho luồng tải hồ sơ và nhật ký hôm nay trong `App.tsx` khi phiên đã xác thực và trực tuyến. | Đăng nhập lại trên thiết bị thật có Wi-Fi ổn định: hồ sơ và nhật ký tự động tải đầy đủ mà không kẹt ở trạng thái lỗi tạm thời bắt bấm tay. | Đạt |
 | **3. Kiểm thử hồi quy tự động** | Chạy `npm run typecheck` và `npm run test:core`. | `tsc --noEmit` không lỗi; `282/282` bài kiểm thử lõi đạt 100%. | Đạt |
+
+
+## Bổ sung khi review ngày 17/12
+
+Các PASS thiết bị ở trên là biên bản do teammate cung cấp, chưa được người review chạy lại. 282/282 là kết quả lịch sử ở thời điểm teammate ghi nhận, không phải số test bản release cuối. Chưa có model máy/Android version, timestamp, ảnh/log đầy đủ để tái hiện độc lập mọi hàng; cần gom bằng chứng đã có, đặc biệt tài khoản A/B và mốc giao ngày. Không tự tạo ảnh/log hoặc coi bảng PASS là số đo mới.
+
+Retry đã được tách thành useAutoLoadRetry: tối đa 2 lượt/episode, 1 giây/lượt, reset khi thành công hoặc đổi scope. Hồ sơ scope theo UID; nhật ký theo UID+ngày Việt Nam. Offline, logout, đổi tài khoản/ngày và unmount hủy timer cũ. Các test mới chạy hook với timer điều khiển được và kiểm tra wiring App; thêm ca kiểm tra hàm saveHealth thực tế phân biệt hồ sơ không hợp lệ và chặn giảm cân trước khi ghi. Không kiểm tra lại điện thoại trong lượt sửa này theo yêu cầu người dùng.

@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "referenceDate": "2026-12-17",
+  "purpose": "Functional scenarios; not real-user or learned-model accuracy",
+  "benchmarkIds": [
+    "SC-02",
+    "SC-05",
+    "SC-06",
+    "SC-08",
+    "SC-10",
+    "SC-12",
+    "SC-17"
+  ],
+  "cases": [
+    {
+      "id": "SC-01",
+      "name": "Sinh viên tiết kiệm (tự nấu, 35k, 1700 kcal)",
+      "budget": 35000,
+      "target": 1700,
+      "buyOnly": false,
+      "unrestricted": true,
+      "expectStatus": "ready"
+    },
+    {
+      "id": "SC-02",
+      "name": "Sinh viên mức tối thiểu tự nấu (34k, 1600 kcal)",
+      "budget": 34000,
+      "target": 1600,
+      "buyOnly": false,
+      "unrestricted": true,
+      "expectStatus": "ready"
+    },
+    {
+      "id": "SC-03",
+      "name": "Sinh viên dưới ngưỡng tự nấu (33.999đ)",
+      "budget": 33999,
+      "target": 1600,
+      "buyOnly": false,
+      "unrestricted": true,
+      "expectStatus": "insufficient-budget",
+      "expectMin": 34000
+    },
+    {
+      "id": "SC-04",
+      "name": "Chỉ mua ngoài dưới ngưỡng (49.999đ -> thiếu 1đ)",
+      "budget": 49999,
+      "target": 1800,
+      "buyOnly": true,
+      "unrestricted": true,
+      "expectStatus": "insufficient-budget",
+      "expectMin": 50000
+    },
+    {
+      "id": "SC-05",
+      "name": "Chỉ mua ngoài mức tối thiểu (50k, 1800 kcal)",
+      "budget": 50000,
+      "target": 1800,
+      "buyOnly": true,
+      "unrestricted": true,
+      "expectStatus": "ready"
+    },
+    {
+      "id": "SC-06",
+      "name": "Giảm cân nữ văn phòng (tự nấu, 55k, 1400 kcal)",
+      "budget": 55000,
+      "target": 1400,
+      "buyOnly": false,
+      "unrestricted": true,
+      "expectStatus": "ready"
+    },
+    {
+      "id": "SC-07",
+      "name": "Giảm cân chỉ mua ngoài (65k, 1450 kcal)",
+      "budget": 65000,
+      "target": 1450,
+      "buyOnly": true,
+      "unrestricted": true,
+      "expectStatus": "ready"
+    },
+    {
+      "id": "SC-08",
+      "name": "Duy trì cân nặng chuẩn (tự nấu, 60k, 1850 kcal)",
+      "budget": 60000,
+      "target": 1850,
+      "buyOnly": false,
+      "unrestricted": true,
+      "expectStatus": "ready"
+    },
+    {
+      "id": "SC-09",
+      "name": "Duy trì cân nặng mua ngoài (75k, 1900 kcal)",
+      "budget": 75000,
+      "target": 1900,
+      "buyOnly": true,
+      "unrestricted": true,
+      "expectStatus": "ready"
+    },
+    {
+      "id": "SC-10",
+      "name": "Tăng cân/tập gym (tự nấu, 85k, 2300 kcal, thêm phần)",
+      "budget": 85000,
+      "target": 2300,
+      "buyOnly": false,
+      "unrestricted": true,
+      "expectStatus": "ready"
+    },
+    {
+      "id": "SC-11",
+      "name": "Tăng cân mua ngoài (110k, 2400 kcal, thêm phần)",
+      "budget": 110000,
+      "target": 2400,
+      "buyOnly": true,
+      "unrestricted": true,
+      "expectStatus": "ready"
+    },
+    {
+      "id": "SC-12",
+      "name": "Ngân sách thoải mái (150k, 2000 kcal) -> tối đa 20 phương án",
+      "budget": 150000,
+      "target": 2000,
+      "buyOnly": false,
+      "unrestricted": true,
+      "expectStatus": "ready"
+    },
+    {
+      "id": "SC-13",
+      "name": "Chưa xác nhận target kcal (target = 0, 60k) -> missing-target trên UI",
+      "budget": 60000,
+      "target": 0,
+      "buyOnly": false,
+      "unrestricted": true,
+      "expectStatus": "missing-target"
+    },
+    {
+      "id": "SC-14",
+      "name": "Dị ứng đậu phộng (fail-safe chặn gợi ý)",
+      "budget": 80000,
+      "target": 1800,
+      "buyOnly": false,
+      "unrestricted": false,
+      "avoid": [
+        "đậu phộng"
+      ],
+      "expectStatus": "restrictions-unverified",
+      "expectMin": "Infinity"
+    },
+    {
+      "id": "SC-15",
+      "name": "Dị ứng sữa (fail-safe chặn gợi ý)",
+      "budget": 80000,
+      "target": 1800,
+      "buyOnly": false,
+      "unrestricted": false,
+      "avoid": [
+        "sữa"
+      ],
+      "expectStatus": "restrictions-unverified",
+      "expectMin": "Infinity"
+    },
+    {
+      "id": "SC-16",
+      "name": "Chưa xác nhận hạn chế ăn uống (unspecified)",
+      "budget": 70000,
+      "target": 1750,
+      "buyOnly": false,
+      "unrestricted": false,
+      "expectStatus": "restrictions-unverified",
+      "expectMin": "Infinity"
+    },
+    {
+      "id": "SC-17",
+      "name": "Ngân sách biên tối đa hợp lệ (99.999.999đ)",
+      "budget": 99999999,
+      "target": 2000,
+      "buyOnly": false,
+      "unrestricted": true,
+      "expectStatus": "ready"
+    }
+  ]
+}

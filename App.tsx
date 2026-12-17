@@ -44,6 +44,7 @@ import {deviceProfile} from './src/services/deviceProfile';
 import { subscribeMeasurements, type Measurement } from "./src/services/progressService";
 import { watchLoad, loadErrorMessage } from './src/services/loadState';
 import { watchJournalDay } from './src/services/journalLoad';
+import {useAutoLoadRetry} from './src/services/useAutoLoadRetry';
 import { ProgressDashboard } from "./src/components/ProgressDashboard";
 import { MealEditor } from "./src/components/MealEditor";
 import { NativeScene, SceneActions } from "./src/components/NativeScene";
@@ -177,32 +178,11 @@ function Frontend() {
   const [journalLoaded, setJournalLoaded] = useState(false);
   const [journalReadError,setJournalReadError]=useState('');
   const [journalRetry,setJournalRetry]=useState(0);
-  const autoProfileRetries = useRef(0);
-  const autoJournalRetries = useRef(0);
-  useEffect(() => {
-    autoProfileRetries.current = 0;
-    autoJournalRetries.current = 0;
-  }, [authUser?.uid]);
-  useEffect(() => {
-    if (profileStatus === 'ready') { autoProfileRetries.current = 0; return; }
-    if (profileStatus !== 'error' || readOnly || !authUser?.emailVerified) return;
-    if (autoProfileRetries.current >= 2) return;
-    const t = setTimeout(() => {
-      autoProfileRetries.current += 1;
-      setProfileRetry(n => n + 1);
-    }, 1000);
-    return () => clearTimeout(t);
-  }, [profileStatus, readOnly, authUser?.uid, authUser?.emailVerified]);
-  useEffect(() => {
-    if (journalLoaded && !journalReadError) { autoJournalRetries.current = 0; return; }
-    if (!journalReadError || readOnly || !authUser?.emailVerified || profileStatus !== 'ready') return;
-    if (autoJournalRetries.current >= 2) return;
-    const t = setTimeout(() => {
-      autoJournalRetries.current += 1;
-      setJournalRetry(n => n + 1);
-    }, 1000);
-    return () => clearTimeout(t);
-  }, [journalLoaded, journalReadError, readOnly, authUser?.uid, authUser?.emailVerified, profileStatus]);
+  useAutoLoadRetry({scope:authUser?.uid ?? '',failed:profileStatus==='error',succeeded:profileStatus==='ready',
+    enabled:!readOnly && !!authUser?.emailVerified,retry:()=>setProfileRetry(n=>n+1)});
+  useAutoLoadRetry({scope:authUser?.uid ? `${authUser.uid}:${dateKey}` : '',failed:!!journalReadError,
+    succeeded:journalLoaded && !journalReadError,enabled:!readOnly && !!authUser?.emailVerified && profileStatus==='ready',
+    retry:()=>setJournalRetry(n=>n+1)});
   const [historyRetry,setHistoryRetry]=useState(0);
   const [journalBusy, setJournalBusy] = useState(false);
   const journalWriteRequest=useRef<object|null>(null);
