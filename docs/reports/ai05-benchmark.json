@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-12-17T06:32:50.474Z",
+  "referenceDate": "2026-12-17",
+  "catalogVersion": 11,
+  "catalogHash": "57ba2f0cd1af797d937c3bc4d26891ac9928d6d4c935b201a8b0fbff667c4162",
+  "node": "v24.9.0",
+  "platform": "win32",
+  "arch": "x64",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+  "runs": 3,
+  "caseIds": [
+    "SC-02",
+    "SC-05",
+    "SC-06",
+    "SC-08",
+    "SC-10",
+    "SC-12",
+    "SC-17"
+  ],
+  "sampleCount": 21,
+  "warmupCalls": 1,
+  "meanMs": 296.8107571428572,
+  "maxMs": 484.97280000000046,
+  "p95Ms": 452.4984000000004,
+  "meanEnergyError": 0.0768122336400287,
+  "samples": [
+    {
+      "run": 1,
+      "id": "SC-02",
+      "ms": 99.4386999999997,
+      "kcal": 1586.56,
+      "energyError": 0.008400000000000034
+    },
+    {
+      "run": 1,
+      "id": "SC-05",
+      "ms": 125.6867000000002,
+      "kcal": 944.29,
+      "energyError": 0.47539444444444445
+    },
+    {
+      "run": 1,
+      "id": "SC-06",
+      "ms": 388.15440000000035,
+      "kcal": 1417.8600000000001,
+      "energyError": 0.012757142857142948
+    },
+    {
+      "run": 1,
+      "id": "SC-08",
+      "ms": 356.13599999999997,
+      "kcal": 1851.3600000000001,
+      "energyError": 0.000735135135135204
+    },
+    {
+      "run": 1,
+      "id": "SC-10",
+      "ms": 372.0313000000001,
+      "kcal": 2223.4700000000003,
+      "energyError": 0.03327391304347835
+    },
+    {
+      "run": 1,
+      "id": "SC-12",
+      "ms": 413.1931000000004,
+      "kcal": 2007.6200000000003,
+      "energyError": 0.003810000000000059
+    },
+    {
+      "run": 1,
+      "id": "SC-17",
+      "ms": 452.4984000000004,
+      "kcal": 1993.37,
+      "energyError": 0.0033150000000000544
+    },
+    {
+      "run": 2,
+      "id": "SC-02",
+      "ms": 72.27530000000024,
+      "kcal": 1586.56,
+      "energyError": 0.008400000000000034
+    },
+    {
+      "run": 2,
+      "id": "SC-05",
+      "ms": 100.3157000000001,
+      "kcal": 944.29,
+      "energyError": 0.47539444444444445
+    },
+    {
+      "run": 2,
+      "id": "SC-06",
+      "ms": 329.6193000000003,
+      "kcal": 1417.8600000000001,
+      "energyError": 0.012757142857142948
+    },
+    {
+      "run": 2,
+      "id": "SC-08",
+      "ms": 323.14940000000024,
+      "kcal": 1851.3600000000001,
+      "energyError": 0.000735135135135204
+    },
+    {
+      "run": 2,
+      "id": "SC-10",
+      "ms": 351.73269999999957,
+      "kcal": 2223.4700000000003,
+      "energyError": 0.03327391304347835
+    },
+    {
+      "run": 2,
+      "id": "SC-12",
+      "ms": 341.96700000000055,
+      "kcal": 2007.6200000000003,
+      "energyError": 0.003810000000000059
+    },
+    {
+      "run": 2,
+      "id": "SC-17",
+      "ms": 364.5581999999995,
+      "kcal": 1993.37,
+      "energyError": 0.0033150000000000544
+    },
+    {
+      "run": 3,
+      "id": "SC-02",
+      "ms": 66.20600000000013,
+      "kcal": 1586.56,
+      "energyError": 0.008400000000000034
+    },
+    {
+      "run": 3,
+      "id": "SC-05",
+      "ms": 105.27030000000013,
+      "kcal": 944.29,
+      "energyError": 0.47539444444444445
+    },
+    {
+      "run": 3,
+      "id": "SC-06",
+      "ms": 333.6890999999996,
+      "kcal": 1417.8600000000001,
+      "energyError": 0.012757142857142948
+    },
+    {
+      "run": 3,
+      "id": "SC-08",
+      "ms": 352.9372000000003,
+      "kcal": 1851.3600000000001,
+      "energyError": 0.000735135135135204
+    },
+    {
+      "run": 3,
+      "id": "SC-10",
+      "ms": 404.35319999999956,
+      "kcal": 2223.4700000000003,
+      "energyError": 0.03327391304347835
+    },
+    {
+      "run": 3,
+      "id": "SC-12",
+      "ms": 484.97280000000046,
+      "kcal": 2007.6200000000003,
+      "energyError": 0.003810000000000059
+    },
+    {
+      "run": 3,
+      "id": "SC-17",
+      "ms": 394.84109999999964,
+      "kcal": 1993.37,
+      "energyError": 0.0033150000000000544
+    }
+  ],
+  "limitations": [
+    "Small local benchmark; not device latency or an SLA.",
+    "Run without concurrent tests/exports for the report; record environment and raw samples.",
+    "Latency is descriptive, not a functional pass/fail gate; do not reuse historical times without their environment."
+  ]
+}
