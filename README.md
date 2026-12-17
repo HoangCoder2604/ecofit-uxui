@@ -1,5 +1,7 @@
 # EcoFit — React Native / Expo + Firebase
 
+> Báo cáo 18/12: xem [Release Gate](docs/Release_Gate_18_12.md), [đánh giá AI hiện hành](docs/AI-05-eval.md) và [demo ngày 18](docs/Demo_Script_18_12.md). Các số test/hiệu năng trong phần lịch sử bên dưới thuộc phiên bản cũ; dùng Release Gate và JSON báo cáo để đối chiếu bản chốt. MODEL tự train đang tạm dừng; không trình bày là chức năng đã hoàn thành.
+
 Ứng dụng EcoFit gồm **100 màn hình** và **37 hộp thoại/trạng thái** dựng từ Figma (page *EcoFit V4 • Refined interface*, node `73:2`, file `QCszU0931h1RJ7EvUqfIok`). Đây là tài liệu **thống nhất** cho phiên bản source hiện tại; các hướng dẫn Firebase trước đây được gộp vào đây để tránh thông tin trùng hoặc lỗi thời.
 
 **Trạng thái hiện tại:** Đã tích hợp Firebase Authentication (email/mật khẩu, xác minh email, đăng nhập/đăng xuất/khôi phục mật khẩu) và Firestore (hồ sơ, chỉ số cơ thể, cân nặng/tiến độ, nhật ký ăn uống và nước uống theo ngày), cùng bộ gợi ý thực đơn theo ngân sách/dị ứng/macro (`AI-01..AI-05`, danh mục Đà Nẵng v11 gồm 351 mục). Nhánh nhận diện món ăn từ ảnh (`feature/image-02-recognition`) dùng Gemini 3.1 Flash Lite ở chế độ QA nội bộ 18+ (`EXPO_PUBLIC_VISION_QA='1'`, tắt mặc định ở bản phát hành). Các phần luyện tập, giấc ngủ và các tính năng ngoài phạm vi MVP được ẩn hoặc giữ dữ liệu mẫu thiết kế; không nhầm các chỉ số demo với dữ liệu sức khỏe đã đo.
@@ -306,7 +308,7 @@ Chạy `npm run test:planner`, `npm run evaluate:planner`, `npm run audit:catalo
 
 Chức năng nhận diện ảnh hiện dùng **Gemini 3.1 Flash Lite** (`vision/gemini-spec.json`) kết hợp danh mục EcoFit v11 (63 biến thể món ăn thuộc 12 nhóm) và bộ tính dinh dưỡng dùng chung. Gemini không phải model nhóm tự huấn luyện. Yêu cầu tự train của đồ án được triển khai riêng cho chức năng xếp hạng món ăn (MODEL-01 bên dưới):
 
-- **Đánh giá trên 150 ảnh (`IMAGE-01`):** xem `../ecofit-image-ai/IMAGE-01.7.md` — đạt 95% đúng ở lựa chọn đầu (114/120), 95,83% trong top 3 (115/120), phân biệt 30/30 ảnh đối chứng (`outside` / `nonfood` / ảnh khó), trung vị 3,479 giây.
+- **Số liệu 150 ảnh do teammate cung cấp (`IMAGE-01`, chưa xác minh độc lập trong repo này):** xem `../ecofit-image-ai/IMAGE-01.7.md` — báo cáo 95% đúng ở lựa chọn đầu (114/120), 95,83% trong top 3 (115/120), phân biệt 30/30 ảnh đối chứng (`outside` / `nonfood` / ảnh khó), trung vị 3,479 giây.
 - **Tích hợp & QA trên Android (`IMAGE-02`):** xem [hướng dẫn & kết quả kiểm thử IMAGE-02](docs/IMAGE-02.md). Tính năng chỉ bật khi `EXPO_PUBLIC_VISION_QA='1'` trên bản phát triển Android 18+ kết nối máy chủ ghép nối cục bộ (`.\vision\start-qa.ps1` cổng `8791`). Đã kiểm thử 12 nhóm món trên Redmi K20 Pro (11/12 đúng lựa chọn đầu, 1 ca `0fb58bdc` báo `outside`) và trọn luồng nhận diện → chỉnh `0,5 suất` → lưu Firestore → cập nhật Trang chủ/Tiến độ.
 - **Giới hạn & khung nhận diện ảnh:** chưa tự huấn luyện model nhận diện on-device; [bộ khung MODEL/IMAGE](datasets/README.md) (`npm run prepare:images`) được giữ nguyên trạng thái chưa huấn luyện để bảo toàn kiểm thử `test-image-readiness.cjs`. Chưa mở tính năng Gemini ảnh cho bản phát hành công khai hoặc người dùng dưới 18 tuổi.
 
@@ -314,7 +316,7 @@ Cổng kiểm thử tổng hợp sau khi đồng bộ nhánh: `npm run test:core
 
 ## MODEL-01: tự huấn luyện model xếp hạng món ăn
 
-Đang chuẩn bị dữ liệu, **chưa train và chưa tích hợp vào app**. Đã có 36 hồ sơ giả lập, 108 tình huống và 648 lượt chấm trống. Nhóm chấm nhãn trước khi train RandomForestRegressor; không coi gọi Gemini hay thuật toán baseline là tự train. Xem [hợp đồng, mẫu chấm nhãn và trình tự thực hiện](model/recommender/README.md).
+**Tạm dừng tự train từ 17/12/2026; chưa train và chưa tích hợp vào app**. Không cần chấm nhãn cho buổi báo cáo ngày 18. Đã có 36 hồ sơ giả lập, 108 tình huống và 648 lượt chấm trống. Nhóm chấm nhãn trước khi train RandomForestRegressor; không coi gọi Gemini hay thuật toán baseline là tự train. Xem [hợp đồng, mẫu chấm nhãn và trình tự thực hiện](model/recommender/README.md).
 
 - `npm run model:validate`: kiểm tra nhãn; hiện trả `blocked` (exit 2) vì chưa chấm.
 - `npm run model:train`: train và đánh giá sau khi có đủ nhãn.

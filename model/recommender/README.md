@@ -1,6 +1,6 @@
 # MODEL-01 — Model xếp hạng món ăn
 
-Trạng thái: **chuẩn bị dữ liệu; chưa train, chưa tích hợp vào ứng dụng**. UI hiện vẫn dùng thuật toán baseline-2. Không có điểm đánh giá tự sinh. Hồ sơ tình huống là giả lập, không phải lịch sử người dùng thật.
+Trạng thái: **TẠM DỪNG tự train từ 17/12/2026 theo quyết định của nhóm; chưa train, chưa tích hợp vào ứng dụng**. Giữ mẫu CSV và pipeline để có thể tiếp tục sau; không cần chấm nhãn cho buổi báo cáo 18/12. UI hiện vẫn dùng thuật toán baseline-2. Không có điểm đánh giá tự sinh. Hồ sơ tình huống là giả lập, không phải lịch sử người dùng thật.
 
 ## Hợp đồng model
 

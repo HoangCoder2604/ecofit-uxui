@@ -1,6 +1,6 @@
 # Sửa lỗi UI phát hiện khi QA web — 15/12/2026
 
-Nền: main 805f5f9. Bản sửa cục bộ, chưa commit/push.
+Nền: main 805f5f9. Bản sửa đã lưu ở commit 9106d64; kết quả kiểm thử bản ghép hiện hành xem Release_Gate_18_12.md.
 
 - Nhãn trợ năng của NativeScene đọc cùng hàm biến đổi văn bản với nội dung đang hiển thị. Các số kcal, macro, ngày sinh, nước, tên và bữa đã lưu không còn lấy chữ mẫu từ Figma. Giữ nguyên dữ liệu thiết kế và cơ chế xử lý nút.
 - Điều kiện banner nhật ký và hồ sơ ép lỗi chuỗi sang boolean. Khi không tải và không có lỗi, nhánh JSX trả false thay vì chuỗi rỗng nằm trực tiếp trong View. Banner tải/lỗi và thử lại vẫn hoạt động.

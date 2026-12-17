@@ -44,6 +44,7 @@ import {deviceProfile} from './src/services/deviceProfile';
 import { subscribeMeasurements, type Measurement } from "./src/services/progressService";
 import { watchLoad, loadErrorMessage } from './src/services/loadState';
 import { watchJournalDay } from './src/services/journalLoad';
+import {useAutoLoadRetry} from './src/services/useAutoLoadRetry';
 import { ProgressDashboard } from "./src/components/ProgressDashboard";
 import { MealEditor } from "./src/components/MealEditor";
 import { NativeScene, SceneActions } from "./src/components/NativeScene";
@@ -177,6 +178,11 @@ function Frontend() {
   const [journalLoaded, setJournalLoaded] = useState(false);
   const [journalReadError,setJournalReadError]=useState('');
   const [journalRetry,setJournalRetry]=useState(0);
+  useAutoLoadRetry({scope:authUser?.uid ?? '',failed:profileStatus==='error',succeeded:profileStatus==='ready',
+    enabled:!readOnly && !!authUser?.emailVerified,retry:()=>setProfileRetry(n=>n+1)});
+  useAutoLoadRetry({scope:authUser?.uid ? `${authUser.uid}:${dateKey}` : '',failed:!!journalReadError,
+    succeeded:journalLoaded && !journalReadError,enabled:!readOnly && !!authUser?.emailVerified && profileStatus==='ready',
+    retry:()=>setJournalRetry(n=>n+1)});
   const [historyRetry,setHistoryRetry]=useState(0);
   const [journalBusy, setJournalBusy] = useState(false);
   const journalWriteRequest=useRef<object|null>(null);
@@ -545,7 +551,19 @@ function Frontend() {
     }
     const metrics = getMetrics();
     if (!metrics) {
-      showToast("Nhập giới tính, ngày sinh (DD/MM/YYYY), chiều cao và cân nặng hợp lệ.");
+      const maintainCheck = goal === "lose_weight"
+        ? calculateHealth({
+            goal: "maintain",
+            sex: data.fields.sex === "female" ? "female" : data.fields.sex === "male" ? "male" : null,
+            birthDate: data.fields.birthDate || "",
+            heightCm: measurement(data.fields.height || ""),
+            weightKg: measurement(data.fields.weight || ""),
+            activityFactor: data.fields.activityFactor
+              ? measurement(data.fields.activityFactor)
+              : data.choices["148:3610"] ? 1.55 : data.choices["148:3595"] ? 1.375 : 1.2,
+          })
+        : null;
+      showToast(maintainCheck ? "Hồ sơ chưa đạt ngưỡng an toàn để giảm cân (BMI thấp hoặc chạm sàn năng lượng tối thiểu)." : "Nhập giới tính, ngày sinh (DD/MM/YYYY), chiều cao và cân nặng hợp lệ.");
       return false;
     }
     if(profileStatus!=='ready'){showToast("Hãy chờ tải hồ sơ hoặc thử tải lại.");return false;}
