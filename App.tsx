@@ -35,7 +35,7 @@ import type { User } from "firebase/auth";
 import { addMeal, updateMeal, deleteMeal, subscribeMeals, localDateKey, mealTotals, type MealEntry, type MealInput, type MealType } from "./src/services/nutritionService";
 import { vietnamDateLabel, vietnamKeyLabel, shiftVietnamDateKey } from "./src/services/vietnamDate";
 import { addWater, deleteWater, subscribeWater, totalWater, type WaterEntry } from "./src/services/waterService";
-import { calculateBmi, calculateHealth, parseBirthday, formatBirthday, type BiologicalSex, isHealthGoal, GOAL_LABELS, type HealthGoal } from "./src/services/healthCalculations";
+import { calculateBmi, calculateHealth, parseBirthday, formatBirthday, type BiologicalSex, isHealthGoal, GOAL_LABELS } from "./src/services/healthCalculations";
 import { allergySelection, profileToFields, profileChoices, profileChoicesFromFields, type ProfileValues } from "./src/services/profileModel";
 import { isPublicScreen, isCurrentSession, profileLoadMessage } from "./src/services/sessionState";
 import NetInfo from '@react-native-community/netinfo';
@@ -45,9 +45,10 @@ import { subscribeMeasurements, type Measurement } from "./src/services/progress
 import { watchLoad, loadErrorMessage } from './src/services/loadState';
 import { watchJournalDay } from './src/services/journalLoad';
 import {useAutoLoadRetry} from './src/services/useAutoLoadRetry';
+import { WeightGoalSelect } from "./src/components/WeightGoalSelect";
 import { ProgressDashboard } from "./src/components/ProgressDashboard";
 import { MealEditor } from "./src/components/MealEditor";
-import { NativeScene, SceneActions } from "./src/components/NativeScene";
+import { NativeScene, SceneActions, SceneNavigation } from "./src/components/NativeScene";
 import { BudgetPlanner } from "./src/components/BudgetPlanner";
 import { FoodPicker, type FoodSelection } from "./src/components/FoodPicker";
 import { isMvpScreen, isMvpOverlay, initialMvpScreen } from "./src/design/mvpScope";
@@ -171,7 +172,6 @@ function Frontend() {
   const [measurementsRetry,setMeasurementsRetry] = useState(0);
   const [dateKey, setDateKey] = useState(localDateKey());
   const [meals, setMeals] = useState<MealEntry[]>([]);
-  const [goalPickerOpen, setGoalPickerOpen] = useState(false);
   // Meal chosen from the Firestore-backed daily journal, not the Figma sample.
   const [selectedMeal, setSelectedMeal] = useState<MealEntry | null>(null);
   const [waterEntries, setWaterEntries] = useState<WaterEntry[]>([]);
@@ -233,7 +233,7 @@ function Frontend() {
         setMeals([]);setWaterEntries([]);setSelectedMeal(null);setEditingMeal(null);setSuggestedMeal(null);
         setHistoryMeals([]);setHistoryWater([]);setMeasurements([]);
         setJournalLoaded(false);setMeasurementsLoaded(false);setJournalBusy(false);
-        setMealEditor(false);setWaterEditor(false);setJournalListOpen(null);setGoalPickerOpen(false);
+        setMealEditor(false);setWaterEditor(false);setJournalListOpen(null);
         setOverlay(null);setEditor(null);setDirectory(false);setProfileLoading(false);
         setProfileStatus('idle');setProfileError('');setJournalError('');setHistoryError('');
         setProfileSaveError('');profileSaveRequest.current=null;setJournalReadError('');journalWriteRequest.current=null;setHistoryWriteError('');
@@ -545,7 +545,6 @@ function Frontend() {
     const goal = data.fields.goal;
 
     if (!isHealthGoal(goal)) {
-      setGoalPickerOpen(true);
       showToast("Hãy chọn mục tiêu trước khi lưu");
       return false;
     }
@@ -1086,6 +1085,7 @@ function Frontend() {
     onDirectory: () => {},
     waterProgress: journalLoaded ? Math.min(1,drankMl / waterGoalMl) : 0,
     onField: setField,
+    weightGoal: current===13 ? <WeightGoalSelect value={data.fields.goal} disabled={profileLoading} onChange={goal=>setField("goal",goal)}/> : null,
     onSubmit: submit,
     fields: data.fields,
     choices: {
@@ -1347,9 +1347,6 @@ function Frontend() {
       return text;
     },
   };
-  useEffect(() => {
-    if (current === 13) setGoalPickerOpen(true);
-  }, [current]);
   if (!loaded || !fontsLoaded) {
     return (
       <View
@@ -1378,6 +1375,7 @@ function Frontend() {
     </View>;
   }
   const activeOverlay = overlay && isMvpOverlay(overlay) ? overlayById.get(overlay) : null;
+  const bodyFatInfo = activeOverlay?.id === "501:8397" ? textNodes(activeOverlay.tree).map(content) : null;
   const frameWidth =
     Platform.OS === "web" ? Math.min(390, dimensions.width) : dimensions.width;
   return (
@@ -1417,6 +1415,7 @@ function Frontend() {
               setSuggestedMeal({...selection,mealType:(['breakfast','lunch','dinner'] as const)[index]});
             } : undefined}/>
             : current===5 || current===61 ? <ProgressDashboard entries={measurements} loading={!measurementsLoaded} error={measurementsError}
+            navigation={<SceneNavigation screen={screen} actions={actions}/>}
             onRetry={()=>setMeasurementsRetry(n=>n+1)} onUpdate={()=>setEditor({key:'weight',label:'Cân nặng hôm nay (kg)',value:data.fields.weight || ''})}
             onNavigate={go} detail={current===61} calories={totals.calories} waterMl={drankMl} journalLoaded={journalLoaded} journalError={readOnly?'Ngoại tuyến':journalReadError} targetKcal={health?.targetKcal ?? null}/>
             : <NativeScene screen={screen} actions={actions} />}
@@ -1580,71 +1579,6 @@ function Frontend() {
           </View>
         </View>
       </Modal>
-      <Modal
-        visible={goalPickerOpen}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setGoalPickerOpen(false)}
-      >
-        <View
-          style={{
-            flex: 1,
-            justifyContent: "center",
-            backgroundColor: colors.scrim,
-            padding: 24,
-          }}
-        >
-          <View
-            style={{
-              backgroundColor: colors.surface,
-              borderRadius: 20,
-              padding: 20,
-              gap: 12,
-            }}
-          >
-            <Text
-              style={{
-                fontFamily: titleFont,
-                fontSize: 20,
-                color: colors.text,
-              }}
-            >
-              Chọn mục tiêu cân nặng
-            </Text>
-
-            {(
-              ["maintain", "lose_weight", "gain_weight"] as HealthGoal[]
-            ).map((goal) => (
-              <Pressable
-                key={goal}
-                onPress={() => {
-                  setField("goal", goal);
-                  setGoalPickerOpen(false);
-                }}
-                style={{
-                  padding: 14,
-                  borderRadius: 12,
-                  backgroundColor:
-                    data.fields.goal === goal
-                      ? colors.primary
-                      : colors.input,
-                }}
-              >
-                <Text
-                  style={{
-                    color:
-                      data.fields.goal === goal
-                        ? colors.onAccent
-                        : colors.text,
-                  }}
-                >
-                  {GOAL_LABELS[goal]}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-        </View>
-      </Modal>
       {mealEditor && <MealEditor key={editingMeal?.id ?? "new-meal"} uid={authUser?.uid} initial={editingMeal ?? undefined} suggestion={suggestedMeal ?? undefined}
         busy={journalBusy} error={journalError} onSave={input=>void recordMeal(input)} onClose={()=>setMealEditor(false)}/>}
       <Modal visible={waterEditor} transparent animationType="fade" onRequestClose={()=>setWaterEditor(false)}>
@@ -1696,6 +1630,31 @@ function Frontend() {
             backgroundColor: colors.scrim,
           }}
         >
+          {bodyFatInfo ? (
+            <View accessibilityViewIsModal style={{
+              width: Math.min(350, dimensions.width - 40), maxHeight: "85%",
+              backgroundColor: colors.surface, borderRadius: 24, overflow: "hidden",
+            }}>
+              <View style={{position:"absolute",left:0,top:22,bottom:22,width:4,borderRadius:2,backgroundColor:colors.accent}}/>
+              <Text accessibilityRole="header" style={{fontFamily:titleFont,color:colors.text,fontSize:20,lineHeight:28,
+                paddingLeft:22,paddingRight:62,paddingTop:20,paddingBottom:14}}>
+                {bodyFatInfo[0]}
+              </Text>
+              <ScrollView contentContainerStyle={{paddingHorizontal:22,paddingBottom:24}}>
+                <Text style={{fontFamily:bodyFont,color:colors.text,fontSize:15,lineHeight:23}}>
+                  {bodyFatInfo[1]}
+                </Text>
+              </ScrollView>
+              <Pressable accessibilityRole="button" accessibilityLabel="Đóng giải thích tỉ lệ mỡ"
+                onPress={closeOverlay} style={({pressed})=>({
+                  position:"absolute",top:10,right:8,width:48,height:48,alignItems:"center",justifyContent:"center",
+                  borderRadius:24,backgroundColor:pressed?colors.secondary:colors.surface,
+                })}>
+                <Text style={{fontSize:28,lineHeight:32,color:colors.text}}>×</Text>
+              </Pressable>
+            </View>
+          ) : (
+          <>
           <Pressable
             accessibilityLabel="Đóng hộp thoại"
             onPress={closeOverlay}
@@ -1712,6 +1671,8 @@ function Frontend() {
             >
               <NativeScene screen={activeOverlay} actions={actions} />
             </View>
+          )}
+          </>
           )}
         </View>
       </Modal>
