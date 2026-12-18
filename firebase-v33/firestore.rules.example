@@ -1,0 +1,150 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /food_catalog/da-nang {
+      allow get: if request.auth != null && request.auth.token.email_verified == true;
+      allow list, write: if false;
+    }
+    function owner(uid) {return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true;}
+    function nullableRange(d,key,lo,hi) {return d.get(key,null)==null || (d[key] is number && d[key]>=lo && d[key]<=hi);}
+    function validAvoid(d) {
+      let status=d.get('allergyStatus','unspecified');
+      let foods=d.get('avoidedFoods',[]);
+      return status in ['unspecified','none','avoid'] && foods is list && foods.size()<=2
+        && foods.toSet().size()==foods.size() && foods.hasOnly(['peanut','milk'])
+        && ((status=='avoid' && foods.size()>0) || (status!='avoid' && foods.size()==0));
+    }
+    function completeProfile(d) {
+      return d.get('goal',null) in ['maintain','lose_weight','gain_weight'] && d.get('sex',null) in ['male','female']
+        && d.get('birthDate',null) is string && d.get('heightCm',null) is number && d.get('weightKg',null) is number
+        && d.get('activityFactor',null) is number && d.get('dailyBudgetVnd',null) is number
+        && d.get('allergyStatus','unspecified')!='unspecified';
+    }
+    function validProfile(uid) {
+      let d=request.resource.data;
+      return d.keys().hasOnly(['uid','name','email','heightCm','weightKg','goal','sex','birthDate','bodyFatMeasuredPercent','setupComplete','activityFactor','dailyBudgetVnd','allergyStatus','avoidedFoods','createdAt','updatedAt'])
+        && d.uid==uid && d.name is string && d.name.size()<=60 && d.email==request.auth.token.email
+        && nullableRange(d,'heightCm',80,250) && nullableRange(d,'weightKg',20,350)
+        && nullableRange(d,'activityFactor',1.2,2) && nullableRange(d,'bodyFatMeasuredPercent',2,75)
+        && nullableRange(d,'dailyBudgetVnd',1000,10000000)
+        && (d.get('sex',null)==null || d.sex in ['male','female'])
+        && (d.get('birthDate',null)==null || (d.birthDate is string && d.birthDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
+        && (d.get('goal',null)==null || d.goal in ['maintain','lose_weight','gain_weight'])
+        && validAvoid(d) && d.get('setupComplete',false) is bool
+        && (!d.get('setupComplete',false) || completeProfile(d)) && d.updatedAt==request.time;
+    }
+    function validNutrients(d) {
+      return d.calories is number && d.calories>=0 && d.calories<=10000
+        && d.proteinGrams is number && d.proteinGrams>=0 && d.proteinGrams<=1000
+        && d.carbsGrams is number && d.carbsGrams>=0 && d.carbsGrams<=1500
+        && d.fatGrams is number && d.fatGrams>=0 && d.fatGrams<=1000;
+    }
+    function closeTo(a,b) {return a>=b-0.0001 && a<=b+0.0001;}
+    function validFoodBasis(b) {
+      return b is map && b.keys().hasOnly(['foodId','state','source','per100g','servingGrams'])
+        && (!('servingGrams' in b) || (b.servingGrams is number && b.servingGrams>0 && b.servingGrams<=10000))
+        && b.foodId is string && b.foodId.size()>0 && b.foodId.size()<=120 && b.state.matches('^(raw|cooked|packaged|dry|ready|portion)$')
+        && b.source is map && b.source.keys().hasOnly(['title','url','accessedAt'])
+        && b.source.title is string && b.source.title.size()>0 && b.source.title.size()<=200
+        && b.source.url is string && b.source.url.size()<=1000 && b.source.url.matches('^https://[^\\s]+$')
+        && b.source.accessedAt is string && b.source.accessedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && b.per100g is map && b.per100g.keys().hasOnly(['calories','proteinGrams','carbsGrams','fatGrams']) && validNutrients(b.per100g);
+    }
+    function validBasis(d) {
+      return validFoodBasis(d.basis) && d.quantityGrams is number && d.quantityGrams>0
+        && closeTo(d.calories,d.basis.per100g.calories * d.quantityGrams / 100.0)
+        && closeTo(d.proteinGrams,d.basis.per100g.proteinGrams * d.quantityGrams / 100.0)
+        && closeTo(d.carbsGrams,d.basis.per100g.carbsGrams * d.quantityGrams / 100.0)
+        && closeTo(d.fatGrams,d.basis.per100g.fatGrams * d.quantityGrams / 100.0);
+    }
+    function validIngredient(item) {
+      let b=item.basis;
+      let n=b.per100g;
+      let source=b.source;
+      let serving=b.get('servingGrams',1);
+      // matches() also rejects non-string values; numeric comparisons reject non-numbers.
+      // Keep this bounded validator compact enough for six ingredients in one write.
+      return item.keys().hasOnly(['name','quantityGrams','basis'])
+        && item.name.matches('^.{1,120}$') && item.quantityGrams>0 && item.quantityGrams<=10000
+
+
+        && serving>0 && serving<=10000
+        && b.foodId.matches('^.{1,120}$') && b.state.matches('^(raw|cooked|packaged|dry|ready|portion)$')
+
+        && source.title.matches('^.{1,200}$') && source.url.matches('^https://[^\\s]{1,992}$')
+        && source.accessedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+
+        && n.calories>=0 && n.calories<=10000 && n.proteinGrams>=0 && n.proteinGrams<=1000
+        && n.carbsGrams>=0 && n.carbsGrams<=1500 && n.fatGrams>=0 && n.fatGrams<=1000;
+    }
+    function validIngredientAt(items,i) {return items.size()>i ? validIngredient(items[i]) : true;}
+    function validIngredients(d) {
+      let items=d.items;
+      return d.keys().hasOnly(['name','mealType','items','dateKey','createdAt','updatedAt','sortOrder'])
+        && items is list && items.size()>0 && items.size()<=6
+        && validIngredientAt(items,0) && validIngredientAt(items,1) && validIngredientAt(items,2) && validIngredientAt(items,3) && validIngredientAt(items,4) && validIngredientAt(items,5);
+    }
+    function validLegacyMeal(d) {
+      return d.keys().hasOnly(['name','mealType','calories','proteinGrams','carbsGrams','fatGrams','quantityGrams','basis','dateKey','createdAt','updatedAt','sortOrder'])
+        && validNutrients(d)
+        && (!('quantityGrams' in d) || (d.quantityGrams is number && d.quantityGrams>0 && d.quantityGrams<=10000))
+        && (!('basis' in d) || validBasis(d));
+    }
+    function validMeal() {
+      let d=request.resource.data;
+      return d.name is string && d.name.size()>0 && d.name.size()<=120 && d.name.matches('.*[^\\s].*')
+        && (!('sortOrder' in d) || (d.sortOrder is int && d.sortOrder>=0 && d.sortOrder<=10000))
+        && d.mealType in ['breakfast','lunch','dinner','snack']
+        && d.dateKey is string && d.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && ('items' in d ? validIngredients(d) : validLegacyMeal(d));
+    }
+    match /users/{uid} {
+      allow read,delete:if owner(uid);
+      allow create:if owner(uid) && validProfile(uid) && request.resource.data.createdAt==request.time && !request.resource.data.get('setupComplete',false);
+      allow update:if owner(uid) && validProfile(uid) && request.resource.data.uid==resource.data.uid
+        && request.resource.data.email==resource.data.email && request.resource.data.createdAt==resource.data.createdAt;
+    }
+    match /users/{uid}/meal_logs/{id} {
+      allow read,delete:if owner(uid);
+      allow create:if owner(uid) && validMeal() && request.resource.data.createdAt==request.time
+        && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt==request.time);
+      allow update:if owner(uid) && validMeal() && request.resource.data.updatedAt==request.time
+        && request.resource.data.createdAt==resource.data.createdAt && request.resource.data.dateKey==resource.data.dateKey;
+    }
+    match /users/{uid}/measurements/{day} {
+      function validMeasurement() {
+        let d=request.resource.data;
+        let p=getAfter(/databases/$(database)/documents/users/$(uid)).data;
+        return d.keys().hasOnly(['dateKey','weightKg','heightCm','bodyFatMeasuredPercent','createdAt','updatedAt'])
+          && d.dateKey==day && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && d.weightKg is number && d.weightKg>=20 && d.weightKg<=350
+          && nullableRange(d,'heightCm',80,250) && nullableRange(d,'bodyFatMeasuredPercent',2,75)
+          && d.weightKg==p.weightKg && d.get('heightCm',null)==p.get('heightCm',null)
+          && d.get('bodyFatMeasuredPercent',null)==p.get('bodyFatMeasuredPercent',null) && d.updatedAt==request.time;
+      }
+      allow read:if owner(uid);
+      allow create:if owner(uid) && validMeasurement() && request.resource.data.createdAt==request.time;
+      allow update:if owner(uid) && validMeasurement() && request.resource.data.createdAt==resource.data.createdAt;
+      allow delete:if owner(uid);
+    }
+    match /users/{uid}/water_logs/{id} {
+      allow read,delete:if owner(uid);
+      allow create:if owner(uid) && request.resource.data.keys().hasOnly(['amountMl','dateKey','createdAt'])
+        && request.resource.data.amountMl is int && request.resource.data.amountMl>=1 && request.resource.data.amountMl<=5000
+        && request.resource.data.dateKey is string && request.resource.data.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') && request.resource.data.createdAt==request.time;
+      allow update:if false;
+    }
+    // V3.3: optional private backup for pantry, micronutrient and waste records.
+    match /users/{uid}/ecofit_food_backup/{backupId} {
+      allow get, delete: if owner(uid) && backupId == 'v1';
+      allow list: if false;
+      allow create, update: if owner(uid) && backupId == 'v1'
+        && request.resource.data.keys().hasOnly(['version','payload','updatedAt'])
+        && request.resource.data.keys().hasAll(['version','payload','updatedAt'])
+        && request.resource.data.version == 1
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() <= 200000
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}

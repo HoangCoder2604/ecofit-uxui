@@ -1,0 +1,758 @@
+TAP version 13
+# (node:11218) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: catalog preserves listed prices, labels estimates and derives recipe costs
+ok 1 - catalog preserves listed prices, labels estimates and derives recipe costs
+  ---
+  duration_ms: 85.93305
+  type: 'test'
+  ...
+# Subtest: personal overrides follow pack size, recalculate recipes and never mutate the shared catalog
+ok 2 - personal overrides follow pack size, recalculate recipes and never mutate the shared catalog
+  ---
+  duration_ms: 59.14023
+  type: 'test'
+  ...
+# Subtest: whole meals respect exact limits, variety and calories including paid extra servings
+ok 3 - whole meals respect exact limits, variety and calories including paid extra servings
+  ---
+  duration_ms: 200.351773
+  type: 'test'
+  ...
+# Subtest: student day options stay ranked, affordable and close to the sample energy target
+ok 4 - student day options stay ranked, affordable and close to the sample energy target
+  ---
+  duration_ms: 162.29126
+  type: 'test'
+  ...
+# Subtest: price overrides propagate from a new ingredient to homemade dishes only
+ok 5 - price overrides propagate from a new ingredient to homemade dishes only
+  ---
+  duration_ms: 1.375263
+  type: 'test'
+  ...
+# Subtest: unknown restrictions, stale prices, future dates and incomplete data block recommendations
+ok 6 - unknown restrictions, stale prices, future dates and incomplete data block recommendations
+  ---
+  duration_ms: 30.643211
+  type: 'test'
+  ...
+# Subtest: AI scenario: balanced-70k
+ok 7 - AI scenario: balanced-70k
+  ---
+  duration_ms: 286.007805
+  type: 'test'
+  ...
+# Subtest: AI scenario: economy-70k
+ok 8 - AI scenario: economy-70k
+  ---
+  duration_ms: 223.595718
+  type: 'test'
+  ...
+# Subtest: AI scenario: minimum-cook
+ok 9 - AI scenario: minimum-cook
+  ---
+  duration_ms: 26.487876
+  type: 'test'
+  ...
+# Subtest: AI scenario: minimum-buy
+ok 10 - AI scenario: minimum-buy
+  ---
+  duration_ms: 44.879024
+  type: 'test'
+  ...
+# Subtest: AI scenario: below-minimum
+ok 11 - AI scenario: below-minimum
+  ---
+  duration_ms: 10.852767
+  type: 'test'
+  ...
+# Subtest: AI scenario: zero-budget
+ok 12 - AI scenario: zero-budget
+  ---
+  duration_ms: 3.550934
+  type: 'test'
+  ...
+# Subtest: AI scenario: missing-target
+ok 13 - AI scenario: missing-target
+  ---
+  duration_ms: 8.807489
+  type: 'test'
+  ...
+# Subtest: AI scenario: unknown-allergy
+ok 14 - AI scenario: unknown-allergy
+  ---
+  duration_ms: 2.281529
+  type: 'test'
+  ...
+# Subtest: AI scenario: milk-avoid
+ok 15 - AI scenario: milk-avoid
+  ---
+  duration_ms: 3.297892
+  type: 'test'
+  ...
+# Subtest: AI scenario: peanut-avoid
+ok 16 - AI scenario: peanut-avoid
+  ---
+  duration_ms: 3.939029
+  type: 'test'
+  ...
+# Subtest: AI scenario: avoid-ingredient
+ok 17 - AI scenario: avoid-ingredient
+  ---
+  duration_ms: 3.820911
+  type: 'test'
+  ...
+# Subtest: AI scenario: expired-prices
+ok 18 - AI scenario: expired-prices
+  ---
+  duration_ms: 7.915985
+  type: 'test'
+  ...
+# Subtest: AI scenario: future-catalog
+ok 19 - AI scenario: future-catalog
+  ---
+  duration_ms: 6.058284
+  type: 'test'
+  ...
+# Subtest: AI scenario: no-prices
+ok 20 - AI scenario: no-prices
+  ---
+  duration_ms: 9.201088
+  type: 'test'
+  ...
+# Subtest: AI scenario: bad-macros
+ok 21 - AI scenario: bad-macros
+  ---
+  duration_ms: 14.070599
+  type: 'test'
+  ...
+# Subtest: AI scenario: personal-price
+ok 22 - AI scenario: personal-price
+  ---
+  duration_ms: 204.569597
+  type: 'test'
+  ...
+# Subtest: AI scenario: high-target-low-budget
+ok 23 - AI scenario: high-target-low-budget
+  ---
+  duration_ms: 43.65688
+  type: 'test'
+  ...
+# Subtest: AI-03: macro-aware score uses the common macro targets, and economy weights make price explicit
+ok 24 - AI-03: macro-aware score uses the common macro targets, and economy weights make price explicit
+  ---
+  duration_ms: 213.943613
+  type: 'test'
+  ...
+# Subtest: AI-03: ranking is deterministic even if the catalog order changes
+ok 25 - AI-03: ranking is deterministic even if the catalog order changes
+  ---
+  duration_ms: 151.332732
+  type: 'test'
+  ...
+# Subtest: AI-04: plan totals match the actual journal portion calculator without early rounding
+ok 26 - AI-04: plan totals match the actual journal portion calculator without early rounding
+  ---
+  duration_ms: 58.9332
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: price
+ok 27 - AI-04 rejects generated mismatch: price
+  ---
+  duration_ms: 84.820399
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: kcal
+ok 28 - AI-04 rejects generated mismatch: kcal
+  ---
+  duration_ms: 70.307351
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: protein
+ok 29 - AI-04 rejects generated mismatch: protein
+  ---
+  duration_ms: 89.292622
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: carb
+ok 30 - AI-04 rejects generated mismatch: carb
+  ---
+  duration_ms: 154.998721
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: fat
+ok 31 - AI-04 rejects generated mismatch: fat
+  ---
+  duration_ms: 83.688283
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: food-kcal
+ok 32 - AI-04 rejects generated mismatch: food-kcal
+  ---
+  duration_ms: 69.884137
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: serving
+ok 33 - AI-04 rejects generated mismatch: serving
+  ---
+  duration_ms: 54.458496
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: fraction
+ok 34 - AI-04 rejects generated mismatch: fraction
+  ---
+  duration_ms: 66.026891
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: missing-food
+ok 35 - AI-04 rejects generated mismatch: missing-food
+  ---
+  duration_ms: 91.606663
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: duplicate-food
+ok 36 - AI-04 rejects generated mismatch: duplicate-food
+  ---
+  duration_ms: 79.191842
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: missing-macro
+ok 37 - AI-04 rejects generated mismatch: missing-macro
+  ---
+  duration_ms: 83.25533
+  type: 'test'
+  ...
+# Subtest: AI-04 rejects generated mismatch: NaN
+ok 38 - AI-04 rejects generated mismatch: NaN
+  ---
+  duration_ms: 85.882591
+  type: 'test'
+  ...
+# Subtest: AI-04: latest personal prices and restrictions are checked again before selecting a meal
+ok 39 - AI-04: latest personal prices and restrictions are checked again before selecting a meal
+  ---
+  duration_ms: 88.28283
+  type: 'test'
+  ...
+# Subtest: AI-04: returned foods and score are rebound to canonical data, not generated metadata
+ok 40 - AI-04: returned foods and score are rebound to canonical data, not generated metadata
+  ---
+  duration_ms: 91.37957
+  type: 'test'
+  ...
+# Subtest: AI-04: unknown input shapes and unsavable source snapshots never escape the guard
+ok 41 - AI-04: unknown input shapes and unsavable source snapshots never escape the guard
+  ---
+  duration_ms: 138.908513
+  type: 'test'
+  ...
+# Subtest: AI-03/04: large target gaps are visible warnings, not claims of meeting the target
+ok 42 - AI-03/04: large target gaps are visible warnings, not claims of meeting the target
+  ---
+  duration_ms: 36.571515
+  type: 'test'
+  ...
+# Subtest: AI-05 report enforces zero hard violations, deterministic output and all tamper rejections
+ok 43 - AI-05 report enforces zero hard violations, deterministic output and all tamper rejections
+  ---
+  duration_ms: 1706.770042
+  type: 'test'
+  ...
+# Subtest: MVP keeps live journal, profile, progress and budget screens; blocks prototype routes and initial deep links
+ok 44 - MVP keeps live journal, profile, progress and budget screens; blocks prototype routes and initial deep links
+  ---
+  duration_ms: 1.911111
+  type: 'test'
+  ...
+# Subtest: MVP prunes mock cards, AI chat, workout tabs, device and reminder entry points
+ok 45 - MVP prunes mock cards, AI chat, workout tabs, device and reminder entry points
+  ---
+  duration_ms: 49.555905
+  type: 'test'
+  ...
+# Subtest: MVP retains all working nutrition, budget, saved-meal and appearance actions
+ok 46 - MVP retains all working nutrition, budget, saved-meal and appearance actions
+  ---
+  duration_ms: 2.419127
+  type: 'test'
+  ...
+# Subtest: MVP tree is a runtime projection; all 100 original design screens and their content remain unchanged
+ok 47 - MVP tree is a runtime projection; all 100 original design screens and their content remain unchanged
+  ---
+  duration_ms: 80.929777
+  type: 'test'
+  ...
+# Subtest: only functional information, validation and theme overlays remain reachable
+ok 48 - only functional information, validation and theme overlays remain reachable
+  ---
+  duration_ms: 0.787688
+  type: 'test'
+  ...
+# Subtest: actual go handler refuses blocked routes without opening overlays or modifying navigation
+ok 49 - actual go handler refuses blocked routes without opening overlays or modifying navigation
+  ---
+  duration_ms: 10.213418
+  type: 'test'
+  ...
+# Subtest: actual search and BMI buttons dispatch to real meal editor and explanatory information
+ok 50 - actual search and BMI buttons dispatch to real meal editor and explanatory information
+  ---
+  duration_ms: 228.894898
+  type: 'test'
+  ...
+# Subtest: actual budget entry still opens the existing planner
+ok 51 - actual budget entry still opens the existing planner
+  ---
+  duration_ms: 74.65346
+  type: 'test'
+  ...
+# Subtest: Nutrition hides the redundant budget shortcut and keeps the planner card last without mutating source screens
+ok 52 - Nutrition hides the redundant budget shortcut and keeps the planner card last without mutating source screens
+  ---
+  duration_ms: 3.352845
+  type: 'test'
+  ...
+# (node:11239) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P0-01: activity factor and numeric results
+    # Subtest: defaults a missing activity factor to 1.2
+    ok 1 - defaults a missing activity factor to 1.2
+      ---
+      duration_ms: 1.698641
+      type: 'test'
+      ...
+    # Subtest: keeps the existing calculation correct for a valid profile
+    ok 2 - keeps the existing calculation correct for a valid profile
+      ---
+      duration_ms: 0.315325
+      type: 'test'
+      ...
+    # Subtest: accepts supported factor 1.2 and returns positive finite metrics
+    ok 3 - accepts supported factor 1.2 and returns positive finite metrics
+      ---
+      duration_ms: 0.187533
+      type: 'test'
+      ...
+    # Subtest: accepts supported factor 1.375 and returns positive finite metrics
+    ok 4 - accepts supported factor 1.375 and returns positive finite metrics
+      ---
+      duration_ms: 0.55075
+      type: 'test'
+      ...
+    # Subtest: accepts supported factor 1.55 and returns positive finite metrics
+    ok 5 - accepts supported factor 1.55 and returns positive finite metrics
+      ---
+      duration_ms: 0.127081
+      type: 'test'
+      ...
+    # Subtest: accepts supported factor 2 and returns positive finite metrics
+    ok 6 - accepts supported factor 2 and returns positive finite metrics
+      ---
+      duration_ms: 0.153562
+      type: 'test'
+      ...
+    # Subtest: rejects activity factor -1
+    ok 7 - rejects activity factor -1
+      ---
+      duration_ms: 0.168814
+      type: 'test'
+      ...
+    # Subtest: rejects activity factor 0
+    ok 8 - rejects activity factor 0
+      ---
+      duration_ms: 0.183827
+      type: 'test'
+      ...
+    # Subtest: rejects activity factor 1
+    ok 9 - rejects activity factor 1
+      ---
+      duration_ms: 0.346052
+      type: 'test'
+      ...
+    # Subtest: rejects activity factor 1.199
+    ok 10 - rejects activity factor 1.199
+      ---
+      duration_ms: 0.326873
+      type: 'test'
+      ...
+    # Subtest: rejects activity factor 2.001
+    ok 11 - rejects activity factor 2.001
+      ---
+      duration_ms: 0.207734
+      type: 'test'
+      ...
+    # Subtest: rejects activity factor 2.5
+    ok 12 - rejects activity factor 2.5
+      ---
+      duration_ms: 0.151449
+      type: 'test'
+      ...
+    # Subtest: rejects activity factor NaN
+    ok 13 - rejects activity factor NaN
+      ---
+      duration_ms: 0.109214
+      type: 'test'
+      ...
+    # Subtest: rejects activity factor Infinity
+    ok 14 - rejects activity factor Infinity
+      ---
+      duration_ms: 0.053781
+      type: 'test'
+      ...
+    # Subtest: rejects activity factor -Infinity
+    ok 15 - rejects activity factor -Infinity
+      ---
+      duration_ms: 0.045017
+      type: 'test'
+      ...
+    1..15
+ok 53 - P0-01: activity factor and numeric results
+  ---
+  duration_ms: 6.95114
+  type: 'suite'
+  ...
+# Subtest: P0-01: profile validation
+    # Subtest: rejects heightCm=0
+    ok 1 - rejects heightCm=0
+      ---
+      duration_ms: 0.286242
+      type: 'test'
+      ...
+    # Subtest: rejects heightCm=79.9
+    ok 2 - rejects heightCm=79.9
+      ---
+      duration_ms: 0.063165
+      type: 'test'
+      ...
+    # Subtest: rejects heightCm=250.1
+    ok 3 - rejects heightCm=250.1
+      ---
+      duration_ms: 0.088634
+      type: 'test'
+      ...
+    # Subtest: rejects heightCm=NaN
+    ok 4 - rejects heightCm=NaN
+      ---
+      duration_ms: 0.055183
+      type: 'test'
+      ...
+    # Subtest: rejects weightKg=19.9
+    ok 5 - rejects weightKg=19.9
+      ---
+      duration_ms: 0.165599
+      type: 'test'
+      ...
+    # Subtest: rejects weightKg=350.1
+    ok 6 - rejects weightKg=350.1
+      ---
+      duration_ms: 0.05953
+      type: 'test'
+      ...
+    # Subtest: rejects weightKg=Infinity
+    ok 7 - rejects weightKg=Infinity
+      ---
+      duration_ms: 0.049475
+      type: 'test'
+      ...
+    # Subtest: rejects sex=other
+    ok 8 - rejects sex=other
+      ---
+      duration_ms: 0.045008
+      type: 'test'
+      ...
+    # Subtest: rejects sex=null
+    ok 9 - rejects sex=null
+      ---
+      duration_ms: 0.04019
+      type: 'test'
+      ...
+    # Subtest: rejects birthDate=2025-02-30
+    ok 10 - rejects birthDate=2025-02-30
+      ---
+      duration_ms: 0.043566
+      type: 'test'
+      ...
+    # Subtest: accepts the existing heightCm boundary 80
+    ok 11 - accepts the existing heightCm boundary 80
+      ---
+      duration_ms: 0.116115
+      type: 'test'
+      ...
+    # Subtest: accepts the existing heightCm boundary 250
+    ok 12 - accepts the existing heightCm boundary 250
+      ---
+      duration_ms: 0.065389
+      type: 'test'
+      ...
+    # Subtest: accepts the existing weightKg boundary 20
+    ok 13 - accepts the existing weightKg boundary 20
+      ---
+      duration_ms: 0.056585
+      type: 'test'
+      ...
+    # Subtest: accepts the existing weightKg boundary 350
+    ok 14 - accepts the existing weightKg boundary 350
+      ---
+      duration_ms: 0.052339
+      type: 'test'
+      ...
+    # Subtest: handles age 17 against the existing 18-110 contract
+    ok 15 - handles age 17 against the existing 18-110 contract
+      ---
+      duration_ms: 0.194013
+      type: 'test'
+      ...
+    # Subtest: handles age 18 against the existing 18-110 contract
+    ok 16 - handles age 18 against the existing 18-110 contract
+      ---
+      duration_ms: 0.081012
+      type: 'test'
+      ...
+    # Subtest: handles age 110 against the existing 18-110 contract
+    ok 17 - handles age 110 against the existing 18-110 contract
+      ---
+      duration_ms: 0.059349
+      type: 'test'
+      ...
+    # Subtest: handles age 111 against the existing 18-110 contract
+    ok 18 - handles age 111 against the existing 18-110 contract
+      ---
+      duration_ms: 0.048243
+      type: 'test'
+      ...
+    # Subtest: rejects a profile that would produce a non-positive BMR
+    ok 19 - rejects a profile that would produce a non-positive BMR
+      ---
+      duration_ms: 0.086481
+      type: 'test'
+      ...
+    1..19
+ok 54 - P0-01: profile validation
+  ---
+  duration_ms: 2.163121
+  type: 'suite'
+  ...
+# Subtest: P0-01: birthday validation
+    # Subtest: converts DD/MM/YYYY correctly
+    ok 1 - converts DD/MM/YYYY correctly
+      ---
+      duration_ms: 0.115784
+      type: 'test'
+      ...
+    # Subtest: accepts a valid leap day
+    ok 2 - accepts a valid leap day
+      ---
+      duration_ms: 0.064217
+      type: 'test'
+      ...
+    # Subtest: rejects a nonexistent leap day
+    ok 3 - rejects a nonexistent leap day
+      ---
+      duration_ms: 0.37143
+      type: 'test'
+      ...
+    # Subtest: rejects a future birthday
+    ok 4 - rejects a future birthday
+      ---
+      duration_ms: 0.080381
+      type: 'test'
+      ...
+    # Subtest: changes age on the birthday, not the day before
+    ok 5 - changes age on the birthday, not the day before
+      ---
+      duration_ms: 0.092941
+      type: 'test'
+      ...
+    1..5
+ok 55 - P0-01: birthday validation
+  ---
+  duration_ms: 1.141921
+  type: 'suite'
+  ...
+# Subtest: P0-01: actual App.tsx measurement parser
+    # Subtest: parses "170"
+    ok 1 - parses "170"
+      ---
+      duration_ms: 0.522888
+      type: 'test'
+      ...
+    # Subtest: parses "70,5"
+    ok 2 - parses "70,5"
+      ---
+      duration_ms: 0.23212
+      type: 'test'
+      ...
+    # Subtest: parses " 1.55 "
+    ok 3 - parses " 1.55 "
+      ---
+      duration_ms: 0.127321
+      type: 'test'
+      ...
+    # Subtest: rejects ""
+    ok 4 - rejects ""
+      ---
+      duration_ms: 0.140973
+      type: 'test'
+      ...
+    # Subtest: rejects " "
+    ok 5 - rejects " "
+      ---
+      duration_ms: 0.111338
+      type: 'test'
+      ...
+    # Subtest: rejects "170abc"
+    ok 6 - rejects "170abc"
+      ---
+      duration_ms: 1.045256
+      type: 'test'
+      ...
+    # Subtest: rejects "170 cm"
+    ok 7 - rejects "170 cm"
+      ---
+      duration_ms: 0.073341
+      type: 'test'
+      ...
+    # Subtest: rejects "70,5,2"
+    ok 8 - rejects "70,5,2"
+      ---
+      duration_ms: 0.048063
+      type: 'test'
+      ...
+    # Subtest: rejects "1e3"
+    ok 9 - rejects "1e3"
+      ---
+      duration_ms: 0.047822
+      type: 'test'
+      ...
+    # Subtest: rejects "0x10"
+    ok 10 - rejects "0x10"
+      ---
+      duration_ms: 0.051267
+      type: 'test'
+      ...
+    # Subtest: rejects "Infinity"
+    ok 11 - rejects "Infinity"
+      ---
+      duration_ms: 0.045459
+      type: 'test'
+      ...
+    # Subtest: rejects "-70"
+    ok 12 - rejects "-70"
+      ---
+      duration_ms: 0.040271
+      type: 'test'
+      ...
+    1..12
+ok 56 - P0-01: actual App.tsx measurement parser
+  ---
+  duration_ms: 3.725667
+  type: 'suite'
+  ...
+# Subtest: 76 unique extension routes and defined static targets
+ok 57 - 76 unique extension routes and defined static targets
+  ---
+  duration_ms: 1.92977
+  type: 'test'
+  ...
+# Subtest: every special view has a renderer
+ok 58 - every special view has a renderer
+  ---
+  duration_ms: 1.496006
+  type: 'test'
+  ...
+# Subtest: UID separated local storage and roundtrip
+ok 59 - UID separated local storage and roundtrip
+  ---
+  duration_ms: 1.393632
+  type: 'test'
+  ...
+# Subtest: CRUD, unique upsert and checkbox do not mutate old data
+ok 60 - CRUD, unique upsert and checkbox do not mutate old data
+  ---
+  duration_ms: 0.427524
+  type: 'test'
+  ...
+# Subtest: sleep crossing midnight and invalid time
+ok 61 - sleep crossing midnight and invalid time
+  ---
+  duration_ms: 0.62331
+  type: 'test'
+  ...
+# Subtest: date and form validation
+ok 62 - date and form validation
+  ---
+  duration_ms: 1.195613
+  type: 'test'
+  ...
+# Subtest: habit dates and reversible check-in
+ok 63 - habit dates and reversible check-in
+  ---
+  duration_ms: 0.554826
+  type: 'test'
+  ...
+# Subtest: recent report excludes dates outside period
+ok 64 - recent report excludes dates outside period
+  ---
+  duration_ms: 0.277989
+  type: 'test'
+  ...
+# Subtest: integration keeps verified session gate and source entry points
+ok 65 - integration keeps verified session gate and source entry points
+  ---
+  duration_ms: 0.963773
+  type: 'test'
+  ...
+# Subtest: seven replacement routes and original AI entry remain distinct
+ok 66 - seven replacement routes and original AI entry remain distinct
+  ---
+  duration_ms: 1.077715
+  type: 'test'
+  ...
+# Subtest: price comparison converts package and portion prices, refuses missing quantities and unavailable prices
+ok 67 - price comparison converts package and portion prices, refuses missing quantities and unavailable prices
+  ---
+  duration_ms: 0.220973
+  type: 'test'
+  ...
+# Subtest: expiry uses valid calendar days and sorts expired first
+ok 68 - expiry uses valid calendar days and sorts expired first
+  ---
+  duration_ms: 1.311347
+  type: 'test'
+  ...
+# Subtest: recipe match sums repeated ingredients and pantry lots, excludes expired and unknown expiry
+ok 69 - recipe match sums repeated ingredients and pantry lots, excludes expired and unknown expiry
+  ---
+  duration_ms: 0.760987
+  type: 'test'
+  ...
+# Subtest: micronutrients are summed by nutrient and day, not mixed across units
+ok 70 - micronutrients are summed by nutrient and day, not mixed across units
+  ---
+  duration_ms: 0.367895
+  type: 'test'
+  ...
+# Subtest: new record validation, bounded backup and restore preserve unrelated records
+ok 71 - new record validation, bounded backup and restore preserve unrelated records
+  ---
+  duration_ms: 5.377618
+  type: 'test'
+  ...
+# Subtest: cloud backup uses UID-scoped document, validates restored payload, and never writes other collections
+ok 72 - cloud backup uses UID-scoped document, validates restored payload, and never writes other collections
+  ---
+  duration_ms: 122.180662
+  type: 'test'
+  ...
+1..72
+# tests 119
+# suites 4
+# pass 119
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6212.832759
+
+Design validation: 100 screens, 37 dialogs, 500 assets. TS transpile syntax: 9 files, 0 errors. Full typecheck, Expo runtime and Firebase emulator not executed.

@@ -1,0 +1,792 @@
+﻿From,Layer,To,Type
+splash,Khám phá EcoFit  →,welcome,Navigate
+welcome,‹,splash,Navigate
+welcome,Cùng EcoFit bắt đầu,goal,Navigate
+goal,‹,welcome,Navigate
+goal,Tiếp tục,register,Navigate
+login,‹,goal,Navigate
+login,Quên mật khẩu,forgot,Navigate
+login,Chưa có tài khoản? Đăng ký,register,Navigate
+login,Đăng nhập,home,Navigate
+register,‹,goal,Navigate
+register,Đã có tài khoản? Đăng nhập,login,Navigate
+register,Tạo tài khoản,body,Navigate
+forgot,‹,login,Navigate
+forgot,Gửi liên kết đặt lại mật khẩu,login,Navigate
+body,‹,profile,Navigate
+body,Lưu và tiếp tục,activity,Navigate
+activity,‹,body,Navigate
+activity,Tiếp tục,frequency,Navigate
+frequency,‹,activity,Navigate
+frequency,Lưu lịch và tiếp tục,budget,Navigate
+budget,‹,frequency,Navigate
+budget,Xem gợi ý theo ngân sách,planner,Navigate
+budget,Tiếp tục,allergies,Navigate
+allergies,‹,budget,Navigate
+allergies,Tính nhu cầu của tôi,energy,Navigate
+energy,‹,allergies,Navigate
+energy,Xem lại kế hoạch,plan,Navigate
+plan,‹,energy,Navigate
+plan,Lưu kế hoạch của tôi,home,Navigate
+planner,‹ Quay lại,budget,Navigate
+planner,,diary_saved,Navigate
+planner,,diary_saved,Navigate
+planner,,diary_saved,Navigate
+home,Bữa sáng,diary_saved,Navigate
+home,Bữa trưa,diary_saved,Navigate
+home,Bữa tối,diary_saved,Navigate
+home,Bữa phụ,diary_saved,Navigate
+home,Khám phá EcoFit,v3_hub,Navigate
+home,Trang chủ,home,Navigate
+home,Ăn uống,eat_home,Navigate
+home,Tiến độ,progress,Navigate
+home,Cá nhân,profile,Navigate
+eat_home,Thêm bữa ăn,foods,Navigate
+eat_home,Nhật ký hôm nay,diary,Navigate
+eat_home,Nhật ký hôm nay,diary,Navigate
+eat_home,Gợi ý thực đơn hôm nay,planner,Navigate
+eat_home,CTA,planner,Navigate
+eat_home,Dinh dưỡng nâng cao,v3_nutri,Navigate
+eat_home,Trang chủ,home,Navigate
+eat_home,Ăn uống,eat_home,Navigate
+eat_home,Tiến độ,progress,Navigate
+eat_home,Cá nhân,profile,Navigate
+diary,‹,eat_home,Navigate
+diary,‹,eat_home,Navigate
+diary,Sao chép bữa ăn,copy,Navigate
+diary,Chỉnh sửa bữa ăn,organize,Navigate
+diary,+ Thêm món,foods,Navigate
+diary,+ Thêm món,foods,Navigate
+diary,+ Thêm món,foods,Navigate
+diary,+ Thêm món,foods,Navigate
+diary,Trang chủ,home,Navigate
+diary,Ăn uống,eat_home,Navigate
+diary,Tiến độ,progress,Navigate
+diary,Cá nhân,profile,Navigate
+diary_saved,‹,eat_home,Navigate
+diary_saved,‹,eat_home,Navigate
+diary_saved,Sao chép bữa ăn,copy,Navigate
+diary_saved,Chỉnh sửa bữa ăn,organize,Navigate
+diary_saved,+ Thêm món,foods,Navigate
+diary_saved,Cơm gà lát — chi tiết,detail_evening,Navigate
+diary_saved,+ Thêm món,foods,Navigate
+diary_saved,+ Thêm món,foods,Navigate
+diary_saved,+ Thêm món,foods,Navigate
+diary_saved,Trang chủ,home,Navigate
+diary_saved,Ăn uống,eat_home,Navigate
+diary_saved,Tiến độ,progress,Navigate
+diary_saved,Cá nhân,profile,Navigate
+organize,‹,diary,Navigate
+organize,Xong,diary,Navigate
+copy,Sao chép bữa ăn,copy,Navigate
+copy,Chỉnh sửa bữa ăn,organize,Navigate
+copy,+ Thêm món,foods,Navigate
+copy,+ Thêm món,foods,Navigate
+copy,+ Thêm món,foods,Navigate
+copy,+ Thêm món,foods,Navigate
+copy,Trang chủ,home,Navigate
+copy,Ăn uống,eat_home,Navigate
+copy,Tiến độ,progress,Navigate
+copy,Cá nhân,profile,Navigate
+copy,Hủy,diary,Navigate
+foods,‹,diary,Navigate
+foods,Tất cả,foods,Navigate
+foods,AI món ăn,ai,Navigate
+foods,Món của tôi,myfoods,Navigate
+foods,Công thức,recipes,Navigate
+foods,Cơm gà lát,portion,Navigate
+foods,Cao lầu chay,portion,Navigate
+foods,Cơm cuộn rau củ chay,portion,Navigate
+foods,Bánh cuốn nhỏ,portion,Navigate
+foods,Cơm chiên trứng,portion,Navigate
+ai,‹,foods,Navigate
+ai,Tất cả,foods,Navigate
+ai,AI món ăn,ai,Navigate
+ai,Món của tôi,myfoods,Navigate
+ai,Công thức,recipes,Navigate
+myfoods,‹,foods,Navigate
+myfoods,Tất cả,foods,Navigate
+myfoods,AI món ăn,ai,Navigate
+myfoods,Món của tôi,myfoods,Navigate
+myfoods,Công thức,recipes,Navigate
+myfoods,Về Tất cả,foods,Navigate
+myfoods,Mở món của tôi,v3_food_custom,Navigate
+recipes,‹,foods,Navigate
+recipes,Tất cả,foods,Navigate
+recipes,AI món ăn,ai,Navigate
+recipes,Món của tôi,myfoods,Navigate
+recipes,Công thức,recipes,Navigate
+recipes,Về Tất cả,foods,Navigate
+recipes,Mở công thức,v3_recipe_list,Navigate
+portion,Tất cả,foods,Navigate
+portion,AI món ăn,ai,Navigate
+portion,Món của tôi,myfoods,Navigate
+portion,Công thức,recipes,Navigate
+portion,Cơm gà lát,portion,Navigate
+portion,Cao lầu chay,portion,Navigate
+portion,Cơm cuộn rau củ chay,portion,Navigate
+portion,Bánh cuốn nhỏ,portion,Navigate
+portion,Cơm chiên trứng,portion,Navigate
+portion,Hủy khẩu phần,foods,Navigate
+portion,Đưa vào bữa,draft,Navigate
+draft,‹,foods,Navigate
+draft,Tất cả,foods,Navigate
+draft,AI món ăn,ai,Navigate
+draft,Món của tôi,myfoods,Navigate
+draft,Công thức,recipes,Navigate
+draft,Cơm gà lát,portion,Navigate
+draft,Cao lầu chay,portion,Navigate
+draft,Cơm cuộn rau củ chay,portion,Navigate
+draft,Bánh cuốn nhỏ,portion,Navigate
+draft,Cơm chiên trứng,portion,Navigate
+draft,Lưu bữa ăn,diary_saved,Navigate
+detail_evening,‹,diary_saved,Navigate
+progress,Ghi / cập nhật số đo hôm nay,progress_entry,Navigate
+progress,Xem toàn bộ số đo,progress_history,Navigate
+progress,Báo cáo sức khỏe,v3_report_hub,Navigate
+progress,Trang chủ,home,Navigate
+progress,Ăn uống,eat_home,Navigate
+progress,Tiến độ,progress,Navigate
+progress,Cá nhân,profile,Navigate
+progress_entry,,progress_saved,Navigate
+progress_saved,,progress_entry,Navigate
+progress_saved,,progress_history,Navigate
+progress_saved,,home,Navigate
+progress_saved,,eat_home,Navigate
+progress_saved,,progress,Navigate
+progress_saved,,profile,Navigate
+progress_saved,Báo cáo sức khỏe,v3_report_hub,Navigate
+progress_history,,home,Navigate
+progress_history,,eat_home,Navigate
+progress_history,,progress,Navigate
+progress_history,,profile,Navigate
+progress_error,Card,progress,Navigate
+progress_error,Thử tải lại,progress,Navigate
+progress_error,Ghi / cập nhật số đo hôm nay,progress_entry,Navigate
+progress_error,Xem toàn bộ số đo,progress_history,Navigate
+progress_error,Báo cáo sức khỏe,v3_report_hub,Navigate
+progress_error,Trang chủ,home,Navigate
+progress_error,Ăn uống,eat_home,Navigate
+progress_error,Tiến độ,progress,Navigate
+progress_error,Cá nhân,profile,Navigate
+profile,‹,home,Navigate
+profile,Đăng xuất,login,Navigate
+profile,Hồ sơ và mục tiêu,body,Navigate
+profile,Tùy chỉnh ứng dụng,settings,Navigate
+profile,Khám phá EcoFit,v3_hub,Navigate
+profile,Trang chủ,home,Navigate
+profile,Ăn uống,eat_home,Navigate
+profile,Tiến độ,progress,Navigate
+profile,Cá nhân,profile,Navigate
+settings,‹,profile,Navigate
+settings,Trang chủ,home,Navigate
+settings,Ăn uống,eat_home,Navigate
+settings,Tiến độ,progress,Navigate
+settings,Cá nhân,profile,Navigate
+v3_hub,Quay lại,@back,Back
+v3_hub,Khám phá EcoFit,v3_hub,Navigate
+v3_hub,Dinh dưỡng,v3_nutri,Navigate
+v3_hub,Thực đơn & ngân sách,v3_budget_hub,Navigate
+v3_hub,Quản lý thực phẩm,v3_pantry,Navigate
+v3_hub,Tập luyện,v3_workout_hub,Navigate
+v3_hub,Nước uống,v3_water_hub,Navigate
+v3_hub,Giấc ngủ,v3_sleep_hub,Navigate
+v3_hub,Báo cáo sức khỏe,v3_report_hub,Navigate
+v3_hub,Thử thách & thói quen,v3_challenge_hub,Navigate
+v3_hub,Tài khoản & dữ liệu,v3_account_hub,Navigate
+v3_hub,Trang chủ,home,Navigate
+v3_hub,Ăn uống,eat_home,Navigate
+v3_hub,Tiến độ,progress,Navigate
+v3_hub,Cá nhân,profile,Navigate
+v3_nutri,Quay lại,@back,Back
+v3_nutri,Khám phá EcoFit,v3_hub,Navigate
+v3_nutri,Nhật ký bữa ăn,diary_saved,Navigate
+v3_nutri,Kho thực phẩm,v3_food_catalog,Navigate
+v3_nutri,Thực phẩm yêu thích,v3_food_fav,Navigate
+v3_nutri,So sánh thực phẩm,v3_food_compare,Navigate
+v3_nutri,Món của tôi,v3_food_custom,Navigate
+v3_nutri,Công thức của tôi,v3_recipe_list,Navigate
+v3_nutri,Tính khẩu phần,v3_portion_calc,Navigate
+v3_nutri,Ghi chú bữa ăn,v3_meal_notes,Navigate
+v3_nutri,Trang chủ,home,Navigate
+v3_nutri,Ăn uống,eat_home,Navigate
+v3_nutri,Tiến độ,progress,Navigate
+v3_nutri,Cá nhân,profile,Navigate
+v3_food_catalog,Quay lại,@back,Back
+v3_food_catalog,Khám phá EcoFit,v3_hub,Navigate
+v3_food_catalog,Cơm gà lát,v3_food_detail,Navigate
+v3_food_catalog,Bánh cuốn nhỏ,v3_food_detail,Navigate
+v3_food_catalog,Cơm chiên trứng,v3_food_detail,Navigate
+v3_food_catalog,Bún đậu hũ rau sống,v3_food_detail,Navigate
+v3_food_catalog,Trang chủ,home,Navigate
+v3_food_catalog,Ăn uống,eat_home,Navigate
+v3_food_catalog,Tiến độ,progress,Navigate
+v3_food_catalog,Cá nhân,profile,Navigate
+v3_food_detail,Quay lại,@back,Back
+v3_food_detail,Khám phá EcoFit,v3_hub,Navigate
+v3_food_detail,Ghi vào nhật ký hôm nay,diary_saved,Navigate
+v3_food_detail,Tính khẩu phần,v3_portion_calc,Navigate
+v3_food_detail,So sánh với món khác,v3_food_compare,Navigate
+v3_food_detail,Trang chủ,home,Navigate
+v3_food_detail,Ăn uống,eat_home,Navigate
+v3_food_detail,Tiến độ,progress,Navigate
+v3_food_detail,Cá nhân,profile,Navigate
+v3_food_compare,Quay lại,@back,Back
+v3_food_compare,Khám phá EcoFit,v3_hub,Navigate
+v3_food_compare,Trang chủ,home,Navigate
+v3_food_compare,Ăn uống,eat_home,Navigate
+v3_food_compare,Tiến độ,progress,Navigate
+v3_food_compare,Cá nhân,profile,Navigate
+v3_food_fav,Quay lại,@back,Back
+v3_food_fav,Khám phá EcoFit,v3_hub,Navigate
+v3_food_fav,Cơm gà lát,v3_food_detail,Navigate
+v3_food_fav,Bánh cuốn nhỏ,v3_food_detail,Navigate
+v3_food_fav,Tìm thêm thực phẩm,v3_food_catalog,Navigate
+v3_food_fav,Trang chủ,home,Navigate
+v3_food_fav,Ăn uống,eat_home,Navigate
+v3_food_fav,Tiến độ,progress,Navigate
+v3_food_fav,Cá nhân,profile,Navigate
+v3_food_custom,Quay lại,@back,Back
+v3_food_custom,Khám phá EcoFit,v3_hub,Navigate
+v3_food_custom,Tạo món mới,v3_food_create,Navigate
+v3_food_custom,Ghi vào nhật ký hôm nay,diary_saved,Navigate
+v3_food_custom,Trang chủ,home,Navigate
+v3_food_custom,Ăn uống,eat_home,Navigate
+v3_food_custom,Tiến độ,progress,Navigate
+v3_food_custom,Cá nhân,profile,Navigate
+v3_food_create,Quay lại,@back,Back
+v3_food_create,Khám phá EcoFit,v3_hub,Navigate
+v3_food_create,Lưu món,v3_food_custom,Navigate
+v3_food_create,Trang chủ,home,Navigate
+v3_food_create,Ăn uống,eat_home,Navigate
+v3_food_create,Tiến độ,progress,Navigate
+v3_food_create,Cá nhân,profile,Navigate
+v3_recipe_list,Quay lại,@back,Back
+v3_recipe_list,Khám phá EcoFit,v3_hub,Navigate
+v3_recipe_list,Tạo công thức,v3_recipe_create,Navigate
+v3_recipe_list,Cơm và trứng,v3_recipe_detail,Navigate
+v3_recipe_list,Bữa sáng tự chuẩn bị,v3_recipe_detail,Navigate
+v3_recipe_list,Trang chủ,home,Navigate
+v3_recipe_list,Ăn uống,eat_home,Navigate
+v3_recipe_list,Tiến độ,progress,Navigate
+v3_recipe_list,Cá nhân,profile,Navigate
+v3_recipe_create,Quay lại,@back,Back
+v3_recipe_create,Khám phá EcoFit,v3_hub,Navigate
+v3_recipe_create,Lưu công thức,v3_recipe_list,Navigate
+v3_recipe_create,Trang chủ,home,Navigate
+v3_recipe_create,Ăn uống,eat_home,Navigate
+v3_recipe_create,Tiến độ,progress,Navigate
+v3_recipe_create,Cá nhân,profile,Navigate
+v3_recipe_detail,Quay lại,@back,Back
+v3_recipe_detail,Khám phá EcoFit,v3_hub,Navigate
+v3_recipe_detail,Ghi toàn bộ công thức vào bữa,diary_saved,Navigate
+v3_recipe_detail,Trang chủ,home,Navigate
+v3_recipe_detail,Ăn uống,eat_home,Navigate
+v3_recipe_detail,Tiến độ,progress,Navigate
+v3_recipe_detail,Cá nhân,profile,Navigate
+v3_portion_calc,Quay lại,@back,Back
+v3_portion_calc,Khám phá EcoFit,v3_hub,Navigate
+v3_portion_calc,Xem thông tin thực phẩm,v3_food_detail,Navigate
+v3_portion_calc,Trang chủ,home,Navigate
+v3_portion_calc,Ăn uống,eat_home,Navigate
+v3_portion_calc,Tiến độ,progress,Navigate
+v3_portion_calc,Cá nhân,profile,Navigate
+v3_meal_notes,Quay lại,@back,Back
+v3_meal_notes,Khám phá EcoFit,v3_hub,Navigate
+v3_meal_notes,Trang chủ,home,Navigate
+v3_meal_notes,Ăn uống,eat_home,Navigate
+v3_meal_notes,Tiến độ,progress,Navigate
+v3_meal_notes,Cá nhân,profile,Navigate
+v3_budget_hub,Quay lại,@back,Back
+v3_budget_hub,Khám phá EcoFit,v3_hub,Navigate
+v3_budget_hub,Gợi ý thực đơn sinh viên,planner,Navigate
+v3_budget_hub,Kế hoạch thực đơn tuần,v3_week_menu,Navigate
+v3_budget_hub,Danh sách mua sắm,v3_shopping_list,Navigate
+v3_budget_hub,Sổ giá thực phẩm,v3_price_book,Navigate
+v3_budget_hub,Ghi chi tiêu,v3_purchase_log,Navigate
+v3_budget_hub,Báo cáo chi tiêu,v3_expense_report,Navigate
+v3_budget_hub,Trang chủ,home,Navigate
+v3_budget_hub,Ăn uống,eat_home,Navigate
+v3_budget_hub,Tiến độ,progress,Navigate
+v3_budget_hub,Cá nhân,profile,Navigate
+v3_week_menu,Quay lại,@back,Back
+v3_week_menu,Khám phá EcoFit,v3_hub,Navigate
+v3_week_menu,Lên kế hoạch một ngày,v3_week_day_edit,Navigate
+v3_week_menu,Trang chủ,home,Navigate
+v3_week_menu,Ăn uống,eat_home,Navigate
+v3_week_menu,Tiến độ,progress,Navigate
+v3_week_menu,Cá nhân,profile,Navigate
+v3_week_day_edit,Quay lại,@back,Back
+v3_week_day_edit,Khám phá EcoFit,v3_hub,Navigate
+v3_week_day_edit,Lưu thực đơn,v3_week_menu,Navigate
+v3_week_day_edit,Trang chủ,home,Navigate
+v3_week_day_edit,Ăn uống,eat_home,Navigate
+v3_week_day_edit,Tiến độ,progress,Navigate
+v3_week_day_edit,Cá nhân,profile,Navigate
+v3_shopping_list,Quay lại,@back,Back
+v3_shopping_list,Khám phá EcoFit,v3_hub,Navigate
+v3_shopping_list,Thêm món cần mua,v3_shopping_add,Navigate
+v3_shopping_list,Thêm bản ghi,v3_shopping_add,Navigate
+v3_shopping_list,Trang chủ,home,Navigate
+v3_shopping_list,Ăn uống,eat_home,Navigate
+v3_shopping_list,Tiến độ,progress,Navigate
+v3_shopping_list,Cá nhân,profile,Navigate
+v3_shopping_add,Quay lại,@back,Back
+v3_shopping_add,Khám phá EcoFit,v3_hub,Navigate
+v3_shopping_add,Thêm mặt hàng,v3_shopping_list,Navigate
+v3_shopping_add,Trang chủ,home,Navigate
+v3_shopping_add,Ăn uống,eat_home,Navigate
+v3_shopping_add,Tiến độ,progress,Navigate
+v3_shopping_add,Cá nhân,profile,Navigate
+v3_price_book,Quay lại,@back,Back
+v3_price_book,Khám phá EcoFit,v3_hub,Navigate
+v3_price_book,Trang chủ,home,Navigate
+v3_price_book,Ăn uống,eat_home,Navigate
+v3_price_book,Tiến độ,progress,Navigate
+v3_price_book,Cá nhân,profile,Navigate
+v3_purchase_log,Quay lại,@back,Back
+v3_purchase_log,Khám phá EcoFit,v3_hub,Navigate
+v3_purchase_log,Ghi chi tiêu,v3_expense_report,Navigate
+v3_purchase_log,Trang chủ,home,Navigate
+v3_purchase_log,Ăn uống,eat_home,Navigate
+v3_purchase_log,Tiến độ,progress,Navigate
+v3_purchase_log,Cá nhân,profile,Navigate
+v3_expense_report,Quay lại,@back,Back
+v3_expense_report,Khám phá EcoFit,v3_hub,Navigate
+v3_expense_report,Thêm bản ghi,v3_purchase_log,Navigate
+v3_expense_report,Trang chủ,home,Navigate
+v3_expense_report,Ăn uống,eat_home,Navigate
+v3_expense_report,Tiến độ,progress,Navigate
+v3_expense_report,Cá nhân,profile,Navigate
+v3_pantry,Quay lại,@back,Back
+v3_pantry,Khám phá EcoFit,v3_hub,Navigate
+v3_pantry,Hạn sử dụng,v3_expiry,Navigate
+v3_pantry,Nấu từ nguyên liệu có sẵn,v3_pantry_recipes,Navigate
+v3_pantry,Thay thế nguyên liệu,v3_substitute,Navigate
+v3_pantry,So sánh giá thực phẩm,v3_price_compare,Navigate
+v3_pantry,Vi chất dinh dưỡng,v3_micronutrients,Navigate
+v3_pantry,Lãng phí thực phẩm,v3_waste,Navigate
+v3_pantry,Trang chủ,home,Navigate
+v3_pantry,Ăn uống,eat_home,Navigate
+v3_pantry,Tiến độ,progress,Navigate
+v3_pantry,Cá nhân,profile,Navigate
+v3_micronutrients,Quay lại,@back,Back
+v3_micronutrients,Khám phá EcoFit,v3_hub,Navigate
+v3_micronutrients,Trang chủ,home,Navigate
+v3_micronutrients,Ăn uống,eat_home,Navigate
+v3_micronutrients,Tiến độ,progress,Navigate
+v3_micronutrients,Cá nhân,profile,Navigate
+v3_price_compare,Quay lại,@back,Back
+v3_price_compare,Khám phá EcoFit,v3_hub,Navigate
+v3_price_compare,So sánh dinh dưỡng,v3_food_compare,Navigate
+v3_price_compare,Trang chủ,home,Navigate
+v3_price_compare,Ăn uống,eat_home,Navigate
+v3_price_compare,Tiến độ,progress,Navigate
+v3_price_compare,Cá nhân,profile,Navigate
+v3_substitute,Quay lại,@back,Back
+v3_substitute,Khám phá EcoFit,v3_hub,Navigate
+v3_substitute,Gạo lứt,v3_food_detail,Navigate
+v3_substitute,Gạo tẻ,v3_food_detail,Navigate
+v3_substitute,Trang chủ,home,Navigate
+v3_substitute,Ăn uống,eat_home,Navigate
+v3_substitute,Tiến độ,progress,Navigate
+v3_substitute,Cá nhân,profile,Navigate
+v3_expiry,Quay lại,@back,Back
+v3_expiry,Khám phá EcoFit,v3_hub,Navigate
+v3_expiry,Cập nhật tủ lạnh,v3_pantry,Navigate
+v3_expiry,Trang chủ,home,Navigate
+v3_expiry,Ăn uống,eat_home,Navigate
+v3_expiry,Tiến độ,progress,Navigate
+v3_expiry,Cá nhân,profile,Navigate
+v3_pantry_recipes,Quay lại,@back,Back
+v3_pantry_recipes,Khám phá EcoFit,v3_hub,Navigate
+v3_pantry_recipes,Gà và rau,v3_recipe_detail,Navigate
+v3_pantry_recipes,Cơm trứng,v3_recipe_detail,Navigate
+v3_pantry_recipes,Tạo công thức,v3_recipe_create,Navigate
+v3_pantry_recipes,Quản lý tủ lạnh,v3_pantry,Navigate
+v3_pantry_recipes,Trang chủ,home,Navigate
+v3_pantry_recipes,Ăn uống,eat_home,Navigate
+v3_pantry_recipes,Tiến độ,progress,Navigate
+v3_pantry_recipes,Cá nhân,profile,Navigate
+v3_waste,Quay lại,@back,Back
+v3_waste,Khám phá EcoFit,v3_hub,Navigate
+v3_waste,Trang chủ,home,Navigate
+v3_waste,Ăn uống,eat_home,Navigate
+v3_waste,Tiến độ,progress,Navigate
+v3_waste,Cá nhân,profile,Navigate
+v3_workout_hub,Quay lại,@back,Back
+v3_workout_hub,Khám phá EcoFit,v3_hub,Navigate
+v3_workout_hub,Thư viện bài tập,v3_workout_library,Navigate
+v3_workout_hub,Kế hoạch tập,v3_routine_list,Navigate
+v3_workout_hub,Lịch tập,v3_workout_calendar,Navigate
+v3_workout_hub,Ghi buổi tập,v3_workout_log,Navigate
+v3_workout_hub,Đồng hồ nghỉ,v3_workout_timer,Navigate
+v3_workout_hub,Nhật ký tập,v3_workout_history,Navigate
+v3_workout_hub,Thống kê vận động,v3_workout_report,Navigate
+v3_workout_hub,Trang chủ,home,Navigate
+v3_workout_hub,Ăn uống,eat_home,Navigate
+v3_workout_hub,Tiến độ,progress,Navigate
+v3_workout_hub,Cá nhân,profile,Navigate
+v3_workout_library,Quay lại,@back,Back
+v3_workout_library,Khám phá EcoFit,v3_hub,Navigate
+v3_workout_library,Đi bộ,v3_exercise_detail,Navigate
+v3_workout_library,Đứng lên từ ghế,v3_exercise_detail,Navigate
+v3_workout_library,Chống đẩy tường,v3_exercise_detail,Navigate
+v3_workout_library,Xoay vai nhẹ,v3_exercise_detail,Navigate
+v3_workout_library,Nhón gót có hỗ trợ,v3_exercise_detail,Navigate
+v3_workout_library,Trang chủ,home,Navigate
+v3_workout_library,Ăn uống,eat_home,Navigate
+v3_workout_library,Tiến độ,progress,Navigate
+v3_workout_library,Cá nhân,profile,Navigate
+v3_exercise_detail,Quay lại,@back,Back
+v3_exercise_detail,Khám phá EcoFit,v3_hub,Navigate
+v3_exercise_detail,Lên kế hoạch tập,v3_routine_create,Navigate
+v3_exercise_detail,Ghi buổi tập,v3_workout_log,Navigate
+v3_exercise_detail,Trang chủ,home,Navigate
+v3_exercise_detail,Ăn uống,eat_home,Navigate
+v3_exercise_detail,Tiến độ,progress,Navigate
+v3_exercise_detail,Cá nhân,profile,Navigate
+v3_routine_list,Quay lại,@back,Back
+v3_routine_list,Khám phá EcoFit,v3_hub,Navigate
+v3_routine_list,Tạo buổi tập,v3_routine_create,Navigate
+v3_routine_list,Thêm bản ghi,v3_routine_create,Navigate
+v3_routine_list,Trang chủ,home,Navigate
+v3_routine_list,Ăn uống,eat_home,Navigate
+v3_routine_list,Tiến độ,progress,Navigate
+v3_routine_list,Cá nhân,profile,Navigate
+v3_routine_create,Quay lại,@back,Back
+v3_routine_create,Khám phá EcoFit,v3_hub,Navigate
+v3_routine_create,Lưu buổi tập,v3_routine_list,Navigate
+v3_routine_create,Trang chủ,home,Navigate
+v3_routine_create,Ăn uống,eat_home,Navigate
+v3_routine_create,Tiến độ,progress,Navigate
+v3_routine_create,Cá nhân,profile,Navigate
+v3_workout_calendar,Quay lại,@back,Back
+v3_workout_calendar,Khám phá EcoFit,v3_hub,Navigate
+v3_workout_calendar,Lên lịch mới,v3_routine_create,Navigate
+v3_workout_calendar,Trang chủ,home,Navigate
+v3_workout_calendar,Ăn uống,eat_home,Navigate
+v3_workout_calendar,Tiến độ,progress,Navigate
+v3_workout_calendar,Cá nhân,profile,Navigate
+v3_workout_log,Quay lại,@back,Back
+v3_workout_log,Khám phá EcoFit,v3_hub,Navigate
+v3_workout_log,Lưu buổi tập,v3_workout_history,Navigate
+v3_workout_log,Trang chủ,home,Navigate
+v3_workout_log,Ăn uống,eat_home,Navigate
+v3_workout_log,Tiến độ,progress,Navigate
+v3_workout_log,Cá nhân,profile,Navigate
+v3_workout_timer,Quay lại,@back,Back
+v3_workout_timer,Khám phá EcoFit,v3_hub,Navigate
+v3_workout_timer,Ghi buổi tập,v3_workout_log,Navigate
+v3_workout_timer,Trang chủ,home,Navigate
+v3_workout_timer,Ăn uống,eat_home,Navigate
+v3_workout_timer,Tiến độ,progress,Navigate
+v3_workout_timer,Cá nhân,profile,Navigate
+v3_workout_history,Quay lại,@back,Back
+v3_workout_history,Khám phá EcoFit,v3_hub,Navigate
+v3_workout_history,Thêm bản ghi,v3_workout_log,Navigate
+v3_workout_history,Thống kê,v3_workout_report,Navigate
+v3_workout_history,Trang chủ,home,Navigate
+v3_workout_history,Ăn uống,eat_home,Navigate
+v3_workout_history,Tiến độ,progress,Navigate
+v3_workout_history,Cá nhân,profile,Navigate
+v3_workout_report,Quay lại,@back,Back
+v3_workout_report,Khám phá EcoFit,v3_hub,Navigate
+v3_workout_report,Xem nhật ký,v3_workout_history,Navigate
+v3_workout_report,Trang chủ,home,Navigate
+v3_workout_report,Ăn uống,eat_home,Navigate
+v3_workout_report,Tiến độ,progress,Navigate
+v3_workout_report,Cá nhân,profile,Navigate
+v3_water_hub,Quay lại,@back,Back
+v3_water_hub,Khám phá EcoFit,v3_hub,Navigate
+v3_water_hub,Ghi lượng nước,v3_water_add,Navigate
+v3_water_hub,Lịch sử uống nước,v3_water_history,Navigate
+v3_water_hub,Mục tiêu uống nước,v3_water_goal,Navigate
+v3_water_hub,Lịch uống nước,v3_water_schedule,Navigate
+v3_water_hub,Báo cáo uống nước,v3_water_report,Navigate
+v3_water_hub,Trang chủ,home,Navigate
+v3_water_hub,Ăn uống,eat_home,Navigate
+v3_water_hub,Tiến độ,progress,Navigate
+v3_water_hub,Cá nhân,profile,Navigate
+v3_water_add,Quay lại,@back,Back
+v3_water_add,Khám phá EcoFit,v3_hub,Navigate
+v3_water_add,Lưu vào nhật ký,v3_water_hub,Navigate
+v3_water_add,Trang chủ,home,Navigate
+v3_water_add,Ăn uống,eat_home,Navigate
+v3_water_add,Tiến độ,progress,Navigate
+v3_water_add,Cá nhân,profile,Navigate
+v3_water_history,Quay lại,@back,Back
+v3_water_history,Khám phá EcoFit,v3_hub,Navigate
+v3_water_history,Trang chủ,home,Navigate
+v3_water_history,Ăn uống,eat_home,Navigate
+v3_water_history,Tiến độ,progress,Navigate
+v3_water_history,Cá nhân,profile,Navigate
+v3_water_goal,Quay lại,@back,Back
+v3_water_goal,Khám phá EcoFit,v3_hub,Navigate
+v3_water_goal,Lưu mục tiêu,v3_water_hub,Navigate
+v3_water_goal,Trang chủ,home,Navigate
+v3_water_goal,Ăn uống,eat_home,Navigate
+v3_water_goal,Tiến độ,progress,Navigate
+v3_water_goal,Cá nhân,profile,Navigate
+v3_water_schedule,Quay lại,@back,Back
+v3_water_schedule,Khám phá EcoFit,v3_hub,Navigate
+v3_water_schedule,Trang chủ,home,Navigate
+v3_water_schedule,Ăn uống,eat_home,Navigate
+v3_water_schedule,Tiến độ,progress,Navigate
+v3_water_schedule,Cá nhân,profile,Navigate
+v3_water_report,Quay lại,@back,Back
+v3_water_report,Khám phá EcoFit,v3_hub,Navigate
+v3_water_report,Xem từng ngày,v3_water_history,Navigate
+v3_water_report,Trang chủ,home,Navigate
+v3_water_report,Ăn uống,eat_home,Navigate
+v3_water_report,Tiến độ,progress,Navigate
+v3_water_report,Cá nhân,profile,Navigate
+v3_sleep_hub,Quay lại,@back,Back
+v3_sleep_hub,Khám phá EcoFit,v3_hub,Navigate
+v3_sleep_hub,Ghi giấc ngủ,v3_sleep_log,Navigate
+v3_sleep_hub,Lịch sử giấc ngủ,v3_sleep_history,Navigate
+v3_sleep_hub,Mục tiêu giấc ngủ,v3_sleep_goal,Navigate
+v3_sleep_hub,Báo cáo giấc ngủ,v3_sleep_report,Navigate
+v3_sleep_hub,Thói quen trước khi ngủ,v3_sleep_routine,Navigate
+v3_sleep_hub,Nhật ký cảm nhận,v3_sleep_note,Navigate
+v3_sleep_hub,Trang chủ,home,Navigate
+v3_sleep_hub,Ăn uống,eat_home,Navigate
+v3_sleep_hub,Tiến độ,progress,Navigate
+v3_sleep_hub,Cá nhân,profile,Navigate
+v3_sleep_log,Quay lại,@back,Back
+v3_sleep_log,Khám phá EcoFit,v3_hub,Navigate
+v3_sleep_log,Lưu giấc ngủ,v3_sleep_history,Navigate
+v3_sleep_log,Trang chủ,home,Navigate
+v3_sleep_log,Ăn uống,eat_home,Navigate
+v3_sleep_log,Tiến độ,progress,Navigate
+v3_sleep_log,Cá nhân,profile,Navigate
+v3_sleep_history,Quay lại,@back,Back
+v3_sleep_history,Khám phá EcoFit,v3_hub,Navigate
+v3_sleep_history,Thêm bản ghi,v3_sleep_log,Navigate
+v3_sleep_history,Xem báo cáo,v3_sleep_report,Navigate
+v3_sleep_history,Trang chủ,home,Navigate
+v3_sleep_history,Ăn uống,eat_home,Navigate
+v3_sleep_history,Tiến độ,progress,Navigate
+v3_sleep_history,Cá nhân,profile,Navigate
+v3_sleep_goal,Quay lại,@back,Back
+v3_sleep_goal,Khám phá EcoFit,v3_hub,Navigate
+v3_sleep_goal,Lưu mục tiêu,v3_sleep_hub,Navigate
+v3_sleep_goal,Trang chủ,home,Navigate
+v3_sleep_goal,Ăn uống,eat_home,Navigate
+v3_sleep_goal,Tiến độ,progress,Navigate
+v3_sleep_goal,Cá nhân,profile,Navigate
+v3_sleep_report,Quay lại,@back,Back
+v3_sleep_report,Khám phá EcoFit,v3_hub,Navigate
+v3_sleep_report,Kiểm tra lịch sử,v3_sleep_history,Navigate
+v3_sleep_report,Trang chủ,home,Navigate
+v3_sleep_report,Ăn uống,eat_home,Navigate
+v3_sleep_report,Tiến độ,progress,Navigate
+v3_sleep_report,Cá nhân,profile,Navigate
+v3_sleep_routine,Quay lại,@back,Back
+v3_sleep_routine,Khám phá EcoFit,v3_hub,Navigate
+v3_sleep_routine,Trang chủ,home,Navigate
+v3_sleep_routine,Ăn uống,eat_home,Navigate
+v3_sleep_routine,Tiến độ,progress,Navigate
+v3_sleep_routine,Cá nhân,profile,Navigate
+v3_sleep_note,Quay lại,@back,Back
+v3_sleep_note,Khám phá EcoFit,v3_hub,Navigate
+v3_sleep_note,Trang chủ,home,Navigate
+v3_sleep_note,Ăn uống,eat_home,Navigate
+v3_sleep_note,Tiến độ,progress,Navigate
+v3_sleep_note,Cá nhân,profile,Navigate
+v3_report_hub,Quay lại,@back,Back
+v3_report_hub,Khám phá EcoFit,v3_hub,Navigate
+v3_report_hub,Năng lượng theo ngày,v3_report_nutrition,Navigate
+v3_report_hub,Phân tích macro,v3_report_macros,Navigate
+v3_report_hub,BMI và hồ sơ,v3_report_bmi,Navigate
+v3_report_hub,Xu hướng cân nặng,v3_report_weight,Navigate
+v3_report_hub,Số đo cơ thể,v3_body_measurements,Navigate
+v3_report_hub,Ghi chú tiến độ,v3_measurement_notes,Navigate
+v3_report_hub,Tổng hợp tuần,v3_report_summary,Navigate
+v3_report_hub,Trang chủ,home,Navigate
+v3_report_hub,Ăn uống,eat_home,Navigate
+v3_report_hub,Tiến độ,progress,Navigate
+v3_report_hub,Cá nhân,profile,Navigate
+v3_report_nutrition,Quay lại,@back,Back
+v3_report_nutrition,Khám phá EcoFit,v3_hub,Navigate
+v3_report_nutrition,Mở nhật ký,diary_saved,Navigate
+v3_report_nutrition,Trang chủ,home,Navigate
+v3_report_nutrition,Ăn uống,eat_home,Navigate
+v3_report_nutrition,Tiến độ,progress,Navigate
+v3_report_nutrition,Cá nhân,profile,Navigate
+v3_report_macros,Quay lại,@back,Back
+v3_report_macros,Khám phá EcoFit,v3_hub,Navigate
+v3_report_macros,Trang chủ,home,Navigate
+v3_report_macros,Ăn uống,eat_home,Navigate
+v3_report_macros,Tiến độ,progress,Navigate
+v3_report_macros,Cá nhân,profile,Navigate
+v3_report_bmi,Quay lại,@back,Back
+v3_report_bmi,Khám phá EcoFit,v3_hub,Navigate
+v3_report_bmi,Hồ sơ và mục tiêu,body,Navigate
+v3_report_bmi,Trang chủ,home,Navigate
+v3_report_bmi,Ăn uống,eat_home,Navigate
+v3_report_bmi,Tiến độ,progress,Navigate
+v3_report_bmi,Cá nhân,profile,Navigate
+v3_report_weight,Quay lại,@back,Back
+v3_report_weight,Khám phá EcoFit,v3_hub,Navigate
+v3_report_weight,Lịch sử cân nặng,progress_history,Navigate
+v3_report_weight,Trang chủ,home,Navigate
+v3_report_weight,Ăn uống,eat_home,Navigate
+v3_report_weight,Tiến độ,progress,Navigate
+v3_report_weight,Cá nhân,profile,Navigate
+v3_body_measurements,Quay lại,@back,Back
+v3_body_measurements,Khám phá EcoFit,v3_hub,Navigate
+v3_body_measurements,Trang chủ,home,Navigate
+v3_body_measurements,Ăn uống,eat_home,Navigate
+v3_body_measurements,Tiến độ,progress,Navigate
+v3_body_measurements,Cá nhân,profile,Navigate
+v3_measurement_notes,Quay lại,@back,Back
+v3_measurement_notes,Khám phá EcoFit,v3_hub,Navigate
+v3_measurement_notes,Trang chủ,home,Navigate
+v3_measurement_notes,Ăn uống,eat_home,Navigate
+v3_measurement_notes,Tiến độ,progress,Navigate
+v3_measurement_notes,Cá nhân,profile,Navigate
+v3_report_summary,Quay lại,@back,Back
+v3_report_summary,Khám phá EcoFit,v3_hub,Navigate
+v3_report_summary,Xem dinh dưỡng hôm nay,v3_report_nutrition,Navigate
+v3_report_summary,Thống kê tập luyện,v3_workout_report,Navigate
+v3_report_summary,Báo cáo giấc ngủ,v3_sleep_report,Navigate
+v3_report_summary,Trang chủ,home,Navigate
+v3_report_summary,Ăn uống,eat_home,Navigate
+v3_report_summary,Tiến độ,progress,Navigate
+v3_report_summary,Cá nhân,profile,Navigate
+v3_challenge_hub,Quay lại,@back,Back
+v3_challenge_hub,Khám phá EcoFit,v3_hub,Navigate
+v3_challenge_hub,Khám phá thử thách,v3_challenge_catalog,Navigate
+v3_challenge_hub,Check-in hôm nay,v3_challenge_checkin,Navigate
+v3_challenge_hub,Lịch duy trì,v3_challenge_calendar,Navigate
+v3_challenge_hub,Thành tích cá nhân,v3_challenge_achievements,Navigate
+v3_challenge_hub,Tạo thói quen riêng,v3_habit_builder,Navigate
+v3_challenge_hub,Trang chủ,home,Navigate
+v3_challenge_hub,Ăn uống,eat_home,Navigate
+v3_challenge_hub,Tiến độ,progress,Navigate
+v3_challenge_hub,Cá nhân,profile,Navigate
+v3_challenge_catalog,Quay lại,@back,Back
+v3_challenge_catalog,Khám phá EcoFit,v3_hub,Navigate
+v3_challenge_catalog,Vận động nhẹ,v3_challenge_detail,Navigate
+v3_challenge_catalog,Nhớ uống nước,v3_challenge_detail,Navigate
+v3_challenge_catalog,Ghi nhật ký bữa ăn,v3_challenge_detail,Navigate
+v3_challenge_catalog,Chuẩn bị giờ ngủ,v3_challenge_detail,Navigate
+v3_challenge_catalog,Tự tạo thói quen,v3_habit_builder,Navigate
+v3_challenge_catalog,Trang chủ,home,Navigate
+v3_challenge_catalog,Ăn uống,eat_home,Navigate
+v3_challenge_catalog,Tiến độ,progress,Navigate
+v3_challenge_catalog,Cá nhân,profile,Navigate
+v3_challenge_detail,Quay lại,@back,Back
+v3_challenge_detail,Khám phá EcoFit,v3_hub,Navigate
+v3_challenge_detail,Đăng ký thử thách,v3_challenge_enroll,Navigate
+v3_challenge_detail,Trang chủ,home,Navigate
+v3_challenge_detail,Ăn uống,eat_home,Navigate
+v3_challenge_detail,Tiến độ,progress,Navigate
+v3_challenge_detail,Cá nhân,profile,Navigate
+v3_challenge_enroll,Quay lại,@back,Back
+v3_challenge_enroll,Khám phá EcoFit,v3_hub,Navigate
+v3_challenge_enroll,Bắt đầu thử thách,v3_challenge_checkin,Navigate
+v3_challenge_enroll,Trang chủ,home,Navigate
+v3_challenge_enroll,Ăn uống,eat_home,Navigate
+v3_challenge_enroll,Tiến độ,progress,Navigate
+v3_challenge_enroll,Cá nhân,profile,Navigate
+v3_challenge_checkin,Quay lại,@back,Back
+v3_challenge_checkin,Khám phá EcoFit,v3_hub,Navigate
+v3_challenge_checkin,Thêm thói quen,v3_challenge_catalog,Navigate
+v3_challenge_checkin,Trang chủ,home,Navigate
+v3_challenge_checkin,Ăn uống,eat_home,Navigate
+v3_challenge_checkin,Tiến độ,progress,Navigate
+v3_challenge_checkin,Cá nhân,profile,Navigate
+v3_challenge_calendar,Quay lại,@back,Back
+v3_challenge_calendar,Khám phá EcoFit,v3_hub,Navigate
+v3_challenge_calendar,Check-in,v3_challenge_checkin,Navigate
+v3_challenge_calendar,Trang chủ,home,Navigate
+v3_challenge_calendar,Ăn uống,eat_home,Navigate
+v3_challenge_calendar,Tiến độ,progress,Navigate
+v3_challenge_calendar,Cá nhân,profile,Navigate
+v3_challenge_achievements,Quay lại,@back,Back
+v3_challenge_achievements,Khám phá EcoFit,v3_hub,Navigate
+v3_challenge_achievements,Tiếp tục check-in,v3_challenge_checkin,Navigate
+v3_challenge_achievements,Trang chủ,home,Navigate
+v3_challenge_achievements,Ăn uống,eat_home,Navigate
+v3_challenge_achievements,Tiến độ,progress,Navigate
+v3_challenge_achievements,Cá nhân,profile,Navigate
+v3_habit_builder,Quay lại,@back,Back
+v3_habit_builder,Khám phá EcoFit,v3_hub,Navigate
+v3_habit_builder,Tạo thói quen,v3_challenge_checkin,Navigate
+v3_habit_builder,Trang chủ,home,Navigate
+v3_habit_builder,Ăn uống,eat_home,Navigate
+v3_habit_builder,Tiến độ,progress,Navigate
+v3_habit_builder,Cá nhân,profile,Navigate
+v3_account_hub,Quay lại,@back,Back
+v3_account_hub,Khám phá EcoFit,v3_hub,Navigate
+v3_account_hub,Hồ sơ và mục tiêu,body,Navigate
+v3_account_hub,Giao diện ứng dụng,settings,Navigate
+v3_account_hub,Sở thích cá nhân,v3_account_preferences,Navigate
+v3_account_hub,Bảo mật tài khoản,v3_account_security,Navigate
+v3_account_hub,Tùy chọn nhắc nhở,v3_account_notifications,Navigate
+v3_account_hub,Quyền riêng tư,v3_account_privacy,Navigate
+v3_account_hub,Xuất dữ liệu mở rộng,v3_account_export,Navigate
+v3_account_hub,Ghi nhận góp ý,v3_account_feedback,Navigate
+v3_account_hub,Trợ giúp,v3_account_help,Navigate
+v3_account_hub,Về EcoFit,v3_account_about,Navigate
+v3_account_hub,Trang chủ,home,Navigate
+v3_account_hub,Ăn uống,eat_home,Navigate
+v3_account_hub,Tiến độ,progress,Navigate
+v3_account_hub,Cá nhân,profile,Navigate
+v3_account_preferences,Quay lại,@back,Back
+v3_account_preferences,Khám phá EcoFit,v3_hub,Navigate
+v3_account_preferences,Lưu sở thích,v3_account_hub,Navigate
+v3_account_preferences,Dị ứng trong hồ sơ,allergies,Navigate
+v3_account_preferences,Trang chủ,home,Navigate
+v3_account_preferences,Ăn uống,eat_home,Navigate
+v3_account_preferences,Tiến độ,progress,Navigate
+v3_account_preferences,Cá nhân,profile,Navigate
+v3_account_security,Quay lại,@back,Back
+v3_account_security,Khám phá EcoFit,v3_hub,Navigate
+v3_account_security,Trang chủ,home,Navigate
+v3_account_security,Ăn uống,eat_home,Navigate
+v3_account_security,Tiến độ,progress,Navigate
+v3_account_security,Cá nhân,profile,Navigate
+v3_account_notifications,Quay lại,@back,Back
+v3_account_notifications,Khám phá EcoFit,v3_hub,Navigate
+v3_account_notifications,Lưu tùy chọn,v3_account_hub,Navigate
+v3_account_notifications,Trang chủ,home,Navigate
+v3_account_notifications,Ăn uống,eat_home,Navigate
+v3_account_notifications,Tiến độ,progress,Navigate
+v3_account_notifications,Cá nhân,profile,Navigate
+v3_account_privacy,Quay lại,@back,Back
+v3_account_privacy,Khám phá EcoFit,v3_hub,Navigate
+v3_account_privacy,Xuất dữ liệu tự ghi,v3_account_export,Navigate
+v3_account_privacy,Trang chủ,home,Navigate
+v3_account_privacy,Ăn uống,eat_home,Navigate
+v3_account_privacy,Tiến độ,progress,Navigate
+v3_account_privacy,Cá nhân,profile,Navigate
+v3_account_export,Quay lại,@back,Back
+v3_account_export,Khám phá EcoFit,v3_hub,Navigate
+v3_account_export,Trang chủ,home,Navigate
+v3_account_export,Ăn uống,eat_home,Navigate
+v3_account_export,Tiến độ,progress,Navigate
+v3_account_export,Cá nhân,profile,Navigate
+v3_account_feedback,Quay lại,@back,Back
+v3_account_feedback,Khám phá EcoFit,v3_hub,Navigate
+v3_account_feedback,Trang chủ,home,Navigate
+v3_account_feedback,Ăn uống,eat_home,Navigate
+v3_account_feedback,Tiến độ,progress,Navigate
+v3_account_feedback,Cá nhân,profile,Navigate
+v3_account_help,Quay lại,@back,Back
+v3_account_help,Khám phá EcoFit,v3_hub,Navigate
+v3_account_help,Tra cứu thực phẩm,v3_food_catalog,Navigate
+v3_account_help,Quản lý dữ liệu,v3_account_privacy,Navigate
+v3_account_help,Trang chủ,home,Navigate
+v3_account_help,Ăn uống,eat_home,Navigate
+v3_account_help,Tiến độ,progress,Navigate
+v3_account_help,Cá nhân,profile,Navigate
+v3_account_about,Quay lại,@back,Back
+v3_account_about,Khám phá EcoFit,v3_hub,Navigate
+v3_account_about,Ghi nhận góp ý,v3_account_feedback,Navigate
+v3_account_about,Trang chủ,home,Navigate
+v3_account_about,Ăn uống,eat_home,Navigate
+v3_account_about,Tiến độ,progress,Navigate
+v3_account_about,Cá nhân,profile,Navigate

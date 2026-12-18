@@ -1,0 +1,12 @@
+    // V3.3: optional private backup for pantry, micronutrient and waste records.
+    match /users/{uid}/ecofit_food_backup/{backupId} {
+      allow get, delete: if owner(uid) && backupId == 'v1';
+      allow list: if false;
+      allow create, update: if owner(uid) && backupId == 'v1'
+        && request.resource.data.keys().hasOnly(['version','payload','updatedAt'])
+        && request.resource.data.keys().hasAll(['version','payload','updatedAt'])
+        && request.resource.data.version == 1
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() <= 200000
+        && request.resource.data.updatedAt == request.time;
+    }

@@ -13,6 +13,7 @@ import { colorContext, themeStyle, useTheme, type ColorContext } from '../design
 
 export type SceneActions = {
   weightGoal?: React.ReactNode;
+  extensionSlot?: React.ReactNode;
   homeMealJournal?: React.ReactNode;
   homeMacroProgress?: React.ReactNode;
   homeEnergyRing?: React.ReactNode;
@@ -169,6 +170,7 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
     const index=childNodes.findIndex(child=>typeof child!=='string'&&child.id==='244:4489');
     if(index>=0)children.splice(index+1,0,<View key="home-macro-progress-slot" style={{width:'100%'}}>{actions.homeMacroProgress}</View>);
   }
+  if(actions.extensionSlot && ['244:4469','244:4595','202:4001'].includes(node.id||''))children.push(<View key="v3-extension-slot" style={{width:'100%'}}>{actions.extensionSlot}</View>);
   if(isDay&&choiceSelected)children.push(<DesignImage key="day-check" testID={'check-'+node.id} asset={assets['8edf14315bdfbf9d92bc']} style={{position:'relative',flexShrink:0,width:20,height:20}} icon/>);
   const gradient=node.gradient&&<DesignGradient value={node.gradient} radius={style.borderRadius}/>;
   if(node.id==='504:8409')return <View style={style}>

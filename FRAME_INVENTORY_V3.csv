@@ -1,0 +1,111 @@
+﻿ID,Route,Tên màn,Nhóm,Tính vào 100,Nguồn,Triển khai
+001,splash,Khởi động EcoFit,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+002,welcome,Chào bạn,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+003,goal,Chọn mục tiêu,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+004,login,Đăng Nhập,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+005,register,Đăng Ký,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+006,forgot,Quên Mật Khẩu,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+007,body,Chỉ số cơ thể,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+008,activity,Mức độ vận động,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+009,frequency,Tần suất tập luyện,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+010,budget,Ngân sách ăn uống,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+011,allergies,Sở thích và dị ứng,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+012,energy,Nhu cầu năng lượng,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+013,plan,Kế hoạch dành cho bạn,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+014,planner,Thực đơn sinh viên,Màn hiện tại · V2.4,Có,Ảnh app · ngân sách và danh sách 3 bữa khi cuộn,"Runtime V2.4, tái dựng"
+015,home,Trang chủ,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+016,eat_home,Ăn uống · trang đầu,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+017,diary,Nhật ký bữa ăn hôm nay,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+018,organize,Chỉnh sửa bữa ăn,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+019,foods,Thêm món · Tất cả,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+020,detail_evening,Chi tiết dinh dưỡng · dùng chung,Màn hiện tại · V2.4,Có,Ảnh app · phần đầu và cuộn xuống,"Runtime V2.4, tái dựng"
+021,progress,Tiến độ · có dữ liệu,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+022,progress_history,Tiến độ · xem toàn bộ số đo,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+023,profile,Cá nhân,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+024,settings,Tùy chỉnh ứng dụng,Màn hiện tại · V2.4,Có,Ảnh app,"Runtime V2.4, tái dựng"
+025,v3_hub,Khám phá EcoFit,Khám phá,Có,V3.3 · thiết kế theo danh mục chung; dữ liệu minh họa,hybrid
+026,v3_nutri,Dinh dưỡng của bạn,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,hybrid
+027,v3_food_catalog,Kho thực phẩm,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,catalog
+028,v3_food_detail,Thông tin thực phẩm,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,catalog
+029,v3_food_compare,So sánh thực phẩm,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,catalog
+030,v3_food_fav,Thực phẩm yêu thích,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local_catalog
+031,v3_food_custom,Món của tôi,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,hybrid
+032,v3_food_create,Tạo món cá nhân,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+033,v3_recipe_list,Công thức của tôi,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local_catalog
+034,v3_recipe_create,Tạo công thức,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local_catalog
+035,v3_recipe_detail,Chi tiết công thức,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,hybrid
+036,v3_portion_calc,Tính khẩu phần,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,catalog
+037,v3_meal_notes,Ghi chú bữa ăn,Dinh dưỡng,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+038,v3_budget_hub,Quản lý ngân sách,Ngân sách,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,hybrid
+039,v3_week_menu,Thực đơn theo tuần,Ngân sách,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+040,v3_week_day_edit,Lập thực đơn một ngày,Ngân sách,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+041,v3_shopping_list,Danh sách mua sắm,Ngân sách,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+042,v3_shopping_add,Thêm vào danh sách mua,Ngân sách,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+043,v3_price_book,Sổ giá thực phẩm,Ngân sách,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,catalog
+044,v3_purchase_log,Ghi chi tiêu ăn uống,Ngân sách,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+045,v3_expense_report,Báo cáo chi tiêu,Ngân sách,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+046,v3_pantry,Quản lý tủ lạnh,Quản lý thực phẩm,Có,V3.3 · thiết kế theo danh mục chung; dữ liệu minh họa,hybrid
+047,v3_micronutrients,Vi chất dinh dưỡng,Quản lý thực phẩm,Có,V3.3 · thiết kế theo danh mục chung; dữ liệu minh họa,local
+048,v3_price_compare,So sánh giá thực phẩm,Quản lý thực phẩm,Có,V3.3 · thiết kế theo danh mục chung; dữ liệu minh họa,catalog
+049,v3_substitute,Thay thế nguyên liệu,Quản lý thực phẩm,Có,V3.3 · thiết kế theo danh mục chung; dữ liệu minh họa,catalog
+050,v3_expiry,Theo dõi hạn sử dụng,Quản lý thực phẩm,Có,V3.3 · thiết kế theo danh mục chung; dữ liệu minh họa,local
+051,v3_pantry_recipes,Nấu từ nguyên liệu có sẵn,Quản lý thực phẩm,Có,V3.3 · thiết kế theo danh mục chung; dữ liệu minh họa,local
+052,v3_waste,Lãng phí thực phẩm,Quản lý thực phẩm,Có,V3.3 · thiết kế theo danh mục chung; dữ liệu minh họa,local
+053,v3_workout_hub,Vận động mỗi ngày,Tập luyện,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+054,v3_workout_library,Thư viện bài tập,Tập luyện,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+055,v3_exercise_detail,Hướng dẫn động tác,Tập luyện,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+056,v3_routine_list,Kế hoạch tập luyện,Tập luyện,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+057,v3_routine_create,Tạo buổi tập dự kiến,Tập luyện,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+058,v3_workout_calendar,Lịch vận động,Tập luyện,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+059,v3_workout_log,Ghi buổi tập,Tập luyện,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+060,v3_workout_timer,Đồng hồ nghỉ giữa hiệp,Tập luyện,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+061,v3_workout_history,Nhật ký vận động,Tập luyện,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+062,v3_workout_report,Thống kê tập luyện,Tập luyện,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+063,v3_water_hub,Nhật ký nước uống,Nước uống,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,hybrid
+064,v3_water_add,Thêm lượng nước,Nước uống,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,firebase
+065,v3_water_history,Lịch sử uống nước,Nước uống,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,firebase
+066,v3_water_goal,Mục tiêu nước uống,Nước uống,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+067,v3_water_schedule,Khung giờ uống nước,Nước uống,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+068,v3_water_report,Báo cáo nước uống,Nước uống,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,firebase
+069,v3_sleep_hub,Giấc ngủ của bạn,Giấc ngủ,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+070,v3_sleep_log,Ghi giấc ngủ,Giấc ngủ,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+071,v3_sleep_history,Lịch sử giấc ngủ,Giấc ngủ,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+072,v3_sleep_goal,Mục tiêu giấc ngủ,Giấc ngủ,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+073,v3_sleep_report,Báo cáo giấc ngủ,Giấc ngủ,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+074,v3_sleep_routine,Thói quen trước khi ngủ,Giấc ngủ,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+075,v3_sleep_note,Nhật ký cảm nhận giấc ngủ,Giấc ngủ,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+076,v3_report_hub,Báo cáo sức khỏe,Báo cáo,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,hybrid
+077,v3_report_nutrition,Năng lượng theo ngày,Báo cáo,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,firebase_read
+078,v3_report_macros,Phân tích macro,Báo cáo,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,firebase_read
+079,v3_report_bmi,BMI từ hồ sơ,Báo cáo,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,firebase_read
+080,v3_report_weight,Phân tích thay đổi cân nặng,Báo cáo,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,firebase_read
+081,v3_body_measurements,Số đo cơ thể mở rộng,Báo cáo,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+082,v3_measurement_notes,Ghi chú tiến độ,Báo cáo,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+083,v3_report_summary,Tổng hợp 7 ngày,Báo cáo,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,hybrid
+084,v3_challenge_hub,Thói quen nhỏ mỗi ngày,Thói quen,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+085,v3_challenge_catalog,Khám phá thử thách,Thói quen,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+086,v3_challenge_detail,Chi tiết thử thách,Thói quen,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+087,v3_challenge_enroll,Thiết lập thử thách,Thói quen,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+088,v3_challenge_checkin,Check-in thói quen,Thói quen,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+089,v3_challenge_calendar,Lịch duy trì thói quen,Thói quen,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+090,v3_challenge_achievements,Thành tích cá nhân,Thói quen,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+091,v3_habit_builder,Tạo thói quen riêng,Thói quen,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+092,v3_account_hub,Tài khoản và dữ liệu,Tài khoản,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,hybrid
+093,v3_account_preferences,Sở thích cá nhân,Tài khoản,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+094,v3_account_security,Bảo mật tài khoản,Tài khoản,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,firebase
+095,v3_account_notifications,Tùy chọn nhắc nhở,Tài khoản,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+096,v3_account_privacy,Quyền riêng tư dữ liệu,Tài khoản,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+097,v3_account_export,Xuất dữ liệu mở rộng,Tài khoản,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+098,v3_account_feedback,Ghi nhận góp ý,Tài khoản,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,local
+099,v3_account_help,Trợ giúp sử dụng,Tài khoản,Có,V3.3 · thiết kế theo danh mục chung; dữ liệu minh họa,local
+100,v3_account_about,Về EcoFit,Tài khoản,Có,Thiết kế V3 từ danh mục màn dùng chung với React Native; dữ liệu minh họa,guide
+S01,diary_saved,Nhật ký · đã lưu món,Trạng thái / modal hỗ trợ,Không,Ảnh app · nhật ký đã lưu món 02:24,"Runtime V2.4, tái dựng"
+S02,copy,Sao chép bữa ăn,Trạng thái / modal hỗ trợ,Không,Ảnh app,"Runtime V2.4, tái dựng"
+S03,ai,Thêm món · AI chưa khả dụng,Trạng thái / modal hỗ trợ,Không,Ảnh app,"Runtime V2.4, tái dựng"
+S04,myfoods,Món của tôi,Trạng thái / modal hỗ trợ,Không,Ảnh app,"Runtime V2.4, tái dựng"
+S05,recipes,Công thức của tôi,Trạng thái / modal hỗ trợ,Không,Ảnh app,"Runtime V2.4, tái dựng"
+S06,portion,Nhập khẩu phần,Trạng thái / modal hỗ trợ,Không,Ảnh app,"Runtime V2.4, tái dựng"
+S07,draft,Bữa đang soạn · 1 món,Trạng thái / modal hỗ trợ,Không,Ảnh app,"Runtime V2.4, tái dựng"
+S08,progress_entry,Tiến độ · ghi số đo hôm nay,Trạng thái / modal hỗ trợ,Không,Ảnh app,"Runtime V2.4, tái dựng"
+S09,progress_saved,Tiến độ · sau khi lưu số đo,Trạng thái / modal hỗ trợ,Không,Ảnh app,"Runtime V2.4, tái dựng"
+S10,progress_error,Tiến độ · lỗi tải,Trạng thái / modal hỗ trợ,Không,Ảnh app,"Runtime V2.4, tái dựng"

@@ -50,6 +50,7 @@ import { ProgressDashboard } from "./src/components/ProgressDashboard";
 import {AddMealScreen} from "./src/components/AddMealScreen";
 import type {OrganizeAction} from "./src/components/DiaryOrganizeScreen";
 import { MealEditor } from "./src/components/MealEditor";
+import { V3Explorer, V3EntryCard } from "./src/v3/Explorer";
 import { NativeScene, SceneActions, SceneNavigation } from "./src/components/NativeScene";
 import {HomeMacroProgress,HomeEnergyProgress} from "./src/components/MacroProgress";
 import {MealDiaryScreen} from "./src/components/MealDiaryScreen";
@@ -131,6 +132,7 @@ function Frontend() {
     screen = screens[current - 1];
   const [overlay, setOverlay] = useState<string | null>(null);
   const [directory, setDirectory] = useState(false);
+  const [v3Route,setV3Route] = useState<string|null>(null);
   const [toast, setToast] = useState("");
   const [authUser, setAuthUser] = useState<User | null>(null);
   const sessionUid = useRef<string | null>(null);
@@ -242,7 +244,7 @@ function Frontend() {
         setHistoryMeals([]);setHistoryWater([]);setMeasurements([]);
         setJournalLoaded(false);setMeasurementsLoaded(false);setJournalBusy(false);
         setMealEditor(false);setWaterEditor(false);setJournalListOpen(null);
-        setOverlay(null);setEditor(null);setDirectory(false);setProfileLoading(false);
+        setOverlay(null);setEditor(null);setDirectory(false);setV3Route(null);setProfileLoading(false);
         setProfileStatus('idle');setProfileError('');setJournalError('');setHistoryError('');
         setProfileSaveError('');profileSaveRequest.current=null;setJournalReadError('');journalWriteRequest.current=null;setHistoryWriteError('');
         scrollPositions.current={};
@@ -510,6 +512,7 @@ function Frontend() {
       await logoutUser();
       setVerified(false);
       setVerificationOpen(false);
+      setV3Route(null);
       setDisplayName("");
       setMealEditor(false); setWaterEditor(false); setMeals([]); setWaterEntries([]);
       await reset(); // Avoid sharing demo data between successive users.
@@ -1119,6 +1122,9 @@ function Frontend() {
     onPress: press,
     busy: profileLoading,
     onDirectory: () => {},
+    extensionSlot: authUser?.emailVerified && profileStatus==='ready' && data.setupComplete ?
+      current===1 || current===96 ? <V3EntryCard title="Khám phá EcoFit" subtitle="Tập luyện, nước uống, giấc ngủ và nhiều công cụ khác" onPress={()=>setV3Route('v3_hub')}/> :
+      current===2 ? <V3EntryCard title="Dinh dưỡng nâng cao" subtitle="Kho thực phẩm, món cá nhân và công thức" onPress={()=>setV3Route('v3_nutri')}/> : undefined : undefined,
     nutritionAddMeal: current===2 ? <NutritionAddMealCard onPress={()=>openMealEditor()} disabled={profileLoading}/> : undefined,
     homeMealJournal: current===1 ? <HomeMealJournal meals={meals} dateKey={dateKey} loaded={journalLoaded}
       error={readOnly?'Ngoại tuyến':journalReadError} onOpen={()=>go(21)}/> : undefined,
@@ -1466,7 +1472,7 @@ function Frontend() {
             : current===5 || current===61 ? <ProgressDashboard entries={measurements} loading={!measurementsLoaded} error={measurementsError}
             navigation={<SceneNavigation screen={screen} actions={actions}/>}
             onRetry={()=>setMeasurementsRetry(n=>n+1)} onUpdate={()=>setEditor({key:'weight',label:'Cân nặng hôm nay (kg)',value:data.fields.weight || ''})}
-            onNavigate={go} detail={current===61} calories={totals.calories} waterMl={drankMl} journalLoaded={journalLoaded} journalError={readOnly?'Ngoại tuyến':journalReadError} targetKcal={health?.targetKcal ?? null}/>
+            onNavigate={go} detail={current===61} extensionSlot={current===5 && data.setupComplete ? <V3EntryCard title="Báo cáo sức khỏe" subtitle="Phân tích dinh dưỡng và các số đo" onPress={()=>setV3Route('v3_report_hub')}/> : undefined} calories={totals.calories} waterMl={drankMl} journalLoaded={journalLoaded} journalError={readOnly?'Ngoại tuyến':journalReadError} targetKcal={health?.targetKcal ?? null}/>
             : <NativeScene screen={screen} actions={actions} />}
         </SplashMotion>
         {!readOnly && [1,2,5,27,34,35,36,61].includes(current) && (!journalLoaded || !!journalReadError) && authUser?.emailVerified &&
@@ -1630,12 +1636,23 @@ function Frontend() {
       </Modal>
       {mealEditor && !editingMeal && <AddMealScreen key={authUser?.uid} uid={authUser?.uid} today={dateKey} dateKey={mealEditorDate}
         initialMealType={newMealType} suggestion={suggestedMeal??undefined} busy={journalBusy} readOnly={readOnly} error={journalError}
-        onSave={input=>void recordMeal(input)} onClose={()=>setMealEditor(false)}/>}
+        onSave={input=>void recordMeal(input)} onClose={()=>setMealEditor(false)}
+        onOpenV3={data.setupComplete ? route=>{setMealEditor(false);setV3Route(route);} : undefined}/>}
       {mealEditor && !!editingMeal && <MealEditor key={editingMeal?.id ?? "new-meal"} uid={authUser?.uid} initial={editingMeal ?? undefined} suggestion={suggestedMeal ?? undefined}
         initialMealType={newMealType} dateKey={mealEditorDate} onDelete={editingMeal?()=>void(async()=>{
           if(await removeJournalEntry('meal',editingMeal.id)){setMealEditor(false);setEditingMeal(null);}
         })():undefined}
         busy={journalBusy} error={journalError||historyWriteError} onSave={input=>void recordMeal(input)} onClose={()=>setMealEditor(false)}/>}
+      {v3Route && authUser?.emailVerified && profileStatus==='ready' && data.setupComplete && <V3Explorer
+        key={authUser.uid+':'+v3Route} uid={authUser.uid} email={authUser.email??''} initialRoute={v3Route}
+        today={dateKey} meals={meals} totals={totals} water={waterEntries} measurements={measurements}
+        journalReady={journalLoaded} journalError={readOnly?'Ngoại tuyến':journalReadError}
+        measurementsReady={measurementsLoaded} measurementsError={measurementsError}
+        targetKcal={health?.targetKcal??null} targets={health?.macroTargets??null} fields={{height:data.fields.height??'',weight:data.fields.weight??'',dailyBudgetVnd:data.fields.dailyBudgetVnd??''}} readOnly={readOnly}
+        onClose={()=>setV3Route(null)} onCore={key=>{
+          const core:Record<string,number>={home:1,eat_home:2,progress:5,profile:96,settings:97,body:13,allergies:17,planner:32,diary:21,diary_saved:21,progress_history:61};
+          const n=core[key];if(n){setV3Route(null);go(n);}
+        }}/>}
       <Modal visible={waterEditor} transparent animationType="fade" onRequestClose={()=>setWaterEditor(false)}>
         <KeyboardAvoidingView behavior={Platform.OS === "ios"?"padding":undefined} style={{flex:1,justifyContent:"center",backgroundColor:colors.scrim,padding:24}}>
           <View style={{padding:24,borderRadius:20,backgroundColor:colors.surface,gap:16}}>

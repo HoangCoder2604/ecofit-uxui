@@ -1,0 +1,3021 @@
+[
+  {
+    "key": "v3_hub",
+    "group": "Khám phá",
+    "title": "Khám phá EcoFit",
+    "description": "Các công cụ chăm sóc sức khỏe được mở rộng.",
+    "parent": "profile",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "Nhật ký hôm nay",
+        "items": [
+          {
+            "label": "Năng lượng",
+            "key": "kcal",
+            "sample": "404 kcal"
+          },
+          {
+            "label": "Nước uống",
+            "key": "water",
+            "sample": "750 ml"
+          }
+        ]
+      },
+      {
+        "kind": "link",
+        "title": "Dinh dưỡng",
+        "subtitle": "Kho thực phẩm, món riêng và công thức",
+        "to": "v3_nutri",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Thực đơn & ngân sách",
+        "subtitle": "Lên lịch ăn, mua sắm và theo dõi chi phí",
+        "to": "v3_budget_hub",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Quản lý thực phẩm",
+        "subtitle": "Tủ lạnh, hạn sử dụng và dinh dưỡng chuyên sâu",
+        "to": "v3_pantry",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Tập luyện",
+        "subtitle": "Bài tập, lịch tập, đồng hồ và nhật ký",
+        "to": "v3_workout_hub",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Nước uống",
+        "subtitle": "Mục tiêu và nhật ký uống nước",
+        "to": "v3_water_hub",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Giấc ngủ",
+        "subtitle": "Ghi giờ ngủ và thói quen trước khi ngủ",
+        "to": "v3_sleep_hub",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Báo cáo sức khỏe",
+        "subtitle": "Dinh dưỡng, cân nặng và số đo",
+        "to": "v3_report_hub",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Thử thách & thói quen",
+        "subtitle": "Đặt mục tiêu nhỏ và theo dõi mỗi ngày",
+        "to": "v3_challenge_hub",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Tài khoản & dữ liệu",
+        "subtitle": "Tùy chọn, bảo mật và trợ giúp",
+        "to": "v3_account_hub",
+        "primary": false
+      }
+    ],
+    "implementation": "hybrid"
+  },
+  {
+    "key": "v3_nutri",
+    "group": "Dinh dưỡng",
+    "title": "Dinh dưỡng của bạn",
+    "description": "Chủ động tìm hiểu và lưu những món phù hợp.",
+    "parent": "v3_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "Hôm nay",
+        "items": [
+          {
+            "label": "Đã ăn",
+            "key": "kcal",
+            "sample": "404 kcal"
+          },
+          {
+            "label": "Đạm",
+            "key": "protein",
+            "sample": "32 g"
+          }
+        ]
+      },
+      {
+        "kind": "link",
+        "title": "Nhật ký bữa ăn",
+        "subtitle": "Món đã ăn và khẩu phần",
+        "to": "diary_saved",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Kho thực phẩm",
+        "subtitle": "Tra cứu dữ liệu EcoFit tại Đà Nẵng",
+        "to": "v3_food_catalog",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Thực phẩm yêu thích",
+        "subtitle": "Lưu lại món thường dùng",
+        "to": "v3_food_fav",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "So sánh thực phẩm",
+        "subtitle": "Đối chiếu trên cùng 100 g",
+        "to": "v3_food_compare",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Món của tôi",
+        "subtitle": "Nhập dinh dưỡng theo nhãn thực phẩm",
+        "to": "v3_food_custom",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Công thức của tôi",
+        "subtitle": "Ghép nguyên liệu và tính tổng",
+        "to": "v3_recipe_list",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Tính khẩu phần",
+        "subtitle": "Đổi số gram thành kcal và macro",
+        "to": "v3_portion_calc",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Ghi chú bữa ăn",
+        "subtitle": "Ghi lại trải nghiệm ăn uống",
+        "to": "v3_meal_notes",
+        "primary": false
+      }
+    ],
+    "implementation": "hybrid"
+  },
+  {
+    "key": "v3_food_catalog",
+    "group": "Dinh dưỡng",
+    "title": "Kho thực phẩm",
+    "description": "Tra cứu danh mục và xem nguồn dinh dưỡng.",
+    "parent": "v3_nutri",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "catalog",
+        "title": "Tìm theo tên thực phẩm"
+      },
+      {
+        "kind": "info",
+        "title": "Nguồn dữ liệu",
+        "text": "Sử dụng kho EcoFit v11 có sẵn trong app. Không coi nhãn dị ứng là xác nhận an toàn."
+      }
+    ],
+    "implementation": "catalog"
+  },
+  {
+    "key": "v3_food_detail",
+    "group": "Dinh dưỡng",
+    "title": "Thông tin thực phẩm",
+    "description": "Dinh dưỡng trên 100 g và nguồn đối chiếu trước khi ghi vào nhật ký.",
+    "parent": "v3_food_catalog",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "catalog_detail",
+        "title": "Thực phẩm đã chọn"
+      },
+      {
+        "kind": "link",
+        "title": "Tính khẩu phần",
+        "subtitle": "Tính lại theo khối lượng ăn được",
+        "to": "v3_portion_calc",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "So sánh với món khác",
+        "subtitle": "Chọn hai loại thực phẩm",
+        "to": "v3_food_compare",
+        "primary": false
+      }
+    ],
+    "implementation": "catalog"
+  },
+  {
+    "key": "v3_food_compare",
+    "group": "Dinh dưỡng",
+    "title": "So sánh thực phẩm",
+    "description": "So sánh trên cùng khối lượng 100 g, không đánh giá món tốt hay xấu.",
+    "parent": "v3_nutri",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "food_compare",
+        "title": "Chọn hai thực phẩm"
+      },
+      {
+        "kind": "info",
+        "title": "Cách đọc",
+        "text": "Chỉ số khác nhau theo trạng thái sống, chín và công thức. Kiểm tra nguồn của từng món."
+      }
+    ],
+    "implementation": "catalog"
+  },
+  {
+    "key": "v3_food_fav",
+    "group": "Dinh dưỡng",
+    "title": "Thực phẩm yêu thích",
+    "description": "Danh sách được lưu riêng trên thiết bị cho tài khoản của bạn.",
+    "parent": "v3_nutri",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "favorites",
+        "title": "Danh sách yêu thích"
+      },
+      {
+        "kind": "link",
+        "title": "Tìm thêm thực phẩm",
+        "subtitle": "Mở kho thực phẩm",
+        "to": "v3_food_catalog",
+        "primary": false
+      }
+    ],
+    "implementation": "local_catalog"
+  },
+  {
+    "key": "v3_food_custom",
+    "group": "Dinh dưỡng",
+    "title": "Món của tôi",
+    "description": "Các món bạn nhập từ nhãn thực phẩm, không phải dữ liệu đã kiểm chứng.",
+    "parent": "v3_nutri",
+    "blocks": [
+      {
+        "kind": "link",
+        "title": "Tạo món mới",
+        "subtitle": "Nhập kcal và macro trên 100 g",
+        "to": "v3_food_create",
+        "primary": true
+      },
+      {
+        "kind": "special",
+        "view": "custom_foods",
+        "title": "Món đã lưu"
+      },
+      {
+        "kind": "info",
+        "title": "Lưu ý",
+        "text": "Món tự nhập có thể ghi vào nhật ký sau khi xác nhận khẩu phần. Kiểm tra lại nhãn trước khi dùng."
+      }
+    ],
+    "implementation": "hybrid"
+  },
+  {
+    "key": "v3_food_create",
+    "group": "Dinh dưỡng",
+    "title": "Tạo món cá nhân",
+    "description": "Nhập thông số trên 100 g từ nhãn hoặc nguồn bạn biết.",
+    "parent": "v3_food_custom",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "customFoods",
+        "fields": [
+          {
+            "key": "name",
+            "label": "Tên món",
+            "type": "text",
+            "placeholder": "Ví dụ: Sữa chua"
+          },
+          {
+            "key": "calories",
+            "label": "Năng lượng (kcal)",
+            "type": "number",
+            "placeholder": "120",
+            "min": 0,
+            "max": 10000
+          },
+          {
+            "key": "protein",
+            "label": "Protein (g)",
+            "type": "number",
+            "placeholder": "5",
+            "min": 0,
+            "max": 1000
+          },
+          {
+            "key": "carbs",
+            "label": "Carbs (g)",
+            "type": "number",
+            "placeholder": "15",
+            "min": 0,
+            "max": 1500
+          },
+          {
+            "key": "fat",
+            "label": "Fat (g)",
+            "type": "number",
+            "placeholder": "4",
+            "min": 0,
+            "max": 1000
+          },
+          {
+            "key": "source",
+            "label": "Nguồn tự nhập",
+            "type": "text",
+            "placeholder": "Nhãn sản phẩm, công thức..."
+          }
+        ],
+        "submit": "Lưu món",
+        "to": "v3_food_custom",
+        "mode": "append"
+      },
+      {
+        "kind": "info",
+        "title": "Dữ liệu cá nhân",
+        "text": "Không thêm vào kho thực phẩm chung."
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_recipe_list",
+    "group": "Dinh dưỡng",
+    "title": "Công thức của tôi",
+    "description": "Lưu công thức từ nguyên liệu trong kho thực phẩm.",
+    "parent": "v3_nutri",
+    "blocks": [
+      {
+        "kind": "link",
+        "title": "Tạo công thức",
+        "subtitle": "Chọn nguyên liệu và số gram",
+        "to": "v3_recipe_create",
+        "primary": true
+      },
+      {
+        "kind": "special",
+        "view": "recipe_list",
+        "title": "Công thức đã lưu"
+      }
+    ],
+    "implementation": "local_catalog"
+  },
+  {
+    "key": "v3_recipe_create",
+    "group": "Dinh dưỡng",
+    "title": "Tạo công thức",
+    "description": "Chọn tối đa 6 nguyên liệu, tính tổng dinh dưỡng từ dữ liệu nguồn.",
+    "parent": "v3_recipe_list",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "recipe_builder",
+        "title": "Nguyên liệu"
+      }
+    ],
+    "implementation": "local_catalog"
+  },
+  {
+    "key": "v3_recipe_detail",
+    "group": "Dinh dưỡng",
+    "title": "Chi tiết công thức",
+    "description": "Xem thành phần, khối lượng và tổng dinh dưỡng.",
+    "parent": "v3_recipe_list",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "recipe_detail",
+        "title": "Công thức đã chọn"
+      }
+    ],
+    "implementation": "hybrid"
+  },
+  {
+    "key": "v3_portion_calc",
+    "group": "Dinh dưỡng",
+    "title": "Tính khẩu phần",
+    "description": "Nhập số gram và tính các chỉ số theo thực phẩm đã chọn.",
+    "parent": "v3_nutri",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "portion_calc",
+        "title": "Khối lượng ăn được"
+      }
+    ],
+    "implementation": "catalog"
+  },
+  {
+    "key": "v3_meal_notes",
+    "group": "Dinh dưỡng",
+    "title": "Ghi chú bữa ăn",
+    "description": "Ghi lại khẩu vị, mức no và điều bạn muốn thay đổi.",
+    "parent": "v3_nutri",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "mealNotes",
+        "fields": [
+          {
+            "key": "date",
+            "label": "Ngày",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "meal",
+            "label": "Bữa ăn",
+            "type": "choice",
+            "placeholder": "",
+            "options": [
+              "Bữa sáng",
+              "Bữa trưa",
+              "Bữa tối",
+              "Bữa phụ"
+            ]
+          },
+          {
+            "key": "note",
+            "label": "Ghi chú",
+            "type": "long",
+            "placeholder": "Ví dụ: ăn chậm hơn..."
+          }
+        ],
+        "submit": "Lưu ghi chú",
+        "to": "v3_meal_notes",
+        "mode": "append"
+      },
+      {
+        "kind": "records",
+        "title": "Ghi chú đã lưu",
+        "collection": "mealNotes",
+        "fields": [
+          "date",
+          "meal",
+          "note"
+        ],
+        "empty": "Chưa có ghi chú.",
+        "check": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_budget_hub",
+    "group": "Ngân sách",
+    "title": "Quản lý ngân sách",
+    "description": "Lập kế hoạch ăn uống và ghi nhận chi phí thực tế.",
+    "parent": "v3_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "Ngân sách hồ sơ",
+        "items": [
+          {
+            "label": "Mỗi ngày",
+            "key": "budget",
+            "sample": "100.000 đ"
+          },
+          {
+            "label": "Chi đã ghi hôm nay",
+            "key": "spentToday",
+            "sample": "65.500 đ"
+          }
+        ]
+      },
+      {
+        "kind": "link",
+        "title": "Gợi ý thực đơn sinh viên",
+        "subtitle": "Thuật toán thực đơn hiện có",
+        "to": "planner",
+        "primary": true
+      },
+      {
+        "kind": "link",
+        "title": "Kế hoạch thực đơn tuần",
+        "subtitle": "Lưu kế hoạch từng ngày",
+        "to": "v3_week_menu",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Danh sách mua sắm",
+        "subtitle": "Theo dõi món cần mua",
+        "to": "v3_shopping_list",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Sổ giá thực phẩm",
+        "subtitle": "Chỉnh giá cá nhân dùng trong thực đơn",
+        "to": "v3_price_book",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Ghi chi tiêu",
+        "subtitle": "Nhập chi phí thực tế",
+        "to": "v3_purchase_log",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Báo cáo chi tiêu",
+        "subtitle": "Tổng hợp số tiền đã ghi",
+        "to": "v3_expense_report",
+        "primary": false
+      }
+    ],
+    "implementation": "hybrid"
+  },
+  {
+    "key": "v3_week_menu",
+    "group": "Ngân sách",
+    "title": "Thực đơn theo tuần",
+    "description": "Kế hoạch cá nhân cho 7 ngày kể từ hôm nay.",
+    "parent": "v3_budget_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "week_menu",
+        "title": "Lịch tuần"
+      },
+      {
+        "kind": "link",
+        "title": "Lên kế hoạch một ngày",
+        "subtitle": "Nhập 3 bữa và dự toán",
+        "to": "v3_week_day_edit",
+        "primary": true
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_week_day_edit",
+    "group": "Ngân sách",
+    "title": "Lập thực đơn một ngày",
+    "description": "Ghi các món dự kiến; đây là kế hoạch, chưa ghi vào nhật ký ăn.",
+    "parent": "v3_week_menu",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "menuDays",
+        "fields": [
+          {
+            "key": "date",
+            "label": "Ngày",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "breakfast",
+            "label": "Bữa sáng",
+            "type": "text",
+            "placeholder": "Bánh cuốn"
+          },
+          {
+            "key": "lunch",
+            "label": "Bữa trưa",
+            "type": "text",
+            "placeholder": "Bún đậu hũ"
+          },
+          {
+            "key": "dinner",
+            "label": "Bữa tối",
+            "type": "text",
+            "placeholder": "Cơm gà"
+          },
+          {
+            "key": "cost",
+            "label": "Dự toán (đ)",
+            "type": "number",
+            "placeholder": "65000",
+            "min": 0,
+            "max": 10000000
+          }
+        ],
+        "submit": "Lưu thực đơn",
+        "to": "v3_week_menu",
+        "mode": "upsert",
+        "unique": "date"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_shopping_list",
+    "group": "Ngân sách",
+    "title": "Danh sách mua sắm",
+    "description": "Tích những món đã mua, xem tổng dự toán.",
+    "parent": "v3_budget_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "Dự toán mua sắm",
+        "items": [
+          {
+            "label": "Tổng dự toán",
+            "key": "shoppingCost",
+            "sample": "85.000 đ"
+          },
+          {
+            "label": "Đã mua",
+            "key": "shoppingDone",
+            "sample": "2/5"
+          }
+        ]
+      },
+      {
+        "kind": "link",
+        "title": "Thêm món cần mua",
+        "subtitle": "Nhập số lượng và giá dự kiến",
+        "to": "v3_shopping_add",
+        "primary": true
+      },
+      {
+        "kind": "records",
+        "title": "Danh sách",
+        "collection": "shopping",
+        "fields": [
+          "name",
+          "amount",
+          "cost"
+        ],
+        "empty": "Chưa có món cần mua.",
+        "check": true,
+        "add": "v3_shopping_add"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_shopping_add",
+    "group": "Ngân sách",
+    "title": "Thêm vào danh sách mua",
+    "description": "Một mặt hàng cùng số lượng và chi phí dự kiến.",
+    "parent": "v3_shopping_list",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "shopping",
+        "fields": [
+          {
+            "key": "name",
+            "label": "Tên mặt hàng",
+            "type": "text",
+            "placeholder": "Ức gà"
+          },
+          {
+            "key": "amount",
+            "label": "Số lượng / đơn vị",
+            "type": "text",
+            "placeholder": "500 g"
+          },
+          {
+            "key": "cost",
+            "label": "Dự toán (đ)",
+            "type": "number",
+            "placeholder": "45000",
+            "min": 0,
+            "max": 10000000
+          }
+        ],
+        "submit": "Thêm mặt hàng",
+        "to": "v3_shopping_list",
+        "mode": "append"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_price_book",
+    "group": "Ngân sách",
+    "title": "Sổ giá thực phẩm",
+    "description": "Giá cá nhân dùng chung với bộ gợi ý thực đơn hiện tại.",
+    "parent": "v3_budget_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "price_book",
+        "title": "Chọn món và sửa giá"
+      },
+      {
+        "kind": "info",
+        "title": "Giá tham khảo",
+        "text": "Giá thực tế có thể thay đổi. Giá cá nhân được lưu trên máy qua cơ chế sẵn có của EcoFit."
+      }
+    ],
+    "implementation": "catalog"
+  },
+  {
+    "key": "v3_purchase_log",
+    "group": "Ngân sách",
+    "title": "Ghi chi tiêu ăn uống",
+    "description": "Lưu chi phí đã chi, tách biệt với dự toán thực đơn.",
+    "parent": "v3_budget_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "purchases",
+        "fields": [
+          {
+            "key": "date",
+            "label": "Ngày",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "name",
+            "label": "Nội dung",
+            "type": "text",
+            "placeholder": "Mua rau và trứng"
+          },
+          {
+            "key": "category",
+            "label": "Loại chi",
+            "type": "choice",
+            "placeholder": "",
+            "options": [
+              "Tự nấu",
+              "Mua ngoài",
+              "Đồ uống",
+              "Khác"
+            ]
+          },
+          {
+            "key": "cost",
+            "label": "Số tiền (đ)",
+            "type": "number",
+            "placeholder": "25000",
+            "min": 1,
+            "max": 10000000
+          }
+        ],
+        "submit": "Ghi chi tiêu",
+        "to": "v3_expense_report",
+        "mode": "append"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_expense_report",
+    "group": "Ngân sách",
+    "title": "Báo cáo chi tiêu",
+    "description": "Tính từ chi phí thực tế bạn ghi trên máy.",
+    "parent": "v3_budget_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "Tổng quan",
+        "items": [
+          {
+            "label": "Hôm nay",
+            "key": "spentToday",
+            "sample": "65.500 đ"
+          },
+          {
+            "label": "7 ngày",
+            "key": "spentWeek",
+            "sample": "320.000 đ"
+          }
+        ]
+      },
+      {
+        "kind": "special",
+        "view": "expense_chart",
+        "title": "Chi phí 7 ngày"
+      },
+      {
+        "kind": "records",
+        "title": "Các khoản đã ghi",
+        "collection": "purchases",
+        "fields": [
+          "date",
+          "name",
+          "category",
+          "cost"
+        ],
+        "empty": "Chưa có khoản chi.",
+        "check": false,
+        "add": "v3_purchase_log"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_pantry",
+    "group": "Quản lý thực phẩm",
+    "title": "Quản lý tủ lạnh",
+    "description": "Kiểm kê thực phẩm đang có và tận dụng nguyên liệu trước khi mua thêm.",
+    "parent": "v3_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "pantry_summary",
+        "title": "Thực phẩm đang có"
+      },
+      {
+        "kind": "link",
+        "title": "Hạn sử dụng",
+        "subtitle": "Kiểm tra những món cần ưu tiên",
+        "to": "v3_expiry",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Nấu từ nguyên liệu có sẵn",
+        "subtitle": "Đối chiếu công thức đã lưu",
+        "to": "v3_pantry_recipes",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Thay thế nguyên liệu",
+        "subtitle": "Tìm phương án cùng nhóm thực phẩm",
+        "to": "v3_substitute",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "So sánh giá thực phẩm",
+        "subtitle": "Quy đổi về giá trên 100 g",
+        "to": "v3_price_compare",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Vi chất dinh dưỡng",
+        "subtitle": "Ghi số liệu trên nhãn thực phẩm",
+        "to": "v3_micronutrients",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Lãng phí thực phẩm",
+        "subtitle": "Ghi khối lượng và chi phí bỏ đi",
+        "to": "v3_waste",
+        "primary": false
+      },
+      {
+        "kind": "form",
+        "collection": "pantry",
+        "fields": [
+          {
+            "key": "name",
+            "label": "Tên thực phẩm",
+            "type": "text",
+            "placeholder": "Ức gà"
+          },
+          {
+            "key": "grams",
+            "label": "Khối lượng còn lại (g)",
+            "type": "number",
+            "placeholder": "300",
+            "min": 0.1,
+            "max": 100000
+          },
+          {
+            "key": "expiry",
+            "label": "Hạn dùng ghi trên nhãn",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "optional": true
+          },
+          {
+            "key": "location",
+            "label": "Nơi bảo quản",
+            "type": "choice",
+            "placeholder": "",
+            "options": [
+              "Ngăn mát",
+              "Ngăn đông",
+              "Nơi khô ráo"
+            ],
+            "default": "Ngăn mát"
+          }
+        ],
+        "submit": "Thêm thực phẩm",
+        "to": "v3_pantry",
+        "mode": "append"
+      },
+      {
+        "kind": "records",
+        "collection": "pantry",
+        "title": "Danh sách thực phẩm",
+        "fields": [
+          "name",
+          "grams",
+          "expiry",
+          "location"
+        ],
+        "empty": "Chưa có thực phẩm.",
+        "check": false
+      },
+      {
+        "kind": "special",
+        "view": "pantry_cloud",
+        "title": "Đồng bộ Firebase"
+      }
+    ],
+    "implementation": "hybrid"
+  },
+  {
+    "key": "v3_micronutrients",
+    "group": "Quản lý thực phẩm",
+    "title": "Vi chất dinh dưỡng",
+    "description": "Ghi theo nhãn hoặc nguồn đã kiểm tra. Không suy đoán hàm lượng còn thiếu.",
+    "parent": "v3_pantry",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "micro_summary",
+        "title": "Vi chất đã ghi hôm nay"
+      },
+      {
+        "kind": "form",
+        "collection": "micros",
+        "fields": [
+          {
+            "key": "date",
+            "label": "Ngày",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "name",
+            "label": "Thực phẩm",
+            "type": "text",
+            "placeholder": "Sữa chua"
+          },
+          {
+            "key": "nutrient",
+            "label": "Vi chất",
+            "type": "choice",
+            "placeholder": "",
+            "options": [
+              "Canxi (mg)",
+              "Sắt (mg)",
+              "Vitamin C (mg)",
+              "Vitamin D (µg)",
+              "Kali (mg)"
+            ],
+            "default": "Canxi (mg)"
+          },
+          {
+            "key": "amount",
+            "label": "Hàm lượng trong khẩu phần",
+            "type": "number",
+            "placeholder": "120",
+            "min": 0,
+            "max": 100000
+          },
+          {
+            "key": "source",
+            "label": "Nguồn số liệu",
+            "type": "text",
+            "placeholder": "Nhãn sản phẩm"
+          }
+        ],
+        "submit": "Lưu vi chất",
+        "to": "v3_micronutrients",
+        "mode": "append"
+      },
+      {
+        "kind": "records",
+        "collection": "micros",
+        "title": "Nhật ký vi chất",
+        "fields": [
+          "name",
+          "date",
+          "nutrient",
+          "amount",
+          "source"
+        ],
+        "empty": "Chưa ghi vi chất.",
+        "check": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_price_compare",
+    "group": "Quản lý thực phẩm",
+    "title": "So sánh giá thực phẩm",
+    "description": "So sánh giá trên cùng 100 g theo quy cách bán đã biết.",
+    "parent": "v3_pantry",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "price_compare",
+        "title": "Chọn hai thực phẩm"
+      },
+      {
+        "kind": "info",
+        "title": "Cơ sở so sánh",
+        "text": "Giá trên 100 g tính theo quy cách bán, không phải giá phần ăn được sau chế biến. Giá tham khảo có thể thay đổi."
+      },
+      {
+        "kind": "link",
+        "title": "So sánh dinh dưỡng",
+        "subtitle": "Xem năng lượng và macro của hai món",
+        "to": "v3_food_compare",
+        "primary": false
+      }
+    ],
+    "implementation": "catalog"
+  },
+  {
+    "key": "v3_substitute",
+    "group": "Quản lý thực phẩm",
+    "title": "Thay thế nguyên liệu",
+    "description": "Tìm nguyên liệu cùng nhóm và trạng thái chế biến, ưu tiên giá thấp hơn nếu có.",
+    "parent": "v3_pantry",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "substitute",
+        "title": "Nguyên liệu cần thay"
+      },
+      {
+        "kind": "info",
+        "title": "Kiểm tra trước khi đổi",
+        "text": "Đây là gợi ý theo danh mục, không bảo đảm tương đương công thức hay an toàn dị ứng. Kiểm tra nhãn và lượng sử dụng."
+      }
+    ],
+    "implementation": "catalog"
+  },
+  {
+    "key": "v3_expiry",
+    "group": "Quản lý thực phẩm",
+    "title": "Theo dõi hạn sử dụng",
+    "description": "Sắp xếp theo ngày ghi trên nhãn, không tự ước tính độ an toàn thực phẩm.",
+    "parent": "v3_pantry",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "expiry",
+        "title": "Hạn dùng của thực phẩm"
+      },
+      {
+        "kind": "link",
+        "title": "Cập nhật tủ lạnh",
+        "subtitle": "Thêm hoặc cập nhật thực phẩm",
+        "to": "v3_pantry",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_pantry_recipes",
+    "group": "Quản lý thực phẩm",
+    "title": "Nấu từ nguyên liệu có sẵn",
+    "description": "Đối chiếu công thức với thực phẩm đủ lượng, đã ghi hạn và chưa qua hạn. Tên nguyên liệu phải khớp.",
+    "parent": "v3_pantry",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "pantry_recipes",
+        "title": "Công thức phù hợp"
+      },
+      {
+        "kind": "link",
+        "title": "Tạo công thức",
+        "subtitle": "Thêm công thức từ kho thực phẩm",
+        "to": "v3_recipe_create",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Quản lý tủ lạnh",
+        "subtitle": "Kiểm tra nguyên liệu còn lại",
+        "to": "v3_pantry",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_waste",
+    "group": "Quản lý thực phẩm",
+    "title": "Lãng phí thực phẩm",
+    "description": "Ghi lại thực phẩm bỏ đi để theo dõi chi phí và điều chỉnh mua sắm.",
+    "parent": "v3_pantry",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "waste_summary",
+        "title": "Lãng phí trong 7 ngày"
+      },
+      {
+        "kind": "form",
+        "collection": "waste",
+        "fields": [
+          {
+            "key": "date",
+            "label": "Ngày",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "name",
+            "label": "Thực phẩm",
+            "type": "text",
+            "placeholder": "Rau xanh"
+          },
+          {
+            "key": "grams",
+            "label": "Khối lượng bỏ đi (g)",
+            "type": "number",
+            "placeholder": "100",
+            "min": 0.1,
+            "max": 100000
+          },
+          {
+            "key": "cost",
+            "label": "Chi phí ước tính (đ)",
+            "type": "number",
+            "placeholder": "5000",
+            "min": 0,
+            "max": 10000000
+          },
+          {
+            "key": "reason",
+            "label": "Lý do",
+            "type": "choice",
+            "placeholder": "",
+            "options": [
+              "Quá hạn",
+              "Hỏng",
+              "Mua quá nhiều",
+              "Khác"
+            ],
+            "default": "Mua quá nhiều"
+          }
+        ],
+        "submit": "Lưu ghi nhận",
+        "to": "v3_waste",
+        "mode": "append"
+      },
+      {
+        "kind": "records",
+        "collection": "waste",
+        "title": "Nhật ký lãng phí",
+        "fields": [
+          "date",
+          "name",
+          "grams",
+          "cost",
+          "reason"
+        ],
+        "empty": "Chưa có ghi nhận.",
+        "check": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_workout_hub",
+    "group": "Tập luyện",
+    "title": "Vận động mỗi ngày",
+    "description": "Theo dõi buổi tập tự chọn, phù hợp khả năng.",
+    "parent": "v3_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "7 ngày gần đây",
+        "items": [
+          {
+            "label": "Buổi đã ghi",
+            "key": "workoutCount",
+            "sample": "3 buổi"
+          },
+          {
+            "label": "Thời lượng",
+            "key": "workoutMinutes",
+            "sample": "90 phút"
+          }
+        ]
+      },
+      {
+        "kind": "link",
+        "title": "Thư viện bài tập",
+        "subtitle": "Đọc hướng dẫn cơ bản",
+        "to": "v3_workout_library",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Kế hoạch tập",
+        "subtitle": "Lưu buổi tập mẫu",
+        "to": "v3_routine_list",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Lịch tập",
+        "subtitle": "Xem các ngày đã lên lịch",
+        "to": "v3_workout_calendar",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Ghi buổi tập",
+        "subtitle": "Thời lượng, hiệp và ghi chú",
+        "to": "v3_workout_log",
+        "primary": true
+      },
+      {
+        "kind": "link",
+        "title": "Đồng hồ nghỉ",
+        "subtitle": "Bấm giờ giữa các hiệp",
+        "to": "v3_workout_timer",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Nhật ký tập",
+        "subtitle": "Xem buổi đã ghi",
+        "to": "v3_workout_history",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Thống kê vận động",
+        "subtitle": "Tổng thời lượng và tần suất",
+        "to": "v3_workout_report",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_workout_library",
+    "group": "Tập luyện",
+    "title": "Thư viện bài tập",
+    "description": "Danh sách bài tập cơ bản và cách thực hiện.",
+    "parent": "v3_workout_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "exercise_library",
+        "title": "Chọn động tác"
+      },
+      {
+        "kind": "info",
+        "title": "An toàn khi tập",
+        "text": "Chọn mức vận động phù hợp. Dừng nếu đau, chóng mặt hoặc khó chịu."
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_exercise_detail",
+    "group": "Tập luyện",
+    "title": "Hướng dẫn động tác",
+    "description": "Xem kỹ thuật cơ bản trước khi tập.",
+    "parent": "v3_workout_library",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "exercise_detail",
+        "title": "Động tác đã chọn"
+      },
+      {
+        "kind": "link",
+        "title": "Lên kế hoạch tập",
+        "subtitle": "Thêm vào buổi tập của bạn",
+        "to": "v3_routine_create",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Ghi buổi tập",
+        "subtitle": "Lưu số phút thực tế",
+        "to": "v3_workout_log",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_routine_list",
+    "group": "Tập luyện",
+    "title": "Kế hoạch tập luyện",
+    "description": "Các buổi tập bạn tự lên lịch.",
+    "parent": "v3_workout_hub",
+    "blocks": [
+      {
+        "kind": "link",
+        "title": "Tạo buổi tập",
+        "subtitle": "Chọn ngày và nội dung",
+        "to": "v3_routine_create",
+        "primary": true
+      },
+      {
+        "kind": "records",
+        "title": "Buổi tập dự kiến",
+        "collection": "routines",
+        "fields": [
+          "date",
+          "name",
+          "minutes",
+          "exercises"
+        ],
+        "empty": "Chưa có kế hoạch.",
+        "check": false,
+        "add": "v3_routine_create"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_routine_create",
+    "group": "Tập luyện",
+    "title": "Tạo buổi tập dự kiến",
+    "description": "Lên lịch theo thời gian và mục tiêu của bạn.",
+    "parent": "v3_routine_list",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "routines",
+        "fields": [
+          {
+            "key": "date",
+            "label": "Ngày",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "name",
+            "label": "Tên buổi tập",
+            "type": "text",
+            "placeholder": "Tập toàn thân"
+          },
+          {
+            "key": "exercises",
+            "label": "Các bài tập",
+            "type": "long",
+            "placeholder": "Ví dụ: đi bộ, squat..."
+          },
+          {
+            "key": "minutes",
+            "label": "Thời lượng dự kiến (phút)",
+            "type": "number",
+            "placeholder": "30",
+            "min": 1,
+            "max": 600
+          }
+        ],
+        "submit": "Lưu buổi tập",
+        "to": "v3_routine_list",
+        "mode": "append"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_workout_calendar",
+    "group": "Tập luyện",
+    "title": "Lịch vận động",
+    "description": "Xem kế hoạch và buổi đã ghi trong 7 ngày.",
+    "parent": "v3_workout_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "workout_calendar",
+        "title": "Lịch 7 ngày"
+      },
+      {
+        "kind": "link",
+        "title": "Lên lịch mới",
+        "subtitle": "Tạo buổi tập dự kiến",
+        "to": "v3_routine_create",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_workout_log",
+    "group": "Tập luyện",
+    "title": "Ghi buổi tập",
+    "description": "Nhập những gì bạn đã thực hiện, không tự ước tính kcal đốt.",
+    "parent": "v3_workout_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "workouts",
+        "fields": [
+          {
+            "key": "date",
+            "label": "Ngày",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "name",
+            "label": "Tên buổi tập",
+            "type": "text",
+            "placeholder": "Đi bộ"
+          },
+          {
+            "key": "minutes",
+            "label": "Số phút",
+            "type": "number",
+            "placeholder": "30",
+            "min": 1,
+            "max": 600
+          },
+          {
+            "key": "sets",
+            "label": "Số hiệp (nếu có)",
+            "type": "number",
+            "placeholder": "0",
+            "min": 0,
+            "max": 100,
+            "default": "0"
+          },
+          {
+            "key": "reps",
+            "label": "Số lần lặp mỗi hiệp",
+            "type": "number",
+            "placeholder": "0",
+            "min": 0,
+            "max": 1000,
+            "default": "0"
+          },
+          {
+            "key": "note",
+            "label": "Ghi chú",
+            "type": "long",
+            "placeholder": "Cảm nhận khi tập",
+            "optional": true
+          }
+        ],
+        "submit": "Lưu buổi tập",
+        "to": "v3_workout_history",
+        "mode": "append"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_workout_timer",
+    "group": "Tập luyện",
+    "title": "Đồng hồ nghỉ giữa hiệp",
+    "description": "Đặt số giây nghỉ rồi bắt đầu hoặc tạm dừng.",
+    "parent": "v3_workout_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "timer",
+        "title": "Thời gian còn lại"
+      },
+      {
+        "kind": "link",
+        "title": "Ghi buổi tập",
+        "subtitle": "Lưu buổi tập khi kết thúc",
+        "to": "v3_workout_log",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_workout_history",
+    "group": "Tập luyện",
+    "title": "Nhật ký vận động",
+    "description": "Các buổi tập đã tự ghi trên thiết bị.",
+    "parent": "v3_workout_hub",
+    "blocks": [
+      {
+        "kind": "records",
+        "title": "Lịch sử tập",
+        "collection": "workouts",
+        "fields": [
+          "date",
+          "name",
+          "minutes",
+          "sets",
+          "reps",
+          "note"
+        ],
+        "empty": "Chưa ghi buổi tập.",
+        "check": false,
+        "add": "v3_workout_log"
+      },
+      {
+        "kind": "link",
+        "title": "Thống kê",
+        "subtitle": "Xem báo cáo thời lượng",
+        "to": "v3_workout_report",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_workout_report",
+    "group": "Tập luyện",
+    "title": "Thống kê tập luyện",
+    "description": "Tổng hợp số phút và số buổi trong nhật ký 7 ngày.",
+    "parent": "v3_workout_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "7 ngày",
+        "items": [
+          {
+            "label": "Buổi tập",
+            "key": "workoutCount",
+            "sample": "3 buổi"
+          },
+          {
+            "label": "Tổng phút",
+            "key": "workoutMinutes",
+            "sample": "90 phút"
+          }
+        ]
+      },
+      {
+        "kind": "special",
+        "view": "workout_chart",
+        "title": "Phút vận động mỗi ngày"
+      },
+      {
+        "kind": "link",
+        "title": "Xem nhật ký",
+        "subtitle": "Kiểm tra các bản ghi",
+        "to": "v3_workout_history",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_water_hub",
+    "group": "Nước uống",
+    "title": "Nhật ký nước uống",
+    "description": "Xem lượng nước thực tế từ nhật ký EcoFit.",
+    "parent": "v3_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "Hôm nay",
+        "items": [
+          {
+            "label": "Đã uống",
+            "key": "water",
+            "sample": "750 ml"
+          },
+          {
+            "label": "Mục tiêu cá nhân",
+            "key": "waterGoal",
+            "sample": "2.000 ml"
+          }
+        ]
+      },
+      {
+        "kind": "special",
+        "view": "water_progress",
+        "title": "Tiến độ uống nước"
+      },
+      {
+        "kind": "link",
+        "title": "Ghi lượng nước",
+        "subtitle": "Thêm một lần uống",
+        "to": "v3_water_add",
+        "primary": true
+      },
+      {
+        "kind": "link",
+        "title": "Lịch sử uống nước",
+        "subtitle": "Xem từng lần uống và các ngày khác",
+        "to": "v3_water_history",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Mục tiêu uống nước",
+        "subtitle": "Đặt mục tiêu riêng cho bạn",
+        "to": "v3_water_goal",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Lịch uống nước",
+        "subtitle": "Lưu khung giờ dự kiến",
+        "to": "v3_water_schedule",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Báo cáo uống nước",
+        "subtitle": "Xem tổng 7 ngày",
+        "to": "v3_water_report",
+        "primary": false
+      }
+    ],
+    "implementation": "hybrid"
+  },
+  {
+    "key": "v3_water_add",
+    "group": "Nước uống",
+    "title": "Thêm lượng nước",
+    "description": "Lượng nước sẽ được ghi vào nhật ký Firebase hiện có.",
+    "parent": "v3_water_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "water_add",
+        "title": "Lượng nước (ml)"
+      }
+    ],
+    "implementation": "firebase"
+  },
+  {
+    "key": "v3_water_history",
+    "group": "Nước uống",
+    "title": "Lịch sử uống nước",
+    "description": "Chọn một ngày để xem từng lần uống.",
+    "parent": "v3_water_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "water_history",
+        "title": "Ngày và bản ghi"
+      }
+    ],
+    "implementation": "firebase"
+  },
+  {
+    "key": "v3_water_goal",
+    "group": "Nước uống",
+    "title": "Mục tiêu nước uống",
+    "description": "Đặt lượng nước mong muốn. Mục tiêu không phải chỉ định y tế.",
+    "parent": "v3_water_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "waterGoal",
+        "fields": [
+          {
+            "key": "ml",
+            "label": "Mục tiêu cá nhân (ml/ngày)",
+            "type": "number",
+            "placeholder": "2000",
+            "min": 1,
+            "max": 10000
+          }
+        ],
+        "submit": "Lưu mục tiêu",
+        "to": "v3_water_hub",
+        "mode": "setting"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_water_schedule",
+    "group": "Nước uống",
+    "title": "Khung giờ uống nước",
+    "description": "Lưu lịch tham khảo; chưa bật thông báo hệ thống.",
+    "parent": "v3_water_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "waterSchedule",
+        "fields": [
+          {
+            "key": "time",
+            "label": "Giờ",
+            "type": "time",
+            "placeholder": "08:00"
+          },
+          {
+            "key": "ml",
+            "label": "Lượng dự kiến (ml)",
+            "type": "number",
+            "placeholder": "250",
+            "min": 1,
+            "max": 5000
+          }
+        ],
+        "submit": "Lưu khung giờ",
+        "to": "v3_water_schedule",
+        "mode": "append"
+      },
+      {
+        "kind": "records",
+        "title": "Khung giờ đã lưu",
+        "collection": "waterSchedule",
+        "fields": [
+          "time",
+          "ml"
+        ],
+        "empty": "Chưa có khung giờ.",
+        "check": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_water_report",
+    "group": "Nước uống",
+    "title": "Báo cáo nước uống",
+    "description": "Tổng hợp từ bản ghi Firebase 7 ngày gần nhất.",
+    "parent": "v3_water_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "water_report",
+        "title": "Lượng nước theo ngày"
+      },
+      {
+        "kind": "link",
+        "title": "Xem từng ngày",
+        "subtitle": "Mở lịch sử nước uống",
+        "to": "v3_water_history",
+        "primary": false
+      }
+    ],
+    "implementation": "firebase"
+  },
+  {
+    "key": "v3_sleep_hub",
+    "group": "Giấc ngủ",
+    "title": "Giấc ngủ của bạn",
+    "description": "Theo dõi giờ ngủ tự ghi, không đo chất lượng bằng cảm biến.",
+    "parent": "v3_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "Gần nhất",
+        "items": [
+          {
+            "label": "Thời lượng",
+            "key": "sleepLast",
+            "sample": "7 giờ 30 phút"
+          },
+          {
+            "label": "Mục tiêu",
+            "key": "sleepGoal",
+            "sample": "8 giờ"
+          }
+        ]
+      },
+      {
+        "kind": "link",
+        "title": "Ghi giấc ngủ",
+        "subtitle": "Giờ đi ngủ và thức dậy",
+        "to": "v3_sleep_log",
+        "primary": true
+      },
+      {
+        "kind": "link",
+        "title": "Lịch sử giấc ngủ",
+        "subtitle": "Danh sách những đêm đã ghi",
+        "to": "v3_sleep_history",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Mục tiêu giấc ngủ",
+        "subtitle": "Đặt thời lượng mong muốn",
+        "to": "v3_sleep_goal",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Báo cáo giấc ngủ",
+        "subtitle": "Thời lượng trung bình 7 ngày",
+        "to": "v3_sleep_report",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Thói quen trước khi ngủ",
+        "subtitle": "Danh sách việc cần làm",
+        "to": "v3_sleep_routine",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Nhật ký cảm nhận",
+        "subtitle": "Ghi chú về giấc ngủ",
+        "to": "v3_sleep_note",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_sleep_log",
+    "group": "Giấc ngủ",
+    "title": "Ghi giấc ngủ",
+    "description": "Ngày ghi là ngày thức dậy. Thời lượng tính qua nửa đêm khi cần.",
+    "parent": "v3_sleep_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "sleep",
+        "fields": [
+          {
+            "key": "date",
+            "label": "Ngày thức dậy",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "bed",
+            "label": "Giờ đi ngủ",
+            "type": "time",
+            "placeholder": "23:00"
+          },
+          {
+            "key": "wake",
+            "label": "Giờ thức dậy",
+            "type": "time",
+            "placeholder": "06:30"
+          },
+          {
+            "key": "quality",
+            "label": "Cảm nhận",
+            "type": "choice",
+            "placeholder": "",
+            "options": [
+              "Tốt",
+              "Bình thường",
+              "Không thoải mái"
+            ]
+          }
+        ],
+        "submit": "Lưu giấc ngủ",
+        "to": "v3_sleep_history",
+        "mode": "upsert",
+        "unique": "date",
+        "derive": "sleep"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_sleep_history",
+    "group": "Giấc ngủ",
+    "title": "Lịch sử giấc ngủ",
+    "description": "Dữ liệu tự ghi, có thể xóa và ghi lại khi nhầm.",
+    "parent": "v3_sleep_hub",
+    "blocks": [
+      {
+        "kind": "records",
+        "title": "Các đêm đã ghi",
+        "collection": "sleep",
+        "fields": [
+          "date",
+          "bed",
+          "wake",
+          "duration",
+          "quality"
+        ],
+        "empty": "Chưa có dữ liệu giấc ngủ.",
+        "check": false,
+        "add": "v3_sleep_log"
+      },
+      {
+        "kind": "link",
+        "title": "Xem báo cáo",
+        "subtitle": "Thời lượng trung bình",
+        "to": "v3_sleep_report",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_sleep_goal",
+    "group": "Giấc ngủ",
+    "title": "Mục tiêu giấc ngủ",
+    "description": "Đặt thời lượng và giờ ngủ mong muốn của riêng bạn.",
+    "parent": "v3_sleep_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "sleepGoal",
+        "fields": [
+          {
+            "key": "hours",
+            "label": "Số giờ mong muốn",
+            "type": "number",
+            "placeholder": "8",
+            "min": 1,
+            "max": 24
+          },
+          {
+            "key": "bed",
+            "label": "Giờ đi ngủ mục tiêu",
+            "type": "time",
+            "placeholder": "22:30"
+          }
+        ],
+        "submit": "Lưu mục tiêu",
+        "to": "v3_sleep_hub",
+        "mode": "setting"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_sleep_report",
+    "group": "Giấc ngủ",
+    "title": "Báo cáo giấc ngủ",
+    "description": "Chỉ tính các ngày đã ghi, không suy đoán ngày thiếu.",
+    "parent": "v3_sleep_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "7 ngày",
+        "items": [
+          {
+            "label": "Trung bình",
+            "key": "sleepAverage",
+            "sample": "7 giờ 15 phút"
+          },
+          {
+            "label": "Ngày đã ghi",
+            "key": "sleepCount",
+            "sample": "4 ngày"
+          }
+        ]
+      },
+      {
+        "kind": "special",
+        "view": "sleep_chart",
+        "title": "Thời lượng từng đêm"
+      },
+      {
+        "kind": "link",
+        "title": "Kiểm tra lịch sử",
+        "subtitle": "Xem các đêm đã lưu",
+        "to": "v3_sleep_history",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_sleep_routine",
+    "group": "Giấc ngủ",
+    "title": "Thói quen trước khi ngủ",
+    "description": "Tự tạo danh sách việc muốn làm trước khi ngủ.",
+    "parent": "v3_sleep_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "sleepRoutine",
+        "fields": [
+          {
+            "key": "name",
+            "label": "Tên thói quen",
+            "type": "text",
+            "placeholder": "Chuẩn bị phòng ngủ"
+          }
+        ],
+        "submit": "Thêm thói quen",
+        "to": "v3_sleep_routine",
+        "mode": "append"
+      },
+      {
+        "kind": "records",
+        "title": "Danh sách",
+        "collection": "sleepRoutine",
+        "fields": [
+          "name"
+        ],
+        "empty": "Chưa có thói quen.",
+        "check": true
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_sleep_note",
+    "group": "Giấc ngủ",
+    "title": "Nhật ký cảm nhận giấc ngủ",
+    "description": "Ghi lại yếu tố có thể ảnh hưởng giấc ngủ.",
+    "parent": "v3_sleep_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "sleepNotes",
+        "fields": [
+          {
+            "key": "date",
+            "label": "Ngày",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "note",
+            "label": "Cảm nhận",
+            "type": "long",
+            "placeholder": "Ví dụ: thức dậy giữa đêm..."
+          }
+        ],
+        "submit": "Lưu ghi chú",
+        "to": "v3_sleep_note",
+        "mode": "append"
+      },
+      {
+        "kind": "records",
+        "title": "Ghi chú",
+        "collection": "sleepNotes",
+        "fields": [
+          "date",
+          "note"
+        ],
+        "empty": "Chưa có ghi chú.",
+        "check": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_report_hub",
+    "group": "Báo cáo",
+    "title": "Báo cáo sức khỏe",
+    "description": "Đọc số liệu đã ghi và mục tiêu hồ sơ.",
+    "parent": "v3_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "Hôm nay",
+        "items": [
+          {
+            "label": "Năng lượng",
+            "key": "kcal",
+            "sample": "404 kcal"
+          },
+          {
+            "label": "Cân nặng gần nhất",
+            "key": "weight",
+            "sample": "85 kg"
+          }
+        ]
+      },
+      {
+        "kind": "link",
+        "title": "Năng lượng theo ngày",
+        "subtitle": "So sánh nhật ký và mục tiêu",
+        "to": "v3_report_nutrition",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Phân tích macro",
+        "subtitle": "Carbs, fat và protein",
+        "to": "v3_report_macros",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "BMI và hồ sơ",
+        "subtitle": "Chỉ số từ lần đo gần nhất",
+        "to": "v3_report_bmi",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Xu hướng cân nặng",
+        "subtitle": "Thay đổi và phạm vi thời gian",
+        "to": "v3_report_weight",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Số đo cơ thể",
+        "subtitle": "Vòng eo, hông và ngực tự ghi",
+        "to": "v3_body_measurements",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Ghi chú tiến độ",
+        "subtitle": "Nhận xét theo ngày",
+        "to": "v3_measurement_notes",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Tổng hợp tuần",
+        "subtitle": "Các nhóm dữ liệu đã ghi",
+        "to": "v3_report_summary",
+        "primary": false
+      }
+    ],
+    "implementation": "hybrid"
+  },
+  {
+    "key": "v3_report_nutrition",
+    "group": "Báo cáo",
+    "title": "Năng lượng theo ngày",
+    "description": "Đối chiếu số kcal đã lưu với mục tiêu cá nhân.",
+    "parent": "v3_report_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "energy_report",
+        "title": "Nhật ký hôm nay"
+      },
+      {
+        "kind": "link",
+        "title": "Mở nhật ký",
+        "subtitle": "Xem các món đã ghi",
+        "to": "diary_saved",
+        "primary": false
+      }
+    ],
+    "implementation": "firebase_read"
+  },
+  {
+    "key": "v3_report_macros",
+    "group": "Báo cáo",
+    "title": "Phân tích macro",
+    "description": "So sánh lượng C/P/F hôm nay với mục tiêu hồ sơ.",
+    "parent": "v3_report_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "macro_report",
+        "title": "Macro hôm nay"
+      },
+      {
+        "kind": "info",
+        "title": "Giới hạn",
+        "text": "Dinh dưỡng tính từ khẩu phần đã lưu. Không phải chẩn đoán hay khuyến nghị điều trị."
+      }
+    ],
+    "implementation": "firebase_read"
+  },
+  {
+    "key": "v3_report_bmi",
+    "group": "Báo cáo",
+    "title": "BMI từ hồ sơ",
+    "description": "Tính chỉ số khối cơ thể từ cân nặng và chiều cao hợp lệ.",
+    "parent": "v3_report_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "bmi",
+        "title": "BMI và dữ liệu dùng để tính"
+      },
+      {
+        "kind": "info",
+        "title": "Cách hiểu",
+        "text": "BMI là chỉ số sàng lọc, không thể hiện đầy đủ thành phần cơ thể hay tình trạng sức khỏe."
+      },
+      {
+        "kind": "link",
+        "title": "Hồ sơ và mục tiêu",
+        "subtitle": "Cập nhật chiều cao, cân nặng",
+        "to": "body",
+        "primary": false
+      }
+    ],
+    "implementation": "firebase_read"
+  },
+  {
+    "key": "v3_report_weight",
+    "group": "Báo cáo",
+    "title": "Phân tích thay đổi cân nặng",
+    "description": "Thống kê min, max và thay đổi từ các lần đo đã lưu.",
+    "parent": "v3_report_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "weight_report",
+        "title": "Khoảng thời gian 7 / 30 / 90 ngày"
+      },
+      {
+        "kind": "link",
+        "title": "Lịch sử cân nặng",
+        "subtitle": "Mở dữ liệu chi tiết trong app",
+        "to": "progress_history",
+        "primary": false
+      }
+    ],
+    "implementation": "firebase_read"
+  },
+  {
+    "key": "v3_body_measurements",
+    "group": "Báo cáo",
+    "title": "Số đo cơ thể mở rộng",
+    "description": "Lưu các số đo tự nhập trên máy, tách biệt với hồ sơ cân nặng Firebase.",
+    "parent": "v3_report_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "bodyMeasurements",
+        "fields": [
+          {
+            "key": "date",
+            "label": "Ngày",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "waist",
+            "label": "Vòng eo (cm)",
+            "type": "number",
+            "placeholder": "80",
+            "min": 20,
+            "max": 300,
+            "optional": true
+          },
+          {
+            "key": "hip",
+            "label": "Vòng hông (cm)",
+            "type": "number",
+            "placeholder": "95",
+            "min": 20,
+            "max": 300,
+            "optional": true
+          },
+          {
+            "key": "chest",
+            "label": "Vòng ngực (cm)",
+            "type": "number",
+            "placeholder": "90",
+            "min": 20,
+            "max": 300,
+            "optional": true
+          }
+        ],
+        "submit": "Lưu số đo",
+        "to": "v3_body_measurements",
+        "mode": "upsert",
+        "unique": "date",
+        "derive": "measurements"
+      },
+      {
+        "kind": "records",
+        "title": "Số đo đã ghi",
+        "collection": "bodyMeasurements",
+        "fields": [
+          "date",
+          "waist",
+          "hip",
+          "chest"
+        ],
+        "empty": "Chưa có số đo.",
+        "check": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_measurement_notes",
+    "group": "Báo cáo",
+    "title": "Ghi chú tiến độ",
+    "description": "Ghi lại thay đổi thói quen hoặc cảm nhận của bạn.",
+    "parent": "v3_report_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "progressNotes",
+        "fields": [
+          {
+            "key": "date",
+            "label": "Ngày",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "note",
+            "label": "Ghi chú",
+            "type": "long",
+            "placeholder": "Điều muốn theo dõi..."
+          }
+        ],
+        "submit": "Lưu ghi chú",
+        "to": "v3_measurement_notes",
+        "mode": "append"
+      },
+      {
+        "kind": "records",
+        "title": "Ghi chú đã lưu",
+        "collection": "progressNotes",
+        "fields": [
+          "date",
+          "note"
+        ],
+        "empty": "Chưa có ghi chú.",
+        "check": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_report_summary",
+    "group": "Báo cáo",
+    "title": "Tổng hợp 7 ngày",
+    "description": "Tổng hợp các dữ liệu sẵn có, phân biệt nhật ký hôm nay và tổng tuần.",
+    "parent": "v3_report_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "Hôm nay",
+        "items": [
+          {
+            "label": "Năng lượng",
+            "key": "kcal",
+            "sample": "404 kcal"
+          },
+          {
+            "label": "Nước",
+            "key": "water",
+            "sample": "750 ml"
+          }
+        ]
+      },
+      {
+        "kind": "metric",
+        "title": "7 ngày đã ghi trên máy",
+        "items": [
+          {
+            "label": "Tập luyện",
+            "key": "workoutMinutes",
+            "sample": "90 phút"
+          },
+          {
+            "label": "Ngủ trung bình",
+            "key": "sleepAverage",
+            "sample": "7 giờ 15 phút"
+          },
+          {
+            "label": "Chi ăn uống",
+            "key": "spentWeek",
+            "sample": "320.000 đ"
+          }
+        ]
+      },
+      {
+        "kind": "link",
+        "title": "Xem dinh dưỡng hôm nay",
+        "subtitle": "Số kcal và mục tiêu",
+        "to": "v3_report_nutrition",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Thống kê tập luyện",
+        "subtitle": "Tổng số phút",
+        "to": "v3_workout_report",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Báo cáo giấc ngủ",
+        "subtitle": "Dữ liệu tự ghi",
+        "to": "v3_sleep_report",
+        "primary": false
+      }
+    ],
+    "implementation": "hybrid"
+  },
+  {
+    "key": "v3_challenge_hub",
+    "group": "Thói quen",
+    "title": "Thói quen nhỏ mỗi ngày",
+    "description": "Theo dõi mục tiêu do bạn chọn; không cần cạnh tranh.",
+    "parent": "v3_hub",
+    "blocks": [
+      {
+        "kind": "metric",
+        "title": "Hành trình",
+        "items": [
+          {
+            "label": "Thói quen đang theo",
+            "key": "habitCount",
+            "sample": "2"
+          },
+          {
+            "label": "Ngày hoàn thành",
+            "key": "habitChecks",
+            "sample": "5"
+          }
+        ]
+      },
+      {
+        "kind": "link",
+        "title": "Khám phá thử thách",
+        "subtitle": "Chọn thói quen phù hợp",
+        "to": "v3_challenge_catalog",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Check-in hôm nay",
+        "subtitle": "Đánh dấu thói quen đã làm",
+        "to": "v3_challenge_checkin",
+        "primary": true
+      },
+      {
+        "kind": "link",
+        "title": "Lịch duy trì",
+        "subtitle": "Xem 7 ngày gần nhất",
+        "to": "v3_challenge_calendar",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Thành tích cá nhân",
+        "subtitle": "Mốc từ nhật ký check-in",
+        "to": "v3_challenge_achievements",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Tạo thói quen riêng",
+        "subtitle": "Chọn tên và số ngày",
+        "to": "v3_habit_builder",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_challenge_catalog",
+    "group": "Thói quen",
+    "title": "Khám phá thử thách",
+    "description": "Một số mẫu thói quen tự nguyện, không gắn với giảm cân cấp tốc.",
+    "parent": "v3_challenge_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "challenge_catalog",
+        "title": "Chọn thử thách"
+      },
+      {
+        "kind": "link",
+        "title": "Tự tạo thói quen",
+        "subtitle": "Đặt mục tiêu riêng",
+        "to": "v3_habit_builder",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_challenge_detail",
+    "group": "Thói quen",
+    "title": "Chi tiết thử thách",
+    "description": "Hiểu mục tiêu và cách đánh dấu hoàn thành.",
+    "parent": "v3_challenge_catalog",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "challenge_detail",
+        "title": "Thử thách đã chọn"
+      },
+      {
+        "kind": "link",
+        "title": "Đăng ký thử thách",
+        "subtitle": "Chọn ngày bắt đầu và số ngày",
+        "to": "v3_challenge_enroll",
+        "primary": true
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_challenge_enroll",
+    "group": "Thói quen",
+    "title": "Thiết lập thử thách",
+    "description": "Chọn lịch phù hợp trước khi tham gia.",
+    "parent": "v3_challenge_detail",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "challenge_enroll",
+        "title": "Lịch thực hiện"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_challenge_checkin",
+    "group": "Thói quen",
+    "title": "Check-in thói quen",
+    "description": "Đánh dấu việc đã hoàn thành hôm nay. Có thể bỏ dấu nếu nhập nhầm.",
+    "parent": "v3_challenge_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "habit_checkin",
+        "title": "Thói quen hôm nay"
+      },
+      {
+        "kind": "link",
+        "title": "Thêm thói quen",
+        "subtitle": "Chọn mẫu hoặc tạo riêng",
+        "to": "v3_challenge_catalog",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_challenge_calendar",
+    "group": "Thói quen",
+    "title": "Lịch duy trì thói quen",
+    "description": "Xem kết quả check-in theo 7 ngày, không tính ngày chưa ghi là thất bại.",
+    "parent": "v3_challenge_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "habit_calendar",
+        "title": "7 ngày gần nhất"
+      },
+      {
+        "kind": "link",
+        "title": "Check-in",
+        "subtitle": "Cập nhật hôm nay",
+        "to": "v3_challenge_checkin",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_challenge_achievements",
+    "group": "Thói quen",
+    "title": "Thành tích cá nhân",
+    "description": "Các mốc 1, 3, 7 và 14 lần hoàn thành từ dữ liệu thực tế.",
+    "parent": "v3_challenge_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "achievements",
+        "title": "Mốc đã đạt"
+      },
+      {
+        "kind": "link",
+        "title": "Tiếp tục check-in",
+        "subtitle": "Duy trì thói quen bạn đã chọn",
+        "to": "v3_challenge_checkin",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_habit_builder",
+    "group": "Thói quen",
+    "title": "Tạo thói quen riêng",
+    "description": "Đặt mục tiêu nhỏ, có thể hoàn thành theo ngày.",
+    "parent": "v3_challenge_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "habits",
+        "fields": [
+          {
+            "key": "name",
+            "label": "Tên thói quen",
+            "type": "text",
+            "placeholder": "Đi bộ nhẹ"
+          },
+          {
+            "key": "start",
+            "label": "Ngày bắt đầu",
+            "type": "date",
+            "placeholder": "YYYY-MM-DD",
+            "default": "@today"
+          },
+          {
+            "key": "days",
+            "label": "Số ngày thực hiện",
+            "type": "number",
+            "placeholder": "7",
+            "min": 1,
+            "max": 90
+          }
+        ],
+        "submit": "Tạo thói quen",
+        "to": "v3_challenge_checkin",
+        "mode": "append",
+        "derive": "habit"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_account_hub",
+    "group": "Tài khoản",
+    "title": "Tài khoản và dữ liệu",
+    "description": "Quản lý thiết lập mở rộng của EcoFit.",
+    "parent": "v3_hub",
+    "blocks": [
+      {
+        "kind": "link",
+        "title": "Hồ sơ và mục tiêu",
+        "subtitle": "Thông tin sức khỏe hiện tại",
+        "to": "body",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Giao diện ứng dụng",
+        "subtitle": "Thiết lập sáng / tối hiện tại",
+        "to": "settings",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Sở thích cá nhân",
+        "subtitle": "Ghi chú khẩu vị và hạn chế",
+        "to": "v3_account_preferences",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Bảo mật tài khoản",
+        "subtitle": "Đổi mật khẩu qua email",
+        "to": "v3_account_security",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Tùy chọn nhắc nhở",
+        "subtitle": "Lưu lựa chọn trên máy",
+        "to": "v3_account_notifications",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Quyền riêng tư",
+        "subtitle": "Dữ liệu và quyền sử dụng",
+        "to": "v3_account_privacy",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Xuất dữ liệu mở rộng",
+        "subtitle": "Chia sẻ dữ liệu tự ghi",
+        "to": "v3_account_export",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Ghi nhận góp ý",
+        "subtitle": "Lưu ý kiến trên thiết bị",
+        "to": "v3_account_feedback",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Trợ giúp",
+        "subtitle": "Câu hỏi thường gặp",
+        "to": "v3_account_help",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Về EcoFit",
+        "subtitle": "Phiên bản và nguồn dữ liệu",
+        "to": "v3_account_about",
+        "primary": false
+      }
+    ],
+    "implementation": "hybrid"
+  },
+  {
+    "key": "v3_account_preferences",
+    "group": "Tài khoản",
+    "title": "Sở thích cá nhân",
+    "description": "Ghi chú tự do để tham khảo khi chọn món, chưa áp dụng vào thuật toán.",
+    "parent": "v3_account_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "preferences",
+        "fields": [
+          {
+            "key": "likes",
+            "label": "Món yêu thích",
+            "type": "long",
+            "placeholder": "Món bạn thường chọn",
+            "optional": true
+          },
+          {
+            "key": "avoid",
+            "label": "Thực phẩm muốn tránh",
+            "type": "long",
+            "placeholder": "Ví dụ: quá cay",
+            "optional": true
+          },
+          {
+            "key": "note",
+            "label": "Ghi chú khác",
+            "type": "long",
+            "placeholder": "",
+            "optional": true
+          }
+        ],
+        "submit": "Lưu sở thích",
+        "to": "v3_account_hub",
+        "mode": "setting"
+      },
+      {
+        "kind": "link",
+        "title": "Dị ứng trong hồ sơ",
+        "subtitle": "Cập nhật hạn chế thực phẩm được dùng khi gợi ý",
+        "to": "allergies",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_account_security",
+    "group": "Tài khoản",
+    "title": "Bảo mật tài khoản",
+    "description": "Dùng quy trình khôi phục mật khẩu Firebase hiện tại.",
+    "parent": "v3_account_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "security",
+        "title": "Email đã xác minh"
+      },
+      {
+        "kind": "info",
+        "title": "Không lưu mật khẩu",
+        "text": "Mật khẩu không được lưu trong dữ liệu mở rộng; chỉ Firebase xử lý xác thực."
+      }
+    ],
+    "implementation": "firebase"
+  },
+  {
+    "key": "v3_account_notifications",
+    "group": "Tài khoản",
+    "title": "Tùy chọn nhắc nhở",
+    "description": "Lưu các khung giờ mong muốn. Chưa có thông báo đẩy hoặc hẹn giờ hệ điều hành.",
+    "parent": "v3_account_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "reminderPrefs",
+        "fields": [
+          {
+            "key": "water",
+            "label": "Nhắc nước",
+            "type": "choice",
+            "placeholder": "",
+            "options": [
+              "Bật tùy chọn",
+              "Tắt tùy chọn"
+            ]
+          },
+          {
+            "key": "sleep",
+            "label": "Nhắc ngủ",
+            "type": "choice",
+            "placeholder": "",
+            "options": [
+              "Bật tùy chọn",
+              "Tắt tùy chọn"
+            ]
+          },
+          {
+            "key": "workout",
+            "label": "Nhắc tập",
+            "type": "choice",
+            "placeholder": "",
+            "options": [
+              "Bật tùy chọn",
+              "Tắt tùy chọn"
+            ]
+          },
+          {
+            "key": "time",
+            "label": "Giờ tham khảo",
+            "type": "time",
+            "placeholder": "20:00"
+          }
+        ],
+        "submit": "Lưu tùy chọn",
+        "to": "v3_account_hub",
+        "mode": "setting"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_account_privacy",
+    "group": "Tài khoản",
+    "title": "Quyền riêng tư dữ liệu",
+    "description": "Phân biệt dữ liệu Firebase và dữ liệu mở rộng trên máy.",
+    "parent": "v3_account_hub",
+    "blocks": [
+      {
+        "kind": "info",
+        "title": "Firebase",
+        "text": "Hồ sơ, nhật ký ăn uống, uống nước và cân nặng dùng cơ chế hiện tại của dự án."
+      },
+      {
+        "kind": "info",
+        "title": "Trên thiết bị",
+        "text": "Món tự nhập, công thức, kế hoạch, giấc ngủ, tập luyện và thói quen mở rộng được lưu theo UID; chưa đồng bộ thiết bị khác."
+      },
+      {
+        "kind": "link",
+        "title": "Xuất dữ liệu tự ghi",
+        "subtitle": "Tự quyết định nơi chia sẻ",
+        "to": "v3_account_export",
+        "primary": false
+      },
+      {
+        "kind": "special",
+        "view": "privacy",
+        "title": "Xóa dữ liệu mở rộng"
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_account_export",
+    "group": "Tài khoản",
+    "title": "Xuất dữ liệu mở rộng",
+    "description": "Xuất JSON của dữ liệu mở rộng trên thiết bị.",
+    "parent": "v3_account_hub",
+    "blocks": [
+      {
+        "kind": "special",
+        "view": "export",
+        "title": "Xem dữ liệu sẽ chia sẻ"
+      },
+      {
+        "kind": "info",
+        "title": "Phạm vi",
+        "text": "Không xuất mật khẩu, token, ảnh AI hay dữ liệu Firebase. Kiểm tra trước khi chia sẻ."
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_account_feedback",
+    "group": "Tài khoản",
+    "title": "Ghi nhận góp ý",
+    "description": "Lưu ý kiến để gửi nhóm dự án bằng kênh bạn chọn.",
+    "parent": "v3_account_hub",
+    "blocks": [
+      {
+        "kind": "form",
+        "collection": "feedback",
+        "fields": [
+          {
+            "key": "topic",
+            "label": "Chủ đề",
+            "type": "choice",
+            "placeholder": "",
+            "options": [
+              "Giao diện",
+              "Dữ liệu",
+              "Lỗi",
+              "Đề xuất"
+            ]
+          },
+          {
+            "key": "message",
+            "label": "Nội dung",
+            "type": "long",
+            "placeholder": "Mô tả góp ý..."
+          }
+        ],
+        "submit": "Lưu góp ý trên máy",
+        "to": "v3_account_feedback",
+        "mode": "append"
+      },
+      {
+        "kind": "records",
+        "title": "Góp ý đã lưu",
+        "collection": "feedback",
+        "fields": [
+          "topic",
+          "message"
+        ],
+        "empty": "Chưa có góp ý.",
+        "check": false
+      },
+      {
+        "kind": "info",
+        "title": "Chưa gửi máy chủ",
+        "text": "Góp ý chỉ được lưu trên thiết bị. Có thể xuất trong mục dữ liệu."
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_account_help",
+    "group": "Tài khoản",
+    "title": "Trợ giúp sử dụng",
+    "description": "Các câu hỏi thường gặp về nhật ký và phần mở rộng.",
+    "parent": "v3_account_hub",
+    "blocks": [
+      {
+        "kind": "info",
+        "title": "Vì sao số kcal thay đổi?",
+        "text": "EcoFit tính theo khẩu phần thực tế đã lưu. Chỉnh khối lượng trong luồng nhật ký."
+      },
+      {
+        "kind": "info",
+        "title": "Có đồng bộ phần mở rộng không?",
+        "text": "Nhật ký mở rộng lưu trên máy. Tủ lạnh, vi chất và lãng phí hỗ trợ sao lưu và khôi phục Firebase thủ công khi đã cấu hình quyền."
+      },
+      {
+        "kind": "info",
+        "title": "AI không nhận ảnh?",
+        "text": "Kiểm tra điều kiện Android QA và gateway, hoặc dùng kho thực phẩm."
+      },
+      {
+        "kind": "link",
+        "title": "Tra cứu thực phẩm",
+        "subtitle": "Tìm món thủ công khi AI chưa khả dụng",
+        "to": "v3_food_catalog",
+        "primary": false
+      },
+      {
+        "kind": "link",
+        "title": "Quản lý dữ liệu",
+        "subtitle": "Xem phạm vi lưu trữ",
+        "to": "v3_account_privacy",
+        "primary": false
+      }
+    ],
+    "implementation": "local"
+  },
+  {
+    "key": "v3_account_about",
+    "group": "Tài khoản",
+    "title": "Về EcoFit",
+    "description": "Ứng dụng chăm sóc sức khỏe và dinh dưỡng cho sinh viên.",
+    "parent": "v3_account_hub",
+    "blocks": [
+      {
+        "kind": "info",
+        "title": "EcoFit · V3",
+        "text": "Bản phát triển mở rộng từ V2.4. Thiết kế và app dùng chung danh mục màn hình."
+      },
+      {
+        "kind": "info",
+        "title": "Dữ liệu dinh dưỡng",
+        "text": "Kho thực phẩm EcoFit, USDA SR28 và công thức ước tính. Kiểm tra từng nguồn trong app."
+      },
+      {
+        "kind": "info",
+        "title": "Phạm vi",
+        "text": "Theo dõi thói quen và dữ liệu tự ghi; không thay thế tư vấn chuyên môn."
+      },
+      {
+        "kind": "link",
+        "title": "Ghi nhận góp ý",
+        "subtitle": "Gửi ý tưởng cho nhóm bằng kênh riêng",
+        "to": "v3_account_feedback",
+        "primary": false
+      }
+    ],
+    "implementation": "guide"
+  }
+]

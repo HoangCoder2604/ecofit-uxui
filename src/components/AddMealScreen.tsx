@@ -9,7 +9,7 @@ import {draftFromSelection,ingredientFromDraft,mealFromDrafts,type IngredientDra
 import {formatDiaryNumber as n} from '../services/mealDiaryModel';
 
 type Props={uid?:string;today:string;dateKey:string;initialMealType:MealType;suggestion?:FoodSelection&{mealType:MealType};
-  busy:boolean;readOnly:boolean;error:string;onSave:(input:MealInput)=>void;onClose:()=>void};
+  busy:boolean;readOnly:boolean;error:string;onOpenV3?:(route:string)=>void;onSave:(input:MealInput)=>void;onClose:()=>void};
 const tabs=[['all','Tất cả'],['ai','AI món ăn'],['mine','Món của tôi'],['recipes','Công thức']] as const;
 type Tab=typeof tabs[number][0];
 export function AddMealScreen(p:Props){
@@ -95,8 +95,10 @@ export function AddMealScreen(p:Props){
             {!Vision&&<Text style={{color:c.muted,fontSize:13}}>Nhận diện ảnh khả dụng trong bản Android QA đã bật gateway.</Text>}
           </>:<View style={{paddingVertical:36,gap:12,alignItems:'center'}}>
             <Text style={{fontFamily:'Manrope_800ExtraBold',fontSize:22,color:c.text}}>{tab==='mine'?'Món của tôi':'Công thức của tôi'}</Text>
-            <Text style={{fontFamily:'Manrope_700Bold',fontSize:17,color:c.accent}}>Chưa khả dụng</Text>
-            <Text style={{color:c.muted,textAlign:'center'}}>Chức năng này hiện chưa được triển khai.</Text>
+            <Text style={{fontFamily:'Manrope_700Bold',fontSize:17,color:c.accent}}>Quản lý trên thiết bị</Text>
+            <Text style={{color:c.muted,textAlign:'center'}}>Tạo và lưu {tab==='mine'?'món cá nhân từ nhãn thực phẩm':'công thức từ các nguyên liệu'}. Có thể ghi riêng vào nhật ký hôm nay.</Text>
+            {p.onOpenV3&&button(tab==='mine'?'Mở món của tôi':'Mở công thức',()=>p.onOpenV3?.(tab==='mine'?'v3_food_custom':'v3_recipe_list'),true,drafts.length>0||p.dateKey!==p.today)}
+            {(drafts.length>0||p.dateKey!==p.today)&&<Text style={{color:c.muted,textAlign:'center'}}>Lưu hoặc hủy bữa đang soạn trước. Công cụ mở rộng hiện ghi vào ngày hôm nay.</Text>}
             {button('Về Tất cả',()=>setTab('all'))}
           </View>}
         </ScrollView>}
