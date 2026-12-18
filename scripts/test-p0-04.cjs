@@ -56,15 +56,15 @@ function mountEditor(props){
 }
 function frontend(current){
   const writes=[];
-  const ctx={current,profileLoading:false,nav:{},byId:new Map(),overlay:null,verified:true,
+  const ctx={localDateKey:()=> '2026-12-17',mealEditorDate:'2026-12-17',setMealEditorDate:v=>ctx.mealEditorDate=v,setNewMealType:v=>ctx.initialMealType=v,setHistoryWriteError:v=>ctx.historyError=v,current,profileLoading:false,nav:{},byId:new Map(),overlay:null,verified:true,
     authUser:{emailVerified:true,uid:'owner'},journalWriteRequest:{current:null},sessionUid:{current:'owner'},journalBusy:false,readOnly:false,
     cancelPending(){},content:()=>current===21?'Thêm món ăn':'Thêm vào nhật ký',
     setJournalError:v=>ctx.error=v,setSuggestedMeal:v=>ctx.suggestion=v,setJournalListOpen(){},
     setMealEditor:v=>ctx.open=v,setEditingMeal:v=>ctx.editingMeal=v,setJournalBusy:v=>ctx.journalBusy=v,
-    showToast(){},selectedMeal:null,addMeal:async m=>writes.push(m),writes};
+    showToast(){},selectedMeal:null,writtenDates:[],addMeal:async(m,uid,date)=>{writes.push(m);ctx.writtenDates.push(date);},writes};
   vm.runInNewContext(js,ctx);
   ctx.run=code=>vm.runInNewContext(code,ctx);
-  ctx.mount=()=>mountEditor({initial:ctx.editingMeal,suggestion:ctx.suggestion,
+  ctx.mount=()=>mountEditor({initial:ctx.editingMeal,suggestion:ctx.suggestion,initialMealType:ctx.initialMealType,dateKey:ctx.mealEditorDate,
     onSave:input=>{ctx.input=input;ctx.done=ctx.run('recordMeal(input)');}});
   return ctx;
 }
@@ -89,6 +89,7 @@ for(const screen of [21,22,24])test('Screen '+screen+' requires explicit entry a
   assert.equal(ctx.writes[0].name,'Bún');
   assert.equal(ctx.writes[0].quantityGrams,150);
   assert.equal(ctx.writes[0].fatGrams,6.5);
+  assert.deepEqual(ctx.writtenDates,['2026-12-17']);
 });
 test('editing history preserves the record and keeps the form open on denial',async()=>{
   const ctx=frontend(21);

@@ -5,7 +5,7 @@ const body=file.statements.find(n=>n.name?.text==='Frontend').body;
 const declarations=body.statements.filter(ts.isVariableStatement).flatMap(n=>[...n.declarationList.declarations]);
 const init=name=>declarations.find(d=>d.name.getText(file)===name).initializer;
 function evaluate(expr,ctx){ctx.module={exports:null};vm.runInNewContext(ts.transpileModule('module.exports='+expr,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,ctx);return ctx.module.exports;}
-function writer(){let finish;const calls=[];const ctx={readOnly:false,authUser:{uid:'alice',emailVerified:true},sessionUid:{current:'alice'},journalBusy:false,journalWriteRequest:{current:null},editingMeal:null,selectedMeal:null,
+function writer(){let finish;const calls=[];const ctx={readOnly:false,authUser:{uid:'alice',emailVerified:true},sessionUid:{current:'alice'},journalBusy:false,journalWriteRequest:{current:null},editingMeal:null,selectedMeal:null,mealEditorDate:'2026-12-17',
   setJournalError:()=>{},setJournalBusy:()=>{},setMealEditor:()=>{},setEditingMeal:()=>{},setWaterEditor:()=>{},showToast:()=>{},
   addMeal:async(input,uid)=>{calls.push(['meal',uid]);await new Promise(r=>finish=r);},addWater:async(ml,uid)=>{calls.push(['water',uid]);await new Promise(r=>finish=r);}};
   return {ctx,calls,finish:()=>finish(),meal:evaluate(init('recordMeal').getText(file),ctx),water:evaluate(init('recordWater').getText(file),ctx)};

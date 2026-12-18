@@ -32,7 +32,7 @@ import {
   saveHealthProfile, changeDisplayName, ensureUserProfile,
 } from "./src/services/authService";
 import type { User } from "firebase/auth";
-import { addMeal, updateMeal, deleteMeal, subscribeMeals, localDateKey, mealTotals, type MealEntry, type MealInput, type MealType } from "./src/services/nutritionService";
+import { addMeal, updateMeal, deleteMeal, copyMealDay, saveDiaryOrganization, subscribeMeals, localDateKey, mealTotals, type MealEntry, type MealInput, type MealType } from "./src/services/nutritionService";
 import { vietnamDateLabel, vietnamKeyLabel, shiftVietnamDateKey } from "./src/services/vietnamDate";
 import { addWater, deleteWater, subscribeWater, totalWater, type WaterEntry } from "./src/services/waterService";
 import { calculateBmi, calculateHealth, parseBirthday, formatBirthday, type BiologicalSex, isHealthGoal, GOAL_LABELS } from "./src/services/healthCalculations";
@@ -47,8 +47,14 @@ import { watchJournalDay } from './src/services/journalLoad';
 import {useAutoLoadRetry} from './src/services/useAutoLoadRetry';
 import { WeightGoalSelect } from "./src/components/WeightGoalSelect";
 import { ProgressDashboard } from "./src/components/ProgressDashboard";
+import {AddMealScreen} from "./src/components/AddMealScreen";
+import type {OrganizeAction} from "./src/components/DiaryOrganizeScreen";
 import { MealEditor } from "./src/components/MealEditor";
 import { NativeScene, SceneActions, SceneNavigation } from "./src/components/NativeScene";
+import {HomeMacroProgress,HomeEnergyProgress} from "./src/components/MacroProgress";
+import {MealDiaryScreen} from "./src/components/MealDiaryScreen";
+import {NutritionAddMealCard} from "./src/components/NutritionAddMealCard";
+import {HomeMealJournal} from "./src/components/HomeMealJournal";
 import { BudgetPlanner } from "./src/components/BudgetPlanner";
 import { FoodPicker, type FoodSelection } from "./src/components/FoodPicker";
 import { isMvpScreen, isMvpOverlay, initialMvpScreen } from "./src/design/mvpScope";
@@ -188,6 +194,8 @@ function Frontend() {
   const journalWriteRequest=useRef<object|null>(null);
   const [historyWriteError,setHistoryWriteError]=useState('');
   const [suggestedMeal,setSuggestedMeal]=useState<(FoodSelection & {mealType:MealType}) | null>(null);
+  const [mealEditorDate,setMealEditorDate]=useState(localDateKey());
+  const [newMealType,setNewMealType]=useState<MealType>('breakfast');
   const [mealEditor, setMealEditor] = useState(false);
   const [waterEditor, setWaterEditor] = useState(false);
   const [journalListOpen, setJournalListOpen] = useState<"meal"|"water"|null>(null);
@@ -338,7 +346,8 @@ function Frontend() {
   const historyQuickDays = useMemo(() =>
     Array.from({length:7}, (_,idx) => shiftVietnamDateKey(dateKey, idx-6)), [dateKey]);
 
-  const openMealEditor = (meal: MealEntry | null = null) => {
+  const openMealEditor = (meal: MealEntry | null = null,type:MealType='breakfast',targetDate:string=localDateKey()) => {
+    setMealEditorDate(meal?.dateKey??targetDate);setNewMealType(meal?.mealType??type);setHistoryWriteError('');
     setSuggestedMeal(null);setEditingMeal(meal); setJournalError(""); setJournalListOpen(null); setMealEditor(true);
   };
   const recordMeal = async (input: MealInput) => {
@@ -351,7 +360,7 @@ function Frontend() {
     setJournalError("");setJournalBusy(true);
     try {
       if (editingMeal) await updateMeal(editingMeal.id,input,uid);
-      else await addMeal(input,uid);
+      else await addMeal(input,uid,mealEditorDate);
       if (sessionUid.current !== uid || journalWriteRequest.current!==request) return;
       if (editingMeal && selectedMeal?.id === editingMeal.id) {
         const {basis,quantityGrams,items,...entry}=editingMeal;
@@ -382,9 +391,36 @@ function Frontend() {
     const uid=authUser?.uid;
     if(!uid||!authUser?.emailVerified||sessionUid.current!==uid||journalWriteRequest.current)return;
     const request={};journalWriteRequest.current=request;setJournalBusy(true);setHistoryWriteError('');
-    try{if(kind==='meal')await deleteMeal(id,uid);else await deleteWater(id,uid);}
+    try{if(kind==='meal')await deleteMeal(id,uid);else await deleteWater(id,uid);return sessionUid.current===uid&&journalWriteRequest.current===request;}
     catch{if(sessionUid.current===uid&&journalWriteRequest.current===request)setHistoryWriteError('Không xóa được bản ghi. Dữ liệu vẫn được giữ; hãy thử lại.');}
     finally{if(journalWriteRequest.current===request){journalWriteRequest.current=null;if(sessionUid.current===uid)setJournalBusy(false);}}
+  };
+  const copyDiaryDay=async(source:string,target:string,entries:MealEntry[],operationId:string)=>{
+    if(readOnly)throw Error('Cần kết nối mạng để sao chép bữa ăn.');
+    const uid=authUser?.uid;
+    if(!uid||!authUser?.emailVerified||sessionUid.current!==uid)throw Error('Phiên đăng nhập đã thay đổi.');
+    if(journalWriteRequest.current)throw Error('Đang có thao tác lưu. Hãy chờ hoàn tất.');
+    const request={};journalWriteRequest.current=request;setJournalBusy(true);
+    try{
+      await copyMealDay(source,target,uid,operationId,entries);
+      if(sessionUid.current!==uid||journalWriteRequest.current!==request)throw Error('Phiên đăng nhập đã thay đổi.');
+      showToast('Đã sao chép bữa ăn sang ngày đã chọn.');
+    }finally{if(journalWriteRequest.current===request){journalWriteRequest.current=null;if(sessionUid.current===uid)setJournalBusy(false);}}
+  };
+  const organizeDiaryDay:OrganizeAction=async(day,entries,rows,operationId)=>{
+    if(readOnly)throw Error('Cần kết nối mạng để lưu chỉnh sửa nhật ký.');
+    const uid=authUser?.uid;
+    if(!uid||!authUser?.emailVerified||sessionUid.current!==uid)throw Error('Phiên đăng nhập đã thay đổi.');
+    if(journalWriteRequest.current)throw Error('Đang có thao tác lưu. Hãy chờ hoàn tất.');
+    const request={};journalWriteRequest.current=request;setJournalBusy(true);
+    try{
+      await saveDiaryOrganization(day,uid,entries,rows,operationId);
+      if(sessionUid.current!==uid||journalWriteRequest.current!==request)throw Error('Phiên đăng nhập đã thay đổi.');
+      showToast('Đã lưu chỉnh sửa bữa ăn.');
+    }catch(error){
+      if((error as {code?:string}).code==='permission-denied')throw Error('Chưa có quyền lưu chỉnh sửa. Hãy kiểm tra phiên đăng nhập hoặc liên hệ quản trị.');
+      throw error;
+    }finally{if(journalWriteRequest.current===request){journalWriteRequest.current=null;if(sessionUid.current===uid)setJournalBusy(false);}}
   };
   const firebaseErrorMessage = (error: unknown) => {
     const code = (error as { code?: string })?.code;
@@ -1083,6 +1119,13 @@ function Frontend() {
     onPress: press,
     busy: profileLoading,
     onDirectory: () => {},
+    nutritionAddMeal: current===2 ? <NutritionAddMealCard onPress={()=>openMealEditor()} disabled={profileLoading}/> : undefined,
+    homeMealJournal: current===1 ? <HomeMealJournal meals={meals} dateKey={dateKey} loaded={journalLoaded}
+      error={readOnly?'Ngoại tuyến':journalReadError} onOpen={()=>go(21)}/> : undefined,
+    homeMacroProgress: current===1 ? <HomeMacroProgress totals={totals} targets={health?.macroTargets??null}
+      loaded={journalLoaded} error={readOnly?'Ngoại tuyến':journalReadError}/> : undefined,
+    homeEnergyRing: current===1 ? <HomeEnergyProgress calories={totals.calories} targetKcal={health?.targetKcal??null}
+      loaded={journalLoaded} error={readOnly?'Ngoại tuyến':journalReadError}/> : undefined,
     waterProgress: journalLoaded ? Math.min(1,drankMl / waterGoalMl) : 0,
     onField: setField,
     weightGoal: current===13 ? <WeightGoalSelect value={data.fields.goal} disabled={profileLoading} onChange={goal=>setField("goal",goal)}/> : null,
@@ -1109,7 +1152,7 @@ function Frontend() {
         'I205:4035;143:3230':'Gửi liên kết đặt lại mật khẩu',
         '151:3482':'Theo dõi dinh dưỡng và cân nặng theo mục tiêu vừa thiết lập.',
         'I151:3492;143:3232':'Khám phá gợi ý theo ngân sách',
-        'I244:4616;143:3232':'Thêm bữa từ thực phẩm',
+        'I244:4616;143:3232':'Thêm bữa ăn',
         '244:4653':'Gợi ý theo mục tiêu và ngân sách',
         '244:4654':'Ghép ba bữa từ kho thực phẩm, giá tham khảo và mục tiêu năng lượng.',
         'I244:4655;143:3230':'Gợi ý thực đơn hôm nay',
@@ -1233,11 +1276,12 @@ function Frontend() {
       if(readOnly && journalValueIds.includes(node.id||''))return 'Ngoại tuyến';
       if(!journalLoaded && journalValueIds.includes(node.id||''))return journalReadError?'Chưa tải được':'Đang tải...';
       if (current === 1) {
+        if (node.id === "244:4492") return "CALORIES HÔM NAY";
         const remaining = Math.max(0, energyTarget - totals.calories);
         if (node.id === "244:4493") return journalLoaded ? Math.round(totals.calories).toLocaleString("vi-VN") : "—";
         if (node.id === "244:4494") return `/ ${Math.round(energyTarget).toLocaleString("vi-VN")} kcal`;
         if (node.id === "244:4495") return journalLoaded ? `Còn lại ${Math.round(remaining).toLocaleString("vi-VN")} kcal` : readOnly?"Nhật ký ngoại tuyến":"Đang tải nhật ký...";
-        if (node.id === "244:4499") return journalLoaded ? `${Math.round(energyTarget > 0 ? 100 * totals.calories/energyTarget : 0)}%` : "—";
+        if (node.id === "244:4499") return journalLoaded && energyTarget>0 ? `${Math.round(100 * totals.calories/energyTarget)}%` : "—";
         if (node.id === "244:4551") return journalLoaded ? `${(drankMl/1000).toLocaleString("vi-VN",{maximumFractionDigits:2})} L` : "—";
         if (node.id === "244:4466") return `Chào ${displayName || authUser?.email?.split("@")[0] || "bạn"}`;
 
@@ -1408,7 +1452,12 @@ function Frontend() {
         </Modal>}
         <View style={{flex:1}}>
         <SplashMotion active={current === 6}>
-          {current===32 ? <BudgetPlanner key={authUser?.uid} uid={authUser?.uid} fields={data.fields}
+          {current===21 ? <MealDiaryScreen key={authUser?.uid} uid={authUser?.emailVerified?authUser.uid:undefined}
+            today={dateKey} todayEntries={meals} todayLoaded={journalLoaded} todayError={readOnly?'Ngoại tuyến':journalReadError}
+            readOnly={readOnly} busy={journalBusy} targets={health?.macroTargets??null} targetKcal={health?.targetKcal??null}
+            navigation={<SceneNavigation screen={screen} actions={actions}/>} onBack={back} onRetryToday={()=>setJournalRetry(n=>n+1)}
+            onAdd={(type,day)=>openMealEditor(null,type,day)} onCopy={copyDiaryDay} onOrganize={organizeDiaryDay}/>
+            : current===32 ? <BudgetPlanner key={authUser?.uid} uid={authUser?.uid} fields={data.fields}
             target={energyTarget} paused={mealEditor} back={back} onProfile={()=>go(13)}
             onPick={authUser?.emailVerified && !journalBusy ? (selection,index)=>{
               openMealEditor();
@@ -1420,7 +1469,7 @@ function Frontend() {
             onNavigate={go} detail={current===61} calories={totals.calories} waterMl={drankMl} journalLoaded={journalLoaded} journalError={readOnly?'Ngoại tuyến':journalReadError} targetKcal={health?.targetKcal ?? null}/>
             : <NativeScene screen={screen} actions={actions} />}
         </SplashMotion>
-        {!readOnly && [1,2,5,21,27,34,35,36,61].includes(current) && (!journalLoaded || !!journalReadError) && authUser?.emailVerified &&
+        {!readOnly && [1,2,5,27,34,35,36,61].includes(current) && (!journalLoaded || !!journalReadError) && authUser?.emailVerified &&
           <View accessibilityLiveRegion="polite" style={{position:'absolute',top:Math.max(insets.top+45,88),left:16,right:16,zIndex:17,padding:12,gap:8,borderRadius:12,backgroundColor:colors.surface,borderWidth:1,borderColor:colors.border}}>
             <Text accessibilityRole={journalReadError?'alert':undefined} style={{color:colors.text}}>{journalReadError || 'Đang tải nhật ký hôm nay...'}</Text>
             {!!journalReadError && <Pressable accessibilityRole="button" accessibilityLabel="Thử tải lại nhật ký hôm nay" onPress={()=>setJournalRetry(n=>n+1)}><Text style={{color:colors.accent}}>Thử tải lại</Text></Pressable>}
@@ -1456,13 +1505,13 @@ function Frontend() {
             <Text style={{fontFamily:bodyFont,color:colors.onAccent}}>+ Lượng khác</Text>
           </Pressable>
         )}
-        {(current === 21 || current === 36) && authUser?.emailVerified && (
+        {current === 36 && authUser?.emailVerified && (
           <Pressable
-            onPress={() => openJournalHistory(current === 21 ? "meal" : "water")}
+            onPress={() => openJournalHistory("water")}
             style={{
               position:"absolute",
               alignSelf:"center",
-              bottom: current === 21 ? 178 : 182,
+              bottom: 182,
               zIndex:11,
               paddingHorizontal:16,
               paddingVertical:10,
@@ -1472,7 +1521,7 @@ function Frontend() {
               borderColor:colors.border,
             }}
           >
-            <Text style={{color:colors.text,fontFamily:bodyFont}}>{current === 21 ? "Xem nhật ký theo ngày" : "Xem lịch sử uống nước"}</Text>
+            <Text style={{color:colors.text,fontFamily:bodyFont}}>Xem lịch sử uống nước</Text>
           </Pressable>
         )}
         {toast !== "" && (
@@ -1579,8 +1628,14 @@ function Frontend() {
           </View>
         </View>
       </Modal>
-      {mealEditor && <MealEditor key={editingMeal?.id ?? "new-meal"} uid={authUser?.uid} initial={editingMeal ?? undefined} suggestion={suggestedMeal ?? undefined}
-        busy={journalBusy} error={journalError} onSave={input=>void recordMeal(input)} onClose={()=>setMealEditor(false)}/>}
+      {mealEditor && !editingMeal && <AddMealScreen key={authUser?.uid} uid={authUser?.uid} today={dateKey} dateKey={mealEditorDate}
+        initialMealType={newMealType} suggestion={suggestedMeal??undefined} busy={journalBusy} readOnly={readOnly} error={journalError}
+        onSave={input=>void recordMeal(input)} onClose={()=>setMealEditor(false)}/>}
+      {mealEditor && !!editingMeal && <MealEditor key={editingMeal?.id ?? "new-meal"} uid={authUser?.uid} initial={editingMeal ?? undefined} suggestion={suggestedMeal ?? undefined}
+        initialMealType={newMealType} dateKey={mealEditorDate} onDelete={editingMeal?()=>void(async()=>{
+          if(await removeJournalEntry('meal',editingMeal.id)){setMealEditor(false);setEditingMeal(null);}
+        })():undefined}
+        busy={journalBusy} error={journalError||historyWriteError} onSave={input=>void recordMeal(input)} onClose={()=>setMealEditor(false)}/>}
       <Modal visible={waterEditor} transparent animationType="fade" onRequestClose={()=>setWaterEditor(false)}>
         <KeyboardAvoidingView behavior={Platform.OS === "ios"?"padding":undefined} style={{flex:1,justifyContent:"center",backgroundColor:colors.scrim,padding:24}}>
           <View style={{padding:24,borderRadius:20,backgroundColor:colors.surface,gap:16}}>

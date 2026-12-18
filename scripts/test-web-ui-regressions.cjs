@@ -29,7 +29,7 @@ function render(current,options={}){
  readOnly:false,journalLoaded:true,journalReadError:'',displayName:'QA Person',authUser:null,bindings:{values:{}},
  selectedMeal:null,overlay:null,meals:[],waterEntries:[],drankMl:250,waterGoalMl:2000,totals:{calories:0,proteinGrams:0,carbsGrams:0,fatGrams:0},...options};
  const text=evaluate(helpers+'\nmodule.exports='+textSource(),context);
- const actions={choices:{},inputBindings:{},inputRoots:{},fields:context.data.fields,reminders:{},text,scrollPositions:{},topInset:0,bottomInset:0};
+ const actions={nutritionAddMeal:options.nutritionAddMeal,homeEnergyRing:options.homeEnergyRing,homeMacroProgress:options.homeMacroProgress,homeMealJournal:options.homeMealJournal,choices:{},inputBindings:{},inputRoots:{},fields:context.data.fields,reminders:{},text,scrollPositions:{},topInset:0,bottomInset:0};
  const leaves=[];function expand(value){if(!value||typeof value!=='object')return value;if(Array.isArray(value))return value.map(expand);
   if(typeof value.type==='function')return expand(value.type({...value.props,children:value.children}));
   const result={...value,children:value.children.map(expand)};leaves.push(result);return result;}
@@ -74,4 +74,46 @@ test('ingredient modal hides the underlying scene from assistive technology with
  const attr=root.attributes.properties.find(a=>a.name?.getText(file)==='aria-hidden');assert.ok(attr);
  assert.equal(evaluate('module.exports='+attr.initializer.expression.getText(file),{activeOverlay:null}),false);
  assert.equal(evaluate('module.exports='+attr.initializer.expression.getText(file),{activeOverlay:{id:'195:4419'}}),true);
+});
+
+
+test('Home inserts live meal journal before health section, leaving water and navigation present',()=>{
+ const slot=react.createElement('Text',{},'LIVE-HOME-MEALS');
+ const page=render(1,{homeMealJournal:slot});const output=visible(page.tree);
+ assert.ok(output.indexOf('LIVE-HOME-MEALS')>=0);assert.ok(output.indexOf('LIVE-HOME-MEALS')<output.indexOf('Bức tranh sức khỏe'));
+ assert.ok(page.button('244:4547'));assert.match(output,/Uống nước/);
+ assert.ok(!visible(render(21,{homeMealJournal:slot}).tree).includes('LIVE-HOME-MEALS'));
+});
+
+test('Home macro card follows energy and precedes meal cards and health section',()=>{
+ const page=render(1,{homeMacroProgress:react.createElement('Text',{},'LIVE-MACROS'),homeMealJournal:react.createElement('Text',{},'LIVE-MEALS')});
+ const output=visible(page.tree);assert.ok(output.indexOf('LIVE-MACROS')>output.indexOf('CALORIES HÔM NAY'));
+ assert.ok(output.indexOf('LIVE-MACROS')<output.indexOf('LIVE-MEALS'));assert.ok(output.indexOf('LIVE-MEALS')<output.indexOf('Bức tranh sức khỏe'));
+});
+
+test('Home energy replaces the static ring with the live ring and uses a 14px title',()=>{
+ const ring=react.createElement('Text',{},'LIVE-ENERGY-RING');
+ const page=render(1,{homeEnergyRing:ring});assert.match(visible(page.tree),/LIVE-ENERGY-RING/);
+ const wrapper=page.leaves.find(n=>n.props.testID==='244:4496');assert.ok(wrapper);
+ assert.ok(!page.leaves.some(n=>n.props.testID==='244:4513'));
+ const title=page.leaves.find(n=>n.props.testID==='244:4492');assert.ok(title);
+ assert.equal(visible(title),'CALORIES HÔM NAY');assert.equal(title.props.style.fontSize,14);assert.equal(title.props.style.lineHeight,20);
+});
+
+test('App passes live daily kcal and current profile target to the Home energy ring',()=>{
+ const expr=declarations.find(n=>n.name.getText(file)==='actions').initializer.properties.find(n=>n.name?.getText(file)==='homeEnergyRing').initializer.getText(file);
+ for(const [calories,target]of [[0,2000],[750,2000],[750,1500]]){
+  const el=evaluate('module.exports='+expr,{React:react,HomeEnergyProgress:'LiveRing',current:1,totals:{calories},health:{targetKcal:target},journalLoaded:true,readOnly:false,journalReadError:''});
+  assert.equal(el.props.calories,calories);assert.equal(el.props.targetKcal,target);assert.equal(el.props.loaded,true);
+ }
+ const el=evaluate('module.exports='+expr,{React:react,HomeEnergyProgress:'LiveRing',current:1,totals:{calories:750},health:null,journalLoaded:true,readOnly:true,journalReadError:''});
+ assert.equal(el.props.targetKcal,null);assert.equal(el.props.error,'Ngoại tuyến');
+});
+
+test('Nutrition mounts the add-meal card and puts budget suggestions below today journal',()=>{
+ const page=render(2,{nutritionAddMeal:react.createElement('Text',{},'LIVE-ADD-MEAL')});const output=visible(page.tree);
+ assert.match(output,/LIVE-ADD-MEAL/);assert.ok(!page.button('244:4620'));assert.ok(!page.button('244:4616'));
+ assert.ok(output.indexOf('LIVE-ADD-MEAL')<output.indexOf('Nhật ký hôm nay'));
+ assert.ok(output.indexOf('Nhật ký hôm nay')<output.indexOf('Gợi ý theo mục tiêu và ngân sách'));
+ assert.ok(page.button('244:4658'));assert.ok(page.button('244:4655'));
 });

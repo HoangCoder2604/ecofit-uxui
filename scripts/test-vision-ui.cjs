@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const React=require('react');
 const load=require('./load-typescript.cjs');
 const catalog=require('../src/data/foods.json');
-const vision=load('src/services/vision.ts',{'../data/visionGroups.json':require('../src/data/visionGroups.json')});
+const vision=load('src/services/vision.ts',{'./auth':{auth:{currentUser:{uid:'test-user',emailVerified:true,isAnonymous:false,getIdToken:async()=> 'test-token'}}},'../data/visionGroups.json':require('../src/data/visionGroups.json')});
 const match={status:'match',ranked:['banh_mi']};
 const tick=()=>new Promise(r=>setImmediate(r));
 
@@ -46,13 +46,13 @@ async function preview(recognize){
   }
   const change=value=>render().find(n=>n.type==='TextInput').props.onChangeText(value);
   button('Chọn từ thư viện').onPress();await tick();
-  assert.ok(button('đồng ý gửi').disabled);change('12345678');
+  assert.ok(!button('đồng ý gửi').disabled);assert.ok(!render().some(n=>n.props.accessibilityLabel==='Mã ghép nối'));
   return {button,change,added,manual:()=>manual,text:()=>text(render()[0])};
 }
 test('photo preview retries with same JPEG, adjusts serving and adds exactly once',async()=>{
   let sent=0;
-  const ui=await preview(async(data,pin)=>{
-    assert.equal(data,'jpeg');assert.equal(pin,'12345678');
+  const ui=await preview(async(data,uid)=>{
+    assert.equal(data,'jpeg');assert.equal(uid,'test');
     if(++sent===1)throw Error('Lỗi mạng');
     return match;
   });
@@ -72,7 +72,7 @@ test('photo preview retries with same JPEG, adjusts serving and adds exactly onc
 });
 test('cancel keeps the preview and ignores a late response',async()=>{
   let done,signal;
-  const ui=await preview((data,pin,s)=>{signal=s;return new Promise(r=>done=r);});
+  const ui=await preview((data,uid,s)=>{signal=s;return new Promise(r=>done=r);});
   ui.button('đồng ý gửi').onPress();ui.button('Hủy xử lý').onPress();
   assert.ok(signal.aborted);done(match);await tick();
   assert.ok(!ui.button('đồng ý gửi').disabled);

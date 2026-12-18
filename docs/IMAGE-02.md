@@ -6,9 +6,10 @@ Bản nội bộ dành cho nhóm phát triển từ 18 tuổi. Tắt mặc đị
 
 Dùng Node 22 trở lên, Expo Go SDK 58, ADB và một điện thoại Android đã cho phép gỡ lỗi USB. Trong thư mục dự án, dùng npm ci sau khi chuyển nhánh. Giữ nguyên cấu hình Firebase của ứng dụng. Chỉ dùng tài khoản thử đã xác minh. Trước khi gửi ảnh, kiểm tra đúng dự án Free Tier chưa bật thanh toán trong [AI Studio](https://aistudio.google.com/api-keys). Máy chủ không tự xác minh được gói thanh toán.
 
-Trong PowerShell thứ nhất, chạy lệnh sau và nhập khóa khi được hỏi. Không dán khóa vào mã, biến EXPO_PUBLIC, tệp cấu hình Expo hoặc nội dung chat. Mã ghép nối chỉ dùng trong phiên riêng này.
+Trong PowerShell thứ nhất, chạy lệnh sau và nhập khóa khi được hỏi. Sao chép nguyên khóa vào clipboard; khi script hỏi cách nhập, gõ C rồi Enter để đọc clipboard mà không hiển thị khóa. Ô Read-Host ẩn ở một số terminal có thể nhận Ctrl+V như ký tự điều khiển. Không dán khóa vào mã, biến EXPO_PUBLIC, tệp cấu hình Expo hoặc nội dung chat. Gateway tự đọc project ID từ EXPO_PUBLIC_FIREBASE_PROJECT_ID trong các file .env của dự án, hoặc ECOFIT_FIREBASE_PROJECT_ID nếu thiết lập riêng ở máy chủ. Không cần nhập mã ghép nối.
 
 ```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 .\vision\start-qa.ps1
 ```
 
@@ -21,16 +22,16 @@ $env:EXPO_PUBLIC_VISION_QA='1'
 npx expo start --localhost --port 8095
 ```
 
-1. Chọn Ăn uống → Nhật ký hôm nay → Thêm bữa ăn → Chụp món ăn hoặc Chọn từ thư viện. Vẫn có thể mở nhận diện trong Tra cứu thực phẩm.
-2. Chụp hoặc chọn ảnh một món. Kiểm tra ảnh xem trước và nhập mã 8 số hiển thị ở máy chủ. Chỉ bấm đồng ý nếu ảnh được phép chia sẻ và không có người hoặc thông tin riêng tư. Dịch vụ miễn phí có thể dùng ảnh để cải thiện sản phẩm.
+1. Đăng nhập bằng tài khoản Firebase đã xác minh email. Chọn Ăn uống → Thêm bữa ăn → tab AI món ăn → Chụp món / Chọn ảnh.
+2. Chụp hoặc chọn ảnh một món. Kiểm tra ảnh xem trước. App tự gửi Firebase ID token tới gateway; gateway xác minh token trước khi gọi Gemini. Chỉ bấm đồng ý nếu ảnh được phép chia sẻ và không có người hoặc thông tin riêng tư. Dịch vụ miễn phí có thể dùng ảnh để cải thiện sản phẩm.
 3. Chọn đúng biến thể. Kiểm tra gram, giá ước tính và các chỉ số trước khi điền vào bữa. Thử đổi gram và hủy để kiểm tra không ghi nhật ký. Chỉ lưu trên tài khoản thử nếu được phép ghi dữ liệu. Không suy đoán dị ứng từ ảnh.
-4. Thử từ chối quyền camera, ảnh ngoài danh mục, mất kết nối, hủy giữa chừng và tra cứu thủ công. Nếu mã hết hạn, khởi động lại máy chủ. Dừng hai tiến trình bằng Ctrl+C, đóng PowerShell thử nghiệm và gỡ các cổng bằng adb reverse --remove tcp:8791 và adb reverse --remove tcp:8095.
+4. Thử từ chối quyền camera, ảnh ngoài danh mục, mất kết nối, hủy giữa chừng và tra cứu thủ công. Nếu token hết hạn, app tự lấy lại token một lần. Nếu xác thực vẫn thất bại, đăng nhập lại tài khoản đã xác minh. Dừng hai tiến trình bằng Ctrl+C, đóng PowerShell thử nghiệm và gỡ các cổng bằng adb reverse --remove tcp:8791 và adb reverse --remove tcp:8095.
 
 ## Giới hạn và kiểm thử
 
 ### Thử riêng khi chưa hoàn tất hồ sơ
 
-Giữ máy chủ ghép nối ở cổng 8791. Thay bước khởi động Expo trong PowerShell thứ hai bằng các lệnh sau để mở màn hình thử riêng tại exp://127.0.0.1:8097.
+Giữ gateway Firebase Authentication ở cổng 8791. Thay bước khởi động Expo trong PowerShell thứ hai bằng các lệnh sau để mở màn hình thử riêng tại exp://127.0.0.1:8097.
 
 ```powershell
 adb reverse tcp:8791 tcp:8791
@@ -40,7 +41,7 @@ $env:EXPO_PUBLIC_FIREBASE_APP_NAME='vision-sandbox'
 npx expo start --localhost --port 8097
 ```
 
-Chọn **Thử thêm bữa ăn → Chọn từ thư viện**. Màn hình này sử dụng trình sửa bữa ăn của ứng dụng. Thao tác lưu chỉ cập nhật trạng thái React trong phiên hiện tại. Đóng PowerShell sau khi thử và gỡ cổng 8097 bằng `adb reverse --remove tcp:8097`.
+Đăng nhập bằng tài khoản thử đã xác minh email trong màn sandbox, sau đó chọn **Thử thêm bữa ăn → Chọn từ thư viện**. Màn hình này sử dụng trình sửa bữa ăn của ứng dụng. Thao tác lưu chỉ cập nhật trạng thái React trong phiên hiện tại. Đóng PowerShell sau khi thử và gỡ cổng 8097 bằng `adb reverse --remove tcp:8097`.
 
 Ngày 15/12/2026, Redmi K20 Pro đã nhận diện ảnh mẫu 3da4da6e qua Gemini thật thành nhóm bánh mì. Danh mục v4 trả về 4 biến thể. Chọn bánh mì trứng rồi đổi từ 156 g xuống 78 g cho kết quả 314,16 → 157,08 kcal và 10.500 → 5.250 đ. Đã kiểm tra mở camera rồi hủy. Chưa chụp ảnh mới hoặc kiểm tra ghi Firestore trên thiết bị.
 
@@ -59,8 +60,30 @@ Ngày 15/12/2026, Redmi K20 Pro đã nhận diện ảnh mẫu 3da4da6e qua Gemi
 
 ### Phạm vi kỹ thuật
 
-- Máy chủ Node chỉ lắng nghe 127.0.0.1 qua USB. Mã ghép nối hết hạn sau một giờ hoặc tám lần nhập sai. Không triển khai công khai. Các giới hạn nằm trong bộ nhớ, không phải giới hạn chi phí của Google.
+- Máy chủ Node chỉ lắng nghe 127.0.0.1 qua USB. Dùng Firebase ID token thay mã ghép nối; chỉ nhận tài khoản đúng project, email đã xác minh, không ẩn danh. Không triển khai công khai. Các giới hạn nằm trong bộ nhớ, không phải giới hạn chi phí của Google.
 - Mỗi lần chỉ nhận một JPEG mã hóa base64 tối đa 2 triệu ký tự. Ứng dụng thu cạnh dài về tối đa 1024 px và mã hóa lại. Máy chủ kiểm tra định dạng cơ bản, không lưu ảnh, không gửi hồ sơ, UID hoặc tên tệp. Thư viện ảnh và bộ nhớ đệm thiết bị có thể chứa bản sao cục bộ.
-- Tối đa 30 lượt gọi mỗi phiên máy chủ gồm cả thử lại. Khoảng cách tối thiểu 5 giây. Chờ tối đa 18 giây mỗi lượt, thử lại tối đa hai lần khi mất mạng hoặc HTTP 503. Dừng khi gặp 429.
+- Tối đa 30 lượt gọi trong mỗi cửa sổ một giờ của gateway, gồm cả thử lại; thêm giới hạn theo UID và khoảng cách tối thiểu 5 giây cho mỗi UID. Gateway tiếp tục chạy khi sang giờ tiếp theo. Xác thực có giới hạn chung 60 yêu cầu/phút. Chờ tối đa 30 giây mỗi lượt gọi (gồm đọc JSON), tổng ngân sách xử lý Gemini 65 giây; thử lại tối đa hai lần khi lỗi mạng hoặc HTTP 503 nếu còn thời gian/lượt. Dừng khi gặp 429; không retry các HTTP 400/401/402/403/404. App dừng chờ ở 80 giây.
 - Dùng đặc tả Gemini 3.1 Flash Lite từ IMAGE-01. Chỉ lấy trạng thái và thứ tự nhóm. Ánh xạ ID theo danh mục hiện tại. Bản main 2bd2d84 có 27 biến thể thuộc 7 nhóm. AI-01 3a4f5ac có 63 biến thể thuộc 12 nhóm. Thiếu nhóm thì chuyển sang tra cứu thủ công. Giá theo gram là ước tính tuyến tính theo suất.
 - Chạy node --test scripts/test-vision.cjs để kiểm tra giao thức mô phỏng, sau đó npm run test:all với Firestore Emulator. Chạy lại 150 dự đoán Colab trên danh mục v11 cho 125 phản hồi có gợi ý và 25 phản hồi không tạo lựa chọn. Đây là kiểm tra ánh xạ, chưa đo lại độ chính xác với ảnh chụp thật.
+
+
+### Chẩn đoán lỗi nhận diện (bản sửa 17/12)
+
+Gateway mới in JSON với requestId, attempt, outcome, HTTP status, causeCode (nếu có) và elapsedMs. Không ghi API key, ID token, UID, ảnh hoặc nội dung lỗi gốc. Các loại lỗi được tách: timeout thật (504), mạng máy tính (502 GATEWAY_NETWORK), key/project/model bị từ chối (502 + mã phân loại), quota Google (429 GEMINI_QUOTA), giới hạn phiên hoặc gửi nhanh (429 SESSION_LIMIT/REQUEST_RATE_LIMIT). HTTP 400 có thể do key hoặc cấu hình request; không tự kết luận chỉ từ HTTP status.
+
+Sau khi sửa server.cjs, terminal gateway đang chạy không tự reload. Ctrl+C → chạy lại vision/start-qa.ps1 → xác nhận YES, nhập key ẩn → kiểm tra dòng Firebase Authentication và đúng project ID → đăng nhập tài khoản đã xác minh trên app. Reload app từ Metro nếu thông báo vẫn là bản cũ. Nếu lỗi tiếp tục, lấy dòng JSON status/outcome để phân tích; không gửi API key hoặc ảnh chứa thông tin riêng tư vào log/chat. Không bật billing để chữa lỗi timeout.
+
+Kết nối HTTPS không key tới host Google thành công chỉ chứng minh truy cập mạng cơ bản; chưa chứng minh generateContent, quyền key, hạn mức hoặc ảnh nhận diện thật thành công. Việc nghiệm thu bản chạy thật vẫn cần một ảnh do người dùng xác nhận gửi.
+
+
+### Firebase Authentication thay mã ghép nối (18/12)
+
+- Gateway dùng JOSE để kiểm tra chữ ký RS256 bằng chứng thư công khai Google, kiểm tra project/audience/issuer, UID, exp/iat/auth_time và email_verified. Không dùng service-account private key, không cần quyền quản trị Firebase CLI. App lấy ID token từ chính Firebase Auth singleton và làm mới một lần khi gateway báo token không hợp lệ/hết hạn hoặc claim xác minh email chưa cập nhật.
+- Gateway tải chứng thư từ endpoint HTTPS cố định của Google, lưu đệm theo Cache-Control, có thời gian chờ và xử lý xoay khóa. Không chấp nhận token không ký, token Auth Emulator, PIN cũ hoặc tài khoản ẩn danh. Lỗi lấy chứng thư là AUTH_UNAVAILABLE; chưa gọi Gemini trong trường hợp này.
+- Việc xác minh này kiểm tra chữ ký/thời hạn, không tra cứu thu hồi token hoặc trạng thái disabled tức thời qua Admin API. Token đã cấp có thể còn hợp lệ đến khi hết hạn. App ngăn yêu cầu và bỏ kết quả muộn sau khi đăng xuất/đổi tài khoản. Nếu triển khai ngoài USB/loopback cần thiết kế backend HTTPS và cơ chế quản trị phiên phù hợp.
+- Bản sandbox cũ không có tài khoản nay cũng phải đăng nhập Firebase; lưu món trong sandbox vẫn chỉ là trạng thái tạm, không ghi nhật ký.
+- Sau cập nhật phải dừng gateway cũ rồi chạy lại script và reload app. Gateway đang chạy không tự nạp code mới. Không cần sửa Firestore Rules cho thay đổi xác thực gateway này.
+- Tài liệu giao thức: [Firebase — Verify ID tokens](https://firebase.google.com/docs/auth/admin/verify-id-tokens), [JOSE — jwtVerify](https://github.com/panva/jose/blob/main/docs/jwt/verify/functions/jwtVerify.md).
+- Các kết quả thiết bị ngày 15/12 ở trên là lịch sử của bản trước khi đổi xác thực; không coi đó là nghiệm thu thiết bị cho bản Firebase Authentication mới. Kiểm thử mới dùng token ký RSA và Gemini giả lập; đã kiểm tra tải/đọc chứng thư công khai Google trên máy gateway.
+
+Chạy kiểm thử liên quan: `npm.cmd run test:vision`. Khởi động lại gateway, đăng nhập app rồi kiểm tra một ảnh được phép gửi để nghiệm thu trên điện thoại.

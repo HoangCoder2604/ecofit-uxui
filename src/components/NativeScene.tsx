@@ -13,6 +13,10 @@ import { colorContext, themeStyle, useTheme, type ColorContext } from '../design
 
 export type SceneActions = {
   weightGoal?: React.ReactNode;
+  homeMealJournal?: React.ReactNode;
+  homeMacroProgress?: React.ReactNode;
+  homeEnergyRing?: React.ReactNode;
+  nutritionAddMeal?: React.ReactNode;
   busy?: boolean;
   onPress: (node: DesignNode) => void;
   onDirectory: () => void;
@@ -76,7 +80,10 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
   const movingStyle=motion?{opacity:motion.opacity,transform:[...(own.transform||[]),...(motion.y?[{translateY:motion.y}]:[])]}:undefined;
   const typeStyle={...inherited};
   for(const k of textKeys)if(own[k]!==undefined)typeStyle[k]=own[k];
+  if(node.id==='244:4492')Object.assign(typeStyle,{fontSize:14,lineHeight:20});
   const style={...own};for(const k of textKeys)delete style[k];
+  if(node.id==='244:4616'&&actions.nutritionAddMeal)return <View testID="nutrition-add-meal-slot" style={{width:'100%'}}>{actions.nutritionAddMeal}</View>;
+  if(node.id==='244:4496'&&actions.homeEnergyRing)return <View testID={node.id} style={style}>{actions.homeEnergyRing}</View>;
   // Let both metrics share the available width, including on narrow screens.
   if(node.id==='148:3547')delete style.height;
   if(node.id==='504:8409'){
@@ -154,6 +161,14 @@ function NativeNode({node,actions,inherited={},selected,parentContext='normal',a
   const isDay=node.name?.startsWith('Choose day /');
   const childNodes=isDay?node.children.filter(child=>typeof child==='string'||child.name!=='V4 / Icon / check'):node.children;
   const children=childNodes.map((child,i)=>typeof child==='string'?<Text key={i} style={fontStyle(typeStyle)}>{child}</Text>:<NativeNode key={child.id||i} node={child} inherited={typeStyle} actions={actions} selected={isChoice?choiceSelected:active} parentContext={context} assetIcon={icon} insideButton={insideButton||!!interactive}/>);
+  if(node.id==='244:4469' && actions.homeMealJournal){
+    const index=childNodes.findIndex(child=>typeof child!=='string'&&child.id==='244:4538');
+    if(index>=0)children.splice(index,0,<View key="home-meal-journal-slot" style={{width:'100%'}}>{actions.homeMealJournal}</View>);
+  }
+  if(node.id==='244:4469' && actions.homeMacroProgress){
+    const index=childNodes.findIndex(child=>typeof child!=='string'&&child.id==='244:4489');
+    if(index>=0)children.splice(index+1,0,<View key="home-macro-progress-slot" style={{width:'100%'}}>{actions.homeMacroProgress}</View>);
+  }
   if(isDay&&choiceSelected)children.push(<DesignImage key="day-check" testID={'check-'+node.id} asset={assets['8edf14315bdfbf9d92bc']} style={{position:'relative',flexShrink:0,width:20,height:20}} icon/>);
   const gradient=node.gradient&&<DesignGradient value={node.gradient} radius={style.borderRadius}/>;
   if(node.id==='504:8409')return <View style={style}>

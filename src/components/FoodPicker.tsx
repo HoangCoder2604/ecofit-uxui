@@ -1,4 +1,4 @@
-import React, {useMemo, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {Keyboard, Platform, Pressable, ScrollView, Text, TextInput, View} from 'react-native';
 import {useTheme} from '../design/theme';
 import type {Firestore} from 'firebase/firestore';
@@ -17,9 +17,10 @@ function price(f:Food) {
   return sourceLabel(f)+' · '+p.vnd.toLocaleString('vi-VN')+' đ / '+priceUnit(f);
 }
 export type FoodSelection = {food:ReturnType<typeof journalFood>;quantityGrams:number};
-export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?:Firestore;onPick?:(meal:FoodSelection)=>void;onCancel:()=>void}) {
+export function FoodPicker({onPick,onCancel,emulator,uid,embedded=false,searchQuery}:{uid?:string;emulator?:Firestore;embedded?:boolean;searchQuery?:string;onPick?:(meal:FoodSelection)=>void;onCancel:()=>void}) {
   const {colors:c}=useTheme();
-  const [query,setQuery]=useState('');
+  const [localQuery,setQuery]=useState('');
+  const query=searchQuery??localQuery;
   const [scanning,setScanning]=useState(false);
   const [expanded,setExpanded]=useState(false);
   const [low,setLow]=useState('');
@@ -28,6 +29,7 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
   const [limit,setLimit]=useState(20);
   const [id,select]=useState<string|null>(null);
   const [amount,setAmount]=useState('');
+  useEffect(()=>{if(searchQuery!==undefined){select(null);setLimit(20);}},[searchQuery]);
   const {catalog,status,save,ready,error}=useFoodPrices(uid,emulator);
   const item=catalog.foods.find(f=>f.id===id);
   const allergy=useMemo(()=>item?allergenDetails(item,catalog):null,[item,catalog]);
@@ -48,12 +50,12 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
     onManual={()=>setScanning(false)} onClose={onCancel}/>;
   return <ScrollView key={item?.id??'list'} keyboardShouldPersistTaps="handled" style={{height:item?undefined:"100%",flexGrow:0,backgroundColor:c.surface,borderRadius:22}}
       contentContainerStyle={{padding:18,gap:12}}>
-    <Text style={{fontSize:20,fontWeight:'700',color:c.text}}>{item?.name ?? 'Tra cứu thực phẩm'}</Text>
+    {(!embedded||item)&&<Text style={{fontSize:20,fontWeight:'700',color:c.text}}>{item?.name ?? 'Tra cứu thực phẩm'}</Text>}
     {!item ? <>
       <Text style={{color:c.muted}}>Đà Nẵng · v{catalog.version} · {status}</Text>
-      {Vision && uid && typeof onPick==='function' && button('Nhận diện món qua ảnh',()=>setScanning(true))}
-      <TextInput accessibilityLabel="Tìm thực phẩm" placeholder="Thử “mi quang”, “ức gà”, “cơm”…"
-        placeholderTextColor={c.muted} value={query} onChangeText={v=>{setQuery(v);setLimit(20);}} style={input}/>
+      {!embedded && Vision && uid && typeof onPick==='function' && button('Nhận diện món qua ảnh',()=>setScanning(true))}
+      {!embedded&&<TextInput accessibilityLabel="Tìm thực phẩm" placeholder="Thử “mi quang”, “ức gà”, “cơm”…"
+        placeholderTextColor={c.muted} value={query} onChangeText={v=>{setQuery(v);setLimit(20);}} style={input}/>}
       <View style={{borderWidth:1,borderColor:range?c.accent:c.border,borderRadius:14,paddingHorizontal:12}}>
         <Pressable accessibilityRole="button" accessibilityState={{expanded:expanded}}
           onPress={()=>{Keyboard.dismiss();setExpanded(!expanded);}}
@@ -89,7 +91,7 @@ export function FoodPicker({onPick,onCancel,emulator,uid}:{uid?:string;emulator?
         </>}
       </View>
       {warning&&<Text accessibilityLiveRegion="polite" style={{color:c.text}}>{warning}</Text>}
-      {button(onPick?'Trở lại bữa ăn':'Đóng tra cứu',onCancel)}
+      {!embedded&&button(onPick?'Trở lại bữa ăn':'Đóng tra cứu',onCancel)}
       {!warning&&<Text accessibilityLiveRegion="polite" style={{color:c.muted}}>{results.length} kết quả · Giá tham khảo tại Đà Nẵng</Text>}
       {results.slice(0,limit).map(f=><Pressable key={f.id} accessibilityRole="button"
         onPress={()=>{select(f.id);setAmount(String(f.grams));}}

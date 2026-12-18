@@ -22,7 +22,7 @@ test('MVP prunes mock cards, AI chat, workout tabs, device and reminder entry po
   for(const [n,id] of [[1,'244:4561'],[1,'244:4562'],[1,'244:4540'],[1,'244:4554'],[1,'244:4570'],[2,'244:4626'],[2,'244:4637'],[21,'182:3342'],[96,'202:4035'],[96,'202:4049'],[97,'202:3883'],[97,'202:3837'],[97,'252:4724']])assert.equal(has(n,id),false,id);
 });
 test('MVP retains all working nutrition, budget, saved-meal and appearance actions',()=>{
-  for(const [n,id] of [[1,'244:4489'],[1,'244:4547'],[2,'244:4616'],[2,'244:4620'],[2,'244:4655'],[2,'244:4658'],[16,'175:3342'],[20,'151:3492'],[21,'152:3490'],[21,'152:3494'],[21,'152:3498'],[21,'152:3511'],[27,'209:4178'],[35,'157:3581'],[36,'192:3418'],[97,'202:3823']])assert.equal(has(n,id),true,id);
+  for(const [n,id] of [[1,'244:4489'],[1,'244:4547'],[2,'244:4616'],[2,'244:4655'],[2,'244:4658'],[16,'175:3342'],[20,'151:3492'],[21,'152:3490'],[21,'152:3494'],[21,'152:3498'],[21,'152:3511'],[27,'209:4178'],[35,'157:3581'],[36,'192:3418'],[97,'202:3823']])assert.equal(has(n,id),true,id);
 });
 test('MVP tree is a runtime projection; all 100 original design screens and their content remain unchanged',()=>{
   const before=JSON.stringify(screens);for(const s of screens)scope.mvpTree(s);
@@ -55,6 +55,13 @@ test('actual search and BMI buttons dispatch to real meal editor and explanatory
 });
 test('actual budget entry still opens the existing planner',()=>{
   const expr=declarations.find(n=>n.name.getText(file)==='press').initializer.getText(file);let destination=null;
-  const press=run(expr,{current:2,profileLoading:false,overlay:null,nav:navigation,byId:new Map(screens.map(s=>[s.id,s])),cancelPending:()=>{},content:()=> 'Theo ngân sách',go:n=>destination=n});
-  press(nodes(screens[1].tree).find(n=>n.id==='244:4620'));assert.equal(destination,32);
+  const press=run(expr,{current:2,profileLoading:false,overlay:null,nav:navigation,byId:new Map(screens.map(s=>[s.id,s])),cancelPending:()=>{},content:()=> 'Tạo thực đơn bằng AI',go:n=>destination=n});
+  press(nodes(screens[1].tree).find(n=>n.id==='244:4655'));assert.equal(destination,32);
+});
+
+test('Nutrition hides the redundant budget shortcut and keeps the planner card last without mutating source screens',()=>{
+ const source=JSON.stringify(screens[1]);const root=scope.mvpTree(screens[1]),all=nodes(root);
+ for(const id of ['244:4620','244:4619'])assert.ok(!all.some(n=>n.id===id));
+ const content=all.find(n=>n.id==='244:4595');assert.deepEqual(content.children.map(n=>n.id),['244:4616','244:4658','244:4652']);
+ assert.ok(all.some(n=>n.id==='244:4655'));assert.equal(JSON.stringify(screens[1]),source);
 });

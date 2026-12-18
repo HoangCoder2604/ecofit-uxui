@@ -8,6 +8,7 @@
 
 ```powershell
 # Terminal 1
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 .\vision\start-qa.ps1
 # Terminal 2
 adb reverse tcp:8791 tcp:8791
@@ -16,7 +17,7 @@ $env:EXPO_PUBLIC_VISION_QA='1'
 npx expo start --localhost --port 8095
 ```
 
-Đọc mã ghép nối 8 số từ gateway để nhập trên app; phiên giới hạn 60 phút/30 lượt tính cả retry. Web/release thường không hiển thị ảnh vì __DEV__/Android; không chọn nhầm bản chạy. Xem giới hạn đầy đủ trong IMAGE-02.md. Dừng Metro khác cùng cổng nếu đang dùng, không đổi cấu hình Firebase để chữa lỗi gateway.
+Đăng nhập tài khoản demo đã xác minh email; app tự gửi Firebase ID token để gateway xác thực, không nhập mã ghép nối. Gateway giới hạn 30 lượt/giờ tính cả retry. Web/release thường không hiển thị ảnh vì __DEV__/Android; không chọn nhầm bản chạy. Xem giới hạn đầy đủ trong IMAGE-02.md. Dừng Metro khác cùng cổng nếu đang dùng, không đổi cấu hình Firebase để chữa lỗi gateway.
 
 ## 0:00–1:00 — Bài toán và kiến trúc (Member 1)
 

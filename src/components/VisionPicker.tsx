@@ -43,7 +43,6 @@ export function VisionPicker({uid,initial,onClose,onManual,onPick}:Props){
   const {colors:c}=useTheme();
   const {catalog}=useFoodPrices(uid);
   const [photo,setPhoto]=useState<{uri:string;data:string}>();
-  const [pin,setPin]=useState('');
   const [failure,setFailure]=useState('');
   const [prediction,setPrediction]=useState<unknown>();
   const [selected,setSelected]=useState('');
@@ -98,7 +97,7 @@ export function VisionPicker({uid,initial,onClose,onManual,onPick}:Props){
   function submit(){
     if(!photo)return;
     void run('scan',async signal=>{
-      const value=await recognize(photo.data,pin,signal);
+      const value=await recognize(photo.data,uid,signal);
       if(signal.aborted)return;
       visionOptions(value,catalog.foods);
       setPrediction(value);
@@ -133,10 +132,7 @@ export function VisionPicker({uid,initial,onClose,onManual,onPick}:Props){
           <Text style={{color:c.text,fontWeight:'700'}}>{photo?'Kiểm tra ảnh trước khi gửi':'Chụp rõ một món chính, đủ sáng'}</Text>
           <Text style={{color:c.muted,lineHeight:20}}>Thử nội bộ 18+. Chỉ gửi ảnh được phép chia sẻ, không có người hoặc thông tin riêng tư. Google có thể dùng ảnh để cải thiện dịch vụ miễn phí.</Text>
           {photo && <>
-            <TextInput accessibilityLabel="Mã ghép nối" secureTextEntry keyboardType="number-pad" maxLength={8}
-              placeholder="Mã ghép nối 8 số trên máy thử" placeholderTextColor={c.muted}
-              style={input} value={pin} onChangeText={v=>setPin(v.replace(/\D/g,''))}/>
-            {button(failure?'Tôi đủ 18 tuổi và đồng ý thử lại với Gemini':'Tôi đủ 18 tuổi và đồng ý gửi ảnh tới Gemini',submit,true,pin.length!==8)}
+            {button(failure?'Tôi đủ 18 tuổi và đồng ý thử lại với Gemini':'Tôi đủ 18 tuổi và đồng ý gửi ảnh tới Gemini',submit,true,!uid)}
           </>}
         </>}
         {!food && results.length>0 && <>

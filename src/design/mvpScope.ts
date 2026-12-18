@@ -10,6 +10,7 @@ const overlays=new Set(['146:3233','148:3690','195:4419','202:3784',
 const hidden=new Set([
   '244:4561','244:4562', // Home sample breakfast and its section heading.
   '244:4626', // Nutrition sample recipe cards.
+  '244:4620','244:4619', // Redundant budget shortcut and its now-empty row.
   '251:4803','251:4816', // Discovery promises for workout/sleep mocks.
   '202:3837','202:3853','202:3869','252:4724', // Settings without real global behavior.
 ]);
@@ -41,5 +42,16 @@ export function mvpTree(screen:DesignScreen):DesignNode|null{
       const next=prune(child);return next?[next]:[];
     })};
   };
-  return prune(screen.tree);
+  const tree=prune(screen.tree);
+  if(screen.number===2&&tree){
+    const movePlannerLast=(node:DesignNode)=>{
+      if(node.id==='244:4595'){
+        const index=node.children.findIndex(child=>typeof child!=='string'&&child.id==='244:4652');
+        if(index>=0)node.children.push(...node.children.splice(index,1));
+      }
+      for(const child of node.children)if(typeof child!=='string')movePlannerLast(child);
+    };
+    movePlannerLast(tree);
+  }
+  return tree;
 }

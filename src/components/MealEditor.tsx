@@ -8,13 +8,13 @@ import {calculatePortion,FOOD_STATE_LABELS,MAX_MEAL_ITEMS,MEAL_TYPE_LABELS,parse
 import {draftFromFood,draftFromSelection,ingredientFromDraft,mealFromDrafts,restoreIngredientDrafts,type IngredientDraft} from '../services/mealDraft';
 
 const labels:Record<keyof Nutrients,string>={calories:'Năng lượng (kcal)',proteinGrams:'Protein (g)',carbsGrams:'Carb (g)',fatGrams:'Fat (g)'};
-type Props={uid?:string;suggestion?:FoodSelection & {mealType:MealType};initial?:MealInput;busy:boolean;error:string;onSave:(input:MealInput)=>void;onClose:()=>void};
+type Props={uid?:string;suggestion?:FoodSelection & {mealType:MealType};initial?:MealInput;initialMealType?:MealType;dateKey?:string;onDelete?:()=>void;busy:boolean;error:string;onSave:(input:MealInput)=>void;onClose:()=>void};
 const format=(value:number)=>value.toLocaleString('vi-VN',{maximumFractionDigits:1});
 const nutrientText=(n:Nutrients)=>`${format(n.calories)} kcal · P ${format(n.proteinGrams)} · C ${format(n.carbsGrams)} · F ${format(n.fatGrams)} g`;
-export function MealEditor({uid,suggestion,initial,busy,error,onSave,onClose}:Props) {
+export function MealEditor({uid,suggestion,initial,initialMealType,dateKey,onDelete,busy,error,onSave,onClose}:Props) {
   const {colors}=useTheme();const nextKey=useRef(0);
   const [name,setName]=useState(initial?.name??suggestion?.food.name??'');
-  const [mealType,setMealType]=useState<MealType>(initial?.mealType??suggestion?.mealType??'breakfast');
+  const [mealType,setMealType]=useState<MealType>(initial?.mealType??suggestion?.mealType??initialMealType??'breakfast');
   const [mode,setMode]=useState<'foods'|'manual'>(initial && !initial.items && !initial.basis?'manual':'foods');
   const [drafts,setDrafts]=useState(()=>initial?restoreIngredientDrafts(initial,FOOD_CATALOG):suggestion?[draftFromSelection(suggestion,'suggested')]:[]);
   const [picking,setPicking]=useState<false|'lookup'|'camera'|'library'>(false);const [localError,setLocalError]=useState('');
@@ -54,6 +54,7 @@ export function MealEditor({uid,suggestion,initial,busy,error,onSave,onClose}:Pr
         <Vision uid={uid} initial={picking} onPick={acceptFood} onClose={()=>setPicking(false)} onManual={()=>setPicking('lookup')}/> :
       picking ? <FoodPicker uid={uid} onCancel={()=>setPicking(false)} onPick={acceptFood}/> : <View style={{backgroundColor:colors.surface,padding:18,borderRadius:22,maxHeight:'92%',gap:12}}>
         <Text style={{fontSize:21,fontFamily:'Manrope_800ExtraBold',color:colors.text}}>{initial?'Sửa bữa ăn':'Thêm bữa ăn'}</Text>
+        {!!dateKey&&<Text style={{fontSize:12,color:colors.muted}}>Ngày ghi nhận: {dateKey.split('-').reverse().join('/')}</Text>}
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:12}}>
           <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['breakfast','lunch','dinner','snack'] as MealType[]).map(type=><View key={type}>{button(MEAL_TYPE_LABELS[type],()=>setMealType(type),mealType===type)}</View>)}</View>
           <TextInput editable={!busy} accessibilityLabel="Tên bữa ăn" placeholder="Tên bữa ăn (tùy chọn)" placeholderTextColor={colors.muted} value={name} onChangeText={setName} style={fieldStyle}/>
@@ -110,6 +111,10 @@ export function MealEditor({uid,suggestion,initial,busy,error,onSave,onClose}:Pr
           <Text style={{color:colors.muted,fontSize:12}}>{preview?`${drafts.length} thực phẩm · ${format(preview.quantityGrams!)} g`:previewError}</Text>
         </View>}
         {!!(localError||error) && <Text accessibilityRole="alert" style={{color:'#ff8d88'}}>{localError||error}</Text>}
+        {!!initial&&!!onDelete&&<View style={{gap:4}}>
+          {button('Xóa bản ghi bữa ăn',onDelete,false,false,'Xóa bản ghi bữa ăn đang sửa')}
+          {!!initial.items?.length&&<Text style={{fontSize:11,color:colors.muted}}>Xóa toàn bộ {initial.items.length} thực phẩm trong bản ghi này. Để bỏ một món, dùng nút Bỏ thực phẩm ở trên rồi lưu.</Text>}
+        </View>}
         <View style={{flexDirection:'row',justifyContent:'space-between',gap:10}}>
           {button('Hủy',onClose)}{button(busy?'Đang lưu...':'Lưu bữa ăn',save,true,mode==='foods'&&!preview)}
         </View>

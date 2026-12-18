@@ -5,7 +5,7 @@ const {createVisionServer}=require('../vision/server.cjs');
 const groups=require('../src/data/visionGroups.json');
 const catalog=require('../src/data/foods.json');
 const load=require('./load-typescript.cjs');
-const {visionOptions}=load('src/services/vision.ts',{'../data/visionGroups.json':groups});
+const {visionOptions}=load('src/services/vision.ts',{'./auth':{auth:{currentUser:{uid:'test-user',emailVerified:true,isAnonymous:false,getIdToken:async()=> 'test-token'}}},'../data/visionGroups.json':groups});
 const {journalFood}=load('src/services/foodCatalog.ts');
 const {draftFromSelection,mealFromDrafts}=load('src/services/mealDraft.ts');
 const prediction={status:'match',ranked:['com_ga','xoi']};
@@ -14,11 +14,11 @@ function output(value=prediction){
   return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(value)}]}}]});
 }
 async function fixture(t,send){
-  const server=createVisionServer({key:'test-only',pin:'12345678',send,wait:async()=>{}});
+  const server=createVisionServer({key:'test-only',projectId:'demo-ecofit',verifyIdentity:async token=>{if(token!=='test-token')throw Object.assign(Error('denied'),{code:'AUTH_INVALID_TOKEN'});return{uid:'test-user'};},send,wait:async()=>{}});
   server.listen(0,'127.0.0.1');await once(server,'listening');
   t.after(()=>server.close());
   return (body=jpeg,headers={})=>fetch('http://127.0.0.1:'+server.address().port+'/recognize',{
-    method:'POST',body,headers:{Authorization:'Bearer 12345678','Content-Type':'text/plain',...headers}});
+    method:'POST',body,headers:{Authorization:'Bearer test-token','Content-Type':'text/plain',...headers}});
 }
 test('vision group IDs stay aligned with the evaluated prompt',()=>{
   const spec=require('../vision/gemini-spec.json');
@@ -40,7 +40,7 @@ test('invalid and abstained predictions cannot create a selection',()=>{
   for(const status of ['nonfood','outside','unclear','unexpected'])
     assert.throws(()=>visionOptions({status,ranked:[]},catalog.foods));
 });
-test('QA endpoint refuses missing pairing, browser requests and invalid data before sending',async t=>{
+test('QA endpoint refuses missing authentication, browser requests and invalid data before sending',async t=>{
   let count=0;const post=await fixture(t,async()=>{count++;return output();});
   assert.equal((await post(jpeg,{Authorization:''})).status,401);
   assert.equal((await post(jpeg,{Origin:'http://example.test'})).status,404);

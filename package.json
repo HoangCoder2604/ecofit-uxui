@@ -14,7 +14,7 @@
     "audit:foods": "node scripts/audit-foods.cjs",
     "test:catalog": "node --test scripts/test-catalog-handoff.cjs scripts/test-catalog-schema.cjs scripts/test-food-quality.cjs scripts/test-budget.cjs",
     "test:macro": "node --test scripts/test-p0-01.cjs scripts/test-p0-02.cjs scripts/test-p0-02-ui.cjs scripts/test-p0-03.cjs",
-    "test:core": "node --test scripts/test-p0-01.cjs scripts/test-p0-02.cjs scripts/test-p0-02-ui.cjs scripts/test-p0-03.cjs scripts/test-nutrition.cjs scripts/test-profile-session.cjs scripts/test-session-ui.cjs scripts/test-multi-food.cjs scripts/test-mvp-scope.cjs scripts/test-flow-loading.cjs scripts/test-qa-core.cjs scripts/test-meal-planner.cjs scripts/test-planner-ui.cjs scripts/test-image-readiness.cjs scripts/test-ai-05.cjs scripts/test-auto-load-retry.cjs scripts/test-ai05-evaluation.cjs scripts/test-web-ui-regressions.cjs scripts/test-recommender-data.cjs",
+    "test:core": "node --test scripts/test-p0-01.cjs scripts/test-p0-02.cjs scripts/test-p0-02-ui.cjs scripts/test-p0-03.cjs scripts/test-nutrition.cjs scripts/test-profile-session.cjs scripts/test-session-ui.cjs scripts/test-multi-food.cjs scripts/test-mvp-scope.cjs scripts/test-flow-loading.cjs scripts/test-qa-core.cjs scripts/test-meal-planner.cjs scripts/test-planner-ui.cjs scripts/test-image-readiness.cjs scripts/test-ai-05.cjs scripts/test-auto-load-retry.cjs scripts/test-ai05-evaluation.cjs scripts/test-web-ui-regressions.cjs scripts/test-recommender-data.cjs scripts/test-home-meal-journal.cjs scripts/test-meal-diary.cjs scripts/test-meal-workflow.cjs scripts/test-food-details.cjs",
     "bench:ai-05": "node scripts/bench-ai-05.cjs",
     "test:all": "firebase emulators:exec --only firestore --project demo-ecofit --config firebase.json \"node scripts/run-integration.cjs\"",
     "test:rules": "firebase emulators:exec --only firestore --project demo-ecofit --config firebase.json \"node --test scripts/test-firestore-rules.cjs\"",
@@ -27,7 +27,12 @@
     "model:train": "python model/recommender/train.py",
     "test:model": "python -m unittest discover -s model/recommender -p test_pipeline.py -v",
     "evaluate:ai05": "node scripts/evaluate-ai05.cjs",
-    "analyze:planner": "node scripts/analyze-planner-feasibility.cjs"
+    "analyze:planner": "node scripts/analyze-planner-feasibility.cjs",
+    "test:home": "node --test scripts/test-home-meal-journal.cjs scripts/test-web-ui-regressions.cjs",
+    "test:diary": "node --test scripts/test-meal-diary.cjs scripts/test-home-meal-journal.cjs scripts/test-web-ui-regressions.cjs",
+    "test:meal-workflow": "node --test scripts/test-meal-workflow.cjs scripts/test-meal-diary.cjs scripts/test-multi-food.cjs scripts/test-p0-04.cjs",
+    "test:vision": "node --test scripts/test-vision-firebase-auth.cjs scripts/test-vision.cjs scripts/test-vision-diagnostics.cjs scripts/test-vision-ui.cjs scripts/test-vision-key-input.cjs",
+    "test:food-details": "node --test scripts/test-food-details.cjs scripts/test-meal-diary.cjs scripts/test-meal-workflow.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -41,6 +46,7 @@
     "expo-linear-gradient": "~58.0.3",
     "expo-secure-store": "~58.0.2",
     "firebase": "12.0.0",
+    "jose": "6.3.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
