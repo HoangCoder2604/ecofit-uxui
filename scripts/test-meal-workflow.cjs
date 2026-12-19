@@ -68,8 +68,18 @@ test('Search bar delegates to real FoodPicker search and AI tab routes camera/li
  const ai=ns.filter(n=>n.props.accessibilityRole==='tab')[1];ai.props.onPress();ns=h.render();ns.find(n=>n.props.accessibilityLabel==='Chụp món').props.onPress();ns=h.render();assert.equal(ns.find(n=>n.type==='Vision').props.initial,'camera');
  ns.find(n=>n.type==='Vision').props.onClose();ns=h.render();ns.find(n=>n.props.accessibilityLabel==='Chọn ảnh').props.onPress();ns=h.render();assert.equal(ns.find(n=>n.type==='Vision').props.initial,'library');
 });
-test('My foods and My recipes have explicit unavailable screens',()=>{
- const h=addHarness();for(const index of [2,3]){let ns=h.render();ns.filter(n=>n.props.accessibilityRole==='tab')[index].props.onPress();ns=h.render();assert.ok(ns.some(n=>n.props.children==='Chưa khả dụng'));assert.equal(h.saved.length,0);}
+test('My foods and recipes open the corresponding V3 tool without saving a meal',()=>{
+ const h=addHarness(),opened=[];
+ for(const [index,label,route] of [[2,'Mở món của tôi','v3_food_custom'],[3,'Mở công thức','v3_recipe_list']]){
+   h.props.onOpenV3=undefined;
+   h.render().filter(n=>n.props.accessibilityRole==='tab')[index].props.onPress();
+   assert.ok(h.render().some(n=>n.props.children==='Quản lý trên thiết bị'));
+   assert.ok(!h.render().some(n=>n.props.children===label));
+   h.props.onOpenV3=value=>opened.push(value);
+   h.render().find(n=>n.props.children?.props?.children===label).props.onPress();
+   assert.equal(opened.pop(),route);
+   assert.equal(h.saved.length,0);
+ }
 });
 function organizeHarness(onSave=async()=>{}){
  const h=hooks();const api=load('src/components/DiaryOrganizeScreen.tsx',{react:h.api,'react-native':native,'../design/theme':theme,'react-native-safe-area-context':safe});

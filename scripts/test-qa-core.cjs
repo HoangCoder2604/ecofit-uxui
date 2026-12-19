@@ -107,3 +107,13 @@ test('offline journal blocks meal, water and delete before acquiring a write loc
   assert.equal(f.calls.length,0);
   assert.equal(f.ctx.journalWriteRequest.current,null);
 });
+
+test('Vision-only login refreshes an unverified session without granting profile access',async()=>{
+ const user={uid:'qa',emailVerified:false},auth={currentUser:user},events=[];
+ const api=load('src/services/authService.ts',{'./auth':{auth},'./firebase':{db:{}},'firebase/auth':{
+   signInWithEmailAndPassword:async()=>({user}),reload:async()=>events.push('reload'),
+   getIdToken:async()=>events.push('refresh'),signOut:async()=>events.push('signout')}});
+ assert.equal(await api.loginUser('qa@example.test','test-pass','vision-only'),user);
+ assert.deepEqual(events,['reload','refresh']);
+ await assert.rejects(api.ensureUserProfile(user),/xác minh email/);
+});

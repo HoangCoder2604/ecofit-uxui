@@ -1,0 +1,32 @@
+{
+  "name": "ecofit-vision-qa",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "preview_urls": false,
+  "workers_dev": true,
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "ECOFIT_FIREBASE_PROJECT_ID": "ecofit-4abc2"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "QUOTA",
+        "class_name": "VisionQuota"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "VisionQuota"
+      ]
+    }
+  ]
+}

@@ -51,7 +51,7 @@ export function MealEditor({uid,suggestion,initial,initialMealType,dateKey,onDel
   return <Modal visible transparent animationType="slide" onRequestClose={()=>{if(picking)setPicking(false);else if(!busy)onClose();}}>
     <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined} style={{flex:1,justifyContent:'center',backgroundColor:colors.scrim,padding:16}}>
       {Vision && uid && (picking==='camera'||picking==='library') ?
-        <Vision uid={uid} initial={picking} onPick={acceptFood} onClose={()=>setPicking(false)} onManual={()=>setPicking('lookup')}/> :
+        <Vision key={uid} uid={uid} initial={picking} onPick={acceptFood} onClose={()=>setPicking(false)} onManual={()=>setPicking('lookup')}/> :
       picking ? <FoodPicker uid={uid} onCancel={()=>setPicking(false)} onPick={acceptFood}/> : <View style={{backgroundColor:colors.surface,padding:18,borderRadius:22,maxHeight:'92%',gap:12}}>
         <Text style={{fontSize:21,fontFamily:'Manrope_800ExtraBold',color:colors.text}}>{initial?'Sửa bữa ăn':'Thêm bữa ăn'}</Text>
         {!!dateKey&&<Text style={{fontSize:12,color:colors.muted}}>Ngày ghi nhận: {dateKey.split('-').reverse().join('/')}</Text>}
@@ -66,6 +66,7 @@ export function MealEditor({uid,suggestion,initial,initialMealType,dateKey,onDel
           {mode==='foods'?<>
             {Vision && uid && drafts.length<MAX_MEAL_ITEMS && <View style={{padding:12,gap:10,borderRadius:16,backgroundColor:colors.sage}}>
               <Text style={{fontWeight:'700',color:colors.onSecondary}}>Nhận diện món qua ảnh · 18+</Text>
+              <Text style={{color:colors.onSecondary}}>Sau lần đồng ý đầu tiên, ảnh được chọn sẽ tự gửi đến Gemini.</Text>
               <View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
                 {button('Chụp món ăn',()=>setPicking('camera'),true)}
                 {button('Chọn từ thư viện',()=>setPicking('library'))}

@@ -48,7 +48,7 @@ test('QA endpoint refuses missing authentication, browser requests and invalid d
   assert.equal((await post('a'.repeat(2000001))).status,413);
   assert.equal(count,0);
 });
-test('retries network failure and 503, strips unsolicited fields and limits submissions',async t=>{
+test('retries network failure and 503, strips unsolicited fields and charges every attempt',async t=>{
   const calls=[];
   const post=await fixture(t,async(url,options)=>{
     calls.push({url,options});
@@ -61,7 +61,9 @@ test('retries network failure and 503, strips unsolicited fields and limits subm
   assert.equal(calls.length,3);
   assert.ok(!calls[0].url.includes('test-only'));
   assert.equal(JSON.parse(calls[0].options.body).contents[0].parts[1].inlineData.data,jpeg);
+  for(let i=0;i<9;i++)assert.equal((await post()).status,200);
   assert.equal((await post()).status,429);
+  assert.equal(calls.length,12);
 });
 for(const [status,expected,attempts] of [[429,429,1],[503,503,3],[200,502,1]]){
   test('bounded provider failure '+status,async t=>{
@@ -70,3 +72,31 @@ for(const [status,expected,attempts] of [[429,429,1],[503,503,3],[200,502,1]]){
     assert.equal((await post()).status,expected);assert.equal(n,attempts);
   });
 }
+
+test('Pacific midnight renews daily allowance but keeps the rolling minute',()=>{
+  const {reserve}=require('../vision/quota.cjs');
+  const midnight=Date.parse('2026-07-01T07:00:00Z');
+  let state;
+  const storage={get:()=>state,put:(_,v)=>{state=v;}};
+  for(let i=450;i>0;i--)assert.equal(reserve(storage,midnight-i*5000),null);
+  assert.equal(reserve(storage,midnight-1),'DAILY_LIMIT');
+  assert.equal(reserve(storage,midnight),null);
+  assert.equal(state.count,1);
+  assert.equal(reserve(storage,midnight+1),'REQUEST_RATE_LIMIT');
+  assert.deepEqual(Object.keys(state).sort(),['count','day','recent']);
+});
+test('Cloud handler rejects invalid tokens, checks JPEG before reserving and counts retries',async()=>{
+  const {handle}=await import('../vision/cloud-handler.mjs');
+  let used=0;
+  const req=(body=jpeg)=>new Request('https://example.test/recognize',{
+    method:'POST',headers:{Authorization:'Bearer fixture','Content-Type':'text/plain'},body});
+  const options={verify:async()=>({uid:'alice'}),key:'test',wait:async()=>{},
+    reserve:async()=>{used++;return null;},send:async()=>used===1?new Response(null,{status:503}):output()};
+  assert.equal((await handle(req(),{...options,verify:async()=>{throw {code:'AUTH_INVALID_TOKEN'};}})).status,401);
+  assert.equal((await handle(req('bad'),options)).status,400);
+  assert.equal((await handle(req('a'.repeat(2000001)),options)).status,413);
+  assert.equal(used,0);
+  assert.deepEqual(await (await handle(req(),options)).json(),prediction);
+  assert.equal(used,2);
+  assert.equal((await handle(req(),{...options,reserve:async()=>'DAILY_LIMIT'})).status,429);
+});

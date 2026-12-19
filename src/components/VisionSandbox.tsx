@@ -5,22 +5,22 @@ import {auth} from '../services/auth';
 import {observeAuth,loginUser,logoutUser} from '../services/authService';
 import type {MealInput} from '../services/foodCalculations';
 
-// QA only: a verified Firebase account is required, but meals are never persisted.
+// QA only: a non-anonymous Firebase account is required, but meals are never persisted.
 export function VisionSandbox(){
   const [user,setUser]=useState(auth.currentUser),[open,setOpen]=useState(false),[meal,setMeal]=useState<MealInput>();
   const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
   useEffect(()=>observeAuth(next=>{setUser(next);setOpen(false);setMeal(undefined);}),[]);
   async function login(){
     if(busy)return;setBusy(true);setError('');
-    try{await loginUser(email,password);setPassword('');}
-    catch{setError('Chưa đăng nhập được. Kiểm tra email, mật khẩu và xác minh email trước khi thử lại.');}
+    try{await loginUser(email,password,'vision-only');setPassword('');}
+    catch{setError('Chưa đăng nhập được. Kiểm tra email và mật khẩu trước khi thử lại.');}
     finally{setBusy(false);}
   }
   const field={padding:14,borderRadius:12,backgroundColor:'#fff',color:'#10261f'};
   return <View style={{flex:1,padding:24,gap:20,justifyContent:'center',backgroundColor:'#10261f'}}>
     <Text style={{fontSize:24,color:'white',fontWeight:'700'}}>EcoFit · Thử nhận diện 18+</Text>
-    <Text style={{color:'white'}}>Đăng nhập bằng tài khoản thử đã xác minh email. Nút lưu chỉ hiển thị kết quả tạm trên máy, không ghi vào nhật ký Firebase.</Text>
-    {!user?.emailVerified?<>
+    <Text style={{color:'white'}}>Đăng nhập bằng tài khoản EcoFit. Nút lưu chỉ hiển thị kết quả tạm trên máy, không ghi vào nhật ký Firebase.</Text>
+    {(!user||user.isAnonymous)?<>
       <TextInput accessibilityLabel="Email tài khoản thử" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="Email" style={field}/>
       <TextInput accessibilityLabel="Mật khẩu tài khoản thử" value={password} onChangeText={setPassword} secureTextEntry placeholder="Mật khẩu" style={field}/>
       {!!error&&<Text accessibilityRole="alert" style={{color:'white'}}>{error}</Text>}

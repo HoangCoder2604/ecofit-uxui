@@ -19,30 +19,33 @@ export function visionOptions(value:unknown, foods:Food[]) {
 
 export async function recognize(data:string,expectedUid:string,signal:AbortSignal) {
   if(!data||data.length>2000000)throw Error('Ảnh quá lớn hoặc không đọc được.');
+  const gateway=process.env.EXPO_PUBLIC_VISION_GATEWAY_URL?.trim();
+  if(gateway&&!/^https:\/\/ecofit-vision-qa\.[a-z0-9-]+\.workers\.dev$/.test(gateway))
+    throw Error('Địa chỉ máy chủ nhận diện không hợp lệ.');
+  const endpoint=(gateway||'http://127.0.0.1:8791')+'/recognize';
   const user=auth.currentUser;
-  if(!user||!user.emailVerified||user.isAnonymous)throw Error('Hãy đăng nhập bằng email đã xác minh để nhận diện món ăn.');
+  if(!user||user.isAnonymous)throw Error('Hãy đăng nhập bằng tài khoản EcoFit để nhận diện món ăn.');
   const current=()=>{
     if(signal.aborted)throw Error('Đã hủy nhận diện.');
-    if(auth.currentUser!==user||user.uid!==expectedUid||!user.emailVerified)throw Error('Phiên đăng nhập đã thay đổi. Hãy mở lại chức năng nhận diện.');
+    if(auth.currentUser!==user||user.uid!==expectedUid||user.isAnonymous)throw Error('Phiên đăng nhập đã thay đổi. Hãy mở lại chức năng nhận diện.');
   };
   current();
   const messages:Record<string,string>={
     AUTH_REQUIRED:'Chưa xác thực được tài khoản với máy chủ. Hãy đăng nhập lại.',
     AUTH_INVALID_TOKEN:'Phiên đăng nhập không được máy chủ chấp nhận. Hãy đăng nhập lại hoặc kiểm tra cấu hình project.',
     AUTH_TOKEN_EXPIRED:'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại để tiếp tục.',
-    AUTH_EMAIL_UNVERIFIED:'Hãy xác minh email rồi đăng nhập lại để nhận diện món ăn.',
-    AUTH_UNAVAILABLE:'Máy chủ chưa xác minh được tài khoản với Firebase. Kiểm tra mạng máy tính rồi thử lại.',
+    AUTH_UNAVAILABLE:'Máy chủ chưa xác minh được tài khoản với Firebase. Hãy thử lại sau.',
     AUTH_RATE_LIMIT:'Đang có quá nhiều yêu cầu xác thực. Chờ một phút rồi thử lại.',
     GEMINI_REQUEST_REJECTED:'Gemini từ chối yêu cầu. Kiểm tra API key và cấu hình model ở máy chủ.',
-    GEMINI_KEY_INVALID:'Gemini API key không hợp lệ. Nhập lại key ở terminal gateway.',
+    GEMINI_KEY_INVALID:'Gemini API key không hợp lệ. Liên hệ người quản lý bản thử nghiệm.',
     GEMINI_BILLING_REQUIRED:'Project đang bị chặn vì điều kiện thanh toán. Kiểm tra đúng project Free Tier.',
     GEMINI_ACCESS_DENIED:'API key hoặc project chưa có quyền gọi Gemini. Kiểm tra quyền và hạn chế của key.',
     GEMINI_MODEL_UNAVAILABLE:'Model nhận diện chưa khả dụng. Kiểm tra cấu hình model và project.',
     GEMINI_QUOTA:'Gemini đã hết hạn mức hoặc đang giới hạn tốc độ. Chờ rồi thử lại hoặc tra cứu thủ công.',
-    SESSION_LIMIT:'Máy chủ đã dùng hết 30 lượt trong giờ. Chờ hạn mức làm mới hoặc tra cứu thủ công.',
-    REQUEST_RATE_LIMIT:'Đang có yêu cầu xử lý hoặc gửi quá nhanh. Chờ ít nhất 5 giây rồi thử lại.',
+    DAILY_LIMIT:'Đã hết lượt nhận diện hôm nay. Bạn có thể tra cứu thủ công.',
+    REQUEST_RATE_LIMIT:'Đang có yêu cầu xử lý hoặc gửi quá nhanh. Chờ một phút rồi thử lại.',
     GATEWAY_CONFIGURATION:'Cấu hình gateway không hợp lệ. Kiểm tra lại API key ở máy chủ.',
-    GATEWAY_NETWORK:'Máy tính không gửi được yêu cầu đến Gemini. Xem log gateway và kiểm tra mạng máy tính.',
+    GATEWAY_NETWORK:gateway?'Máy chủ chưa kết nối được với Gemini. Hãy thử lại hoặc tra cứu thủ công.':'Máy tính không gửi được yêu cầu đến Gemini. Xem log gateway và kiểm tra mạng máy tính.',
     GEMINI_TIMEOUT:'Gemini chưa trả xong trong thời gian chờ. Xem log gateway; thử lại hoặc tra cứu thủ công.',
     GEMINI_RESPONSE_INVALID:'Gemini trả kết quả không đúng định dạng. Thử ảnh khác hoặc tra cứu thủ công.',
   };
@@ -53,15 +56,15 @@ export async function recognize(data:string,expectedUid:string,signal:AbortSigna
     current();if(!token)throw Error('Không lấy được phiên đăng nhập. Hãy đăng nhập lại.');
     let response:Response;
     try{
-      response=await fetch('http://127.0.0.1:8791/recognize',{method:'POST',signal,
+      response=await fetch(endpoint,{redirect:'error',method:'POST',signal,
         headers:{Authorization:'Bearer '+token,'Content-Type':'text/plain'},body:data});
-    }catch{current();throw Error('Không kết nối được máy thử. Kiểm tra USB hoặc tra cứu thủ công.');}
+    }catch{current();throw Error(gateway?'Không kết nối được máy chủ nhận diện. Hãy kiểm tra mạng.':'Không kết nối được máy thử. Kiểm tra USB hoặc tra cứu thủ công.');}
     current();let value:unknown;
     try{value=await response.json();}
     catch{if(response.ok)throw Error('Không đọc được kết quả. Hãy thử lại hoặc tra cứu thủ công.');}
     current();
     const code=(value as {code?:string}|undefined)?.code;
-    if(attempt===0&&(response.status===401||(response.status===403&&code==='AUTH_EMAIL_UNVERIFIED')))continue;
+    if(attempt===0&&response.status===401)continue;
     if(!response.ok){
       if(code&&Object.hasOwn(messages,code))throw Error(messages[code]);
       if(response.status===401||response.status===403)throw Error('Không xác thực được tài khoản với gateway. Hãy đăng nhập lại và kiểm tra máy chủ.');
