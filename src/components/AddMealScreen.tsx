@@ -87,7 +87,7 @@ export function AddMealScreen(p:Props){
             </>}
           </>:tab==='ai'?<>
             <Text style={{fontFamily:'Manrope_700Bold',fontSize:19,color:c.text}}>AI nhận diện món ăn</Text>
-            <Text style={{color:c.muted,lineHeight:21}}>Chọn ảnh, kiểm tra món được nhận diện và xác nhận khẩu phần trước khi thêm.</Text>
+            <Text style={{color:c.muted,lineHeight:21}}>Sau lần đồng ý đầu tiên, ảnh đã chọn sẽ tự gửi đến Gemini. Kiểm tra món và khẩu phần trước khi thêm.</Text>
             <View style={{flexDirection:'row',gap:12}}>
               <View style={{flex:1}}>{button('Chụp món',()=>{committed.current=false;setPicking('camera');},true,!Vision||!p.uid||drafts.length>=MAX_MEAL_ITEMS)}</View>
               <View style={{flex:1}}>{button('Chọn ảnh',()=>{committed.current=false;setPicking('library');},false,!Vision||!p.uid||drafts.length>=MAX_MEAL_ITEMS)}</View>

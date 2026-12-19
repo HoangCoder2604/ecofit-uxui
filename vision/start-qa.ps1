@@ -1,6 +1,10 @@
 $ErrorActionPreference = 'Stop'
-$confirm = Read-Host 'Private QA only. All testers 18+, permitted photos, Free Tier project with billing OFF. Type YES to confirm'
-if ($confirm -cne 'YES') { return }
+do {
+    $answer = Read-Host 'Private QA only. All testers 18+, permitted photos, Free Tier project with billing OFF. Type YES to confirm or NO to cancel'
+    $answer = $answer.Trim()
+    if ($answer -eq 'NO') { return }
+    if ($answer -ne 'YES') { Write-Warning 'Please type YES or NO.' }
+} until ($answer -eq 'YES')
 . (Join-Path $PSScriptRoot 'key-input.ps1')
 $secret = Read-EcoFitGeminiSecret
 if ($secret.Length -eq 0) { return }

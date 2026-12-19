@@ -28,7 +28,7 @@ import {
 import { DemoProvider, useDemo } from "./src/state/DemoStore";
 import {
   registerUser, loginUser, logoutUser, resetPassword,
-  observeAuth, getUserProfile, resendVerificationWithCredentials,
+  observeAuth, getUserProfile, resendVerificationWithCredentials, resendForCurrentAccount,
   saveHealthProfile, changeDisplayName, ensureUserProfile,
 } from "./src/services/authService";
 import type { User } from "firebase/auth";
@@ -57,7 +57,7 @@ import {MealDiaryScreen} from "./src/components/MealDiaryScreen";
 import {NutritionAddMealCard} from "./src/components/NutritionAddMealCard";
 import {HomeMealJournal} from "./src/components/HomeMealJournal";
 import { BudgetPlanner } from "./src/components/BudgetPlanner";
-import { FoodPicker, type FoodSelection } from "./src/components/FoodPicker";
+import { FoodPicker, Vision, type FoodSelection } from "./src/components/FoodPicker";
 import { isMvpScreen, isMvpOverlay, initialMvpScreen } from "./src/design/mvpScope";
 import { SplashMotion } from "./src/components/SplashMotion";
 import type { DesignNode, DesignScreen } from "./src/design/types";
@@ -139,6 +139,7 @@ function Frontend() {
   const [authBusy, setAuthBusy] = useState(false);
   const [displayName, setDisplayName] = useState("");
   const [verified, setVerified] = useState(false);
+  const [visionOnly,setVisionOnly]=useState<'scan'|'lookup'|null>(null);
   const [verificationOpen, setVerificationOpen] = useState(false);
   const [profileLoading, setProfileLoading] = useState(false);
   const profileSaveRequest=useRef<object|null>(null);
@@ -236,6 +237,7 @@ function Frontend() {
       const nextUid=user?.uid ?? null;
       if(!user?.emailVerified || (sessionUid.current && sessionUid.current!==nextUid))void deviceProfile.clear();
       if(sessionUid.current!==nextUid || nextUid===null) {
+        setVisionOnly(null);
         sessionUid.current=nextUid;
         setCachedProfile(false);
         setOfflineLookup(false);
@@ -448,11 +450,12 @@ function Frontend() {
     }
     setAuthBusy(true);
     try {
-      const user = await loginUser(email, password);
+      const user = await loginUser(email, password, Vision ? 'vision-only' : 'full');
       setField("password", "");
-      setVerificationOpen(false);
-      setVerified(true);
       if (sessionUid.current !== user.uid) return;
+      setVisionOnly(null);
+      setVerificationOpen(!user.emailVerified);
+      setVerified(user.emailVerified);
       setAuthUser(user);
       // The auth observer loads the profile and routes once, including new accounts.
     } catch (error) {
@@ -527,8 +530,20 @@ function Frontend() {
   };
   // The verification link is opened in the user's inbox. Afterwards,
   // the user returns to the login screen and signs in normally.
-  const doVerify = () => {
+  const scanAccount=Vision && authUser && !authUser.isAnonymous && !authUser.emailVerified && !authBusy ? authUser : null;
+  const leaveVerification=async()=>{
+    if(authBusy)return;
+    setVisionOnly(null);
+    if(scanAccount){
+      setAuthBusy(true);
+      try{await logoutUser();}
+      catch(error){showToast(firebaseErrorMessage(error));return;}
+      finally{setAuthBusy(false);}
+    }
     setVerificationOpen(false);
+  };
+  const doVerify = () => {
+    void leaveVerification();
     setHistory([9]);
     setOverlay(null);
     showToast("Nếu đã xác minh email, hãy đăng nhập để tiếp tục.");
@@ -537,13 +552,14 @@ function Frontend() {
     if (authBusy) return;
     const email = (data.fields.email || "").trim();
     const password = data.fields.password || "";
-    if (!email || !password) {
+    if (!scanAccount && (!email || !password)) {
       showToast("Nhập email và mật khẩu trên màn hình đăng nhập để gửi lại liên kết.");
       return;
     }
     setAuthBusy(true);
     try {
-      await resendVerificationWithCredentials(email, password);
+      if(scanAccount)await resendForCurrentAccount(scanAccount);
+      else await resendVerificationWithCredentials(email, password);
       showToast("Đã gửi lại liên kết. Kiểm tra hộp thư và Spam.");
     } catch (error) { showToast(firebaseErrorMessage(error)); }
     finally { setAuthBusy(false); }
@@ -1671,21 +1687,29 @@ function Frontend() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-      <Modal visible={verificationOpen} transparent animationType="fade" onRequestClose={()=>setVerificationOpen(false)}>
+      <Modal visible={verificationOpen} transparent animationType="fade" onRequestClose={()=>visionOnly?setVisionOnly(null):void leaveVerification()}>
         <View style={{flex:1,justifyContent:"center",padding:24,backgroundColor:colors.scrim}}>
+          {scanAccount && Vision && visionOnly==='scan' ?
+            <Vision key={scanAccount.uid} uid={scanAccount.uid} onClose={()=>setVisionOnly(null)} onManual={()=>setVisionOnly('lookup')}/> :
+           scanAccount && visionOnly==='lookup' ?
+            <View style={{flex:1,backgroundColor:colors.surface}}><FoodPicker uid={scanAccount.uid} onCancel={()=>setVisionOnly('scan')}/></View> :
           <View style={{backgroundColor:colors.surface,borderRadius:22,padding:24,gap:16}}>
             <Text style={{fontSize:22,fontFamily:titleFont,color:colors.text}}>Xác minh email</Text>
             <Text style={{fontFamily:bodyFont,color:colors.text,lineHeight:24}}>
-              Tài khoản chưa thể đăng nhập. Hãy mở hộp thư {data.fields.email || authUser?.email}, bấm liên kết xác minh Firebase (kiểm tra cả Spam), rồi trở lại EcoFit để đăng nhập.
+              {scanAccount ? 'Bạn có thể dùng AI ngay. Hãy xác minh email và đăng nhập lại để mở hồ sơ và lưu nhật ký.' :
+                'Hãy mở hộp thư '+(data.fields.email || authUser?.email || '')+', bấm liên kết xác minh rồi đăng nhập lại.'+(Vision?' Bạn có thể đăng nhập để quét món trước khi xác minh.':'')}
             </Text>
-            <Pressable disabled={authBusy} onPress={()=>void doVerify()} style={{padding:16,borderRadius:14,backgroundColor:colors.primary,alignItems:"center"}}>
+            {scanAccount&&<Pressable accessibilityRole="button" onPress={()=>setVisionOnly('scan')} style={{padding:16,borderRadius:14,backgroundColor:colors.primary,alignItems:'center'}}>
+              <Text style={{fontFamily:bodyFont,color:colors.onAccent}}>Nhận diện món ăn · 18+</Text>
+            </Pressable>}
+            {!scanAccount&&<Pressable disabled={authBusy} onPress={()=>void doVerify()} style={{padding:16,borderRadius:14,backgroundColor:colors.primary,alignItems:"center"}}>
               <Text style={{fontFamily:bodyFont,color:colors.onAccent}}>Đến màn hình đăng nhập</Text>
-            </Pressable>
+            </Pressable>}
             <Pressable disabled={authBusy} onPress={()=>void doResend()} style={{padding:12,alignItems:"center"}}>
-              <Text style={{fontFamily:bodyFont,color:colors.text}}>Gửi lại liên kết (cần email và mật khẩu)</Text>
+              <Text style={{fontFamily:bodyFont,color:colors.text}}>{scanAccount?'Gửi lại liên kết xác minh':'Gửi lại liên kết (cần email và mật khẩu)'}</Text>
             </Pressable>
-            <Pressable onPress={()=>setVerificationOpen(false)} style={{padding:8,alignItems:"center"}}><Text style={{color:colors.muted}}>Đóng</Text></Pressable>
-          </View>
+            <Pressable disabled={authBusy} onPress={()=>void leaveVerification()} style={{padding:8,alignItems:"center"}}><Text style={{color:colors.muted}}>{scanAccount?'Đăng xuất':'Đóng'}</Text></Pressable>
+          </View>}
         </View>
       </Modal>
       <Modal

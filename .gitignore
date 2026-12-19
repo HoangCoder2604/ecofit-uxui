@@ -22,3 +22,7 @@ dist/
 /model/recommender/.venv/
 /model/recommender/__pycache__/
 /model/recommender/artifacts/
+
+vision/.qa-budget.json*
+.dev.vars*
+.wrangler/

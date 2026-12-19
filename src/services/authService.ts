@@ -61,13 +61,13 @@ export async function ensureUserProfile(user: User, name?: string): Promise<void
   });
 }
 
-export async function loginUser(email: string, password: string): Promise<User> {
+export async function loginUser(email: string, password: string, mode: 'full' | 'vision-only' = 'full'): Promise<User> {
   const credential = await signInWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
   const user = credential.user;
   try {
     // Cached emailVerified may be stale after clicking the link on another device.
     await reload(user);
-    if (!user.emailVerified) {
+    if (!user.emailVerified && mode !== 'vision-only') {
       const error = new Error('Bạn phải xác minh email trong hộp thư trước khi đăng nhập.') as Error & { code: string };
       error.code = 'auth/email-not-verified';
       throw error;
@@ -80,6 +80,11 @@ export async function loginUser(email: string, password: string): Promise<User> 
     if (!user.emailVerified) await signOut(auth);
     throw error;
   }
+}
+
+export async function resendForCurrentAccount(user: User): Promise<void> {
+  if (auth.currentUser !== user || user.emailVerified) throw Error('Phiên xác minh đã thay đổi.');
+  await sendEmailVerification(user);
 }
 
 export async function resendVerificationWithCredentials(email: string, password: string): Promise<void> {

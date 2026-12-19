@@ -31,8 +31,8 @@ for(const [label,extra,code]of [
  ['future auth time',{auth_time:seconds+60},'AUTH_INVALID_TOKEN'],['auth after issue',{auth_time:seconds-5},'AUTH_INVALID_TOKEN'],
  ['missing auth time',{auth_time:undefined},'AUTH_INVALID_TOKEN'],['missing expiry',{exp:undefined},'AUTH_INVALID_TOKEN'],
  ['empty UID',{sub:''},'AUTH_INVALID_TOKEN'],['oversized UID',{sub:'a'.repeat(129),user_id:'a'.repeat(129)},'AUTH_INVALID_TOKEN'],
- ['mismatched UID',{user_id:'bob'},'AUTH_INVALID_TOKEN'],['unverified email',{email_verified:false},'AUTH_EMAIL_UNVERIFIED'],
- ['string verified',{email_verified:'true'},'AUTH_EMAIL_UNVERIFIED'],['anonymous',{firebase:{sign_in_provider:'anonymous'}},'AUTH_EMAIL_UNVERIFIED']
+ ['mismatched UID',{user_id:'bob'},'AUTH_INVALID_TOKEN'],
+ ['missing provider',{firebase:{}},'AUTH_INVALID_TOKEN'],['anonymous',{firebase:{sign_in_provider:'anonymous'}},'AUTH_INVALID_TOKEN']
 ])test('Firebase verifier rejects '+label,async()=>{const f=await verifier();await assert.rejects(f.verify(await sign(extra)),e=>e.code===code);});
 test('Firebase verifier rejects tampered signatures, missing key IDs, unsigned tokens and HMAC confusion',async()=>{
  const f=await verifier(),token=await sign(),parts=token.split('.');parts[1]=Buffer.from(JSON.stringify({sub:'attacker',email_verified:true})).toString('base64url');
@@ -67,19 +67,18 @@ async function serverFixture(t,options={}){
  const url='http://127.0.0.1:'+server.address().port+'/recognize';
  return{url,calls,logs,post:token=>fetch(url,{method:'POST',body:jpeg,headers:{'Content-Type':'text/plain',Authorization:'Bearer '+token}})};
 }
-test('Gateway refuses invalid/unverified/old PIN tokens before Gemini and does not lock all users after eight failures',async t=>{
+test('Gateway refuses invalid/anonymous/old PIN tokens before Gemini and does not lock all users after eight failures',async t=>{
  const f=await serverFixture(t);for(let i=0;i<9;i++)assert.equal((await f.post('12345678')).status,401);
- assert.equal((await f.post(await sign({email_verified:false}))).status,403);assert.equal(f.calls.length,0);
+ assert.equal((await f.post(await sign({firebase:{sign_in_provider:'anonymous'}}))).status,401);assert.equal(f.calls.length,0);
  const token=await sign();assert.equal((await f.post(token)).status,200);assert.equal(f.calls.length,1);
  const request=JSON.stringify(f.calls[0]);assert.ok(!request.includes(token));assert.equal(f.calls[0].options.headers['x-goog-api-key'],'server-only-fixture-key');
  const logs=JSON.stringify(f.logs);for(const secret of [token,jpeg,'server-only-fixture-key','alice'])assert.ok(!logs.includes(secret));
 });
-test('Gateway keeps per-user cooldown, shared provider budget and refreshes its hour window without pairing',async t=>{
+test('Gateway shares a rolling minute across accounts without per-user limits',async t=>{
  let clock=now;const f=await serverFixture(t,{now:()=>clock,verifyIdentity:async token=>({uid:token})});
- assert.equal((await f.post('alice')).status,200);assert.equal((await f.post('alice')).status,429);
- for(let i=1;i<30;i++){clock+=6000;assert.equal((await f.post('alice')).status,200);}
- clock+=6000;const limited=await f.post('bob');assert.equal(limited.status,429);assert.equal((await limited.json()).code,'SESSION_LIMIT');
- clock+=3600000;assert.equal((await f.post('alice')).status,200);
+ for(let i=0;i<12;i++)assert.equal((await f.post('alice')).status,200);
+ const limited=await f.post('bob');assert.equal(limited.status,429);assert.equal((await limited.json()).code,'REQUEST_RATE_LIMIT');
+ clock+=60000;assert.equal((await f.post('bob')).status,200);
 });
 function client(user){const auth={currentUser:user};return{auth,...load('src/services/vision.ts',{'./auth':{auth},'../data/visionGroups.json':groups})};}
 test('End-to-end client -> gateway verifies RSA token, refreshes an expired token once, then sends one image to Gemini',async t=>{
@@ -89,10 +88,10 @@ test('End-to-end client -> gateway verifies RSA token, refreshes an expired toke
  try{assert.deepEqual(await api.recognize(jpeg,'alice',new AbortController().signal),prediction);assert.deepEqual(refreshes,[false,true]);assert.equal(headers.length,2);assert.equal(f.calls.length,1);}
  finally{global.fetch=old;}
 });
-test('Client blocks unsigned-in, unverified, anonymous or changed accounts before sending a photo',async()=>{
+test('Client blocks signed-out, anonymous or changed accounts before sending a photo',async()=>{
  const old=global.fetch;let sends=0;global.fetch=async()=>{sends++;return Response.json(prediction);};
  try{
-  for(const user of [null,{uid:'alice',emailVerified:false},{uid:'alice',emailVerified:true,isAnonymous:true},{uid:'bob',emailVerified:true}]){
+  for(const user of [null,{uid:'alice',emailVerified:true,isAnonymous:true},{uid:'bob',emailVerified:true}]){
    const api=client(user);await assert.rejects(api.recognize(jpeg,'alice',new AbortController().signal));
   }
   assert.equal(sends,0);
@@ -117,14 +116,14 @@ test('Client bounds auth retries, respects abort, and does not refresh for Gemin
  }finally{global.fetch=old;}
 });
 
-test('Client refreshes a stale verified-email claim once without sending an unverified photo to Gemini',async t=>{
- const f=await serverFixture(t),old=global.fetch,nativeFetch=global.fetch,stale=await sign({email_verified:false}),valid=await sign(),refreshes=[];
- const api=client({uid:'alice',emailVerified:true,getIdToken:async force=>{refreshes.push(force);return force?valid:stale;}});
- global.fetch=(url,options)=>nativeFetch(f.url,options);
- try{assert.deepEqual(await api.recognize(jpeg,'alice',new AbortController().signal),prediction);assert.deepEqual(refreshes,[false,true]);assert.equal(f.calls.length,1);}
+test('Unverified account can scan with its original token and no allowlist',async t=>{
+ const f=await serverFixture(t),old=global.fetch,token=await sign({email_verified:false,email:'new@example.test'}),refreshes=[];
+ const api=client({uid:'alice',emailVerified:false,getIdToken:async force=>{refreshes.push(force);return token;}});
+ global.fetch=(url,options)=>old(f.url,options);
+ try{assert.deepEqual(await api.recognize(jpeg,'alice',new AbortController().signal),prediction);assert.deepEqual(refreshes,[false]);assert.equal(f.calls.length,1);}
  finally{global.fetch=old;}
 });
-test('Private QA sandbox requires a real verified account and forwards its UID instead of a fabricated UID',()=>{
+test('Private QA sandbox requires a real signed-in account and forwards its UID instead of a fabricated UID',()=>{
  const React=require('react');let user=null;
  function mount(){let cursor=0;const slots=[];const react={...React,useEffect(){},useState(initial){const i=cursor++;if(!(i in slots))slots[i]=initial;return[slots[i],v=>slots[i]=v];}};
   const auth={currentUser:user};const api=load('src/components/VisionSandbox.tsx',{react,'react-native':Object.fromEntries(['Pressable','Text','TextInput','View'].map(n=>[n,n])),
@@ -133,8 +132,8 @@ test('Private QA sandbox requires a real verified account and forwards its UID i
   return()=>{cursor=0;return nodes(api.VisionSandbox());};
  }
  let render=mount(),ns=render();assert.ok(ns.some(n=>n.props.accessibilityLabel==='Email tài khoản thử'));assert.ok(!ns.some(n=>n.type==='Editor'));
- user={uid:'verified-tester',emailVerified:true};render=mount();ns=render();
- ns.find(n=>n.type==='Pressable'&&n.props.children.props.children==='Thử thêm bữa ăn').props.onPress();ns=render();assert.equal(ns.find(n=>n.type==='Editor').props.uid,'verified-tester');
+ user={uid:'tester',emailVerified:false};render=mount();ns=render();
+ ns.find(n=>n.type==='Pressable'&&n.props.children.props.children==='Thử thêm bữa ăn').props.onPress();ns=render();assert.equal(ns.find(n=>n.type==='Editor').props.uid,'tester');
 });
 
 test('Cancelling while token verification is pending never forwards the photo or leaves the gateway busy',async t=>{
@@ -143,4 +142,53 @@ test('Cancelling while token verification is pending never forwards the photo or
  const abort=new AbortController();const request=fetch(f.url,{method:'POST',body:jpeg,signal:abort.signal,headers:{Authorization:'Bearer delayed-token','Content-Type':'text/plain'}});
  await started;abort.abort();await assert.rejects(request);rejectVerification(new GatewayAuthError('AUTH_UNAVAILABLE',503));
  await new Promise(setImmediate);assert.equal(f.calls.length,0);assert.equal((await f.post('valid-next-token')).status,200);assert.equal(f.calls.length,1);
+});
+
+test('Existing and new Firebase users require no pre-registration',async()=>{
+ const f=await verifier();
+ for(const verified of [true,false]){
+   const uid=verified?'existing':'new';
+   const token=await sign({email:uid+'@example.test',email_verified:verified,sub:uid,user_id:uid});
+   assert.deepEqual(await f.verify(token),{uid});
+ }
+});
+test('Cloud URL must match the QA Worker before retrieving a token',async()=>{
+ const env=process.env,previous=env.EXPO_PUBLIC_VISION_GATEWAY_URL,old=global.fetch;
+ let tokens=0;
+ const api=client({uid:'alice',emailVerified:true,getIdToken:async()=>{tokens++;return 'test';}});
+ const target='https://ecofit-vision-qa.example.workers.dev';
+ try{
+   global.fetch=async(url,init)=>{
+     assert.equal(url,target+'/recognize');assert.equal(init.redirect,'error');
+     return Response.json(prediction);
+   };
+   for(const url of ['http://example.test',target+'.example.com',target+'/other']){
+     env.EXPO_PUBLIC_VISION_GATEWAY_URL=url;
+     await assert.rejects(api.recognize(jpeg,'alice',new AbortController().signal),/Địa chỉ/);
+   }
+   assert.equal(tokens,0);
+   env.EXPO_PUBLIC_VISION_GATEWAY_URL=target;
+   assert.deepEqual(await api.recognize(jpeg,'alice',new AbortController().signal),prediction);
+   assert.equal(tokens,1);
+ }finally{
+   global.fetch=old;
+   if(previous===undefined)delete env.EXPO_PUBLIC_VISION_GATEWAY_URL;else env.EXPO_PUBLIC_VISION_GATEWAY_URL=previous;
+ }
+});
+
+test('Worker accepts signed Firebase accounts regardless of verification and blocks anonymous sessions before billing',async()=>{
+ const {handle}=await import('../vision/cloud-handler.mjs');
+ const {verify}=await verifier();
+ let charged=0;
+ const options={verify,key:'fixture',reserve:async()=>{charged++;return null;},
+   send:async()=>Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(prediction)}]}}]})};
+ for(const [uid,verified,provider,status] of [['old',true,'password',200],['new',false,'password',200],['guest',false,'anonymous',401]]){
+   const token=await sign({sub:uid,user_id:uid,email:uid+'@example.test',email_verified:verified,firebase:{sign_in_provider:provider}});
+   const response=await handle(new Request('https://example.test/recognize',{
+     method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'text/plain'},body:jpeg
+   }),options);
+   assert.equal(response.status,status);
+   if(status===200)assert.deepEqual(await response.json(),prediction);
+ }
+ assert.equal(charged,2);
 });

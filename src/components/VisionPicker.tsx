@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {AccessibilityInfo,ActivityIndicator,Animated,Image,Keyboard,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Picker from 'expo-image-picker';
 import {manipulateAsync,SaveFormat} from 'expo-image-manipulator';
 import {useTheme} from '../design/theme';
@@ -9,7 +10,7 @@ import {recognize,visionOptions} from '../services/vision';
 import type {FoodSelection} from './FoodPicker';
 
 type Source='camera'|'library';
-type Props={uid:string;initial?:Source;onClose:()=>void;onManual:()=>void;onPick:(value:FoodSelection)=>void};
+type Props={uid:string;initial?:Source;onClose:()=>void;onManual:()=>void;onPick?:(value:FoodSelection)=>void};
 const number=(value:number)=>value.toLocaleString('vi-VN',{maximumFractionDigits:2});
 function price(food:Food,grams=food.grams){
   return food.price?.unit==='portion'?number(Math.round(food.price.vnd*grams/food.grams))+' đ':'Chưa có giá';
@@ -42,6 +43,8 @@ function Scan(){
 export function VisionPicker({uid,initial,onClose,onManual,onPick}:Props){
   const {colors:c}=useTheme();
   const {catalog}=useFoodPrices(uid);
+  const consentKey='ecofit:vision:gemini:v1:'+uid;
+  const [consented,setConsented]=useState(false);
   const [photo,setPhoto]=useState<{uri:string;data:string}>();
   const [failure,setFailure]=useState('');
   const [prediction,setPrediction]=useState<unknown>();
@@ -55,9 +58,15 @@ export function VisionPicker({uid,initial,onClose,onManual,onPick}:Props){
     active.current?.abort();active.current=null;setBusy(undefined);
   }
   useEffect(()=>{
-    const timer=setTimeout(()=>{if(initial)void pick(initial);},0);
-    return ()=>{clearTimeout(timer);active.current?.abort();};
-  },[]);
+    let live=true;
+    const timer=setTimeout(async()=>{
+      const yes=await AsyncStorage.getItem(consentKey).catch(()=>null)==='yes';
+      if(!live)return;
+      setConsented(yes);
+      if(initial)void pick(initial);
+    },0);
+    return ()=>{live=false;clearTimeout(timer);active.current?.abort();active.current=null;};
+  },[uid]);
   const results=prediction?visionOptions(prediction,catalog.foods):[];
   const food=results.flatMap(group=>group.items).find(item=>item.id===selected);
   const grams=/^\d+([.,]\d+)?$/.test(amount)?Number(amount.replace(',','.')):0;
@@ -78,8 +87,9 @@ export function VisionPicker({uid,initial,onClose,onManual,onPick}:Props){
       if(active.current===request){active.current=null;setBusy(undefined);}
     }
   }
-  function pick(source:Source){
-    return run('pick',async signal=>{
+  async function pick(source:Source){
+    let next='';
+    await run('pick',async signal=>{
       const camera=source==='camera';
       if(camera && !(await Picker.requestCameraPermissionsAsync()).granted)
         throw Error('Chưa có quyền camera. Hãy cấp quyền trong cài đặt hoặc chọn ảnh từ máy.');
@@ -91,13 +101,22 @@ export function VisionPicker({uid,initial,onClose,onManual,onPick}:Props){
       const jpeg=await manipulateAsync(uri,actions,{compress:0.78,format:SaveFormat.JPEG,base64:true});
       if(!jpeg.base64||jpeg.base64.length>2000000)throw Error('Không đọc được ảnh hoặc ảnh quá lớn. Chọn ảnh khác.');
       if(signal.aborted)return;
+      const yes=await AsyncStorage.getItem(consentKey).catch(()=>null)==='yes';
+      if(signal.aborted)return;
+      setConsented(yes);
+      if(yes)next=jpeg.base64;
       setPrediction(undefined);setSelected('');setPhoto({uri:jpeg.uri,data:jpeg.base64});
     });
+    if(next)submit(next,false);
   }
-  function submit(){
-    if(!photo)return;
+  function submit(data:string,remember:boolean){
     void run('scan',async signal=>{
-      const value=await recognize(photo.data,uid,signal);
+      if(remember){
+        await AsyncStorage.setItem(consentKey,'yes');
+        if(signal.aborted)return;
+        setConsented(true);
+      }
+      const value=await recognize(data,uid,signal);
       if(signal.aborted)return;
       visionOptions(value,catalog.foods);
       setPrediction(value);
@@ -129,11 +148,9 @@ export function VisionPicker({uid,initial,onClose,onManual,onPick}:Props){
       </> : <>
         {!!failure&&<Text accessibilityRole="alert" accessibilityLiveRegion="assertive" style={{color:c.text,backgroundColor:c.sage,borderRadius:12,padding:12}}>{failure}</Text>}
         {!results.length && <>
-          <Text style={{color:c.text,fontWeight:'700'}}>{photo?'Kiểm tra ảnh trước khi gửi':'Chụp rõ một món chính, đủ sáng'}</Text>
-          <Text style={{color:c.muted,lineHeight:20}}>Thử nội bộ 18+. Chỉ gửi ảnh được phép chia sẻ, không có người hoặc thông tin riêng tư. Google có thể dùng ảnh để cải thiện dịch vụ miễn phí.</Text>
-          {photo && <>
-            {button(failure?'Tôi đủ 18 tuổi và đồng ý thử lại với Gemini':'Tôi đủ 18 tuổi và đồng ý gửi ảnh tới Gemini',submit,true,!uid)}
-          </>}
+          <Text style={{color:c.text,fontWeight:'700'}}>Thử nghiệm nội bộ · 18+</Text>
+          <Text style={{color:c.muted,lineHeight:20}}>Sau khi đồng ý, mỗi ảnh bạn chụp hoặc chọn ở đây sẽ tự động gửi đến Gemini. Chỉ chọn ảnh món ăn được phép chia sẻ, không có người hoặc thông tin riêng tư. Google có thể dùng ảnh để cải thiện dịch vụ miễn phí.</Text>
+          {photo && button(consented?'Gửi thử lại':'Tôi đủ 18 tuổi và đồng ý gửi ảnh tự động',()=>submit(photo.data,!consented),true,!uid)}
         </>}
         {!food && results.length>0 && <>
           <Text style={{color:c.muted}}>Chọn đúng biến thể và kiểm tra khẩu phần. Giá và dinh dưỡng tính theo danh mục EcoFit.</Text>
@@ -166,13 +183,17 @@ export function VisionPicker({uid,initial,onClose,onManual,onPick}:Props){
             <Text style={{color:c.onSecondary}}>Đạm {number(totals.proteinGrams)} g · Carb {number(totals.carbsGrams)} g · Béo {number(totals.fatGrams)} g</Text>
           </View>:<Text accessibilityRole="alert" style={{color:c.text}}>Nhập khối lượng lớn hơn 0 và không quá 10.000 g.</Text>}
           <Text style={{color:c.muted}}>Giá ước tính theo gram. Kiểm tra thành phần thực tế và dị ứng trước khi ăn. {food.allergens.length?'Lưu ý · '+food.allergens.join(', '):''}</Text>
-          {button('Thêm vào bữa ăn',()=>{
+          {onPick?button('Thêm vào bữa ăn',()=>{
             if(!totals||committed.current)return;
             committed.current=true;
             onPick({food:journalFood(catalog,food),quantityGrams:grams});
-          },true,!totals)}
+          },true,!totals):<Text style={{color:c.muted}}>Xác minh email để lưu món vào nhật ký.</Text>}
           {button('Chọn món khác',()=>{setSelected('');top();})}
         </>}
+        {consented&&button('Tắt gửi ảnh tự động',()=>void run('pick',async signal=>{
+          await AsyncStorage.removeItem(consentKey);
+          if(!signal.aborted)setConsented(false);
+        }))}
         {!food&&<View style={row}>
           {button(photo?'Chụp lại':'Chụp món ăn',()=>void pick('camera'),!photo)}
           {button('Chọn từ thư viện',()=>void pick('library'))}

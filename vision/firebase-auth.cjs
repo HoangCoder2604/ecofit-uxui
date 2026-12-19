@@ -45,8 +45,9 @@ function createFirebaseVerifier({projectId,fetchCertificates=fetch,now=Date.now,
         !Number.isSafeInteger(payload.iat)||payload.iat>seconds||payload.iat<0||!Number.isSafeInteger(payload.auth_time)||
         payload.auth_time<0||payload.auth_time>seconds||payload.auth_time>payload.iat||!Number.isSafeInteger(payload.exp)||
         (payload.user_id!==undefined&&payload.user_id!==payload.sub))throw new GatewayAuthError('AUTH_INVALID_TOKEN',401);
-      if(payload.email_verified!==true||typeof payload.email!=='string'||!payload.email.trim()||payload.firebase?.sign_in_provider==='anonymous')
-        throw new GatewayAuthError('AUTH_EMAIL_UNVERIFIED',403);
+      const provider=payload.firebase?.sign_in_provider;
+      if(typeof provider!=='string'||!provider.trim()||provider==='anonymous')
+        throw new GatewayAuthError('AUTH_INVALID_TOKEN',401);
       return {uid:payload.sub};
     }catch(error){
       if(error instanceof GatewayAuthError)throw error;

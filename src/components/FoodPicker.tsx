@@ -46,7 +46,7 @@ export function FoodPicker({onPick,onCancel,emulator,uid,embedded=false,searchQu
       <Text style={{textAlign:'center',color:primary?c.onAccent:c.onSecondary,fontWeight:'700'}}>{title}</Text>
     </Pressable>
   );
-  if(scanning && Vision && uid && typeof onPick==='function') return <Vision uid={uid} onPick={onPick}
+  if(scanning && Vision && uid && typeof onPick==='function') return <Vision key={uid} uid={uid} onPick={onPick}
     onManual={()=>setScanning(false)} onClose={onCancel}/>;
   return <ScrollView key={item?.id??'list'} keyboardShouldPersistTaps="handled" style={{height:item?undefined:"100%",flexGrow:0,backgroundColor:c.surface,borderRadius:22}}
       contentContainerStyle={{padding:18,gap:12}}>
